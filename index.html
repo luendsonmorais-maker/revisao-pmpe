@@ -481,7 +481,16 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     $("rv-sum").textContent = "";
   });
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Versão nova publicada: o service worker novo assume e a página recarrega sozinha uma vez
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    const tinha = !!navigator.serviceWorker.controller;
+    let recarregou = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha && !recarregou) { recarregou = true; location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+      reg.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    }).catch(() => {});
+  }
 })();
 
 </script>

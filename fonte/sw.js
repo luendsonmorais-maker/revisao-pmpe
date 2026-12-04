@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   const vivo = mesmo && (req.mode === "navigate" || url.pathname.endsWith("/data.json") || url.pathname.endsWith("/index.html"));
   if (vivo) {
     // rede primeiro, para receber os cartões novos; sem internet, usa a cópia salva
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {
       const copia = r.clone();
       caches.open(CACHE).then(c => c.put(req.mode === "navigate" ? "index.html" : req, copia));
       return r;

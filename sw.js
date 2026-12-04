@@ -1,4 +1,4 @@
-const CACHE = "revisao-pmpe-05072e0e";
+const CACHE = "revisao-pmpe-f8e67619";
 const BASE = ["./", "index.html", "data.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   const vivo = mesmo && (req.mode === "navigate" || url.pathname.endsWith("/data.json") || url.pathname.endsWith("/index.html"));
   if (vivo) {
     // rede primeiro, para receber os cartões novos; sem internet, usa a cópia salva
-    e.respondWith(fetch(req).then(r => {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {
       const copia = r.clone();
       caches.open(CACHE).then(c => c.put(req.mode === "navigate" ? "index.html" : req, copia));
       return r;
