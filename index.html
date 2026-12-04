@@ -12,907 +12,466 @@
 <meta name="apple-mobile-web-app-title" content="PMPE">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: uma coluna estreita como um boletim "ordem do dia": cabeçalho com contagem, a sessão de hoje, depois o plano completo por fase */
 :root {
-  --bg: #eef1f6;
-  --surface: #ffffff;
-  --surface-2: #f6f8fb;
-  --ink: #0e1626;
-  --muted: #5a6476;
-  --line: #d9dfe8;
-  --navy: #13284a;
-  --b1: #a16207;
-  --b2: #0369a1;
-  --b3: #c2410c;
-  --rd: #7c3aed;
-  --ok: #15803d;
-  --warn: #b45309;
+  --bg: #eef1f6; --surface: #ffffff; --surface-2: #f6f8fb; --ink: #0e1626; --muted: #5a6476; --line: #d9dfe8; --navy: #13284a;
+  --b1: #a16207; --b2: #0369a1; --b3: #c2410c; --ok: #15803d; --warn: #b45309;
   --font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Consolas", monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #070b14; --surface: #0d1424; --surface-2: #111a2d; --ink: #eef2f8; --muted: #8e99ad; --line: #1f2a3f; --navy: #8fb3ff;
-    --b1: #fbbf24; --b2: #38bdf8; --b3: #fb923c; --rd: #c084fc; --ok: #4ade80; --warn: #fbbf24;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #070b14; --surface: #0d1424; --surface-2: #111a2d; --ink: #eef2f8; --muted: #8e99ad; --line: #1f2a3f; --navy: #8fb3ff;
-  --b1: #fbbf24; --b2: #38bdf8; --b3: #fb923c; --rd: #c084fc; --ok: #4ade80; --warn: #fbbf24;
-  color-scheme: dark;
+  :root { --bg: #070b14; --surface: #0d1424; --surface-2: #111a2d; --ink: #eef2f8; --muted: #8e99ad; --line: #1f2a3f; --navy: #8fb3ff;
+    --b1: #fbbf24; --b2: #38bdf8; --b3: #fb923c; --ok: #4ade80; --warn: #fbbf24; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 48px;
-}
-.wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: 48px; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .mono { font-family: var(--font-mono); }
-.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-
-/* Cabeçalho */
-.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
-.top h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 8vw, 58px); line-height: 0.9; margin: 4px 0 0; text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.top h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 9vw, 52px); line-height: .9; margin: 2px 0 0; text-transform: uppercase; }
 .top h1 span { color: var(--b2); }
 .count { text-align: right; }
-.count .big { font-family: var(--font-display); font-weight: 900; font-size: 46px; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.count .big { font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: .9; font-variant-numeric: tabular-nums; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.stat { background: var(--surface); padding: 12px 14px; min-width: 0; }
-.stat .v { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
-.stat .v small { font-size: 16px; color: var(--muted); font-weight: 700; }
-.bar { height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
-.bar i { display: block; height: 100%; background: var(--navy); width: 0; transition: width .4s ease; }
-.pace.ok { color: var(--ok); } .pace.late { color: var(--warn); }
-.note { font-size: 13px; color: var(--muted); }
-
-/* Cartão da sessão */
-.session { --c: var(--b1); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.session.b1 { --c: var(--b1); } .session.b2 { --c: var(--b2); } .session.b3 { --c: var(--b3); } .session.rd { --c: var(--rd); }
-.s-head { padding: 18px 20px 16px; border-top: 5px solid var(--c); display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: end; }
-.s-num { grid-row: span 2; font-family: var(--font-display); font-weight: 900; font-size: 76px; line-height: 0.82; color: var(--c); font-variant-numeric: tabular-nums; }
-.s-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-.chip { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; color: var(--muted); white-space: nowrap; }
-.chip.c { color: var(--c); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
-.chip.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
-.chip.skip { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
-.s-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 6vw, 44px); line-height: 0.95; text-transform: uppercase; margin: 0; min-width: 0; text-wrap: balance; }
-.s-topic { padding: 14px 20px; background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.s-topic p { margin: 4px 0 0; font-weight: 600; font-size: 16.5px; line-height: 1.4; }
-.s-mat { padding: 12px 20px 10px; border-bottom: 1px solid var(--line); }
-.s-mat ul { margin: 6px 0 0; padding-left: 18px; }
-.s-mat li { margin: 4px 0; font-size: 15px; line-height: 1.45; }
-.s-mat li b { color: var(--c); }
-.s-passos { padding: 14px 20px 14px; border-top: 1px solid var(--line); }
-.passos { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.passos li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
-.passos li.rev { background: transparent; border-style: dashed; }
-.passos .pn { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1; color: var(--c); }
-.passos .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 2px; }
-.passos .ph b { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.passos .pm { font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--c); white-space: nowrap; }
-.passos p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.45; }
-.passos p b { font-weight: 650; }
-.passos .pr { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13.5px; color: var(--muted); }
-.passos .pr .ok { color: var(--ok); font-weight: 700; }
-.s-blocos { padding: 12px 20px 12px; border-top: 1px solid var(--line); }
-.blocos { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.blocos li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; grid-template-areas: "n d m" "n d f"; gap: 2px 12px; align-items: start; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
-.blocos .bn { grid-area: n; font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1; color: var(--c); }
-.blocos .bd { grid-area: d; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.blocos .bd b { font-weight: 700; font-size: 15px; line-height: 1.3; }
-.blocos .bd span { font-size: 14px; color: var(--muted); line-height: 1.35; }
-.blocos .bm { grid-area: m; font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--c); text-align: right; white-space: nowrap; }
-.blocos .bf { grid-area: f; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; white-space: nowrap; }
-.blocos .bf.sim { color: var(--ok); font-weight: 700; }
-@media (max-width: 520px) {
-  .blocos li { grid-template-columns: 22px auto minmax(0, 1fr); grid-template-areas: "n d d" "n m f"; column-gap: 10px; }
-  .blocos .bm, .blocos .bf { text-align: left; margin-top: 4px; }
-}
-.b-nota { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-.steps { list-style: none; margin: 0; padding: 8px 20px 4px; }
-.steps li { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.steps li:last-child { border-bottom: 0; }
-.steps .t { font-family: var(--font-mono); font-weight: 700; font-size: 13px; color: var(--c); padding-top: 2px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.steps b { font-weight: 600; }
-.s-foot { padding: 14px 20px 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-top: 1px solid var(--line); }
-.btn { font: 600 14.5px/1 var(--font-body); padding: 12px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-.btn.primary { background: var(--c); border-color: var(--c); color: var(--surface); }
-:root[data-theme="dark"] .btn.primary { color: #0b1020; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0b1020; } }
-.btn:hover { filter: brightness(1.05); }
-.btn:focus-visible, summary:focus-visible, .row:focus-visible, .link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-.link { background: none; border: 0; padding: 0; color: var(--navy); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.after { font-size: 13.5px; color: var(--muted); padding: 0 20px 18px; margin: 0; }
-
-/* Rotina fixa */
-.routine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.routine div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
-.routine h3 { font-family: var(--font-display); font-weight: 800; font-size: 22px; text-transform: uppercase; margin: 2px 0 6px; line-height: 1; }
-.routine p { margin: 0; font-size: 14px; color: var(--muted); }
-
-/* Plano completo */
-h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; text-transform: uppercase; margin: 8px 0 0; line-height: 1; }
-.fase { display: flex; flex-direction: column; gap: 8px; }
-.fase > .eyebrow { margin-top: 6px; }
-details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-summary { cursor: pointer; padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center; font-weight: 600; list-style: none; }
-summary::-webkit-details-marker { display: none; }
-summary .sum-r { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-.rows { border-top: 1px solid var(--line); }
-.row { --c: var(--b1); width: 100%; text-align: left; display: grid; grid-template-columns: 34px 74px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 16px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); font: inherit; cursor: pointer; }
-.row:last-child { border-bottom: 0; }
-.row:hover { background: var(--surface-2); }
-.row.b1 { --c: var(--b1); } .row.b2 { --c: var(--b2); } .row.b3 { --c: var(--b3); } .row.rd { --c: var(--rd); }
-.row .n { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--c); font-variant-numeric: tabular-nums; }
-.row .d { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.row .x { min-width: 0; }
-.row .x strong { display: block; font-size: 14.5px; }
-.row .x span { display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.row.is-next { background: color-mix(in srgb, var(--c) 9%, transparent); }
-.row.is-done .x strong { text-decoration: line-through; text-decoration-color: var(--muted); }
-.status { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.status.done { color: var(--ok); } .status.skip { color: var(--warn); } .status.next { color: var(--c); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
-.banner { font-size: 13.5px; padding: 10px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
-@media (max-width: 560px) {
-  .routine { grid-template-columns: minmax(0, 1fr); }
-  .s-num { font-size: 60px; }
-  .row { grid-template-columns: 30px minmax(0, 1fr) auto; }
-  .row .d { display: none; }
-  .steps li { grid-template-columns: 54px minmax(0, 1fr); gap: 10px; }
-  .count { text-align: left; }
-}
-@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
-/* Revisão espaçada: mesma linguagem visual do plano */
-.rv { --c: var(--navy); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; border-top: 5px solid var(--navy); }
-.rv-head { padding: 16px 20px 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.rv-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(30px, 6vw, 40px); line-height: .95; text-transform: uppercase; margin: 2px 0 0; }
-.rv-sum { font-size: 13px; color: var(--muted); text-align: right; }
-.rv-vazio { padding: 4px 20px 18px; margin: 0; color: var(--muted); }
-.rv-list { list-style: none; margin: 0; padding: 0 12px 6px; display: flex; flex-direction: column; gap: 8px; }
-.rv-item { --c: var(--b1); display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
-.rv-item.b1 { --c: var(--b1); } .rv-item.b2 { --c: var(--b2); } .rv-item.b3 { --c: var(--b3); }
-.rv-item .bar-c { align-self: stretch; background: var(--c); border-radius: 10px 0 0 10px; }
-.rv-item b { display: block; font-size: 15px; line-height: 1.3; }
-.rv-item span.m { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
-.rv-item.ok { opacity: .55; }
-.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; margin-left: 6px; vertical-align: 1px; }
+.stat { background: var(--surface); padding: 10px 12px; min-width: 0; }
+.stat .v { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .eyebrow { font-size: 10.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card.main { border-top: 5px solid var(--navy); }
+.head { padding: 14px 18px 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.title { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 7vw, 38px); line-height: .95; text-transform: uppercase; margin: 2px 0 0; }
+.sum { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+.vazio { padding: 2px 18px 16px; margin: 0; color: var(--muted); }
+.lista { list-style: none; margin: 0; padding: 0 12px 4px; display: flex; flex-direction: column; gap: 8px; }
+.item { --c: var(--b1); display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.b1 { --c: var(--b1); } .b2 { --c: var(--b2); } .b3 { --c: var(--b3); }
+.item .barc { align-self: stretch; background: var(--c); border-radius: 10px 0 0 10px; }
+.item b { display: block; font-size: 15px; line-height: 1.3; }
+.item .m { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.item.ok { opacity: .55; }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; margin-left: 4px; vertical-align: 1px; }
 .tag.late { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
 .tag.err { color: var(--b3); border-color: color-mix(in srgb, var(--b3) 45%, transparent); }
 .tag.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
-.rv-foot { padding: 10px 20px 16px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; border-top: 1px solid var(--line); margin-top: 10px; font-size: 13.5px; color: var(--muted); }
-.rv-prox { padding: 0 20px 16px; font-size: 13px; color: var(--muted); }
-.rv-prox b { color: var(--ink); font-weight: 600; }
-.rv-run { padding: 4px 20px 18px; }
-.rv-run .topo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
-.rv-run h3 { font-family: var(--font-display); font-weight: 800; font-size: 26px; text-transform: uppercase; margin: 4px 0 2px; line-height: 1; }
-.rv-pontos { margin: 10px 0 0; padding: 10px 14px 10px 30px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; font-size: 14.5px; line-height: 1.5; }
-.rv-pontos li { margin: 3px 0; }
-.rv-card { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
-.rv-card .q { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 6px 0 0; }
-.rv-card .a { font-size: 15.5px; line-height: 1.55; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
-.rv-card .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
-.rv-cad { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); font-size: 14px; line-height: 1.45; }
-.rv-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.foot { padding: 10px 18px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-top: 1px solid var(--line); margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.prox { padding: 0 18px 14px; font-size: 13px; color: var(--muted); }
+.prox b { color: var(--ink); font-weight: 600; }
+.run { padding: 2px 18px 16px; }
+.run .topo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.run h3 { font-family: var(--font-display); font-weight: 800; font-size: 24px; text-transform: uppercase; margin: 4px 0 2px; line-height: 1; }
+details.pontos { margin: 10px 0 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+details.pontos summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 14px; list-style: none; }
+details.pontos summary::-webkit-details-marker { display: none; }
+details.pontos ul { margin: 0; padding: 0 14px 10px 30px; font-size: 14.5px; line-height: 1.5; }
+details.pontos li { margin: 3px 0; }
+.flash { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
+.flash .q { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 6px 0 0; }
+.flash .a { font-size: 15.5px; line-height: 1.55; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+.flash .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+.cad { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); font-size: 14px; line-height: 1.45; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn { font: 600 15px/1 var(--font-body); padding: 13px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: var(--surface); }
 .btn.ok { border-color: var(--ok); color: var(--ok); }
 .btn.no { border-color: var(--b3); color: var(--b3); }
-.rv-fim { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
-.rv-fim code { font-family: var(--font-mono); font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
-.ajuste { background: var(--surface); }
-.ajuste-in { padding: 4px 16px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.ajuste-in input { font: 600 15px var(--font-body); width: 80px; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
-.ajuste-in .note { flex-basis: 100%; margin: 0; }
-
+.btn.grow { flex: 1 1 0; }
+.btn:focus-visible, .link:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.link { background: none; border: 0; padding: 0; color: var(--navy); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fim { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
+.fim code { font-family: var(--font-mono); font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 4px; }
+.chip { font: 600 13px var(--font-body); padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+.pad { padding: 4px 18px 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+textarea { width: 100%; min-height: 90px; font: 13px var(--font-mono); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.erro { color: var(--b3); font-size: 13px; margin: 6px 0 0; }
+@media (max-width: 420px) { .count .big { font-size: 34px; } .stat .v { font-size: 22px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Plano com o material do Estratégia e a prova de 2024 · 2º Tenente QOPM · Instituto AOCP</div>
-      <h1>Ordem do Dia <span>PMPE</span></h1>
+      <div class="eyebrow">2º Tenente QOPM · AOCP</div>
+      <h1>Revisão <span>PMPE</span></h1>
     </div>
-    <div class="count">
-      <div class="big" id="countdown">–</div>
-      <div class="eyebrow">dias até a prova · 21/02/2027</div>
-    </div>
+    <div class="count"><div class="big" id="countdown">–</div><div class="eyebrow">dias até a prova</div></div>
   </header>
-  <section class="rv" id="rv" aria-live="polite">
-    <div class="rv-head">
-      <div>
-        <div class="eyebrow">Antes de estudar</div>
-        <h2 class="rv-title">Revisão de hoje</h2>
-      </div>
-      <div class="rv-sum mono" id="rv-sum">carregando…</div>
-    </div>
-    <div id="rv-body"><p class="rv-vazio">Carregando os cartões…</p></div>
+
+  <section class="stats" aria-label="Resumo">
+    <div class="stat"><div class="eyebrow">Hoje</div><div class="v" id="st-hoje">–</div></div>
+    <div class="stat"><div class="eyebrow">Acerto 7 dias</div><div class="v" id="st-acerto">–</div></div>
+    <div class="stat"><div class="eyebrow">Dias seguidos</div><div class="v" id="st-seq">–</div></div>
   </section>
 
-  <section class="stats" aria-label="Progresso">
-    <div class="stat">
-      <div class="eyebrow">Sessões feitas</div>
-      <div class="v" id="st-done">0<small>/75</small></div>
-      <div class="bar"><i id="st-bar"></i></div>
+  <section class="card main" id="rv" aria-live="polite">
+    <div class="head">
+      <div><div class="eyebrow">Antes de estudar</div><h2 class="title">Revisão de hoje</h2></div>
+      <div class="sum" id="rv-sum">carregando…</div>
     </div>
-    <div class="stat">
-      <div class="eyebrow">Ritmo</div>
-      <div class="v pace" id="st-pace">–</div>
-      <div class="note" id="st-pace-note">&nbsp;</div>
-    </div>
-    <div class="stat">
-      <div class="eyebrow">Fase</div>
-      <div class="v" id="st-fase">1</div>
-      <div class="note" id="st-fase-note">&nbsp;</div>
-    </div>
+    <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
   </section>
 
-  <div class="banner" id="sync" hidden></div>
-
-  <article class="session" id="card" aria-live="polite"></article>
-
-  <section class="routine" aria-label="Rotina fixa">
-    <div>
-      <div class="eyebrow">Todo dia, fora da sessão</div>
-      <h3>Tempos mortos</h3>
-      <p>10 a 15 minutos de flashcards dos seus erros no ônibus, na fila ou no almoço. Domingo é descanso: o ciclo pausa e continua na segunda.</p>
+  <section class="card" id="tr">
+    <div class="head">
+      <div><div class="eyebrow">Ônibus, fila, almoço</div><h2 class="title">Treino rápido</h2></div>
+      <div class="sum">10 cartões</div>
     </div>
-    <div>
-      <div class="eyebrow">Depois de cada sessão</div>
-      <h3>Na planilha</h3>
-      <p>Registre o tempo e as questões no subtópico do edital. Marque “Finalizado” quando tiver lido as páginas indicadas e feito as questões do assunto. Depois avance a posição no ciclo.</p>
-    </div>
+    <div id="tr-body"></div>
   </section>
 
-  <section class="fase" aria-label="Plano completo">
-    <h2>Plano completo</h2>
-    <div class="legend">
-      <span><i style="background:var(--b1)"></i>Bloco I</span>
-      <span><i style="background:var(--b2)"></i>Bloco II</span>
-      <span><i style="background:var(--b3)"></i>Bloco III</span>
-      <span><i style="background:var(--rd)"></i>Redação e simulados</span>
-    </div>
-    <div id="plan"></div>
-  </section>
-  <details class="ajuste"><summary>Ajustar o progresso do plano</summary><div class="ajuste-in"><label for="aj-n">Já fiz até a sessão nº</label> <input id="aj-n" type="number" min="0" max="75" inputmode="numeric"> <button class="btn" id="aj-ok" type="button">Aplicar</button><p class="note" id="aj-msg"></p></div></details>
-  <p class="note" id="rodape">Funciona sem internet. As revisões e o progresso do plano ficam salvos neste aparelho. Os cartões novos chegam sozinhos quando o app abre com internet.</p>
+  <details class="card" id="bk">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Seu progresso</div><h2 class="title" style="font-size:24px">Backup</h2></div><div class="sum" id="bk-sum"></div></summary>
+    <div class="pad" id="bk-body"></div>
+  </details>
+
+  <p class="note" id="rodape">Funciona sem internet. O progresso fica salvo neste aparelho; faça backup de vez em quando. Os cartões novos chegam quando o app abre com internet.</p>
 </div>
-
 <script>
 (() => {
   "use strict";
-  // ---------- Plano ----------
-  const PROVA = new Date(2027, 1, 21);
-  const INICIO = new Date(2026, 10, 24);
-  const FIM = new Date(2027, 1, 20);
-  const FOLGAS = ["2026-12-25", "2027-01-01"];
-  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const DIAS = [];
-  for (let d = new Date(INICIO); d <= FIM; d.setDate(d.getDate() + 1)) {
-    if (d.getDay() !== 0 && !FOLGAS.includes(iso(d))) DIAS.push(new Date(d));
-  }
-  const TOTAL = DIAS.length;
-  const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
-  const fmt = d => `${SEM[d.getDay()]} ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
-
-  const CICLO = ["PT","DPM","DGF","CONS","DPPM","RL","RL","DGF","DP","PT","DPM","INFO","ADM","DGF","DPPM","INFO","DPP","RL"];
-  // A sessão 6 (30/11) já foi feita como redação e continua registrada assim.
-  const DISC = {
-    PT:   { nome: "Português",            bloco: "b1", rot: "Bloco I · 10 questões",  tipo: "pt" },
-    RL:   { nome: "Raciocínio Lógico",    bloco: "b1", rot: "Bloco I · 5 questões",   tipo: "rl" },
-    INFO: { nome: "Informática",          bloco: "b1", rot: "Bloco I · 5 questões",   tipo: "base" },
-    CONS: { nome: "Constitucional",       bloco: "b2", rot: "Bloco II · 5 questões",  tipo: "base" },
-    ADM:  { nome: "Administrativo",       bloco: "b2", rot: "Bloco II · 5 questões",  tipo: "base" },
-    DP:   { nome: "Penal",                bloco: "b2", rot: "Bloco II · 5 questões",  tipo: "base" },
-    DPP:  { nome: "Processo Penal",       bloco: "b2", rot: "Bloco II · 5 questões",  tipo: "base" },
-    DGF:  { nome: "Direitos e Garantias", bloco: "b3", rot: "Bloco III · 10 questões", tipo: "nova" },
-    DPM:  { nome: "Penal Militar",        bloco: "b3", rot: "Bloco III · 5 questões", tipo: "nova" },
-    DPPM: { nome: "Proc. Penal Militar",  bloco: "b3", rot: "Bloco III · 5 questões", tipo: "nova" },
-    RED:  { nome: "Redação",              bloco: "rd", rot: "30 pontos",              tipo: "redacao" },
-    EST:  { nome: "Estatística",          bloco: "b1", rot: "Bloco I · 5 questões · meta: não zerar", tipo: "seguro" },
-    LE:   { nome: "Língua Estrangeira",   bloco: "b1", rot: "Bloco I · 5 questões · meta: não zerar", tipo: "lingua" },
-  };
-  // TOPICOS[disciplina][ocorrência no ciclo] = [volta 1, volta 2, volta 3, volta 4]
-  const TOPICOS = {
-    PT: [["Ortografia oficial · Acentuação gráfica (itens 5 e 6)", "Sintaxe da oração e do período · Funções do “que” e do “se” · Pontuação (itens 9, 10 e 12)", "Classes de palavras · Crase · Concordância · Regência · Colocação pronominal (itens 7, 8, 13, 14 e 15)"], ["Compreensão e interpretação de textos · Tipologias e gêneros textuais (itens 1 e 2)", "Figuras de linguagem · Relações semânticas entre orações e parágrafos · Coesão textual (itens 3, 4 e 11)", "Formação e significação das palavras · Variação linguística (itens 16 a 18) + bateria de interpretação de textos da AOCP"]],
-    DPM: [["Crimes propriamente e impropriamente militares · Da aplicação da lei penal militar (item 1)", "Das penas · Das medidas de segurança (itens 5 e 6)", "Crimes contra o serviço e o dever militar · Crimes contra a pessoa (item 9)"], ["Do crime · Da imputabilidade penal · Do concurso de agentes (itens 2 a 4)", "Da ação penal · Da extinção da punibilidade (itens 7 e 8) · Crimes contra a segurança externa e contra a autoridade ou disciplina militar (item 9)", "Crimes contra o patrimônio, a incolumidade pública, a administração militar e a administração da justiça (item 9) · Súmulas (item 11)"]],
-    DGF: [["Declaração Universal dos Direitos Humanos · Declaração contra a intolerância religiosa (itens 1 e 2)", "Convenção da ONU contra a Tortura · Convenção Interamericana contra a Tortura · Pacto de San José da Costa Rica (itens 12, 9 e 7)", "Convenção Interamericana sobre Pessoas com Deficiência · Estatuto da Pessoa com Deficiência, parte 1 · Convenção da ONU sobre PcD (itens 10, 11 e 16)"], ["Convenção contra a discriminação racial · CEDAW · Pacto Internacional sobre Direitos Civis e Políticos (itens 6, 3 e 15)", "Estatuto da Criança e do Adolescente · Convenção sobre os Direitos da Criança (itens 5 e 4)", "Estatuto da Pessoa com Deficiência, partes 2 e 3 · Lei 14.751/2023, Lei Orgânica das PMs (itens 11 e 17)"], ["Constituição Federal: arts. 1º a 5º, 37, 42 e 144 · Uso da força: Lei 13.060/2014 e Decreto 12.341/2024 (itens 14 e 18)", "ECA: crimes e infrações administrativas (item 5)", "Estatuto da Pessoa Idosa · Estatuto da Juventude (itens 8 e 19)"]],
-    CONS: [["Constituição: conceito, classificação e estrutura · Poder constituinte · Eficácia das normas · Controle de constitucionalidade (itens 1 a 5)", "Direitos e garantias fundamentais · Organização do Estado (itens 6 e 7)", "Organização dos Poderes · Funções essenciais à Justiça · Defesa do Estado · Ordem social · Constituição de Pernambuco · Súmulas (itens 8 a 13)"]],
-    DPPM: [["Lei de processo penal militar e sua aplicação · Polícia judiciária militar (itens 1 e 2)", "Processo penal militar em geral · Juiz, auxiliares e partes · Denúncia · Foro militar e competência (itens 5 a 9)", "Citação, intimação e notificação · Atos probatórios · Processo ordinário (itens 13 a 15)"], ["Inquérito policial militar · Ação penal militar (itens 3 e 4)", "Questões prejudiciais e incidentes · Medidas preventivas e assecuratórias (itens 10 a 12)", "Processos especiais · Nulidades e recursos · Súmulas (itens 16 a 18)"]],
-    RL: [["(sessão 6, feita como redação)", "Lógica de argumentação: equivalências e negações (item 2)", "Lógica de argumentação: estrutura dos argumentos e validade (item 2) · Falácias, se sobrar tempo"], ["Estruturas lógicas: proposições simples e compostas, conectivos (item 1)", "Quantificadores e diagramas lógicos (itens 1 e 3)", "Princípios de contagem: princípio fundamental, arranjo e combinação (item 4)"], ["Estruturas lógicas: conversão de linguagem e tabela-verdade (item 1)", "Conectivos em problemas clássicos: “ou... ou”, verdades e mentiras, associação (item 1)", "Probabilidade: noções, definição clássica e união de eventos (item 4)"]],
-    DP: [["Lei penal (subitens 1.1 a 1.6) · Princípios · Teoria do crime até o iter criminis (itens 1 e 6 e subitens 2.1 a 2.8)", "Ilicitude, culpabilidade e concurso de pessoas (subitens 2.9 a 2.15) · Penas · Extinção da punibilidade (itens 3 e 4)", "Crimes da Parte Especial · Legislação especial, com foco na Lei 15.358/2026 e na Lei Henry Borel · Súmulas (itens 5, 7 e 8)"]],
-    ADM: [["Regime jurídico-administrativo e LINDB · Poderes · Organização administrativa · Atos administrativos (itens 1 a 4)", "Responsabilidade civil · Controle · Licitações, Lei 14.133/2021 · Processo administrativo de PE, Lei 11.781/2000 · Improbidade (itens 5 a 9)", "Agentes públicos e Leis estaduais 6.123/1968 e 6.783/1974 · LAI e LGPD · Serviços públicos · Intervenção na propriedade · Súmulas (itens 10 a 14)"]],
-    INFO: [["Internet, intranet, navegadores e computação em nuvem (itens 1 e 2)", "Arquivos e pastas · Windows 11 (itens 5 e 6)", "Word, Writer, Excel e Calc (item 7)"], ["Segurança da informação: ameaças, malwares, antivírus, firewall e VPN (item 3)", "Backup e armazenamento · Hardware (itens 4 e 5)", "PowerPoint e Impress (item 7) · Revisão de segurança da informação (item 3)"]],
-    DPP: [["Noções introdutórias · Investigação preliminar: inquérito, TCO e ANPP · Ação penal (itens 1 a 3)", "Jurisdição e competência · Provas · Cautelares pessoais · Liberdade provisória (itens 4 a 7)", "Questões incidentes · Cautelares reais · Sujeitos, procedimentos, nulidades, sentença e recursos · Legislação especial (itens 8 a 15)"]],
-  };
-  // Material do Estratégia (pasta PMPE - OFICIAL), no mesmo formato: [ocorrência][volta] = linhas
-  const MATERIAL = {
-    PT: [[["<b>Ler:</b> Aula 00, págs. 4–51 (ortografia e acentuação). Se ainda não terminou, faltam as págs. 43–51.", "<b>Caiu em 2024:</b> os porquês (por que, porque, por quê, porquê), que estão nas págs. 43–46."], ["<b>Ler:</b> Aula 05, págs. 3–25 (pontuação e vírgula) e Aula 04, págs. 48–52 (paralelismo), 28 págs.", "<b>Consulta nas questões:</b> Aula 04, págs. 34–47 (orações subordinadas) e págs. 53–62 (“que” e “se”); Aula 05, págs. 26–40 (demais sinais).", "<b>Caiu em 2024:</b> função sintática de uma oração (sujeito oracional), oração adverbial de tempo, uso da vírgula e paralelismo."], ["<b>Ler:</b> Aula 06, págs. 3–33 (concordância verbal), umas 30 págs. em leitura rápida.", "<b>Se sobrar tempo:</b> Aula 07, págs. 26–37 (crase).", "<b>Consulta nas questões:</b> Aula 07, págs. 6–25 (regência), Aula 01, págs. 48–54 (colocação pronominal) e Aulas 01 a 03 (classes de palavras).", "<b>Caiu em 2024:</b> concordância do verbo com sujeito composto e com o predicativo."]], [["<b>Ler:</b> Aula 10, págs. 32–44 (interpretação de textos) e págs. 4–5 e 19–25 (tipo x gênero e dissertação), umas 22 págs.", "<b>Se sobrar tempo:</b> Aula 10, págs. 6–18 (narração, descrição e injunção).", "<b>Caiu em 2024:</b> compreensão do texto e as características linguísticas de um trecho dissertativo."], ["<b>Ler:</b> Aula 08, págs. 3–19 (coesão, coerência e reescritura), 17 págs.", "<b>Se sobrar tempo:</b> Aula 02, págs. 9–32 (conjunções e o sentido de cada uma).", "<b>Fora do material:</b> figuras de linguagem não estão no curso da PC-PE. Treine direto nas questões da AOCP.", "<b>Caiu em 2024:</b> trocar um conectivo por outro de mesmo sentido (“portanto” por “por conseguinte”) e conjunção explicativa."], ["<b>Ler:</b> Aula 09, págs. 3–22 (semântica e significação das palavras), 20 págs.", "<b>Fora do material:</b> formação de palavras e variação linguística não estão no curso da PC-PE. O curso “PM-PE - Língua Portuguesa” do Estratégia tem uma aula de variação linguística, e há uma pasta com esse nome nos seus Downloads.", "<b>Caiu em 2024:</b> trocar palavras do texto por sinônimos sem mudar o sentido."]]],
-    DPM: [[["<b>Ler:</b> Aula 00, págs. 3–36 (34 págs.).", "<b>Caiu em 2024:</b> tempo de guerra e navios e aeronaves como extensão do território, numa questão de parte geral."], ["<b>Ler:</b> Aula 04, págs. 3–30; Aula 05, págs. 3–15; Aula 06, págs. 3–7 (46 págs.).", "<b>Caiu em 2024:</b> confisco como medida de segurança patrimonial (Aula 06) e a lista de penas principais."], ["<b>Ler:</b> Aula 09, págs. 37–54; Aula 10, págs. 3–42 (58 págs.).", "<b>Sessão pesada:</b> os crimes contra a pessoa seguem de perto o Código Penal comum. Passe rápido pelo que você já sabe e pare no que é diferente.", "<b>Em 2024</b> não caiu questão deste trecho."]], [["<b>Ler:</b> Aula 01, págs. 3–28; Aula 02, págs. 3–9; Aula 03, págs. 3–7 (38 págs.).", "<b>Caiu em 2024:</b> os erros do CPM (erro de direito, erro de fato e erro na execução, Aula 01, págs. 17–21 e 29), crime doloso e omissão relevante."], ["<b>Ler:</b> Aula 07, págs. 3–4; Aula 08, págs. 3–13; Aula 09, págs. 3–36 (47 págs.).", "<b>Em 2024</b> não caiu questão deste trecho."], ["<b>Ler:</b> Aula 10, págs. 43–87 (45 págs.).", "<b>Crimes em tempo de guerra</b> (Aula 11) ficam para a revisão final de Penal Militar.", "<b>Caiu em 2024:</b> peculato culposo e o efeito da reparação do dano (págs. 67–69) e favorecimento pessoal (págs. 85–87)."]]],
-    DPPM: [[["<b>Ler:</b> Aula 00, págs. 3–17; Aula 01, págs. 3–11 (24 págs.).", "<b>Caiu em 2024:</b> interpretação da lei processual penal militar e quando o processo começa, numa questão de parte geral."], ["<b>Ler:</b> Aula 04, págs. 3–21; Aula 05, págs. 3–6; Aula 06, págs. 3–19 (40 págs.).", "<b>Caiu em 2024:</b> denúncia (prazo e testemunhas) e foro militar em tempo de paz."], ["<b>Ler:</b> Aula 09, págs. 3–10; Aula 10, págs. 3–18; Aula 11, págs. 3–22 (44 págs.).", "<b>Caiu em 2024:</b> processo ordinário."]], [["<b>Ler:</b> Aula 02, págs. 3–26; Aula 03, págs. 3–7 (29 págs.).", "<b>Caiu em 2024:</b> instauração do IPM de ofício, por portaria, e ação penal militar."], ["<b>Ler:</b> Aula 07, págs. 3–7; Aula 08, págs. 3–43 (46 págs.).", "<b>Dica:</b> as providências sobre pessoas (prisões, págs. 29–43) lembram o CPP comum. Leia focando nas diferenças.", "<b>Caiu em 2024:</b> exceções que podem ser opostas (suspeição, incompetência, litispendência, coisa julgada). Estão na Aula 04, pág. 6, e na Aula 07."], ["<b>Ler:</b> Aula 12, págs. 3–19; Aula 13, págs. 3–24 (39 págs.).", "<b>Caiu em 2024:</b> processo de deserção de oficial (Aula 12, págs. 3–10)."]]],
-    DGF: [[["<b>Ler:</b> Aula 00, págs. 3–24; Aula 01, págs. 2–7 (28 págs.).", "<b>Caiu em 2024:</b> 2 questões, uma da Declaração Universal e uma da declaração contra a intolerância religiosa."], ["<b>Ler:</b> Aula 02, págs. 23–43 (21 págs.).", "<b>Lei seca:</b> Convenção Interamericana para Prevenir e Punir a Tortura (Decreto 98.386/1989). Não está no seu material.", "<b>Pacto de San José:</b> use a Aula 04 do curso de Direitos Humanos da PPRN (pasta Direito Humanos) em vez da lei seca. Leia o resumo das págs. 47–56; se sobrar tempo, os direitos protegidos, nas págs. 5–12.", "<b>Caiu em 2024:</b> Convenção Interamericana contra a Tortura: ordem de superior não livra o servidor da responsabilidade."], ["<b>Ler:</b> Aula 05, págs. 2–10; Aula 06, págs. 2–26 (34 págs.).", "<b>Lei seca:</b> Convenção da ONU sobre os Direitos das Pessoas com Deficiência (Decreto 6.949/2009). Não está no seu material.", "<b>Caiu em 2024:</b> 2 questões, da Convenção Interamericana sobre PcD (Decreto 3.956/2001) e do Estatuto da PcD (avaliação biopsicossocial, págs. 4–6, e atendimento prioritário, págs. 12–14)."]], [["<b>Ler:</b> Aula 02, págs. 3–22 (20 págs.).", "<b>Lei seca:</b> Pacto Internacional sobre Direitos Civis e Políticos (Decreto 592/1992). Não está no seu material.", "<b>Caiu em 2024:</b> CEDAW, casamento e relações familiares (Aula 02, págs. 18–19)."], ["<b>Ler:</b> Aula 03, págs. 2–47 (46 págs.).", "<b>Lei seca:</b> Convenção sobre os Direitos da Criança (Decreto 99.710/1990), em leitura rápida. Não está no seu material.", "<b>Caiu em 2024:</b> 3 questões, a sessão mais cobrada. Castigo físico (Aula 03, págs. 14–17), autorização para viajar (págs. 25–28) e separação da criança dos pais na Convenção sobre os Direitos da Criança."], ["<b>Ler:</b> Aula 07, págs. 2–16; Aula 08, págs. 2–14 (28 págs.).", "<b>Lei seca:</b> Lei 14.751/2023. Não está no seu material.", "<b>Caiu em 2024:</b> a pena do crime de abandonar pessoa com deficiência em hospital ou abrigo, na parte de crimes do Estatuto."]], [["<b>Lei seca:</b> CF, arts. 1º a 5º, 37, 42 e 144; Lei 13.060/2014; Decreto 12.341/2024.", "<b>Consulta:</b> Constitucional, Aula 15 (segurança pública, art. 144) e Aula 09 (administração pública, art. 37); Processo Penal, Aula 08 (prisão, uso da força e algemas).", "<b>Se sobrar tempo:</b> Aula 06 de Direitos Humanos da PPRN, págs. 3–8 (princípios básicos da ONU sobre o uso da força e de armas de fogo).", "<b>Em 2024</b> não caiu questão destes itens."], ["<b>Ler:</b> Aula 04, págs. 3–41 (39 págs.).", "<b>Em 2024</b> não caiu questão de crimes do ECA."], ["<b>Ler:</b> Aula 09, págs. 2–36 (35 págs.).", "<b>Lei seca:</b> Estatuto da Juventude (Lei 12.852/2013). Não está no seu material.", "<b>Aulas 10 a 13</b> da sua pasta repetem as aulas 06 a 09. Pode ignorar.", "<b>Em 2024</b> não caiu questão do Estatuto da Pessoa Idosa, mas ele foi o tema da redação."]]],
-    CONS: [[["<b>Consulta nas questões:</b> Aula 00 (teoria da constituição, eficácia das normas e poder constituinte) e Aula 17 (controle de constitucionalidade).", "<b>Caiu em 2024:</b> sentidos de Constituição e seus autores (Lassalle, Schmitt, Kelsen)."], ["<b>Consulta nas questões:</b> Aulas 01 a 07 (direitos fundamentais, sociais, nacionalidade, direitos políticos e partidos), Aula 08 (organização do Estado) e Aula 09 (administração pública e servidores, que também são do item 7).", "<b>Caiu em 2024:</b> inviolabilidade de domicílio segundo o STF, bens dos Estados, eleição do governador e perda da nacionalidade."], ["<b>Consulta nas questões:</b> Aulas 10 a 16 (Poderes, funções essenciais à Justiça, defesa do Estado e ordem social) e Aulas 18 e 19 (Constituição de Pernambuco).", "<b>Caiu em 2024:</b> Constituição de Pernambuco, mais uma questão misturando processo legislativo, Presidente da República e Ministério Público."]]],
-    ADM: [[["<b>Consulta nas questões:</b> Aula 00 (regime jurídico e princípios), Aulas 01 e 02 (organização administrativa), Aula 03 (poderes) e Aula 04 (atos).", "<b>Caiu em 2024:</b> organização administrativa (criação de autarquias e estatais por lei).", "<b>Seu material da PPRN</b>, na revisão do começo: no CADERNO DE ERROS.docx (pasta Direito Administrativo), os atos concretos e a desconcentração. Pule LDO e LOA, que não estão no edital da PMPE."], ["<b>Consulta nas questões:</b> Aula 10 (responsabilidade civil), Aula 09 (controle), Aulas 05 a 07 (licitações e contratos, Lei 14.133), Aula 13 (processo administrativo de PE, Lei 11.781/2000) e Aula 14 (improbidade).", "<b>Caiu em 2024:</b> responsabilidade civil do Estado segundo o STF (jornalista ferido em manifestação), dispensa e inexigibilidade de licitação e improbidade.", "<b>Seu material da PPRN</b>, na revisão do começo: no Resumo_4_Leis_Prova.docx (solto na pasta da PPRN), só a parte 1, de improbidade. Responsabilidade fiscal e Lei Anticorrupção não estão no edital da PMPE.", "<b>Corrija no resumo de improbidade:</b> (1) a pessoa jurídica lesada também pode propor a ação, porque o STF derrubou a exclusividade do MP em 2022 (ADIs 7042 e 7043); (2) o art. 10-A foi revogado, e o benefício tributário indevido passou para o inciso XXII do art. 10; (3) só o rol do art. 11 é taxativo, os dos arts. 9º e 10 continuam exemplificativos; (4) acabou a notificação prévia: o réu é citado para contestar; (5) o terceiro só responde se induzir ou concorrer dolosamente, não basta ter se beneficiado."], ["<b>Consulta nas questões:</b> Aula 12 (agentes públicos), Aulas 17 e 18 (Estatuto dos Policiais Militares de PE), Aula 15 (LAI), Aula 16 (LGPD), Aula 08 (serviços públicos) e Aula 11 (intervenção na propriedade).", "<b>Caiu em 2024:</b> Lei Estadual 6.123/1968 (formas de provimento), que não está no seu material: leia a lei seca. E concessão de serviço público.", "<b>Seu material da PPRN</b>, na revisão do começo: no Resumo_4_Leis_Prova.docx, a parte 3, da Lei de Acesso à Informação. Essa parte está certa."]]],
-    DP: [[["<b>Consulta nas questões:</b> Aula 00 (princípios e lei penal) e Aula 01 (teoria do crime: fato típico, dolo e culpa, tentativa).", "<b>Caiu em 2024:</b> concausas (vítima diabética e nexo causal) e classificação dos crimes.", "<b>Seu material da PPRN</b>, na revisão do começo: no resumo revisao.docx (pasta Direito Penal), os Assuntos 1 a 3. No ERROS.docx, a regra da omissão (quem tem o dever de agir)."], ["<b>Consulta nas questões:</b> Aula 01 (ilicitude), Aula 02 (culpabilidade e erro), Aula 03 (concurso de pessoas e de crimes), Aulas 04 e 05 (penas) e Aula 06 (extinção da punibilidade).", "<b>Caiu em 2024:</b> penas (restritivas de direitos, atenuantes, reincidência, regime progressivo).", "<b>Seu material da PPRN</b>, na revisão do começo: no revisao.docx, os Assuntos 4 a 7. No ERROS.docx, a atenuante do art. 66."], ["<b>Consulta nas questões:</b> Aulas 07 a 14 (crimes da Parte Especial).", "<b>Legislação especial:</b> não está no curso de Penal da PM-PE. Use a lei seca ou o curso “PRF (Policial) Legislação Penal Especial” dos seus Downloads, que deve cobrir boa parte das leis do edital (Abuso de Autoridade, Racismo, Hediondos, Tortura, Crimes Ambientais, Desarmamento, Maria da Penha, Drogas, Henry Borel e Lei 15.358/2026).", "<b>Caiu em 2024:</b> 2 das 5 questões foram de legislação especial (Crimes Ambientais e Estatuto do Desarmamento). Use pelo menos metade das questões de hoje nessas leis.", "<b>Seu material da PPRN</b>, na revisão do começo: no revisao.docx, passe os olhos nos Assuntos 8 a 12. No ERROS.docx, homicídio, furto e roubo de celular, estelionato e tráfico.", "<b>Corrija no resumo:</b> o revisao.docx ainda põe o feminicídio como qualificadora do homicídio. Desde a Lei 14.994/2024 ele é crime autônomo (art. 121-A), com pena de 20 a 40 anos."]]],
-    DPP: [[["<b>Consulta nas questões:</b> Aula 00 (noções introdutórias), Aula 01 (inquérito), Aula 02 (ação penal e ANPP) e Aula 11 (juizados, para o TCO).", "<b>Em 2024</b> não caiu questão destes itens.", "<b>Seu material da PPRN</b>, na revisão do começo: no resumo.docx (pasta Direito Processual Penal), os Assuntos 1 e 2. No CADERNO DE ERROS.docx, o prazo do inquérito, o ANPP e o aditamento da queixa.", "<b>Corrija no resumo:</b> ele diz que o STF suspendeu o novo art. 28 do CPP e que vale o modelo antigo de arquivamento. Isso mudou em agosto de 2023: o STF validou o novo art. 28, com ajustes. O MP submete o arquivamento ao juiz e comunica a vítima, o investigado e a autoridade policial. O Dossiê Tático de Processo Penal repete o erro."], ["<b>Consulta nas questões:</b> Aula 03 (jurisdição e competência), Aulas 06 e 07 (provas), Aula 08 (prisões) e Aula 09 (liberdade provisória e cautelares diversas da prisão).", "<b>Caiu em 2024:</b> 3 questões, prisão temporária segundo o STF, fiança e audiência de custódia, e busca domiciliar e pessoal.", "<b>Seu material da PPRN</b>, na revisão do começo: no resumo.docx, os Assuntos 3, 6 e 7. No CADERNO DE ERROS.docx, as espécies de flagrante (art. 302) e a cadeia de custódia."], ["<b>Consulta nas questões:</b> Aula 05 (questões incidentes, nulidades, atos processuais e sentença), Aula 04 (sujeitos do processo), Aulas 10 e 11 (procedimentos), Aula 12 (recursos) e Aula 13 (habeas corpus).", "<b>Caiu em 2024:</b> recurso contra a desclassificação no júri e Lei das Organizações Criminosas, que está na legislação especial do edital.", "<b>Seu material da PPRN</b>, na revisão do começo: no resumo.docx, os Assuntos 4 e 5. No CADERNO DE ERROS.docx, o recurso em sentido estrito."]]],
-    RL: [[[], ["<b>Ler:</b> Aula 02, págs. 3–34 (equivalências e negações), 32 págs.", "<b>Se sobrar tempo:</b> Aula 01, págs. 27–45 (tautologia, contradição e contingência).", "<b>Questões:</b> as comentadas da Aula 02 começam na pág. 76."], ["<b>Ler:</b> Aula 05, págs. 3–24 (estrutura e classificação dos argumentos), 22 págs.", "<b>Se sobrar tempo:</b> Aula 05, págs. 25–52 (argumentos falaciosos), em leitura rápida.", "<b>Questões:</b> as comentadas da Aula 05 começam na pág. 53."]], [["<b>Ler:</b> Aula 00, págs. 5–72 (proposições e conectivos), 68 págs. As págs. 5–33 são introdutórias e cheias de exemplos: passe rápido por elas.", "<b>Questões:</b> as comentadas da própria aula começam na pág. 73.", "<b>Caiu em 2024:</b> um problema de “ou... ou” (disjunção exclusiva) para descobrir a ordem de classificação de quatro pessoas."], ["<b>Ler:</b> Aula 03, págs. 3–22 (quantificadores e diagramas lógicos), 20 págs.", "<b>Questões:</b> as comentadas começam na pág. 23.", "<b>Caiu em 2024:</b> negação de “todos” e um problema com conjuntos e probabilidade."], ["<b>Ler:</b> Aula 06, págs. 4–17 (princípio fundamental da contagem) e págs. 46–64 (arranjo e combinação), 33 págs.", "<b>Questões:</b> as comentadas começam na pág. 81.", "<b>Caiu em 2024:</b> combinação com restrição (escolher 5 de 12 pessoas, com mais mulheres que homens)."]], [["<b>Ler:</b> Aula 01, págs. 3–26 (conversão de linguagem e tabela-verdade), 24 págs.", "<b>Questões:</b> as comentadas começam na pág. 46."], ["<b>Ler:</b> Aula 04, págs. 3–24 (conectivos em questões clássicas), 22 págs.", "<b>Questões:</b> as comentadas começam na pág. 76.", "<b>Caiu em 2024:</b> um problema de “ou... ou” para descobrir a ordem de classificação de quatro pessoas."], ["<b>Ler:</b> Aula 07, págs. 4–37 (probabilidade: noções, definição clássica e união de eventos), 34 págs.", "<b>Questões:</b> as comentadas começam na pág. 73.", "<b>Caiu em 2024:</b> probabilidade com conjuntos, num teste físico com duas etapas."]]],
-    INFO: [[["<b>Consulta nas questões:</b> Aula 00 (internet), Aula 01 (intranet) e Aula 13 (computação em nuvem).", "<b>Caiu em 2024:</b> intranet e VPN, 2 das 5 questões."], ["<b>Consulta nas questões:</b> Aula 12 (Windows 11, arquivos e pastas).", "<b>Caiu em 2024:</b> recursos do Windows. Em 2024 foi o 10; o edital agora pede o 11."], ["<b>Consulta nas questões:</b> Aulas 06 e 07 (Excel e Calc) e Aulas 08 e 09 (Word e Writer)."]], [["<b>Consulta nas questões:</b> Aula 02 (segurança da informação), Aula 03 (malwares) e Aula 04 (antivírus e firewall).", "<b>Caiu em 2024:</b> firewall de nova geração e VPN. Segurança foi o assunto de Informática que mais caiu."], ["<b>Consulta nas questões:</b> Aula 05 (backup) e Aula 14 (hardware)."], ["<b>Consulta nas questões:</b> Aulas 10 e 11 (PowerPoint e Impress) e Aulas 02 a 04 (segurança, para revisar).", "<b>Caiu em 2024:</b> LibreOffice Impress."]]],
-  };
-  // Material das sessões da revisão final, na ordem de REVISAO_FINAL
-  const MAT_REV = [["<b>Material:</b> sua pasta não tem Estatística. Baixe do curso PM-PE (Oficial) Estatística só as aulas de medidas de variabilidade (dispersão) e de medidas separatrizes (quartis).", "<b>Caiu em 2024:</b> comparar a variabilidade de dois bairros pelo coeficiente de variação e achar um valor fora do padrão no boxplot (regra de 1,5 vez a distância interquartil).", "<b>Atenção:</b> as 5 questões de 2024 foram de dispersão, boxplot, testes e regressão. Nenhuma foi de média, moda ou probabilidade básica."], ["<b>Inglês:</b> Aula 00, págs. 3–11, e as questões a partir da pág. 12.", "<b>Espanhol:</b> Aula 00, págs. 8–11 (introdução ao espanhol para concursos) e as questões comentadas das págs. 21–25.", "<b>Caiu em 2024 (inglês):</b> as 5 sobre um texto, com 2 de compreensão, 1 de vocabulário e 2 de gramática dentro do texto (condicionais e verbos modais).", "<b>Caiu em 2024 (espanhol):</b> compreensão de texto e de tirinha, imperativo, tempos verbais e falsos amigos (heterosemánticos)."], ["<b>Material:</b> baixe do mesmo curso as aulas de testes de hipóteses, de análise de variância (ANOVA) e de regressão linear.", "<b>Caiu em 2024:</b> 3 questões assim. Escolher a ANOVA para comparar as médias de 4 grupos, calcular o t de dois grupos e interpretar a saída de uma regressão (equação e R²).", "<b>Meta:</b> saber quando se usa cada teste e o que o R² significa. Não tente dominar as contas."], ["<b>Revise:</b> a folha de regras e o caderno de erros.", "<b>Questões mistas da AOCP</b>, incluindo problemas de ordem e de associação, como os de 2024."], ["<b>Se o caderno de erros estiver curto:</b> leia rápido a Aula 07, págs. 26–37 (crase)."], [], ["<b>Resumos do PDF:</b> Aula 00, págs. 20–24; Aula 02, págs. 44–52; Aula 04, págs. 36–41.", "<b>Se sobrar tempo:</b> no Bizu de Direitos Humanos da PPRN (pasta Direito Humanos, arquivo curso-390905-aula-07), as págs. 29–37, sobre o Pacto de San José, a Comissão e a Corte."], ["<b>Ler rápido:</b> Aula 11, págs. 3–21 (crimes em tempo de guerra), que ficou de fora das voltas."], ["<b>Seu material da PPRN:</b> o Bizu Estratégico de Constitucional (pasta Direito Constitucional, 27 págs.). Ele traz só os temas que mais caíram na PPRN: use como roteiro e complete com o caderno de erros. Pule as páginas iniciais de análise estatística, que são da banca da PPRN."], ["<b>Se o caderno de erros estiver curto:</b> leia rápido a Aula 07, págs. 6–25 (regência)."], ["<b>Seu material da PPRN:</b> o BIZU ESTRATEGICO.pdf da pasta Direito Penal (35 págs.: crimes funcionais, furto, homicídio e teoria do crime) e o ERROS.docx inteiro. Pule as páginas iniciais de análise estatística, que são da banca da PPRN."], [], ["<b>Seu material da PPRN:</b> o bizu estrategico administrativo (pasta Direito Administrativo, 33 págs.: organização, responsabilidade civil, atos, licitações e serviços públicos) e o CADERNO DE ERROS.docx. Pule as páginas iniciais de análise estatística, que são da banca da PPRN."], ["<b>Resumos do PDF:</b> Aula 05, págs. 10–11; Aula 06, págs. 20–26; Aula 09, págs. 31–36.", "<b>Súmulas e jurisprudência (item 13):</b> faça questões da AOCP filtradas por esse assunto."], ["<b>Seu material da PPRN:</b> o BIZU ESTRATEGICO.pdf da pasta Direito Processual Penal (42 págs.: inquérito, prisões e provas) e o CADERNO DE ERROS.docx. Pule as páginas iniciais de análise estatística, que são da banca da PPRN."], []];
-  const TEMAS = [
-    "O uso proporcional da força na atuação policial",
-    "A violência contra a mulher e o papel da segurança pública",
-    "Tecnologia e inteligência no combate ao crime organizado",
-    "A saúde mental dos profissionais de segurança pública",
-    "Juventude, vulnerabilidade social e criminalidade",
-    "Educação pública e o combate à evasão escolar",
-    "Racismo e abordagem policial: desafios para uma atuação justa",
-    "Desinformação nas redes sociais e os riscos para a sociedade",
-    "Violência no trânsito e responsabilidade coletiva",
-    "Direitos humanos e segurança pública: oposição ou complemento?",
-    "Crimes cibernéticos e a proteção do cidadão",
-    "A violência contra a pessoa idosa e o dever de proteção",
-  ];
-  // Simulados caem em sábados fixos e empurram as sessões seguintes; o último dia é a véspera.
-  const SIM_DATAS = ["2027-01-16", "2027-01-30", "2027-02-06", "2027-02-13"];
-  const VESPERA = "2027-02-20";
-  const REVISAO_FINAL = ["EST", "LE", "EST", "RL", "PT", "RED", "DGF", "DPM", "CONS", "PT", "DP", "DPPM", "ADM", "DGF", "DPP", "INFO"];
-  // Estatística e Língua Estrangeira: o edital (10.1.4, b) elimina quem zera qualquer disciplina
-  const SEGURO = {
-    EST: ["Medidas de dispersão e coeficiente de variação · Quartis e gráfico de caixa, o boxplot (item 4)", "Testes de hipóteses: qual teste usar (t, t pareado, F e ANOVA) · Como ler o resultado de uma regressão linear (itens 5 e 6)"],
-    LE: ["Compreensão e interpretação de textos (item 1) na língua que você vai marcar na prova: inglês ou espanhol"],
-  };
-
-  // Passo a passo de cada sessão: [linha da planilha, título, minutos, [linhas]]. Um registro na planilha por bloco.
-  const PASSOS = {"DP:0:1": [["6 - Princípios aplicáveis ao Direito Penal", "Princípios", 20, ["<b>Questões:</b> Aula 00, lista “Noções Iniciais”, págs. 146–159: as 8 primeiras.", "<b>Gabarito:</b> pág. 160.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 00, págs. 2–13."]], ["1 - Lei penal (junto com 1.1 a 1.6)", "Lei penal", 40, ["<b>Questões:</b> Aula 00, lista VUNESP, págs. 194–205: as 14 primeiras.", "<b>Gabarito:</b> começa na pág. 206.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 00, págs. 14–32."]], ["2 - Teoria geral do crime (junto com 2.1 a 2.8)", "Teoria do crime", 50, ["<b>Questões:</b> Aula 01, lista “Fato Típico”, págs. 96–113: as 18 primeiras.", "<b>Gabarito:</b> começa na pág. 114.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 01, págs. 2–19."]]], "DP:0:2": [["2.9 - Ilicitude (junto com 2.10 e 2.11)", "Ilicitude", 20, ["<b>Questões:</b> Aula 01, lista “Ilicitude”, págs. 116–131: as 8 primeiras.", "<b>Gabarito:</b> pág. 132.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 01, págs. 20–25."]], ["2.12 - Culpabilidade (junto com 2.13 a 2.15)", "Culpabilidade e concurso de pessoas", 30, ["<b>Questões:</b> Aula 02, lista “Culpabilidade”, págs. 82–100: as 5 primeiras. Aula 03, lista “Concurso de Pessoas”, págs. 89–105: as 5 primeiras.", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 02, págs. 2–14, e Aula 03, págs. 3–13."]], ["3 - Das penas (junto com 3.1 a 3.9)", "Penas", 45, ["<b>Questões:</b> Aula 04, lista, págs. 41–54: as 6 primeiras. Aula 05, lista “Aplicação”, págs. 58–73: as 6 primeiras. Aula 03, lista “Concurso de Crimes”, págs. 106–121: as 4 primeiras.", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 04, págs. 3–15, e Aula 05, págs. 2–22."]], ["4 - Extinção da punibilidade", "Extinção da punibilidade", 15, ["<b>Questões:</b> Aula 06, lista “Extinção da Punibilidade”, págs. 97–112: as 6 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 06, págs. 14–40."]]], "DP:0:3": [["5 - Crimes da Parte Especial (junto com 5.1 a 5.5)", "Parte Especial", 45, ["<b>Questões:</b> as 4 primeiras de cada lista: Aula 07 (págs. 152–181), Aula 08 (págs. 111–137) e Aula 11 (págs. 78–113); e as 2 primeiras de cada: Aula 09 (págs. 67–88) e Aula 10 (págs. 82–101).", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria do crime em que errou: Aula 07 (pessoa), 08 (patrimônio), 09 (dignidade sexual), 10 (fé pública) ou 11 (administração pública)."]], ["7 - Legislação especial (junto com 7.1 a 7.11)", "Legislação especial", 55, ["Não está no curso de Penal: use a lei seca.", "<b>Questões:</b> 20 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas). Comece pela Lei 15.358/2026, pela Lei Henry Borel e pelas que caíram em 2024: Crimes Ambientais e Estatuto do Desarmamento."]], ["8 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Direito Penal, súmulas e jurisprudência)."]]], "DPP:0:1": [["1 - Noções introdutórias", "Noções introdutórias", 25, ["<b>Questões:</b> Aula 00, lista “Conceitos Iniciais”, págs. 96–114: as 6 primeiras; e lista “Aplicação da Lei Processual”, págs. 115–126: as 4 primeiras.", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 00, págs. 2–38."]], ["2 - Investigação preliminar (junto com 2.1 a 2.5)", "Inquérito e ANPP", 55, ["<b>Questões:</b> Aula 01, lista “Inquérito Policial”, págs. 76–105: as 20 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 01, págs. 3–25 (inquérito), e Aula 02, págs. 39–47 (ANPP)."]], ["3 - Ação penal e ação civil ex delicto", "Ação penal", 30, ["<b>Questões:</b> Aula 02, lista “Ação Penal”, págs. 120–151: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 02, págs. 9–38."]]], "DPP:0:2": [["4 - Jurisdição e competência criminal", "Jurisdição e competência", 30, ["<b>Questões:</b> Aula 03, lista, págs. 70–86: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 03, págs. 3–41."]], ["5 - Provas (junto com 5.1 e 5.2)", "Provas", 35, ["<b>Questões:</b> Aula 06, lista, págs. 47–65: as 5 primeiras. Aula 07, lista, págs. 104–130: as 7 primeiras (busca pessoal e domiciliar caiu em 2024).", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 06, págs. 3–13, e Aula 07, págs. 3–49."]], ["6 - Medidas cautelares de natureza pessoal", "Prisões", 30, ["<b>Questões:</b> Aula 08, primeira lista “Prisão Cautelar”, págs. 159–190: as 12 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 08, págs. 2–43."]], ["7 - Liberdade provisória", "Liberdade provisória e fiança", 15, ["<b>Questões:</b> Aula 09, primeira lista, págs. 94–103: as 6 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 09, págs. 3–27."]]], "DPP:0:3": [["8 - Questões e processos incidentes (junto com o 9, cautelares reais)", "Questões incidentes", 20, ["<b>Questões:</b> Aula 05, lista “Questões e Processos Incidentes”, págs. 140–143: todas.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 05, págs. 3–8."]], ["10 - Sujeitos do processo e comunicação dos atos (junto com o 11, procedimento comum)", "Sujeitos, comunicação e procedimento", 25, ["<b>Questões:</b> as 3 primeiras de cada lista: Aula 04 (págs. 74–95), Aula 05 “Comunicação dos Atos” (págs. 150–165) e Aula 10 (págs. 42–56).", "<b>Gabarito:</b> no fim de cada lista."]], ["12 - Nulidades (junto com o 13, sentença e recursos)", "Nulidades, sentença e recursos", 30, ["<b>Questões:</b> as 4 primeiras de cada lista: Aula 05 “Nulidades” (págs. 144–149), Aula 05 “Sentença” (págs. 166–182) e Aula 12 “Teoria Geral dos Recursos” (págs. 126–133).", "<b>Gabarito:</b> no fim de cada lista."]], ["14 - Legislação especial (junto com 14.1 a 14.4)", "Legislação especial", 25, ["<b>Questões:</b> Aula 11 (Juizados), lista, págs. 72–92: as 4 primeiras.", "<b>Lei seca:</b> Lei 12.850/2013 (organizações criminosas, caiu em 2024) e Lei 9.296/1996 (interceptação): não estão no curso.", "<b>Questões:</b> mais 6 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas), dessas duas leis."]], ["15 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 3 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Processo Penal, súmulas e jurisprudência)."]]], "ADM:0:1": [["1 - Regime jurídico-administrativo e LINDB", "Regime jurídico e princípios", 30, ["<b>Questões:</b> Aula 00, lista AOCP, págs. 45–54: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Lei seca:</b> LINDB, arts. 20 a 30 (não está no curso).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 00, págs. 4–25."]], ["2 - Poderes administrativos", "Poderes", 20, ["<b>Questões:</b> Aula 03, lista AOCP, págs. 93–103: as 8 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 03, págs. 2–30."]], ["3 - Organização administrativa", "Organização administrativa", 25, ["<b>Questões:</b> Aula 01, lista AOCP, págs. 69–77: as 6 primeiras (gabarito na pág. 78). Aula 02, lista AOCP, págs. 38–39: as 4 primeiras (gabarito na pág. 40).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 01, págs. 2–29, e Aula 02, págs. 3–20."]], ["4 - Atos administrativos", "Atos administrativos", 35, ["<b>Questões:</b> Aula 04, lista AOCP, págs. 157–168: as 12 primeiras.", "<b>Gabarito:</b> pág. 169.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 04, págs. 2–76."]]], "ADM:0:2": [["5 - Responsabilidade civil do Estado", "Responsabilidade civil", 25, ["<b>Questões:</b> Aula 10, lista AOCP, págs. 39–40: todas (gabarito na pág. 41); e a lista da pág. 42: as 2 primeiras (gabarito na pág. 48).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 10, págs. 3–18."]], ["6 - Controle da Administração", "Controle", 15, ["<b>Questões:</b> Aula 09, lista AOCP, págs. 37–39: as 6 primeiras.", "<b>Gabarito:</b> pág. 40.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 09, págs. 3–21."]], ["7 - Licitações e contratos (Lei 14.133/2021)", "Licitações e contratos", 35, ["<b>Questões:</b> Aula 05, lista AOCP, págs. 100–101: todas (gabarito na pág. 102). Aula 06, lista AOCP, págs. 101–102: todas. Aula 07, lista, págs. 122–126: as 3 primeiras (gabarito na pág. 127).", "<b>Errou metade ou mais?</b> Leia a teoria: Aulas 05 e 06 (licitações) e Aula 07 (contratos)."]], ["8 - Processo administrativo (Lei Estadual 11.781/2000)", "Processo administrativo de PE", 15, ["<b>Questões:</b> Aula 13, lista, págs. 49–57: as 5 primeiras.", "<b>Gabarito:</b> pág. 58.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 13, págs. 3–26."]], ["9 - Improbidade administrativa", "Improbidade", 20, ["<b>Questões:</b> Aula 14, lista AOCP, págs. 165–168: as 8 primeiras.", "<b>Gabarito:</b> pág. 169.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 14, págs. 3–101."]]], "ADM:0:3": [["10 - Agentes públicos", "Agentes públicos", 40, ["<b>Questões:</b> Aula 12, lista AOCP, págs. 204–211: as 10 primeiras. Aula 17, lista, págs. 51–56: todas (gabarito na pág. 57).", "<b>Lei seca:</b> Lei Estadual 6.123/1968, formas de provimento (caiu em 2024; não está no curso).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 12, págs. 2–22."]], ["11 - LAI e LGPD", "LAI e LGPD", 25, ["<b>Questões:</b> Aula 15, lista, págs. 26–28: todas. Aula 16, lista, págs. 64–68: as 7 primeiras (gabarito na pág. 69).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 15, págs. 3–22, e Aula 16, págs. 2–50."]], ["12 - Serviços públicos", "Serviços públicos", 20, ["<b>Questões:</b> Aula 08, lista AOCP, págs. 50–52: todas.", "<b>Gabarito:</b> pág. 53.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 08, págs. 2–21."]], ["13 - Intervenção do Estado na propriedade", "Intervenção na propriedade", 15, ["<b>Teoria:</b> Aula 11, págs. 3–18, rápido (a aula não tem lista).", "<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["14 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 3 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Administrativo, súmulas e jurisprudência)."]]], "CONS:0:2": [["6 - Direitos e garantias fundamentais", "Direitos fundamentais", 70, ["<b>Questões:</b> Aula 02, lista, págs. 97–135: as 8 primeiras. Aula 03, lista “Remédios”, págs. 141–154: as 5 primeiras. E as 4 primeiras de cada: Aula 04 (págs. 76–105), Aula 05 (págs. 67–97) e Aula 06 (págs. 81–114).", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria da aula em que errou: 02 e 03 (art. 5º e remédios), 04 (sociais), 05 (nacionalidade) ou 06 (direitos políticos)."]], ["7 - Organização do Estado", "Organização do Estado", 40, ["<b>Questões:</b> Aula 08, listas AOCP: págs. 82–84 (todas) e págs. 90–94 (as 6 primeiras).", "<b>Gabarito:</b> no fim de cada lista.", "Administração pública e servidores (Aula 09) não têm lista: se sobrar tempo, leia as págs. 7–15 (regime e princípios).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 08, págs. 4–49."]]], "CONS:0:3": [["8 - Organização dos Poderes", "Poderes", 40, ["<b>Questões:</b> as 5 primeiras de cada lista AOCP: Aula 10 (págs. 94–104) e Aula 11 (págs. 67–81); e as 4 primeiras da Aula 13 (págs. 84–99).", "<b>Gabarito:</b> no fim de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 10 (Legislativo), 11 (processo legislativo), 12 (Executivo) ou 13 (Judiciário)."]], ["9 - Funções essenciais à Justiça (junto com o 10, defesa do Estado, e o 11, ordem social)", "Funções essenciais, defesa do Estado e ordem social", 30, ["<b>Questões:</b> Aula 16, lista, págs. 58–66: as 8 primeiras.", "<b>Questões:</b> mais 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (funções essenciais à Justiça e defesa do Estado: as Aulas 14 e 15 não têm lista)."]], ["12 - Constituição do Estado de Pernambuco", "Constituição de Pernambuco", 30, ["<b>Questões:</b> Aula 18, lista, págs. 61–68: as 5 primeiras (gabarito nas págs. 69–70). Aula 19, lista, págs. 75–80: as 5 primeiras (gabarito na pág. 81)."]], ["13 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 3 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Constitucional, súmulas e jurisprudência)."]]], "INFO:0:1": [["1 - Conceito de internet e intranet", "Internet e intranet", 45, ["<b>Questões:</b> Aula 00, lista AOCP, págs. 79–82: todas (gabarito na pág. 83). Aula 01, lista, págs. 30–36: as 6 primeiras (gabarito na pág. 37).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 00, págs. 4–53, e Aula 01, págs. 5–14."]], ["2 - Tecnologias da internet, navegadores e nuvem", "Navegadores e nuvem", 65, ["<b>Questões:</b> Aula 13, lista AOCP, págs. 32–33: todas (gabarito na pág. 34); e lista multibancas, págs. 35–39: as 10 primeiras (gabarito na pág. 40). Aula 00, lista multibancas, págs. 84–89: as 10 primeiras (gabarito na pág. 90).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 13, págs. 5–17."]]], "INFO:1:1": [["3 - Segurança da informação", "Segurança da informação", 110, ["<b>Questões:</b> todas as listas AOCP: Aula 02 (págs. 46–47), Aula 03 (págs. 43–44), Aula 04 (págs. 27–28 e 56); depois complete até 40 com as multibancas da Aula 04 (firewall, págs. 58–63) e da Aula 03 (págs. 46–52).", "<b>Gabarito:</b> logo depois de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 02 (conceitos), 03 (malwares) ou 04 (antimalware e firewall)."]]], "INFO:0:2": [["5 - Arquivos e pastas; organização de computadores (hardware)", "Arquivos e pastas", 40, ["<b>Questões:</b> 15 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (gerenciamento de arquivos e pastas no Windows)."]], ["6 - Windows 11", "Windows 11", 70, ["<b>Questões:</b> Aula 12, lista AOCP, págs. 90–91: todas (gabarito na pág. 92); e lista multibancas, págs. 93–106: as 20 primeiras (gabarito na pág. 107).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 12, págs. 2–55."]]], "INFO:1:2": [["4 - Armazenamento e backup", "Backup", 60, ["<b>Questões:</b> Aula 05, lista AOCP, págs. 27–28: todas (gabarito na pág. 29); e lista multibancas, págs. 30–34: todas (gabarito na pág. 35).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 05, págs. 2–11."]], ["5 - Arquivos e pastas; organização de computadores (hardware)", "Hardware", 50, ["<b>Questões:</b> Aula 14, lista AOCP, págs. 65–67: todas (gabarito na pág. 68); e lista multibancas, págs. 69–74: as 8 primeiras (gabarito na pág. 75).", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 14, págs. 2–46."]]], "INFO:0:3": [["7 - Word, Excel, PowerPoint e LibreOffice", "Word, Writer, Excel e Calc", 110, ["<b>Questões:</b> todas as listas AOCP: Aula 08 Word (págs. 93–98), Aula 09 Writer (págs. 67–69), Aula 06 Excel (págs. 124–128) e Aula 07 Calc (págs. 69–70).", "<b>Gabarito:</b> logo depois de cada lista.", "<b>Errou metade ou mais?</b> Leia a teoria da aula do programa em que errou."]]], "INFO:1:3": [["7 - Word, Excel, PowerPoint e LibreOffice", "PowerPoint e Impress", 55, ["<b>Questões:</b> listas AOCP: Aula 10 (págs. 104–105) e Aula 11 (pág. 35), todas; depois a lista multibancas da Aula 11, págs. 37–41: as 10 primeiras.", "<b>Gabarito:</b> logo depois de cada lista (Aula 10: pág. 106; Aula 11: págs. 36 e 42)."]], ["3 - Segurança da informação", "Segurança, revisão", 55, ["<b>Questões:</b> refaça as questões de segurança que errou em 11/12 e faça a lista multibancas da Aula 02, págs. 49–54: as 15 primeiras (gabarito na pág. 55)."]]], "PT:1:1": [["1 - Compreensão e interpretação de textos", "Interpretação de textos", 65, ["<b>Teoria:</b> Aula 10, págs. 32–44.", "<b>Questões:</b> Aula 10, lista “Compreensão e Interpretação”, págs. 113–129: as 15 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["2 - Tipologias e gêneros textuais", "Tipologia e gêneros", 45, ["<b>Teoria:</b> Aula 10, págs. 4–5 e 19–25.", "<b>Questões:</b> Aula 10, lista “Tipologia Textual”, págs. 72–87: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou questões de narração, descrição ou injunção?</b> Leia a teoria delas: Aula 10, págs. 6–18."]]], "PT:0:2": [["12 - Pontuação", "Pontuação", 70, ["<b>Teoria:</b> Aula 05, págs. 3–25 (vírgula).", "<b>Questões:</b> Aula 05, lista, págs. 59–73: as 12 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["9 - Sintaxe da oração", "Sintaxe", 25, ["<b>Teoria:</b> Aula 04, págs. 48–52 (paralelismo).", "<b>Questões:</b> Aula 04, lista, págs. 90–102: as 8 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["10 - Funções do “que” e do “se”", "“Que” e “se”", 15, ["<b>Teoria:</b> Aula 04, págs. 53–62, rápido.", "<b>Questões:</b> Aula 04, mesma lista: as questões 9 a 13."]]], "PT:1:2": [["11 - Mecanismos de coesão textual", "Coesão", 70, ["<b>Teoria:</b> Aula 08, págs. 2–19.", "<b>Questões:</b> Aula 08, lista, págs. 36–47: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["4 - Relações semânticas", "Relações entre orações (conectivos)", 25, ["<b>Questões:</b> Aula 02, lista “Conectivos”, págs. 50–63: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 02, págs. 9–32."]], ["3 - Figuras de linguagem", "Figuras de linguagem", 15, ["<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (o curso não tem lista desse tema)."]]], "PT:0:3": [["13 - Concordância", "Concordância", 60, ["<b>Teoria:</b> Aula 06, págs. 2–41, rápido.", "<b>Questões:</b> Aula 06, lista, págs. 60–73: as 7 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["14 - Regência", "Regência", 15, ["<b>Questões:</b> Aula 07, lista, págs. 47–52: as 5 primeiras.", "<b>Gabarito:</b> no fim da lista.", "<b>Errou metade ou mais?</b> Leia a teoria: Aula 07, págs. 6–25."]], ["15 - Colocação pronominal", "Colocação pronominal", 10, ["<b>Teoria:</b> Aula 01, págs. 48–54.", "<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["8 - Crase", "Crase", 15, ["<b>Teoria:</b> Aula 07, págs. 26–37.", "<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["7 - Emprego das classes de palavras", "Classes de palavras", 10, ["<b>Questões:</b> Aula 01, lista, págs. 72–83: as 4 primeiras.", "<b>Gabarito:</b> no fim da lista."]]], "PT:1:3": [["17 - Significação das palavras", "Significação das palavras", 65, ["<b>Teoria:</b> Aula 09, págs. 2–22.", "<b>Questões:</b> Aula 09, lista, págs. 38–50: as 8 primeiras.", "<b>Gabarito:</b> no fim da lista."]], ["16 - Formação de palavras", "Formação de palavras", 10, ["<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["18 - Variação linguística", "Variação linguística", 10, ["<b>Questões:</b> 3 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["1 - Compreensão e interpretação de textos", "Interpretação (bateria)", 25, ["<b>Questões:</b> Aula 12 (resumo completo), lista “Compreensão textual”, págs. 434–509: as 10 primeiras.", "<b>Gabarito:</b> no fim da lista."]]], "DGF:1:1": [["6 - Convenção contra a discriminação racial", "Discriminação racial", 40, ["<b>Teoria:</b> Aula 02, págs. 4–14.", "<b>Questões:</b> Aula 02, lista, págs. 86–97: as de discriminação racial.", "<b>Gabarito:</b> págs. 98–99."]], ["3 - CEDAW", "CEDAW", 35, ["<b>Teoria:</b> Aula 02, págs. 15–23.", "<b>Questões:</b> a mesma lista: as da CEDAW."]], ["15 - Pacto Internacional sobre Direitos Civis e Políticos", "Pacto Civil (PIDCP)", 35, ["<b>Leitura:</b> seu documento “Pacto de Direitos Civis e Políticos: os artigos que importam”.", "<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DGF:2:1": [["14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144", "Constituição: arts. 1º a 5º, 37, 42 e 144", 75, ["<b>Lei seca:</b> CF, arts. 1º a 5º, 37, 42 e 144.", "<b>Questões:</b> 10 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["18 - Uso da força (Lei 13.060/2014 e Decreto 12.341/2024)", "Uso da força", 35, ["<b>Lei seca:</b> Lei 13.060/2014 e Decreto 12.341/2024.", "<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DGF:0:2": [["12 - Convenção da ONU contra a Tortura", "Convenção da ONU contra a Tortura (revisão)", 20, ["Você já estudou e finalizou: releia o resumo da Aula 02, págs. 44–53, só a parte de tortura, e refaça as questões de tortura que errou."]], ["9 - Convenção Interamericana contra a Tortura", "Convenção Interamericana contra a Tortura", 35, ["<b>Lei seca:</b> Decreto 98.386/1989 (não está no curso; caiu em 2024).", "<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["7 - Pacto de San José da Costa Rica", "Pacto de San José", 55, ["<b>Teoria:</b> na pasta “Policia Penal do RN Pós Edital”, Direito Humanos, Aula 04: o resumo das págs. 47–56.", "<b>Questões:</b> a lista da mesma aula, págs. 90–99: as 6 primeiras.", "<b>Gabarito:</b> pág. 100."]]], "DGF:1:2": [["5 - Estatuto da Criança e do Adolescente", "ECA, parte 1", 85, ["<b>Teoria:</b> Aula 03, págs. 4–48.", "<b>Questões:</b> Aula 03, lista, págs. 82–93: as 11 primeiras.", "<b>Gabarito:</b> págs. 94–96."]], ["4 - Convenção sobre os Direitos da Criança", "Convenção sobre os Direitos da Criança", 25, ["<b>Lei seca:</b> Decreto 99.710/1990, leitura rápida.", "<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DGF:2:2": [["5 - Estatuto da Criança e do Adolescente", "ECA, crimes e infrações", 110, ["<b>Teoria:</b> Aula 04, págs. 4–42.", "<b>Questões:</b> Aula 04, lista, págs. 61–66: todas.", "<b>Gabarito:</b> págs. 67–68."]]], "DGF:0:3": [["10 - Convenção Interamericana sobre PcD", "Convenção Interamericana sobre PcD", 25, ["<b>Teoria:</b> Aula 05, págs. 3–11.", "<b>Questões:</b> Aula 05, lista, pág. 15: todas.", "<b>Gabarito:</b> págs. 16–17."]], ["11 - Estatuto da Pessoa com Deficiência", "Estatuto da Pessoa com Deficiência, parte 1", 55, ["<b>Teoria:</b> Aula 06, págs. 2–27.", "<b>Questões:</b> Aula 06, lista, págs. 61–71: as 7 primeiras.", "<b>Gabarito:</b> págs. 72–73."]], ["16 - Convenção da ONU sobre PcD", "Convenção da ONU sobre PcD", 30, ["<b>Lei seca:</b> Decreto 6.949/2009.", "<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DGF:1:3": [["11 - Estatuto da Pessoa com Deficiência", "Estatuto da Pessoa com Deficiência, partes 2 e 3", 75, ["<b>Teoria:</b> Aula 07, págs. 2–17, e Aula 08, págs. 2–15.", "<b>Questões:</b> Aula 07, lista, págs. 35–40: as 5 primeiras (gabarito nas págs. 41–42). Aula 08, lista, págs. 26–29: as 5 primeiras (gabarito nas págs. 30–32)."]], ["17 - Lei 14.751/2023 (Lei Orgânica das PMs)", "Lei 14.751/2023", 35, ["<b>Lei seca:</b> Lei 14.751/2023 (Lei Orgânica das PMs).", "<b>Questões:</b> 5 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DGF:2:3": [["8 - Estatuto da Pessoa Idosa", "Estatuto da Pessoa Idosa", 85, ["<b>Teoria:</b> Aula 09, págs. 3–37.", "<b>Questões:</b> Aula 09, lista, págs. 51–55: as 11 primeiras.", "<b>Gabarito:</b> págs. 56–57."]], ["19 - Estatuto da Juventude", "Estatuto da Juventude", 25, ["<b>Lei seca:</b> Lei 12.852/2013.", "<b>Questões:</b> 4 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "DPM:1:1": [["2 - Do crime", "Do crime", 70, ["<b>Teoria:</b> Aula 01, págs. 3–28.", "<b>Questões:</b> Aula 01, lista, págs. 36–40: todas."]], ["3 - Da imputabilidade penal", "Imputabilidade", 25, ["<b>Teoria:</b> Aula 02, págs. 3–9.", "<b>Questões:</b> Aula 02, lista, págs. 14–17: todas."]], ["4 - Do concurso de agentes", "Concurso de agentes", 15, ["<b>Teoria:</b> Aula 03, págs. 2–7.", "<b>Questões:</b> Aula 03, lista, págs. 10–11: todas."]]], "DPM:0:2": [["5 - Das penas", "Penas", 95, ["<b>Teoria:</b> Aula 04, págs. 3–30, e Aula 05, págs. 3–15.", "<b>Questões:</b> Aula 04, listas, págs. 40–46: todas. Aula 05, listas, págs. 31–40: as 4 primeiras de cada lista."]], ["6 - Das medidas de segurança", "Medidas de segurança", 15, ["<b>Teoria:</b> Aula 06, págs. 3–7.", "<b>Questões:</b> Aula 06, lista, págs. 10–12: todas."]]], "DPM:1:2": [["7 - Da ação penal", "Ação penal", 10, ["<b>Teoria:</b> Aula 07, págs. 3–4.", "<b>Questões:</b> Aula 07, lista, págs. 6–7: todas."]], ["8 - Da extinção da punibilidade", "Extinção da punibilidade", 25, ["<b>Teoria:</b> Aula 08, págs. 3–13.", "<b>Questões:</b> Aula 08, lista, págs. 19–21: todas."]], ["9 - Dos crimes militares em tempo de paz", "Crimes: segurança externa e autoridade/disciplina", 75, ["<b>Teoria:</b> Aula 09, págs. 2–36.", "<b>Questões:</b> Aula 09, listas, pág. 71 (todas) e págs. 72–76 (as 8 primeiras)."]]], "DPM:0:3": [["9 - Dos crimes militares em tempo de paz", "Crimes: serviço militar e contra a pessoa", 110, ["<b>Teoria:</b> Aula 09, págs. 37–54, e Aula 10, págs. 2–42.", "<b>Questões:</b> Aula 09, lista, págs. 77–81: as 8 primeiras. Aula 10, lista “Crimes contra a Pessoa”, págs. 110–111: todas."]]], "DPM:1:3": [["9 - Dos crimes militares em tempo de paz", "Crimes: patrimônio, incolumidade e administração", 100, ["<b>Teoria:</b> Aula 10, págs. 43–87.", "<b>Questões:</b> Aula 10, as 3 primeiras de cada lista: págs. 112–116, 117–119, 120–122 e 123–124."]], ["11 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 2 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Penal Militar, súmulas e jurisprudência)."]]], "DPPM:1:1": [["3 - Do inquérito policial militar", "Inquérito policial militar", 85, ["<b>Teoria:</b> Aula 02, págs. 2–26.", "<b>Questões:</b> Aula 02, lista, págs. 55–69: as 10 primeiras."]], ["4 - Da ação penal militar", "Ação penal militar", 25, ["<b>Teoria:</b> Aula 03, págs. 3–7.", "<b>Questões:</b> Aula 03, lista, págs. 25–31: as 5 primeiras."]]], "DPPM:0:2": [["5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)", "Processo em geral; juiz, auxiliares e partes", 50, ["<b>Teoria:</b> Aula 04, págs. 3–21.", "<b>Lei seca:</b> no CPPM, o título “Do processo penal militar em geral” (2 artigos).", "<b>Questões:</b> Aula 04, listas, págs. 39–45: as 6 primeiras."]], ["7 - Da denúncia", "Denúncia", 15, ["<b>Teoria:</b> Aula 05, págs. 3–6.", "<b>Questões:</b> Aula 05, lista, págs. 17–21: as 4 primeiras."]], ["8 - Do foro militar (junto com o 9, competência)", "Foro militar e competência", 45, ["<b>Teoria:</b> Aula 06, págs. 3–19.", "<b>Questões:</b> Aula 06, lista, págs. 40–49: as 6 primeiras."]]], "DPPM:1:2": [["10 - Das questões prejudiciais (junto com o 11, incidentes)", "Questões prejudiciais e incidentes", 25, ["<b>Teoria:</b> Aula 07, págs. 3–7.", "<b>Lei seca:</b> no CPPM, o título “Das questões prejudiciais”.", "<b>Questões:</b> Aula 07, listas, págs. 11–13: todas."]], ["12 - Das medidas preventivas e assecuratórias", "Medidas preventivas e assecuratórias", 85, ["<b>Teoria:</b> Aula 08, págs. 2–44.", "<b>Questões:</b> Aula 08, listas, págs. 53–59: as 10 primeiras."]]], "DPPM:0:3": [["13 - Da citação, da intimação e da notificação", "Citação, intimação e notificação", 20, ["<b>Teoria:</b> Aula 09, págs. 2–10.", "<b>Questões:</b> Aula 09, lista, págs. 14–15: todas."]], ["14 - Dos atos probatórios", "Atos probatórios", 40, ["<b>Teoria:</b> Aula 10, págs. 3–18.", "<b>Questões:</b> Aula 10, lista, págs. 19–20: todas."]], ["15 - Do processo ordinário", "Processo ordinário", 50, ["<b>Teoria:</b> Aula 11, págs. 2–22.", "<b>Questões:</b> Aula 11, lista, págs. 24–26: todas."]]], "DPPM:1:3": [["16 - Dos processos especiais", "Processos especiais", 45, ["<b>Teoria:</b> Aula 12, págs. 3–19.", "<b>Questões:</b> Aula 12, listas, págs. 29–35: as 6 primeiras."]], ["17 - Das nulidades e recursos em geral", "Nulidades e recursos", 55, ["<b>Teoria:</b> Aula 13, págs. 3–24.", "<b>Questões:</b> Aula 13, listas, págs. 30–33: todas."]], ["18 - Súmulas e jurisprudência", "Súmulas", 10, ["<b>Questões:</b> 2 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas) (Processo Penal Militar, súmulas e jurisprudência)."]]], "RL:2:1": [["1 - Estruturas lógicas", "Conversão de linguagem e tabela-verdade", 110, ["<b>Teoria:</b> Aula 01, págs. 2–26, com lápis e papel.", "<b>Questões:</b> Aula 01, listas “Conversão de Linguagem” (págs. 94–98) e “Tabela-Verdade” (págs. 99–104): todas."]]], "RL:0:2": [["2 - Lógica de argumentação", "Equivalências e negações", 110, ["<b>Teoria:</b> Aula 02, págs. 4–34, com lápis e papel.", "<b>Questões:</b> Aula 02, lista “Equivalências e Negações”, págs. 124–131: todas."]]], "RL:1:2": [["1 - Estruturas lógicas", "Quantificadores", 75, ["<b>Teoria:</b> Aula 03, págs. 3–17, com lápis e papel.", "<b>Questões:</b> Aula 03, lista, págs. 54–58: as 8 primeiras."]], ["3 - Diagramas lógicos", "Diagramas lógicos", 35, ["<b>Teoria:</b> Aula 03, págs. 18–22.", "<b>Questões:</b> Aula 03, lista, págs. 59–65: as 6 primeiras."]]], "RL:2:2": [["1 - Estruturas lógicas", "Problemas clássicos (“ou... ou”, verdades e mentiras)", 110, ["<b>Teoria:</b> Aula 04, págs. 4–24, com lápis e papel.", "<b>Questões:</b> Aula 04, lista “Conectivos Lógicos - Questões Clássicas”, págs. 136–143: todas."]]], "RL:0:3": [["2 - Lógica de argumentação", "Argumentos", 110, ["<b>Teoria:</b> Aula 05, págs. 4–24, com lápis e papel.", "<b>Questões:</b> Aula 05, lista “Estrutura Básica”, págs. 92–101: todas."]]], "RL:1:3": [["4 - Contagem e probabilidade", "Contagem", 110, ["<b>Teoria:</b> Aula 06, págs. 4–17 e 46–64, com lápis e papel.", "<b>Questões:</b> Aula 06, as 5 primeiras de cada lista: “Princípios Fundamentais” (págs. 124–129) e “Arranjo e Combinação” (págs. 138–143)."]]], "RL:2:3": [["4 - Contagem e probabilidade", "Probabilidade", 110, ["<b>Teoria:</b> Aula 07, págs. 4–37, com lápis e papel.", "<b>Questões:</b> Aula 07, as 5 primeiras de cada lista: “Definição Clássica” (págs. 121–126) e “Combinações de Eventos” (págs. 127–131)."]]], "EST:s0": [["4 - Descrição de dados: medidas de posição e dispersão", "Medidas de dispersão e boxplot", 120, ["<b>Teoria:</b> só este tópico, no curso de Estatística (ainda falta baixar).", "<b>Questões:</b> 20 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "EST:s1": [["5 - Testes de hipóteses", "Testes de hipóteses", 70, ["<b>Teoria:</b> só qual teste usar (t, t pareado, F e ANOVA).", "<b>Questões:</b> 12 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]], ["6 - Regressão linear", "Regressão linear", 50, ["<b>Teoria:</b> só como ler o resultado de uma regressão.", "<b>Questões:</b> 8 no TEC, filtro Instituto AOCP + o assunto do bloco (se faltar questão, outras bancas)."]]], "LE:s0": [["INGLÊS 1 ou ESPANHOL 1 - interpretação de textos (a língua que você escolher)", "Interpretação de textos", 120, ["<b>Teoria:</b> Aula 00 do curso da língua que você escolher (técnica de leitura).", "<b>Questões:</b> a lista de questões dessa aula, e depois as questões de 2024 da sua língua."]]]};
-  const CADERNO = {"PT": "Português", "ADM": "Direito Administrativo", "RL": "Raciocínio Lógico", "CONS": "Direito Constitucional", "INFO": "Informática", "EST": "Estatística", "DP": "Direito Penal", "DPP": "Processo Penal", "DGF": "Direitos e Garantias Fundamentais", "DPM": "Direito Penal Militar", "DPPM": "Processo Penal Militar", "LE": "Língua Estrangeira"};
-
-  const ROTEIROS = {
-    rl: [
-      ["10 min", "<b>Revisão:</b> 5 min com os erros de ontem (de qualquer disciplina) e 5 min com a sua folha de regras de RL."],
-      ["110 min", "<b>Os blocos abaixo:</b> leitura com lápis e papel das páginas indicadas (tente resolver cada exemplo antes de ler a resolução) e depois as questões só do que leu, da AOCP ou as comentadas da própria aula. Nos últimos 10 min, a folha de regras: as regras do dia em meia página."],
-    ],
-    seguro: [
-      ["40 min", "<b>Só o básico do tópico</b>, por uma videoaula curta ou um resumo. Pule o resto da disciplina: a meta é acertar 2 das 5 questões."],
-      ["60 min", "<b>Questões da AOCP desse tópico</b>, umas 20. Resolva as que cobram o que você viu hoje e pule as outras."],
-      ["20 min", "<b>Caderno de erros</b> e meia página com as fórmulas, para reler na véspera."],
-    ],
-    lingua: [
-      ["15 min", "<b>Escolha a língua</b> que você lê melhor, inglês ou espanhol, e não troque mais. É ela que você marca na prova."],
-      ["25 min", "<b>Técnica de leitura:</b> leia as perguntas antes do texto, apoie-se nas palavras parecidas com o português (cuidado com os falsos cognatos) e não traduza palavra por palavra."],
-      ["65 min", "<b>Questões de interpretação de texto da AOCP</b> na língua escolhida, umas 15 a 20."],
-      ["15 min", "<b>Anote as palavras que travaram a leitura</b>, para reler na véspera."],
-    ],
-    nova: [
-      ["10 min", "<b>Revisão:</b> 5 min com os erros de ontem (de qualquer disciplina) e 5 min com os erros da última sessão desta disciplina."],
-      ["110 min", "<b>Os blocos abaixo, um de cada vez:</b> leia só o trecho do item (pule as questões comentadas e as listas do fim da aula; na lei seca, grife prazos, exceções e números), faça as questões da AOCP desse item e anote os erros no caderno de erros, uma linha por erro."],
-    ],
-    base: [
-      ["10 min", "<b>Revisão:</b> 5 min com os erros de ontem (de qualquer disciplina) e 5 min com os erros da última sessão desta disciplina."],
-      ["110 min", "<b>Os blocos abaixo, um de cada vez:</b> questões só do assunto do bloco e, logo depois, a correção dos erros desse bloco (comentário e caderno de erros). Não leia a teoria antes. Nas 10 primeiras questões de cada bloco: acertou 5 ou menos, pare e leia a parte da aula; acertou 6 ou 7, termine e depois leia só os pontos que errou."],
-    ],
-    pt: [
-      ["10 min", "<b>Revisão:</b> 5 min com os erros de ontem (de qualquer disciplina) e 5 min com os erros da última sessão desta disciplina."],
-      ["110 min", "<b>Os blocos abaixo, um de cada vez:</b> a leitura indicada (quando houver), as questões da AOCP do item e o caderno de erros do que errou. Quando errar, consulte as aulas do material."],
-    ],
-    redacao: [
-      ["10 min", "<b>Leia a correção da redação anterior</b> e anote um ponto para melhorar hoje."],
-      ["15 min", "<b>Planeje:</b> tese, dois argumentos com repertório (dado, lei ou fato) e a proposta de conclusão."],
-      ["60 min", "<b>Escreva à mão</b>, texto dissertativo-argumentativo de até 30 linhas, como na prova."],
-      ["20 min", "<b>Revise pelos 4 critérios do edital:</b> tema e argumentação, coesão e coerência, estrutura e gramática."],
-      ["15 min", "<b>Passe a limpo e mande para correção</b> (pode mandar para mim)."],
-    ],
-    revisao: [
-      ["10 min", "<b>Revisão:</b> flashcards do dia."],
-      ["50 min", "<b>Caderno de erros e lei seca grifada</b> desta disciplina. Nada de conteúdo novo."],
-      ["45 min", "<b>25 questões mistas da AOCP</b> da disciplina."],
-      ["15 min", "<b>Anote os novos erros.</b> São eles que você relê na véspera."],
-    ],
-    simulado: [
-      ["5 h", "<b>Simulado completo, à tarde, como no dia da prova:</b> 70 questões e redação, sem consulta e com cronômetro de 5 horas."],
-      ["Material", "Use uma prova anterior da AOCP de nível superior para carreira policial ou um simulado de cursinho com as disciplinas do edital."],
-      ["Depois", "Na sessão seguinte, use os primeiros 20 minutos para corrigir e passar cada erro para o caderno de erros."],
-    ],
-    vespera: [
-      ["1 h", "<b>No máximo uma hora, leve:</b> só leitura do caderno de erros, sem questões novas."],
-      ["Separe", "Documento oficial com foto e caneta de tinta azul ou preta."],
-      ["Confira", "Local e horário no cartão de informação. A prova é à tarde e dura 5 horas."],
-      ["Noite", "Durma cedo. O que você estudou já está feito."],
-    ],
-  };
-
-  // k = 1..54: as 3 voltas do ciclo de 18 dias; k = 55..70: revisão final
-  function estudo(k) {
-    if (k <= 54) {
-      const volta = Math.floor((k - 1) / 18) + 1;
-      const dia = ((k - 1) % 18) + 1;
-      const cod = k === 6 ? "RED" : CICLO[dia - 1];
-      const ocorr = CICLO.slice(0, dia - 1).filter(c => c === cod).length;
-      const d = DISC[cod];
-      const base = { volta, dia, cod, grupo: "V" + volta, fase: 1, bloco: d.bloco, nome: d.nome, rot: d.rot };
-      if (cod === "RED") {
-        const extra = k === 6 ? " Antes de escrever, leia o item 12 do edital (critérios da redação)." : "";
-        return { ...base, tipo: "redacao", topico: `Tema de treino: “${TEMAS[(volta - 1) * 3 + ocorr]}”.${extra}` };
-      }
-      return { ...base, tipo: d.tipo, topico: TOPICOS[cod][ocorr][volta - 1], mat: MATERIAL[cod][ocorr][volta - 1], chave: `${cod}:${ocorr}:${volta}` };
-    }
-    const cod = REVISAO_FINAL[k - 55], d = DISC[cod];
-    const base = { cod, grupo: "F2", fase: 2, bloco: d.bloco, nome: d.nome, rot: d.rot, mat: MAT_REV[k - 55] };
-    if (SEGURO[cod]) {
-      const o = REVISAO_FINAL.slice(0, k - 55).filter(c => c === cod).length;
-      return { ...base, tipo: d.tipo, topico: SEGURO[cod][o], chave: `${cod}:s${o}` };
-    }
-    if (cod === "RED") return { ...base, tipo: "redacao", topico: `Tema de treino: “${TEMAS[9]}”.` };
-    return { ...base, tipo: "revisao", topico: "Revisão final de toda a disciplina, guiada pelo seu caderno de erros." };
-  }
-  const SESSOES = [];
-  (() => {
-    let k = 0, sim = 0;
-    DIAS.forEach((data, i) => {
-      const n = i + 1, dt = iso(data);
-      if (dt === VESPERA) {
-        SESSOES.push({ n, data, grupo: "F2", fase: 2, bloco: "rd", nome: "Véspera da prova", rot: "Sábado, 20/02", tipo: "vespera",
-          topico: "Revisão leve e preparação para o domingo." });
-      } else if (SIM_DATAS.includes(dt)) {
-        sim++;
-        SESSOES.push({ n, data, grupo: sim === 1 ? "V3" : "F2", fase: sim === 1 ? 1 : 2, bloco: "rd", nome: `Simulado ${sim} de 4`,
-          rot: "5 horas · sábado à tarde", tipo: "simulado",
-          mat: sim === 1 ? ["<b>Use a prova de Oficial de 2024</b> que você me mandou (prova_passada_oficial_PMPE.pdf). Não olhe as questões antes.",
-                            "<b>Corrija com o gabarito</b> que você já tem (questões anuladas contam como acerto) e me mande a redação, que eu corrijo pelos critérios do edital."] : [],
-          topico: "Prova completa no horário da tarde, com redação. Neste sábado ela substitui a sessão de 2 horas." });
-      } else {
-        k++;
-        SESSOES.push({ n, data, ...estudo(k) });
-      }
-    });
-  })();
-
-  // ---------- Estado ----------
-  let estado = { feitas: {}, puladas: {} };
-  let viewing = null; // número da sessão aberta manualmente
-  let db = null, ref = null, salvando = Promise.resolve(), modo = "carregando";
-  const LS = "ordem-do-dia-pmpe-v2";
-
-  const hoje = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
-  const proxima = () => { for (let n = 1; n <= TOTAL; n++) if (!estado.feitas[n] && !estado.puladas[n]) return n; return null; };
-  const esperadas = () => { const h = hoje(); return DIAS.filter(d => d < h).length; }; // sessões previstas antes de hoje
-
-  // ---------- Render ----------
-  const $ = id => document.getElementById(id);
-  function render() {
-    const h = hoje();
-    const dias = Math.round((PROVA - h) / 86400000);
-    $("countdown").textContent = dias > 0 ? dias : dias === 0 ? "Hoje" : "–";
-    const feitas = Object.keys(estado.feitas).length;
-    const fechadas = feitas + Object.keys(estado.puladas).length;
-    $("st-done").innerHTML = `${feitas}<small>/${TOTAL}</small>`;
-    $("st-bar").style.width = `${(fechadas / TOTAL) * 100}%`;
-    const prox = proxima();
-    const delta = fechadas - esperadas();
-    const pace = $("st-pace");
-    if (prox === null) { pace.textContent = "Concluído"; pace.className = "v pace ok"; $("st-pace-note").textContent = "Todas as sessões fechadas."; }
-    else if (delta >= 0) { pace.textContent = delta === 0 ? "Em dia" : `+${delta}`; pace.className = "v pace ok"; $("st-pace-note").textContent = delta === 0 ? "Seguindo o calendário." : `${delta} ${delta === 1 ? "sessão adiantada" : "sessões adiantadas"}.`; }
-    else { pace.textContent = `${delta}`; pace.className = "v pace late"; $("st-pace-note").textContent = `${-delta} ${delta === -1 ? "sessão atrasada" : "sessões atrasadas"}. Para recuperar, pule sessões de Bloco II, Raciocínio Lógico ou Informática.`; }
-    const ref = SESSOES[(prox || TOTAL) - 1];
-    $("st-fase").textContent = ref.fase;
-    $("st-fase-note").textContent = ["", "Base: todo o edital em 3 voltas", "Reta final: revisão e simulados"][ref.fase];
-    renderCard(prox);
-    renderPlan(prox);
-  }
-
-  const APARECE = {};
-  SESSOES.forEach(s => (PASSOS[s.chave] || []).forEach(([linha]) => { (APARECE[s.cod + "|" + linha] = APARECE[s.cod + "|" + linha] || []).push(s.n); }));
-
-  function passosHTML(s) {
-    const ps = PASSOS[s.chave];
-    const comRev = !(s.tipo === "seguro" || s.tipo === "lingua");
-    const itens = [];
-    const ant = s.n > 1 ? SESSOES[s.n - 2] : null;
-    const revTxt = ant && CADERNO[ant.cod]
-      ? `Abra o <b>Caderno de erros – ${CADERNO[ant.cod]}</b> (a disciplina da sessão anterior) e releia os erros da última data anotada.${ant.cod === s.cod ? "" : ` Se sobrar tempo, passe os olhos no Caderno de erros – ${CADERNO[s.cod]}.`}`
-      : `Releia os erros mais recentes do seu caderno de erros, os da última data anotada.`;
-    if (comRev) itens.push(`<li class="rev"><span class="pn">✎</span><div class="pd"><div class="ph"><b>Revisão</b><span class="pm">10 min</span></div><p>${revTxt}</p></div></li>`);
-    ps.forEach(([linha, titulo, min, linhas], i) => {
-      const vezes = APARECE[s.cod + "|" + linha];
-      const depois = vezes.find(n => n > s.n);
-      const reg = depois
-        ? `não marque Finalizado (o assunto continua em ${fmt(SESSOES[depois - 1].data)})`
-        : `<span class="ok">marque Finalizado</span>`;
-      itens.push(`<li><span class="pn">${i + 1}</span><div class="pd"><div class="ph"><b>${titulo}</b><span class="pm">${min} min</span></div>${linhas.map(l => `<p>${l}</p>`).join("")}<p class="pr"><b>Planilha:</b> linha “${linha}” · ${reg}</p></div></li>`);
-    });
-    return `<div class="s-passos"><div class="eyebrow">Passo a passo</div><ol class="passos">${itens.join("")}</ol>
-      <p class="b-nota">Em cada bloco: responda numa folha, corrija pelo gabarito, leia o comentário só das que errou (na mesma aula, parte “Questões Comentadas”, mesmo número) e anote a regra no <b>Caderno de erros – ${CADERNO[s.cod]}</b>, com a data.${comRev ? " Os 10 min de revisão entram no registro do bloco 1." : ""}</p></div>`;
-  }
-
-  function registroRevisao(s) {
-    return s.tipo === "revisao" ? `<div class="s-blocos"><div class="eyebrow">Registro na planilha</div><p class="b-nota">Registre o tempo na linha de cada item que você revisar, dividindo as 2 horas entre elas. Não precisa marcar Finalizado.</p></div>` : "";
-  }
-
-  function renderCard(prox) {
-    const card = $("card");
-    const n = viewing || prox;
-    if (!n) {
-      card.className = "session b2";
-      card.innerHTML = `<div class="s-head"><div class="s-num">✓</div><div class="s-meta"><span class="chip c">Plano concluído</span></div><h2 class="s-title">Boa prova</h2></div><p class="after" style="padding-top:14px">Todas as ${TOTAL} sessões foram fechadas. Domingo, 21/02, é o dia.</p>`;
-      return;
-    }
-    const s = SESSOES[n - 1];
-    const feita = !!estado.feitas[n], pulada = !!estado.puladas[n];
-    const domingo = hoje().getDay() === 0 && !viewing;
-    const rot = ROTEIROS[s.tipo];
-    const label = viewing && viewing !== prox ? (feita ? "Sessão feita" : pulada ? "Sessão pulada" : "Sessão do plano") : domingo ? "Domingo é descanso · próxima sessão" : "Sua sessão de hoje";
-    card.className = `session ${s.bloco}`;
-    card.innerHTML = `
-      <div class="s-head">
-        <div class="s-num">${String(n).padStart(2, "0")}</div>
-        <div class="s-meta">
-          <span class="chip c">${label}</span>
-          ${s.volta ? `<span class="chip">Volta ${s.volta} · dia ${s.dia} do ciclo</span>` : s.tipo === "revisao" ? '<span class="chip">Revisão final</span>' : s.tipo === "seguro" || s.tipo === "lingua" ? '<span class="chip">Só para não zerar</span>' : ""}
-          <span class="chip">Prevista ${fmt(s.data)}</span>
-          ${feita ? '<span class="chip done">Feita</span>' : pulada ? '<span class="chip skip">Pulada</span>' : ""}
-        </div>
-        <h2 class="s-title">${s.nome}</h2>
-      </div>
-      <div class="s-topic">
-        <div class="eyebrow">${s.tipo === "simulado" || s.tipo === "vespera" ? s.rot : `O que estudar · ${s.rot}`}</div>
-        <p>${s.topico}</p>
-      </div>
-      ${PASSOS[s.chave] ? passosHTML(s) : `
-      ${s.mat && s.mat.length ? `<div class="s-mat"><div class="eyebrow">${s.tipo === "simulado" ? "Material" : "Material · Estratégia"}</div><ul>${s.mat.map(l => `<li>${l}</li>`).join("")}</ul></div>` : ""}
-      <ol class="steps">${rot.map(([t, txt]) => `<li><span class="t">${t}</span><span>${txt}</span></li>`).join("")}</ol>
-      ${registroRevisao(s)}`}
-      <div class="s-foot">
-        ${feita || pulada
-          ? `<button class="btn" id="b-undo" type="button">Desmarcar sessão ${n}</button>`
-          : `<button class="btn primary" id="b-done" type="button">Concluí a sessão ${n}</button><button class="btn" id="b-skip" type="button">Pular</button>`}
-        ${viewing && viewing !== prox && prox ? `<button class="link" id="b-today" type="button">Voltar para a sessão de hoje</button>` : ""}
-      </div>`;
-    const done = $("b-done"), skip = $("b-skip"), undo = $("b-undo"), back = $("b-today");
-    if (done) done.onclick = () => marcar(n, "feitas");
-    if (skip) skip.onclick = () => marcar(n, "puladas");
-    if (undo) undo.onclick = () => desmarcar(n);
-    if (back) back.onclick = () => { viewing = null; render(); card.scrollIntoView({ behavior: "smooth", block: "start" }); };
-  }
-
-  const abertas = new Set();
-  function renderPlan(prox) {
-    const plan = $("plan");
-    const fases = [
-      ["Fase 1 · Base: todo o edital em 3 voltas", ["V1", "V2", "V3"]],
-      ["Fase 2 · Reta final: revisão e simulados", ["F2"]],
-    ];
-    const NOME = { V1: "Volta 1", V2: "Volta 2", V3: "Volta 3 e simulado 1", F2: "Revisão final, simulados 2 a 4 e véspera" };
-    const atual = prox ? SESSOES[prox - 1].grupo : "F2";
-    if (!abertas.size) abertas.add(atual);
-    plan.innerHTML = fases.map(([titulo, grupos]) => {
-      const todas = SESSOES.filter(s => grupos.includes(s.grupo));
-      return `
-      <div class="fase">
-        <div class="eyebrow">${titulo} · ${fmt(todas[0].data)} a ${fmt(todas[todas.length - 1].data)}</div>
-        ${grupos.map(v => {
-          const ss = SESSOES.filter(s => s.grupo === v);
-          const ok = ss.filter(s => estado.feitas[s.n] || estado.puladas[s.n]).length;
-          return `<details data-v="${v}" ${abertas.has(v) ? "open" : ""}>
-            <summary><span>${NOME[v]} · sessões ${ss[0].n} a ${ss[ss.length - 1].n}</span><span class="sum-r">${ok}/${ss.length} · ${fmt(ss[0].data)} a ${fmt(ss[ss.length - 1].data)}</span></summary>
-            <div class="rows">${ss.map(s => {
-              const st = estado.feitas[s.n] ? ["done", "Feita"] : estado.puladas[s.n] ? ["skip", "Pulada"] : s.n === prox ? ["next", "Hoje"] : ["", ""];
-              return `<button class="row ${s.bloco} ${s.n === prox ? "is-next" : ""} ${st[0] === "done" ? "is-done" : ""}" type="button" data-n="${s.n}">
-                <span class="n">${String(s.n).padStart(2, "0")}</span>
-                <span class="d">${fmt(s.data)}</span>
-                <span class="x"><strong>${s.nome}</strong><span>${s.topico}</span></span>
-                <span class="status ${st[0]}">${st[1]}</span>
-              </button>`;
-            }).join("")}</div>
-          </details>`;
-        }).join("")}
-      </div>`;
-    }).join("");
-    plan.querySelectorAll("details").forEach(el => el.addEventListener("toggle", () => {
-      const v = el.dataset.v; el.open ? abertas.add(v) : abertas.delete(v);
-    }));
-    plan.querySelectorAll(".row").forEach(el => el.addEventListener("click", () => {
-      viewing = +el.dataset.n; renderCard(proxima()); $("card").scrollIntoView({ behavior: "smooth", block: "start" });
-    }));
-  }
-
-  // ---------- Persistência ----------
-  function banner(txt) { const b = $("sync"); if (txt) { b.textContent = txt; b.hidden = false; } else { b.hidden = true; } }
-  function salvar() {
-    const copia = JSON.parse(JSON.stringify(estado));
-    if (modo === "db" && ref) {
-      salvando = salvando.then(() => ref.set(copia)).catch(e => {
-        banner(e && e.code === "quota_exceeded" ? "O armazenamento deste plano está cheio; a última marcação não foi salva." : "Não deu para salvar a última marcação agora. Tente de novo em instantes.");
-      });
-    } else {
-      try { localStorage.setItem(LS, JSON.stringify(copia)); } catch (_) {}
-    }
-  }
-  function marcar(n, campo) {
-    const outro = campo === "feitas" ? "puladas" : "feitas";
-    estado = { ...estado, [campo]: { ...estado[campo], [n]: iso(hoje()) }, [outro]: { ...estado[outro] } };
-    delete estado[outro][n];
-    viewing = null; render(); salvar();
-  }
-  function desmarcar(n) {
-    estado = { feitas: { ...estado.feitas }, puladas: { ...estado.puladas } };
-    delete estado.feitas[n]; delete estado.puladas[n];
-    render(); salvar();
-  }
-  function usarLocal(msg) {
-    modo = "local";
-    try { const raw = localStorage.getItem(LS); if (raw) estado = { feitas: {}, puladas: {}, ...JSON.parse(raw) }; } catch (_) {}
-    banner(msg);
-    render();
-  }
-
-  window.__ajustarAte = n => { const f = {}; for (let i = 1; i <= Math.min(n, TOTAL); i++) if (!estado.puladas[i]) f[i] = estado.feitas[i] || iso(hoje()); estado = { feitas: f, puladas: { ...estado.puladas } }; viewing = null; render(); salvar(); };
-  usarLocal("");
-})();
-</script>
-<script>
-(() => {
-  "use strict";
-  const CHAVE = "revisao-pmpe-v1";
-  const LIMITE = 30; // cartões por dia antes de empurrar os atrasados
+  const CHAVE = "revisao-pmpe-v2", ANTIGA = "revisao-pmpe-v1";
+  const LIMITE = 30;            // cartões por dia antes de empurrar os atrasados
+  const PROVA = "2027-02-21";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const hojeISO = () => isoD(new Date());
+  const HOJE = () => isoD(new Date());
   const mais = (iso, n) => { const [a, m, d] = iso.split("-").map(Number); return isoD(new Date(a, m - 1, d + n)); };
+  const dias = (de, ate) => { const p = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); }; return Math.round((p(ate) - p(de)) / 864e5); };
   const br = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
   const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
   const sem = iso => { const [a, m, d] = iso.split("-").map(Number); return SEM[new Date(a, m - 1, d).getDay()]; };
+  const curto = t => t.replace(/^\d+(\.\d+)?\s*-\s*/, "").replace(/\s*\((junto|itens)[^)]*\)\s*$/, "");
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
-  let D = null, B = {};
+  let D = null, B = {}, INT = [1, 7, 30, 60, 120, 240];
   let st = carregar();
-  let run = null; // revisão em andamento
+  const runs = {};
 
   function carregar() {
-    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.rev) return { rep: {}, dia: null, ...s }; } catch (_) {}
-    return { rev: {}, rep: {}, dia: null };
+    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return { h: {}, dia: null, bk: null, ...s }; } catch (_) {}
+    return { c: {}, h: {}, dia: null, bk: null, migrar: true };
   }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (_) {} }
 
-  // Etapas pendentes de um bloco até a data (inclusive)
-  function situacao(b, ate) {
-    const feitas = new Set([...(b.feitas || []), ...Object.keys(st.rev[b.id] || {}).map(Number)]);
-    const devidas = [];
-    let proxima = null;
-    for (const s of D.intervalos) {
-      if (feitas.has(s)) continue;
-      const due = mais(b.data, s);
-      if (due <= ate) devidas.push({ s, due });
-      else { proxima = { s, due }; break; }
-    }
-    return { devidas, proxima };
-  }
-
-  function repDe(ate) { return Object.entries(st.rep).filter(([, r]) => r.due <= ate && B[r.b] && B[r.b].cards[r.i]); }
-
-  function montarDia() {
-    const hoje = hojeISO();
-    const venc = D.blocos.map(b => ({ b, sit: situacao(b, hoje) })).filter(x => x.sit.devidas.length)
-      .sort((x, y) => x.sit.devidas[0].due.localeCompare(y.sit.devidas[0].due));
-    if (!st.dia || st.dia.data !== hoje) st.dia = { data: hoje, ids: [], feitos: [] };
-    st.dia.ids = st.dia.ids.filter(id => B[id]);
-    let n = st.dia.ids.reduce((t, id) => t + B[id].cards.length, 0) + repDe(hoje).length;
-    for (const x of venc) {
-      if (st.dia.ids.includes(x.b.id)) continue;
-      if (st.dia.ids.length && n + x.b.cards.length > LIMITE) continue;
-      st.dia.ids.push(x.b.id); n += x.b.cards.length;
+  // Progresso da versão anterior (por bloco) vira progresso por cartão
+  function migrar() {
+    if (!st.migrar) return;
+    delete st.migrar;
+    let v1 = null;
+    try { v1 = JSON.parse(localStorage.getItem(ANTIGA)); } catch (_) {}
+    if (v1 && v1.rev) {
+      for (const [bid, etapas] of Object.entries(v1.rev)) {
+        const b = B[bid]; if (!b) continue;
+        const feitas = new Set(Object.keys(etapas).map(Number));
+        let x = 0; while (x < INT.length && feitas.has(INT[x])) x++;
+        const u = Object.values(etapas).sort().pop();
+        b.cards.forEach(c => { st.c[`${bid}|${c.k}`] = { b: b.data, x, u, ok: 0, er: 0 }; });
+      }
+      for (const r of Object.values(v1.rep || {})) {
+        const b = B[r.b]; const c = b && b.cards[r.i]; if (!c) continue;
+        st.c[`${r.b}|${c.k}`] = { ...(st.c[`${r.b}|${c.k}`] || {}), b: mais(r.due, -1), x: 0, u: mais(r.due, -1), er: 1, ok: 0 };
+      }
     }
     salvar();
-    const resto = venc.filter(x => !st.dia.ids.includes(x.b.id));
-    return { venc, resto };
   }
 
-  function rotulo(b) {
-    const sit = situacao(b, hojeISO());
-    const ult = sit.devidas[sit.devidas.length - 1];
-    if (!ult) return "";
-    const atras = sit.devidas[0].due < hojeISO();
-    return `<span class="tag${atras ? " late" : ""}">D+${ult.s}${atras ? " atrasada" : ""}</span>`;
+  // Estado de um cartão: base (data de partida), x (etapa atual em INT)
+  function est(b, c) {
+    const s = st.c[`${b.id}|${c.k}`];
+    if (s) return s;
+    const f = new Set(b.feitas || []); let x = 0;
+    while (x < INT.length && f.has(INT[x])) x++;
+    return { b: b.data, x, u: null, ok: 0, er: 0, novo: 1 };
+  }
+  function vence(s) { return s.x < INT.length ? mais(s.b, INT[s.x]) : mais(s.u || s.b, INT[INT.length - 1]); }
+  function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
+    let j = Math.min(s.x, INT.length - 1);
+    while (j + 1 < INT.length && mais(s.b, INT[j + 1]) <= t) j++;
+    return INT[j];
+  }
+  function lembrei(b, c, t) {
+    const s = { ...est(b, c) }; delete s.novo;
+    let x = s.x + 1;
+    while (x < INT.length && mais(s.b, INT[x]) <= t) x++;
+    Object.assign(s, { x, u: t, ok: (s.ok || 0) + 1 });
+    st.c[`${b.id}|${c.k}`] = s;
+  }
+  function errei(b, c, t) {
+    const s = est(b, c);
+    st.c[`${b.id}|${c.k}`] = { b: t, x: 0, u: t, ok: s.ok || 0, er: (s.er || 0) + 1 };
+  }
+  function marcarHist(ok) { const t = HOJE(); const h = st.h[t] || (st.h[t] = { ok: 0, er: 0 }); ok ? h.ok++ : h.er++; }
+
+  function devidos(b, t) { return b.cards.filter(c => vence(est(b, c)) <= t); }
+
+  function montarDia() {
+    const t = HOJE();
+    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], carga: 0 };
+    const venc = D.blocos.map(b => { const d = devidos(b, t); return { b, d, v: d.map(c => vence(est(b, c))).sort()[0] }; })
+      .filter(x => x.d.length).sort((x, y) => x.v < y.v ? -1 : x.v > y.v ? 1 : x.b.data < y.b.data ? -1 : 1);
+    st.dia.ids = st.dia.ids.filter(id => B[id]);
+    let n = st.dia.carga || 0;
+    for (const x of venc) {
+      if (st.dia.ids.includes(x.b.id)) continue;
+      if (n && n + x.d.length > LIMITE) continue;
+      st.dia.ids.push(x.b.id); n += x.d.length;
+    }
+    st.dia.carga = n;
+    salvar();
+    return venc.filter(x => !st.dia.ids.includes(x.b.id));
   }
 
-  function lista() {
-    run = null;
-    const hoje = hojeISO();
-    const { resto } = montarDia();
-    const rep = repDe(hoje);
-    const ids = st.dia.ids;
-    const feitos = new Set(st.dia.feitos);
-    const pend = ids.filter(id => !feitos.has(id));
-    const cartoes = pend.reduce((t, id) => t + B[id].cards.length, 0) + rep.length;
-    $("rv-sum").textContent = ids.length || rep.length
-      ? `${feitos.size} de ${ids.length} feitos · ${cartoes} cartões restantes`
-      : "nada vencido hoje";
+  function rotulo(b, t) {
+    const d = devidos(b, t);
+    if (!d.length) return "";
+    const ss = d.map(c => est(b, c));
+    const rep = ss.filter(s => s.b !== b.data).length;
+    const atras = ss.some(s => vence(s) < t);
+    const etapas = ss.filter(s => s.b === b.data).map(s => etapaHoje(s, t));
     let h = "";
-    if (!ids.length && !rep.length) {
-      h += `<p class="rv-vazio">Nenhuma revisão vence hoje. Pode ir direto para a sessão do plano.</p>`;
-    } else {
-      h += `<ul class="rv-list">`;
-      if (rep.length) h += `<li class="rv-item b3"><span class="bar-c"></span><div><b>Repescagem <span class="tag err">errou antes</span></b><span class="m">${rep.length} ${rep.length === 1 ? "cartão" : "cartões"} que você errou nos últimos dias</span></div><button class="btn primary" data-rep="1" type="button">Revisar</button></li>`;
+    if (etapas.length) h += `<span class="tag${atras ? " late" : ""}">D+${Math.max(...etapas)}${atras ? " atrasada" : ""}</span>`;
+    if (rep) h += `<span class="tag err">${rep} ${rep === 1 ? "errado" : "errados"} antes</span>`;
+    return h;
+  }
+
+  // ---------- Revisão de hoje ----------
+  function lista() {
+    delete runs["rv-body"];
+    const t = HOJE();
+    const resto = montarDia();
+    const feitos = new Set(st.dia.feitos);
+    const ids = st.dia.ids;
+    const restantes = ids.filter(id => !feitos.has(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
+    $("rv-sum").textContent = ids.length ? `${feitos.size} de ${ids.length} assuntos` : "nada vencido";
+    let h = "";
+    if (!ids.length) h += `<p class="vazio">Nenhum cartão vence hoje. Pode ir direto para a sessão do plano.</p>`;
+    else {
+      h += `<ul class="lista">`;
+      const prim = ids.find(id => !feitos.has(id));
       for (const id of ids) {
-        const b = B[id], ok = feitos.has(id);
-        h += `<li class="rv-item ${b.bloco}${ok ? " ok" : ""}"><span class="bar-c"></span><div><b>${esc(b.discNome)} · ${esc(b.topico.replace(/^\d+(\.\d+)?\s*-\s*/, ""))}${ok ? ' <span class="tag done">feito</span>' : " " + rotulo(b)}</b>` +
-          `<span class="m">${b.origem === "caderno" ? "Seu caderno de erros" : esc(b.ref)} · estudado em ${br(b.data)} · ${b.cards.length} ${b.cards.length === 1 ? "cartão" : "cartões"}</span></div>` +
-          (ok ? `<button class="btn" data-id="${id}" type="button">Refazer</button>` : `<button class="btn${pend[0] === id && !rep.length ? " primary" : ""}" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
+        const b = B[id], ok = feitos.has(id), n = devidos(b, t).length;
+        h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b>` +
+          `<span class="m">${b.origem === "caderno" ? "Seu caderno de erros" : esc(b.ref)} · estudado em ${br(b.data)} · ${ok ? plural(b.cards.length, "cartão", "cartões") : plural(n, "cartão", "cartões") + (n < b.cards.length ? ` de ${b.cards.length}` : "")}</span></div>` +
+          (ok ? `<button class="btn" data-ref="${id}" type="button">Refazer</button>` : `<button class="btn${id === prim ? " primary" : ""}" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
       }
       h += `</ul>`;
     }
-    h += `<div class="rv-foot">`;
-    if (resto.length) h += `<span>${resto.length} ${resto.length === 1 ? "bloco atrasado ficou" : "blocos atrasados ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
-    h += `<span>Cartões atualizados em ${esc(D.gerado.slice(8, 10) + "/" + D.gerado.slice(5, 7) + " " + D.gerado.slice(11))}</span></div>`;
-    h += `<div class="rv-prox">${proximos()}</div>`;
+    h += `<div class="foot">`;
+    if (resto.length) h += `<span>${resto.length === 1 ? "1 assunto atrasado ficou" : resto.length + " assuntos atrasados ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
+    h += `<span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
     $("rv-body").innerHTML = h;
-    $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar(el.dataset.id));
-    $("rv-body").querySelectorAll("[data-rep]").forEach(el => el.onclick = () => iniciarRep());
-    const m = $("rv-mais");
-    if (m) m.onclick = () => { if (resto[0]) { st.dia.ids.push(resto[0].b.id); salvar(); lista(); } };
+    $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));
+    $("rv-body").querySelectorAll("[data-ref]").forEach(el => el.onclick = () => iniciar("rv-body", "treino", B[el.dataset.ref], B[el.dataset.ref].cards));
+    const m = $("rv-mais"); if (m) m.onclick = () => { st.dia.ids.push(resto[0].b.id); st.dia.carga += resto[0].d.length; salvar(); lista(); };
+    resumo(restantes);
   }
 
   function proximos() {
-    const hoje = hojeISO(), partes = [];
-    for (let k = 1; k <= 6; k++) {
-      const dia = mais(hoje, k);
-      const bs = D.blocos.filter(b => { const s = situacao(b, dia); return s.devidas.length && s.devidas[s.devidas.length - 1].due === dia; });
-      const rep = Object.values(st.rep).filter(r => r.due === dia).length;
-      const n = bs.reduce((t, b) => t + b.cards.length, 0) + rep;
-      if (n) partes.push(`<b>${k === 1 ? "amanhã" : sem(dia) + " " + br(dia)}</b> ${n}`);
-    }
+    const t = HOJE(), partes = [];
+    const conta = {};
+    for (const b of D.blocos) for (const c of b.cards) { const v = vence(est(b, c)); if (v > t && dias(t, v) <= 6) conta[v] = (conta[v] || 0) + 1; }
+    for (let k = 1; k <= 6; k++) { const d = mais(t, k); if (conta[d]) partes.push(`<b>${k === 1 ? "amanhã" : sem(d) + " " + br(d)}</b> ${conta[d]}`); }
     return partes.length ? `Próximos dias (cartões): ${partes.join(" · ")}` : "";
   }
 
-  function iniciar(id) {
-    const b = B[id];
-    run = { tipo: "bloco", b, cards: b.cards.map((c, i) => ({ ...c, i, bid: id })), k: 0, ok: 0, err: 0, aberto: false };
-    passo(true);
-  }
-  function iniciarRep() {
-    const cards = repDe(hojeISO()).map(([key, r]) => ({ ...B[r.b].cards[r.i], i: r.i, bid: r.b, key }));
-    run = { tipo: "rep", cards, k: 0, ok: 0, err: 0, aberto: false };
-    passo(true);
+  function restantesHoje() {
+    if (!st.dia) return undefined;
+    const t = HOJE();
+    return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
   }
 
-  function passo(rolar) {
-    const r = run, c = r.cards[r.k];
-    let h = `<div class="rv-run">`;
-    if (r.tipo === "bloco") {
-      const b = r.b;
-      h += `<div class="topo"><span class="eyebrow">${esc(b.discNome)} · ${b.origem === "caderno" ? "suas anotações" : "pontos-chave · " + esc(b.ref)}</span><button class="link" id="rv-voltar" type="button">Voltar à lista</button></div>`;
-      h += `<h3>${esc(b.topico.replace(/^\d+(\.\d+)?\s*-\s*/, ""))}</h3>`;
-      if (r.k === 0 && !r.fim) h += `<ul class="rv-pontos">${b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
-    } else {
-      h += `<div class="topo"><span class="eyebrow">Repescagem · cartões que você errou</span><button class="link" id="rv-voltar" type="button">Voltar à lista</button></div>`;
+  function resumo(restantes) {
+    const t = HOJE();
+    $("st-hoje").textContent = restantes === undefined ? "–" : restantes ? `${restantes}` : "ok";
+    let ok = 0, er = 0;
+    for (let k = 0; k < 7; k++) { const h = st.h[mais(t, -k)]; if (h) { ok += h.ok; er += h.er; } }
+    $("st-acerto").textContent = ok + er ? `${Math.round(100 * ok / (ok + er))}%` : "–";
+    let seq = 0, d = st.h[t] ? t : mais(t, -1);
+    while (st.h[d]) { seq++; d = mais(d, -1); }
+    $("st-seq").textContent = seq;
+    const dd = dias(t, PROVA); $("countdown").textContent = dd > 0 ? dd : dd === 0 ? "Hoje" : "–";
+  }
+
+  // ---------- Sessão de cartões (revisão ou treino) ----------
+  function iniciar(alvo, modo, b, cards, titulo) {
+    const t = HOJE();
+    const lista_ = cards.map(c => { const bb = b || B[c._b]; const s = est(bb, c); return { c, b: bb, antes: s.b !== bb.data && !s.novo }; });
+    const etapas = b ? lista_.map(x => est(x.b, x.c)).filter(s => s.b === b.data).map(s => etapaHoje(s, t)) : [];
+    runs[alvo] = { alvo, modo, b, itens: lista_, k: 0, ok: 0, er: 0, aberto: false, titulo, etapa: etapas.length ? Math.max(...etapas) : null };
+    passo(alvo, true);
+  }
+
+  function passo(alvo, rolar) {
+    const r = runs[alvo]; if (!r) return;
+    const box = $(alvo);
+    let h = `<div class="run"><div class="topo">`;
+    if (r.b) h += `<span class="eyebrow">${esc(r.b.discNome)}${r.modo === "treino" ? " · treino" : ""}</span>`;
+    else h += `<span class="eyebrow">${esc(r.titulo || "Treino rápido")}</span>`;
+    h += `<button class="link" data-a="sair" type="button">${alvo === "rv-body" ? "Voltar à lista" : "Encerrar"}</button></div>`;
+    if (r.b) {
+      h += `<h3>${esc(curto(r.b.topico))}</h3>`;
+      if (r.b.pontos.length) h += `<details class="pontos"${r.k === 0 && !r.fim ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Suas anotações" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
     }
-    if (r.fim) h += fim();
+    if (r.fim) h += fim(r);
     else {
-      const bb = B[c.bid];
-      h += `<div class="rv-card"><div class="eyebrow">Cartão ${r.k + 1} de ${r.cards.length}${r.tipo === "rep" ? " · " + esc(bb.discNome) : ""}${c.e ? " · " + (c.p ? "anotação nova do caderno" : "veio de um erro seu") : ""}</div>`;
-      h += `<p class="q">${esc(c.q)}</p>`;
+      const { c, b, antes } = r.itens[r.k];
+      const marca = antes ? "você errou antes" : c.e ? (c.p ? "anotação nova do caderno" : "veio de um erro seu") : "";
+      h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
       if (r.aberto) h += `<p class="a">${esc(c.a)}</p><div class="s">${esc(c.s)}</div>`;
-      if (r.errou) h += r.errou;
-      h += `<div class="rv-btns">`;
-      if (!r.aberto) h += `<button class="btn primary" id="rv-ver" type="button">Mostrar resposta</button>`;
-      else if (!r.errou) h += `<button class="btn ok" id="rv-ok" type="button">Lembrei</button><button class="btn no" id="rv-no" type="button">Errei</button>`;
-      else h += `<button class="btn primary" id="rv-seg" type="button">Próximo</button>`;
+      if (r.nota) h += r.nota;
+      h += `<div class="btns">`;
+      if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;
+      else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
+      else h += `<button class="btn primary grow" data-a="seg" type="button">Próximo</button>`;
       h += `</div></div>`;
     }
     h += `</div>`;
-    $("rv-sum").textContent = r.fim ? "revisão concluída" : `${r.ok} lembrei · ${r.err} errei`;
-    $("rv-body").innerHTML = h;
-    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
-    on("rv-voltar", lista);
-    on("rv-ver", () => { r.aberto = true; passo(); });
-    on("rv-ok", () => { r.ok++; if (c.key) delete st.rep[c.key]; avancar(); });
-    on("rv-no", () => {
-      r.err++;
-      const key = c.key || `${c.bid}#${c.i}`;
-      st.rep[key] = { b: c.bid, i: c.i, due: mais(hojeISO(), 1) };
-      salvar();
-      const bb = B[c.bid];
-      if (bb.origem === "material") {
-        const linha = `${br(hojeISO())} – (${c.s}) ${c.a}`;
-        r.errou = `<div class="rv-cad"><div class="s" style="margin:0">Linha para o Caderno de erros – ${esc(bb.discNome)}, no título “${esc(bb.topico.replace(/\s*\(.*\)\s*$/, ""))}”</div><p style="margin:6px 0 8px">${esc(linha)}</p><button class="btn" id="rv-copiar" type="button">Copiar linha</button></div>`;
-        r.linha = linha;
-      } else {
-        r.errou = `<div class="rv-cad">Esse erro já está no seu caderno. O cartão volta amanhã na repescagem.</div>`;
+    box.innerHTML = h;
+    if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.er} errei`;
+    box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a));
+    if (rolar) box.closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function acao(alvo, a) {
+    const r = runs[alvo], t = HOJE();
+    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); return; }
+    if (a === "lista") { lista(); return; }
+    if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
+    if (a === "denovo") { treinoComecar(); return; }
+    if (a === "cp") { copiar(r.reg, alvo); return; }
+    if (a === "cpl") { copiar(r.linha, alvo); return; }
+    const { c, b } = r.itens[r.k];
+    if (a === "ver") { r.aberto = true; passo(alvo); return; }
+    if (a === "ok") {
+      r.ok++; marcarHist(true);
+      if (r.modo === "rev") lembrei(b, c, t);
+      salvar(); avancar(alvo); return;
+    }
+    if (a === "no") {
+      r.er++; marcarHist(false); errei(b, c, t); salvar();
+      if (b.origem === "material") {
+        r.linha = `${br(t)} – (${c.s}) ${c.a}`;
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta amanhã. Linha para o Caderno de erros – ${esc(b.discNome)}, no título “${esc(curto(b.topico))}”:</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+      } else r.nota = `<div class="cad">Esse erro já está no seu caderno. O cartão volta amanhã.</div>`;
+      passo(alvo); return;
+    }
+    if (a === "seg") avancar(alvo);
+  }
+
+  function avancar(alvo) {
+    const r = runs[alvo];
+    r.aberto = false; r.nota = null; r.k++;
+    if (r.k >= r.itens.length) {
+      r.fim = true;
+      if (r.modo === "rev" && r.b) {
+        if (!st.dia.feitos.includes(r.b.id)) st.dia.feitos.push(r.b.id);
+        r.reg = r.b.origem === "material" ? `${r.etapa ? r.etapa + "R" : "Revisão"} (ID = ${r.b.id.slice(1)})` : `Revisão do caderno de erros · ${curto(r.b.topico)}`;
+        salvar();
       }
-      passo();
-      on("rv-copiar", () => copiar(r.linha, "rv-copiar"));
-    });
-    on("rv-seg", avancar);
-    on("rv-cp", () => copiar(r.reg, "rv-cp"));
-    on("rv-prox", () => { const nx = proximoPendente(); nx ? iniciar(nx) : lista(); });
-    on("rv-lista", lista);
-    if (rolar) $("rv").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function avancar() {
-    const r = run;
-    r.aberto = false; r.errou = null; r.k++;
-    if (r.k >= r.cards.length) concluir();
-    passo();
-  }
-
-  function concluir() {
-    const r = run, hoje = hojeISO();
-    r.fim = true;
-    if (r.tipo === "bloco") {
-      const b = r.b, sit = situacao(b, hoje);
-      st.rev[b.id] = st.rev[b.id] || {};
-      sit.devidas.forEach(x => { st.rev[b.id][x.s] = hoje; });
-      if (!st.dia.feitos.includes(b.id)) st.dia.feitos.push(b.id);
-      const etapa = sit.devidas.length ? sit.devidas[sit.devidas.length - 1].s : null;
-      r.etapa = etapa;
-      if (b.origem === "material") r.reg = `${etapa ? etapa + "R" : "Revisão"} (ID = ${b.id.slice(1)})`;
-      else r.reg = `Revisão do caderno de erros · ${b.topico}`;
     }
-    salvar();
+    passo(alvo);
+    if (alvo === "rv-body" && r.fim) resumo(restantesHoje());
   }
 
-  function proximoPendente() {
-    const f = new Set(st.dia.feitos);
-    return st.dia.ids.find(id => !f.has(id));
-  }
-
-  function fim() {
-    const r = run;
-    let h = `<div class="rv-fim"><b>Lembrei ${r.ok} · errei ${r.err}.</b> `;
-    if (r.tipo === "bloco") {
-      const prox = situacao(r.b, hojeISO()).proxima;
-      h += prox ? `Próxima revisão deste bloco: ${sem(prox.due)} ${br(prox.due)} (D+${prox.s}).` : "Este bloco completou todas as revisões.";
-      h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" id="rv-cp" type="button">copiar</button>`;
-    } else {
-      h += r.err ? "Os que você errou de novo voltam amanhã." : "Repescagem zerada.";
-    }
-    h += `</div><div class="rv-btns">`;
-    h += proximoPendente() ? `<button class="btn primary" id="rv-prox" type="button">Próximo bloco</button><button class="btn" id="rv-lista" type="button">Ver a lista</button>`
-      : `<button class="btn primary" id="rv-lista" type="button">Ver a lista</button>`;
+  function fim(r) {
+    let h = `<div class="fim"><b>Lembrei ${r.ok} · errei ${r.er}.</b> `;
+    if (r.modo === "rev" && r.b) {
+      const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
+      if (vs.length) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
+      h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button>`;
+    } else h += r.er ? "Os que você errou voltam amanhã na revisão." : "Nenhum erro.";
+    h += `</div><div class="btns">`;
+    if (r.alvo === "rv-body") {
+      const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
+      h += tem ? `<button class="btn primary" data-a="prox" type="button">Próximo assunto</button><button class="btn" data-a="lista" type="button">Ver a lista</button>` : `<button class="btn primary" data-a="lista" type="button">Ver a lista</button>`;
+    } else h += `<button class="btn primary" data-a="denovo" type="button">Mais 10 cartões</button><button class="btn" data-a="sair" type="button">Encerrar</button>`;
     return h + `</div>`;
   }
 
-  function copiar(txt, botao) {
-    const fim = () => { const b = $(botao); if (b) b.textContent = "Copiado"; };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(fim, () => alt());
-    else alt();
-    function alt() { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); fim(); } catch (_) {} t.remove(); }
+  // ---------- Treino rápido ----------
+  let filtro = "todas";
+  function treinoInicio() {
+    const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
+    let h = `<div class="chips" role="group" aria-label="Disciplina">`;
+    h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
+    h += `<button class="chip" data-f="erros" aria-pressed="${filtro === "erros"}" type="button">Só os que errei</button>`;
+    for (const [k, n] of discs) h += `<button class="chip" data-f="${k}" aria-pressed="${filtro === k}" type="button">${esc(n)}</button>`;
+    h += `</div><div class="pad"><p class="note">Mistura assuntos para fixar. Acertar aqui não mexe no calendário; errar faz o cartão voltar amanhã na revisão.</p><p class="erro" id="tr-erro"></p><div class="btns"><button class="btn primary" id="tr-go" type="button">Começar</button></div></div>`;
+    $("tr-body").innerHTML = h;
+    $("tr-body").querySelectorAll("[data-f]").forEach(el => el.onclick = () => { filtro = el.dataset.f; treinoInicio(); });
+    $("tr-go").onclick = treinoComecar;
+  }
+  function treinoComecar() {
+    const pool = [];
+    for (const b of D.blocos) {
+      if (filtro !== "todas" && filtro !== "erros" && b.disc !== filtro) continue;
+      for (const c of b.cards) {
+        const s = est(b, c);
+        if (filtro === "erros" && !(s.er > 0)) continue;
+        const peso = 1 + 2 * (s.er || 0) + (s.x <= 1 ? 1 : 0);
+        pool.push({ c: { ...c, _b: b.id }, w: Math.random() ** (1 / peso) });
+      }
+    }
+    if (!pool.length) { $("tr-erro").textContent = filtro === "erros" ? "Você ainda não errou nenhum cartão." : "Não há cartões nesse filtro."; return; }
+    const escolha = pool.sort((x, y) => y.w - x.w).slice(0, 10).map(x => x.c);
+    const nome = filtro === "todas" ? "Treino rápido · todas" : filtro === "erros" ? "Treino rápido · só erros" : "Treino rápido · " + (D.blocos.find(b => b.disc === filtro) || {}).discNome;
+    iniciar("tr-body", "treino", null, escolha, nome);
   }
 
-  // Ajuste do progresso do plano
-  const ajOk = $("aj-ok");
-  if (ajOk) ajOk.onclick = () => {
-    const n = parseInt($("aj-n").value, 10);
-    if (!(n >= 0 && n <= 75)) { $("aj-msg").textContent = "Digite um número de 0 a 75."; return; }
-    window.__ajustarAte(n);
-    $("aj-msg").textContent = n ? `Sessões 1 a ${n} marcadas como feitas.` : "Progresso zerado.";
-  };
+  // ---------- Backup ----------
+  const enc = o => "PMPE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^PMPE1:/, "")))));
+  function backup(msg) {
+    const n = Object.keys(st.c).length;
+    $("bk-sum").textContent = st.bk ? `último em ${br(st.bk)}` : "nunca feito";
+    $("bk-body").innerHTML = `<p class="note">O backup é um texto com todo o seu progresso (${plural(n, "cartão revisado", "cartões revisados")}). Guarde nas Notas ou mande para você mesmo. Para restaurar, cole aqui.</p>
+      <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
+      <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
+      <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, v: 2 }); };
+    $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
+    if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
+    $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
+    $("bk-rest").onclick = () => {
+      const v = $("bk-txt").value;
+      if (!v.trim()) { $("bk-erro").textContent = "Cole o texto do backup primeiro."; return; }
+      let o; try { o = dec(v); } catch (_) { o = null; }
+      if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
+      if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
+      st.c = o.c; st.h = o.h || {}; st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      $("bk-erro").style.color = "var(--ok)";
+    };
+  }
+  function backupSum() { $("bk-sum").textContent = st.bk ? `último em ${br(st.bk)}` : "nunca feito"; }
 
+  function copiar(txt, alvo, botao) {
+    const ok = () => { const b = botao || (alvo && $(alvo).querySelector('[data-a="cp"],[data-a="cpl"]')); if (b) b.textContent = "Copiado"; };
+    const alt = () => { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (_) {} t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alt); else alt();
+  }
+
+  resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-    D = d; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    lista();
+    D = d; INT = d.intervalos || INT; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
+    migrar(); lista(); treinoInicio(); backup();
   }).catch(() => {
-    $("rv-body").innerHTML = `<p class="rv-vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
+    $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";
   });
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 
 </script>
-
 </body>
 </html>

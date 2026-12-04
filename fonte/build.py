@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta o app Revisão PMPE.
+"""Monta o app Revisão PMPE (só a revisão; a Ordem do Dia fica no PC).
 
 Uso:
   python3 -I fonte/build.py --planilha CAMINHO.xlsm --cadernos PASTA_DOS_CADERNOS --saida PASTA_DO_SITE
@@ -12,7 +12,7 @@ Registros de estudo da planilha que ainda não têm cartões vão para fonte/pen
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-INTERVALOS = [1, 7, 30, 60, 120]
+INTERVALOS = [1, 7, 30, 60, 120, 240]
 ANO = 2026
 SEM_DATA = "2026-12-02"  # linhas antigas do caderno, sem data
 
@@ -181,6 +181,13 @@ def main():
 
     lista = sorted((b for b in blocos.values() if b["cards"]), key=lambda b: (b["data"], b["disc"], b["topico"]))
     for b in lista:
+        vistos = set()
+        for c in b["cards"]:
+            k = h(c["q"])[:8]
+            while k in vistos:
+                k = h(k)[:8]
+            vistos.add(k)
+            c["k"] = k
         b["discNome"], b["bloco"] = DISC.get(b["disc"], (b["disc"], "b1"))
         b.pop("ids")
     agora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
@@ -189,39 +196,10 @@ def main():
     os.makedirs(a.saida, exist_ok=True)
     json.dump(dados, open(os.path.join(a.saida, "data.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 
-    # 5) index.html = Ordem do Dia + revisão
-    html = open(os.path.join(AQUI, "ordem_do_dia.html"), encoding="utf-8").read()
-    css = open(os.path.join(AQUI, "revisao.css"), encoding="utf-8").read()
-    sec = open(os.path.join(AQUI, "revisao.html"), encoding="utf-8").read()
-    js = open(os.path.join(AQUI, "revisao.js"), encoding="utf-8").read()
-    head = ('<link rel="manifest" href="manifest.webmanifest">\n'
-            '<meta name="theme-color" content="#13284a">\n'
-            '<meta name="apple-mobile-web-app-capable" content="yes">\n'
-            '<meta name="mobile-web-app-capable" content="yes">\n'
-            '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
-            '<meta name="apple-mobile-web-app-title" content="PMPE">\n'
-            '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n'
-            '<link rel="icon" href="icons/icon-192.png">\n')
-    trocas = [
-        ("<title>Ordem do Dia PMPE</title>", "<title>Revisão PMPE</title>\n" + head),
-        ("</style>", css + "\n</style>", 1),
-        ("  </header>\n", "  </header>\n" + sec),
-        ('<p class="note">Arquivo offline: funciona sem o Claude e sem internet. O progresso fica salvo neste navegador, então abra sempre pelo mesmo (Chrome ou Edge).</p>',
-         '<details class="ajuste"><summary>Ajustar o progresso do plano</summary><div class="ajuste-in">'
-         '<label for="aj-n">Já fiz até a sessão nº</label> <input id="aj-n" type="number" min="0" max="75" inputmode="numeric">'
-         ' <button class="btn" id="aj-ok" type="button">Aplicar</button><p class="note" id="aj-msg"></p></div></details>\n'
-         '  <p class="note" id="rodape">Funciona sem internet. As revisões e o progresso do plano ficam salvos neste aparelho. Os cartões novos chegam sozinhos quando o app abre com internet.</p>'),
-        ('  usarLocal("");\n})();',
-         '  window.__ajustarAte = n => { const f = {}; for (let i = 1; i <= Math.min(n, TOTAL); i++) if (!estado.puladas[i]) f[i] = estado.feitas[i] || iso(hoje()); '
-         'estado = { feitas: f, puladas: { ...estado.puladas } }; viewing = null; render(); salvar(); };\n'
-         '  usarLocal("");\n})();\n</script>\n<script>\n' + js + '\n</script>\n<script>'),
-    ]
-    for t in trocas:
-        velho, novo = t[0], t[1]
-        if velho not in html:
-            sys.exit(f"Trecho não encontrado no plano: {velho[:60]}")
-        html = html.replace(velho, novo, 1)
-    html = html.replace("<script>\n</script>", "")
+    # 5) index.html
+    html = open(os.path.join(AQUI, "app.html"), encoding="utf-8").read()
+    js = open(os.path.join(AQUI, "app.js"), encoding="utf-8").read()
+    html = html.replace("__APP_JS__", js)
     open(os.path.join(a.saida, "index.html"), "w", encoding="utf-8").write(html)
 
     # 6) PWA

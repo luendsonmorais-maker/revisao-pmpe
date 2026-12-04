@@ -1,0 +1,335 @@
+(() => {
+  "use strict";
+  const CHAVE = "revisao-pmpe-v2", ANTIGA = "revisao-pmpe-v1";
+  const LIMITE = 30;            // cartões por dia antes de empurrar os atrasados
+  const PROVA = "2027-02-21";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const HOJE = () => isoD(new Date());
+  const mais = (iso, n) => { const [a, m, d] = iso.split("-").map(Number); return isoD(new Date(a, m - 1, d + n)); };
+  const dias = (de, ate) => { const p = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); }; return Math.round((p(ate) - p(de)) / 864e5); };
+  const br = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  const sem = iso => { const [a, m, d] = iso.split("-").map(Number); return SEM[new Date(a, m - 1, d).getDay()]; };
+  const curto = t => t.replace(/^\d+(\.\d+)?\s*-\s*/, "").replace(/\s*\((junto|itens)[^)]*\)\s*$/, "");
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+
+  let D = null, B = {}, INT = [1, 7, 30, 60, 120, 240];
+  let st = carregar();
+  const runs = {};
+
+  function carregar() {
+    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return { h: {}, dia: null, bk: null, ...s }; } catch (_) {}
+    return { c: {}, h: {}, dia: null, bk: null, migrar: true };
+  }
+  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (_) {} }
+
+  // Progresso da versão anterior (por bloco) vira progresso por cartão
+  function migrar() {
+    if (!st.migrar) return;
+    delete st.migrar;
+    let v1 = null;
+    try { v1 = JSON.parse(localStorage.getItem(ANTIGA)); } catch (_) {}
+    if (v1 && v1.rev) {
+      for (const [bid, etapas] of Object.entries(v1.rev)) {
+        const b = B[bid]; if (!b) continue;
+        const feitas = new Set(Object.keys(etapas).map(Number));
+        let x = 0; while (x < INT.length && feitas.has(INT[x])) x++;
+        const u = Object.values(etapas).sort().pop();
+        b.cards.forEach(c => { st.c[`${bid}|${c.k}`] = { b: b.data, x, u, ok: 0, er: 0 }; });
+      }
+      for (const r of Object.values(v1.rep || {})) {
+        const b = B[r.b]; const c = b && b.cards[r.i]; if (!c) continue;
+        st.c[`${r.b}|${c.k}`] = { ...(st.c[`${r.b}|${c.k}`] || {}), b: mais(r.due, -1), x: 0, u: mais(r.due, -1), er: 1, ok: 0 };
+      }
+    }
+    salvar();
+  }
+
+  // Estado de um cartão: base (data de partida), x (etapa atual em INT)
+  function est(b, c) {
+    const s = st.c[`${b.id}|${c.k}`];
+    if (s) return s;
+    const f = new Set(b.feitas || []); let x = 0;
+    while (x < INT.length && f.has(INT[x])) x++;
+    return { b: b.data, x, u: null, ok: 0, er: 0, novo: 1 };
+  }
+  function vence(s) { return s.x < INT.length ? mais(s.b, INT[s.x]) : mais(s.u || s.b, INT[INT.length - 1]); }
+  function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
+    let j = Math.min(s.x, INT.length - 1);
+    while (j + 1 < INT.length && mais(s.b, INT[j + 1]) <= t) j++;
+    return INT[j];
+  }
+  function lembrei(b, c, t) {
+    const s = { ...est(b, c) }; delete s.novo;
+    let x = s.x + 1;
+    while (x < INT.length && mais(s.b, INT[x]) <= t) x++;
+    Object.assign(s, { x, u: t, ok: (s.ok || 0) + 1 });
+    st.c[`${b.id}|${c.k}`] = s;
+  }
+  function errei(b, c, t) {
+    const s = est(b, c);
+    st.c[`${b.id}|${c.k}`] = { b: t, x: 0, u: t, ok: s.ok || 0, er: (s.er || 0) + 1 };
+  }
+  function marcarHist(ok) { const t = HOJE(); const h = st.h[t] || (st.h[t] = { ok: 0, er: 0 }); ok ? h.ok++ : h.er++; }
+
+  function devidos(b, t) { return b.cards.filter(c => vence(est(b, c)) <= t); }
+
+  function montarDia() {
+    const t = HOJE();
+    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], carga: 0 };
+    const venc = D.blocos.map(b => { const d = devidos(b, t); return { b, d, v: d.map(c => vence(est(b, c))).sort()[0] }; })
+      .filter(x => x.d.length).sort((x, y) => x.v < y.v ? -1 : x.v > y.v ? 1 : x.b.data < y.b.data ? -1 : 1);
+    st.dia.ids = st.dia.ids.filter(id => B[id]);
+    let n = st.dia.carga || 0;
+    for (const x of venc) {
+      if (st.dia.ids.includes(x.b.id)) continue;
+      if (n && n + x.d.length > LIMITE) continue;
+      st.dia.ids.push(x.b.id); n += x.d.length;
+    }
+    st.dia.carga = n;
+    salvar();
+    return venc.filter(x => !st.dia.ids.includes(x.b.id));
+  }
+
+  function rotulo(b, t) {
+    const d = devidos(b, t);
+    if (!d.length) return "";
+    const ss = d.map(c => est(b, c));
+    const rep = ss.filter(s => s.b !== b.data).length;
+    const atras = ss.some(s => vence(s) < t);
+    const etapas = ss.filter(s => s.b === b.data).map(s => etapaHoje(s, t));
+    let h = "";
+    if (etapas.length) h += `<span class="tag${atras ? " late" : ""}">D+${Math.max(...etapas)}${atras ? " atrasada" : ""}</span>`;
+    if (rep) h += `<span class="tag err">${rep} ${rep === 1 ? "errado" : "errados"} antes</span>`;
+    return h;
+  }
+
+  // ---------- Revisão de hoje ----------
+  function lista() {
+    delete runs["rv-body"];
+    const t = HOJE();
+    const resto = montarDia();
+    const feitos = new Set(st.dia.feitos);
+    const ids = st.dia.ids;
+    const restantes = ids.filter(id => !feitos.has(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
+    $("rv-sum").textContent = ids.length ? `${feitos.size} de ${ids.length} assuntos` : "nada vencido";
+    let h = "";
+    if (!ids.length) h += `<p class="vazio">Nenhum cartão vence hoje. Pode ir direto para a sessão do plano.</p>`;
+    else {
+      h += `<ul class="lista">`;
+      const prim = ids.find(id => !feitos.has(id));
+      for (const id of ids) {
+        const b = B[id], ok = feitos.has(id), n = devidos(b, t).length;
+        h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b>` +
+          `<span class="m">${b.origem === "caderno" ? "Seu caderno de erros" : esc(b.ref)} · estudado em ${br(b.data)} · ${ok ? plural(b.cards.length, "cartão", "cartões") : plural(n, "cartão", "cartões") + (n < b.cards.length ? ` de ${b.cards.length}` : "")}</span></div>` +
+          (ok ? `<button class="btn" data-ref="${id}" type="button">Refazer</button>` : `<button class="btn${id === prim ? " primary" : ""}" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
+      }
+      h += `</ul>`;
+    }
+    h += `<div class="foot">`;
+    if (resto.length) h += `<span>${resto.length === 1 ? "1 assunto atrasado ficou" : resto.length + " assuntos atrasados ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
+    h += `<span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
+    $("rv-body").innerHTML = h;
+    $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));
+    $("rv-body").querySelectorAll("[data-ref]").forEach(el => el.onclick = () => iniciar("rv-body", "treino", B[el.dataset.ref], B[el.dataset.ref].cards));
+    const m = $("rv-mais"); if (m) m.onclick = () => { st.dia.ids.push(resto[0].b.id); st.dia.carga += resto[0].d.length; salvar(); lista(); };
+    resumo(restantes);
+  }
+
+  function proximos() {
+    const t = HOJE(), partes = [];
+    const conta = {};
+    for (const b of D.blocos) for (const c of b.cards) { const v = vence(est(b, c)); if (v > t && dias(t, v) <= 6) conta[v] = (conta[v] || 0) + 1; }
+    for (let k = 1; k <= 6; k++) { const d = mais(t, k); if (conta[d]) partes.push(`<b>${k === 1 ? "amanhã" : sem(d) + " " + br(d)}</b> ${conta[d]}`); }
+    return partes.length ? `Próximos dias (cartões): ${partes.join(" · ")}` : "";
+  }
+
+  function restantesHoje() {
+    if (!st.dia) return undefined;
+    const t = HOJE();
+    return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
+  }
+
+  function resumo(restantes) {
+    const t = HOJE();
+    $("st-hoje").textContent = restantes === undefined ? "–" : restantes ? `${restantes}` : "ok";
+    let ok = 0, er = 0;
+    for (let k = 0; k < 7; k++) { const h = st.h[mais(t, -k)]; if (h) { ok += h.ok; er += h.er; } }
+    $("st-acerto").textContent = ok + er ? `${Math.round(100 * ok / (ok + er))}%` : "–";
+    let seq = 0, d = st.h[t] ? t : mais(t, -1);
+    while (st.h[d]) { seq++; d = mais(d, -1); }
+    $("st-seq").textContent = seq;
+    const dd = dias(t, PROVA); $("countdown").textContent = dd > 0 ? dd : dd === 0 ? "Hoje" : "–";
+  }
+
+  // ---------- Sessão de cartões (revisão ou treino) ----------
+  function iniciar(alvo, modo, b, cards, titulo) {
+    const t = HOJE();
+    const lista_ = cards.map(c => { const bb = b || B[c._b]; const s = est(bb, c); return { c, b: bb, antes: s.b !== bb.data && !s.novo }; });
+    const etapas = b ? lista_.map(x => est(x.b, x.c)).filter(s => s.b === b.data).map(s => etapaHoje(s, t)) : [];
+    runs[alvo] = { alvo, modo, b, itens: lista_, k: 0, ok: 0, er: 0, aberto: false, titulo, etapa: etapas.length ? Math.max(...etapas) : null };
+    passo(alvo, true);
+  }
+
+  function passo(alvo, rolar) {
+    const r = runs[alvo]; if (!r) return;
+    const box = $(alvo);
+    let h = `<div class="run"><div class="topo">`;
+    if (r.b) h += `<span class="eyebrow">${esc(r.b.discNome)}${r.modo === "treino" ? " · treino" : ""}</span>`;
+    else h += `<span class="eyebrow">${esc(r.titulo || "Treino rápido")}</span>`;
+    h += `<button class="link" data-a="sair" type="button">${alvo === "rv-body" ? "Voltar à lista" : "Encerrar"}</button></div>`;
+    if (r.b) {
+      h += `<h3>${esc(curto(r.b.topico))}</h3>`;
+      if (r.b.pontos.length) h += `<details class="pontos"${r.k === 0 && !r.fim ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Suas anotações" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+    }
+    if (r.fim) h += fim(r);
+    else {
+      const { c, b, antes } = r.itens[r.k];
+      const marca = antes ? "você errou antes" : c.e ? (c.p ? "anotação nova do caderno" : "veio de um erro seu") : "";
+      h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
+      if (r.aberto) h += `<p class="a">${esc(c.a)}</p><div class="s">${esc(c.s)}</div>`;
+      if (r.nota) h += r.nota;
+      h += `<div class="btns">`;
+      if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;
+      else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
+      else h += `<button class="btn primary grow" data-a="seg" type="button">Próximo</button>`;
+      h += `</div></div>`;
+    }
+    h += `</div>`;
+    box.innerHTML = h;
+    if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.er} errei`;
+    box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a));
+    if (rolar) box.closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function acao(alvo, a) {
+    const r = runs[alvo], t = HOJE();
+    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); return; }
+    if (a === "lista") { lista(); return; }
+    if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
+    if (a === "denovo") { treinoComecar(); return; }
+    if (a === "cp") { copiar(r.reg, alvo); return; }
+    if (a === "cpl") { copiar(r.linha, alvo); return; }
+    const { c, b } = r.itens[r.k];
+    if (a === "ver") { r.aberto = true; passo(alvo); return; }
+    if (a === "ok") {
+      r.ok++; marcarHist(true);
+      if (r.modo === "rev") lembrei(b, c, t);
+      salvar(); avancar(alvo); return;
+    }
+    if (a === "no") {
+      r.er++; marcarHist(false); errei(b, c, t); salvar();
+      if (b.origem === "material") {
+        r.linha = `${br(t)} – (${c.s}) ${c.a}`;
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta amanhã. Linha para o Caderno de erros – ${esc(b.discNome)}, no título “${esc(curto(b.topico))}”:</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+      } else r.nota = `<div class="cad">Esse erro já está no seu caderno. O cartão volta amanhã.</div>`;
+      passo(alvo); return;
+    }
+    if (a === "seg") avancar(alvo);
+  }
+
+  function avancar(alvo) {
+    const r = runs[alvo];
+    r.aberto = false; r.nota = null; r.k++;
+    if (r.k >= r.itens.length) {
+      r.fim = true;
+      if (r.modo === "rev" && r.b) {
+        if (!st.dia.feitos.includes(r.b.id)) st.dia.feitos.push(r.b.id);
+        r.reg = r.b.origem === "material" ? `${r.etapa ? r.etapa + "R" : "Revisão"} (ID = ${r.b.id.slice(1)})` : `Revisão do caderno de erros · ${curto(r.b.topico)}`;
+        salvar();
+      }
+    }
+    passo(alvo);
+    if (alvo === "rv-body" && r.fim) resumo(restantesHoje());
+  }
+
+  function fim(r) {
+    let h = `<div class="fim"><b>Lembrei ${r.ok} · errei ${r.er}.</b> `;
+    if (r.modo === "rev" && r.b) {
+      const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
+      if (vs.length) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
+      h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button>`;
+    } else h += r.er ? "Os que você errou voltam amanhã na revisão." : "Nenhum erro.";
+    h += `</div><div class="btns">`;
+    if (r.alvo === "rv-body") {
+      const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
+      h += tem ? `<button class="btn primary" data-a="prox" type="button">Próximo assunto</button><button class="btn" data-a="lista" type="button">Ver a lista</button>` : `<button class="btn primary" data-a="lista" type="button">Ver a lista</button>`;
+    } else h += `<button class="btn primary" data-a="denovo" type="button">Mais 10 cartões</button><button class="btn" data-a="sair" type="button">Encerrar</button>`;
+    return h + `</div>`;
+  }
+
+  // ---------- Treino rápido ----------
+  let filtro = "todas";
+  function treinoInicio() {
+    const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
+    let h = `<div class="chips" role="group" aria-label="Disciplina">`;
+    h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
+    h += `<button class="chip" data-f="erros" aria-pressed="${filtro === "erros"}" type="button">Só os que errei</button>`;
+    for (const [k, n] of discs) h += `<button class="chip" data-f="${k}" aria-pressed="${filtro === k}" type="button">${esc(n)}</button>`;
+    h += `</div><div class="pad"><p class="note">Mistura assuntos para fixar. Acertar aqui não mexe no calendário; errar faz o cartão voltar amanhã na revisão.</p><p class="erro" id="tr-erro"></p><div class="btns"><button class="btn primary" id="tr-go" type="button">Começar</button></div></div>`;
+    $("tr-body").innerHTML = h;
+    $("tr-body").querySelectorAll("[data-f]").forEach(el => el.onclick = () => { filtro = el.dataset.f; treinoInicio(); });
+    $("tr-go").onclick = treinoComecar;
+  }
+  function treinoComecar() {
+    const pool = [];
+    for (const b of D.blocos) {
+      if (filtro !== "todas" && filtro !== "erros" && b.disc !== filtro) continue;
+      for (const c of b.cards) {
+        const s = est(b, c);
+        if (filtro === "erros" && !(s.er > 0)) continue;
+        const peso = 1 + 2 * (s.er || 0) + (s.x <= 1 ? 1 : 0);
+        pool.push({ c: { ...c, _b: b.id }, w: Math.random() ** (1 / peso) });
+      }
+    }
+    if (!pool.length) { $("tr-erro").textContent = filtro === "erros" ? "Você ainda não errou nenhum cartão." : "Não há cartões nesse filtro."; return; }
+    const escolha = pool.sort((x, y) => y.w - x.w).slice(0, 10).map(x => x.c);
+    const nome = filtro === "todas" ? "Treino rápido · todas" : filtro === "erros" ? "Treino rápido · só erros" : "Treino rápido · " + (D.blocos.find(b => b.disc === filtro) || {}).discNome;
+    iniciar("tr-body", "treino", null, escolha, nome);
+  }
+
+  // ---------- Backup ----------
+  const enc = o => "PMPE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^PMPE1:/, "")))));
+  function backup(msg) {
+    const n = Object.keys(st.c).length;
+    $("bk-sum").textContent = st.bk ? `último em ${br(st.bk)}` : "nunca feito";
+    $("bk-body").innerHTML = `<p class="note">O backup é um texto com todo o seu progresso (${plural(n, "cartão revisado", "cartões revisados")}). Guarde nas Notas ou mande para você mesmo. Para restaurar, cole aqui.</p>
+      <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
+      <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
+      <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, v: 2 }); };
+    $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
+    if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
+    $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
+    $("bk-rest").onclick = () => {
+      const v = $("bk-txt").value;
+      if (!v.trim()) { $("bk-erro").textContent = "Cole o texto do backup primeiro."; return; }
+      let o; try { o = dec(v); } catch (_) { o = null; }
+      if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
+      if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
+      st.c = o.c; st.h = o.h || {}; st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      $("bk-erro").style.color = "var(--ok)";
+    };
+  }
+  function backupSum() { $("bk-sum").textContent = st.bk ? `último em ${br(st.bk)}` : "nunca feito"; }
+
+  function copiar(txt, alvo, botao) {
+    const ok = () => { const b = botao || (alvo && $(alvo).querySelector('[data-a="cp"],[data-a="cpl"]')); if (b) b.textContent = "Copiado"; };
+    const alt = () => { const t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (_) {} t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alt); else alt();
+  }
+
+  resumo();
+  fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    D = d; INT = d.intervalos || INT; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
+    migrar(); lista(); treinoInicio(); backup();
+  }).catch(() => {
+    $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
+    $("rv-sum").textContent = "";
+  });
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revisão PMPE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13284a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PMPE">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --surface-2: #f6f8fb; --ink: #0e1626; --muted: #5a6476; --line: #d9dfe8; --navy: #13284a;
+  --b1: #a16207; --b2: #0369a1; --b3: #c2410c; --ok: #15803d; --warn: #b45309;
+  --font-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Consolas", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #070b14; --surface: #0d1424; --surface-2: #111a2d; --ink: #eef2f8; --muted: #8e99ad; --line: #1f2a3f; --navy: #8fb3ff;
+    --b1: #fbbf24; --b2: #38bdf8; --b3: #fb923c; --ok: #4ade80; --warn: #fbbf24; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: 48px; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.top h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 9vw, 52px); line-height: .9; margin: 2px 0 0; text-transform: uppercase; }
+.top h1 span { color: var(--b2); }
+.count { text-align: right; }
+.count .big { font-family: var(--font-display); font-weight: 900; font-size: 40px; line-height: .9; font-variant-numeric: tabular-nums; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.stat { background: var(--surface); padding: 10px 12px; min-width: 0; }
+.stat .v { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .eyebrow { font-size: 10.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card.main { border-top: 5px solid var(--navy); }
+.head { padding: 14px 18px 10px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.title { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 7vw, 38px); line-height: .95; text-transform: uppercase; margin: 2px 0 0; }
+.sum { font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+.vazio { padding: 2px 18px 16px; margin: 0; color: var(--muted); }
+.lista { list-style: none; margin: 0; padding: 0 12px 4px; display: flex; flex-direction: column; gap: 8px; }
+.item { --c: var(--b1); display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px 10px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.b1 { --c: var(--b1); } .b2 { --c: var(--b2); } .b3 { --c: var(--b3); }
+.item .barc { align-self: stretch; background: var(--c); border-radius: 10px 0 0 10px; }
+.item b { display: block; font-size: 15px; line-height: 1.3; }
+.item .m { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.item.ok { opacity: .55; }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; margin-left: 4px; vertical-align: 1px; }
+.tag.late { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.tag.err { color: var(--b3); border-color: color-mix(in srgb, var(--b3) 45%, transparent); }
+.tag.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.foot { padding: 10px 18px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-top: 1px solid var(--line); margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.prox { padding: 0 18px 14px; font-size: 13px; color: var(--muted); }
+.prox b { color: var(--ink); font-weight: 600; }
+.run { padding: 2px 18px 16px; }
+.run .topo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.run h3 { font-family: var(--font-display); font-weight: 800; font-size: 24px; text-transform: uppercase; margin: 4px 0 2px; line-height: 1; }
+details.pontos { margin: 10px 0 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+details.pontos summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 14px; list-style: none; }
+details.pontos summary::-webkit-details-marker { display: none; }
+details.pontos ul { margin: 0; padding: 0 14px 10px 30px; font-size: 14.5px; line-height: 1.5; }
+details.pontos li { margin: 3px 0; }
+.flash { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
+.flash .q { font-size: 17px; font-weight: 600; line-height: 1.4; margin: 6px 0 0; }
+.flash .a { font-size: 15.5px; line-height: 1.55; margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+.flash .s { font-size: 12.5px; color: var(--muted); margin-top: 6px; font-family: var(--font-mono); }
+.cad { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); font-size: 14px; line-height: 1.45; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn { font: 600 15px/1 var(--font-body); padding: 13px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+.btn.ok { border-color: var(--ok); color: var(--ok); }
+.btn.no { border-color: var(--b3); color: var(--b3); }
+.btn.grow { flex: 1 1 0; }
+.btn:focus-visible, .link:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.link { background: none; border: 0; padding: 0; color: var(--navy); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.fim { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
+.fim code { font-family: var(--font-mono); font-size: 13px; background: var(--surface); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 4px; }
+.chip { font: 600 13px var(--font-body); padding: 8px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--surface); }
+.pad { padding: 4px 18px 16px; }
+.note { font-size: 13px; color: var(--muted); margin: 0; }
+textarea { width: 100%; min-height: 90px; font: 13px var(--font-mono); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.erro { color: var(--b3); font-size: 13px; margin: 6px 0 0; }
+@media (max-width: 420px) { .count .big { font-size: 34px; } .stat .v { font-size: 22px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">2º Tenente QOPM · AOCP</div>
+      <h1>Revisão <span>PMPE</span></h1>
+    </div>
+    <div class="count"><div class="big" id="countdown">–</div><div class="eyebrow">dias até a prova</div></div>
+  </header>
+
+  <section class="stats" aria-label="Resumo">
+    <div class="stat"><div class="eyebrow">Hoje</div><div class="v" id="st-hoje">–</div></div>
+    <div class="stat"><div class="eyebrow">Acerto 7 dias</div><div class="v" id="st-acerto">–</div></div>
+    <div class="stat"><div class="eyebrow">Dias seguidos</div><div class="v" id="st-seq">–</div></div>
+  </section>
+
+  <section class="card main" id="rv" aria-live="polite">
+    <div class="head">
+      <div><div class="eyebrow">Antes de estudar</div><h2 class="title">Revisão de hoje</h2></div>
+      <div class="sum" id="rv-sum">carregando…</div>
+    </div>
+    <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
+  </section>
+
+  <section class="card" id="tr">
+    <div class="head">
+      <div><div class="eyebrow">Ônibus, fila, almoço</div><h2 class="title">Treino rápido</h2></div>
+      <div class="sum">10 cartões</div>
+    </div>
+    <div id="tr-body"></div>
+  </section>
+
+  <details class="card" id="bk">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Seu progresso</div><h2 class="title" style="font-size:24px">Backup</h2></div><div class="sum" id="bk-sum"></div></summary>
+    <div class="pad" id="bk-body"></div>
+  </details>
+
+  <p class="note" id="rodape">Funciona sem internet. O progresso fica salvo neste aparelho; faça backup de vez em quando. Os cartões novos chegam quando o app abre com internet.</p>
+</div>
+<script>
+__APP_JS__
+</script>
+</body>
+</html>
