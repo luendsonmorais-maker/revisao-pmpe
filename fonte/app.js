@@ -107,8 +107,12 @@
   }
 
   // ---------- Revisão de hoje ----------
+  // Durante uma revisão ou treino, só a seção em uso fica na tela
+  function foco(modo) { if (modo) document.body.dataset.modo = modo; else delete document.body.dataset.modo; }
+
   function lista() {
     delete runs["rv-body"];
+    if (!runs["tr-body"]) foco(null);
     const t = HOJE();
     const resto = montarDia();
     const feitos = new Set(st.dia.feitos);
@@ -176,10 +180,10 @@
   function passo(alvo, rolar) {
     const r = runs[alvo]; if (!r) return;
     const box = $(alvo);
-    let h = `<div class="run"><div class="topo">`;
+    let h = `<div class="run"><button class="btn voltar" data-a="sair" type="button"><span aria-hidden="true">←</span> ${alvo === "rv-body" ? "Voltar à lista" : "Sair do treino"}</button><div class="topo">`;
     if (r.b) h += `<span class="eyebrow">${esc(r.b.discNome)}${r.modo === "treino" ? " · treino" : ""}</span>`;
     else h += `<span class="eyebrow">${esc(r.titulo || "Treino rápido")}</span>`;
-    h += `<button class="link" data-a="sair" type="button">${alvo === "rv-body" ? "Voltar à lista" : "Encerrar"}</button></div>`;
+    h += `</div>`;
     if (r.b) {
       h += `<h3>${esc(curto(r.b.topico))}</h3>`;
       if (r.b.pontos.length) h += `<details class="pontos"${r.k === 0 && !r.fim ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Suas anotações" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
@@ -199,15 +203,16 @@
     }
     h += `</div>`;
     box.innerHTML = h;
+    foco(alvo === "rv-body" ? "rev" : "treino");
     if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.er} errei`;
     box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a));
-    if (rolar) box.closest(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function acao(alvo, a) {
     const r = runs[alvo], t = HOJE();
-    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); return; }
-    if (a === "lista") { lista(); return; }
+    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (a === "lista") { lista(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
     if (a === "denovo") { treinoComecar(); return; }
     if (a === "cp") { copiar(r.reg, alvo); return; }
@@ -256,13 +261,15 @@
     if (r.alvo === "rv-body") {
       const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
       h += tem ? `<button class="btn primary" data-a="prox" type="button">Próximo assunto</button><button class="btn" data-a="lista" type="button">Ver a lista</button>` : `<button class="btn primary" data-a="lista" type="button">Ver a lista</button>`;
-    } else h += `<button class="btn primary" data-a="denovo" type="button">Mais 10 cartões</button><button class="btn" data-a="sair" type="button">Encerrar</button>`;
+    } else h += `<button class="btn primary" data-a="denovo" type="button">Mais 10 cartões</button><button class="btn" data-a="sair" type="button">Sair do treino</button>`;
     return h + `</div>`;
   }
 
   // ---------- Treino rápido ----------
   let filtro = "todas";
   function treinoInicio() {
+    delete runs["tr-body"];
+    if (!runs["rv-body"]) foco(null);
     const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
     let h = `<div class="chips" role="group" aria-label="Disciplina">`;
     h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
