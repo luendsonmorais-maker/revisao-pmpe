@@ -93,11 +93,27 @@ details.pontos li { margin: 3px 0; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
 textarea { width: 100%; min-height: 90px; font: 13px var(--font-mono); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
 .erro { color: var(--b3); font-size: 13px; margin: 6px 0 0; }
-body[data-modo] .stats, body[data-modo] #bk, body[data-modo] #rodape,
+body[data-modo] .stats, body[data-modo] #bk, body[data-modo] #cd, body[data-modo] #dp, body[data-modo] #rodape,
 body[data-modo="rev"] #tr, body[data-modo="treino"] #rv { display: none; }
 body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--navy); }
 .btn.voltar { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center; margin: 2px 0 12px; padding: 14px 18px; font-size: 16px; background: var(--surface-2); border: 1.5px solid var(--navy); color: var(--navy); }
 .btn.voltar span { font-size: 20px; line-height: 1; }
+.grupo { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.grupo:first-child { margin-top: 0; }
+.g-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.g-head b { font-size: 15.5px; }
+.g-top { font-weight: 600; font-size: 13.5px; color: var(--muted); margin: 10px 0 2px; }
+.linha { padding: 8px 0; border-top: 1px dashed var(--line); }
+.linha p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.45; }
+.linha .btns { margin-top: 8px; }
+.linha .btn, .grupo > .btns .btn { padding: 10px 14px; font-size: 14px; }
+.lin-dp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; }
+.lin-dp.sub { padding-left: 12px; font-size: 13.5px; }
+.lin-dp .mono { font-weight: 700; }
+.barra { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.barra i { display: block; height: 100%; background: var(--c, var(--navy)); }
+details.dp-disc > summary { cursor: pointer; list-style: none; border-top: 1px dashed var(--line); }
+details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webkit-details-marker { display: none; }
 @media (max-width: 420px) { .count .big { font-size: 34px; } .stat .v { font-size: 22px; } }
 </style>
 </head>
@@ -133,6 +149,16 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     <div id="tr-body"></div>
   </section>
 
+  <details class="card" id="cd">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Erros dos cartões</div><h2 class="title" style="font-size:24px">Para o caderno</h2></div><div class="sum" id="cd-sum"></div></summary>
+    <div class="pad" id="cd-body"></div>
+  </details>
+
+  <details class="card" id="dp">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Acertos e erros</div><h2 class="title" style="font-size:24px">Desempenho</h2></div><div class="sum" id="dp-sum"></div></summary>
+    <div class="pad" id="dp-body"></div>
+  </details>
+
   <details class="card" id="bk">
     <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Seu progresso</div><h2 class="title" style="font-size:24px">Backup</h2></div><div class="sum" id="bk-sum"></div></summary>
     <div class="pad" id="bk-body"></div>
@@ -163,8 +189,13 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
   const runs = {};
 
   function carregar() {
-    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return { h: {}, dia: null, bk: null, ...s }; } catch (_) {}
-    return { c: {}, h: {}, dia: null, bk: null, migrar: true };
+    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, ...s }); } catch (_) {}
+    return { c: {}, h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, migrar: true };
+  }
+  // Placar por cartão (st.e) nasce do que já havia no calendário
+  function semear(s) {
+    if (!Object.keys(s.e).length) for (const [k, v] of Object.entries(s.c)) if (v.ok || v.er) s.e[k] = { ok: v.ok || 0, er: v.er || 0, u: v.u };
+    return s;
   }
   function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (_) {} }
 
@@ -215,6 +246,10 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     const s = est(b, c);
     st.c[`${b.id}|${c.k}`] = { b: t, x: 0, u: t, ok: s.ok || 0, er: (s.er || 0) + 1 };
   }
+  function contar(b, c, ok) {
+    const k = `${b.id}|${c.k}`, e = st.e[k] || (st.e[k] = { ok: 0, er: 0 });
+    ok ? e.ok++ : e.er++; e.u = HOJE();
+  }
   function marcarHist(ok) { const t = HOJE(); const h = st.h[t] || (st.h[t] = { ok: 0, er: 0 }); ok ? h.ok++ : h.er++; }
 
   function devidos(b, t) { return b.cards.filter(c => vence(est(b, c)) <= t); }
@@ -256,6 +291,7 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
   function lista() {
     delete runs["rv-body"];
     if (!runs["tr-body"]) foco(null);
+    paineis();
     const t = HOJE();
     const resto = montarDia();
     const feitos = new Set(st.dia.feitos);
@@ -363,16 +399,24 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     const { c, b } = r.itens[r.k];
     if (a === "ver") { r.aberto = true; passo(alvo); return; }
     if (a === "ok") {
-      r.ok++; marcarHist(true);
+      r.ok++; marcarHist(true); contar(b, c, true);
       if (r.modo === "rev") lembrei(b, c, t);
       salvar(); avancar(alvo); return;
     }
     if (a === "no") {
-      r.er++; marcarHist(false); errei(b, c, t); salvar();
+      r.er++; marcarHist(false); contar(b, c, false); errei(b, c, t);
+      const key = `${b.id}|${c.k}`;
       if (b.origem === "material") {
-        r.linha = `${br(t)} – (${c.s}) ${c.a}`;
-        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta amanhã. Linha para o Caderno de erros – ${esc(b.discNome)}, no título “${esc(curto(b.topico))}”:</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
-      } else r.nota = `<div class="cad">Esse erro já está no seu caderno. O cartão volta amanhã.</div>`;
+        const ant = st.cad[key];
+        r.linha = ant && !ant.feito ? ant.linha : `${br(t)} – (${c.s}) ${c.q} → ${c.a}`;
+        st.cad[key] = ant && !ant.feito ? { ...ant, n: ant.n + 1 } : { d: t, linha: r.linha, n: 1, feito: false, de_novo: !!(ant && ant.feito) };
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta amanhã. A linha ficou guardada em “Para o caderno”, na tela inicial (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+      } else {
+        const ant = st.rec[key];
+        st.rec[key] = { d: t, n: (ant && !ant.feito ? ant.n : 0) + 1, feito: false };
+        r.nota = `<div class="cad">Esse erro já está no seu caderno e foi para “Erros recorrentes”, para você destacar a linha. O cartão volta amanhã.</div>`;
+      }
+      salvar();
       passo(alvo); return;
     }
     if (a === "seg") avancar(alvo);
@@ -413,6 +457,7 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
   function treinoInicio() {
     delete runs["tr-body"];
     if (!runs["rv-body"]) foco(null);
+    paineis();
     const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
     let h = `<div class="chips" role="group" aria-label="Disciplina">`;
     h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
@@ -429,8 +474,9 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
       if (filtro !== "todas" && filtro !== "erros" && b.disc !== filtro) continue;
       for (const c of b.cards) {
         const s = est(b, c);
-        if (filtro === "erros" && !(s.er > 0)) continue;
-        const peso = 1 + 2 * (s.er || 0) + (s.x <= 1 ? 1 : 0);
+        const e = st.e[`${b.id}|${c.k}`] || {};
+        if (filtro === "erros" && !(e.er > 0)) continue;
+        const peso = 1 + 2 * (e.er || 0) + (s.x <= 1 ? 1 : 0);
         pool.push({ c: { ...c, _b: b.id }, w: Math.random() ** (1 / peso) });
       }
     }
@@ -438,6 +484,98 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     const escolha = pool.sort((x, y) => y.w - x.w).slice(0, 10).map(x => x.c);
     const nome = filtro === "todas" ? "Treino rápido · todas" : filtro === "erros" ? "Treino rápido · só erros" : "Treino rápido · " + (D.blocos.find(b => b.disc === filtro) || {}).discNome;
     iniciar("tr-body", "treino", null, escolha, nome);
+  }
+
+
+  // ---------- Para o caderno ----------
+  function paineis() { if (D) { cadernoRender(); desempenhoRender(); } }
+  function achar(key) { const [bid, k] = key.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === k); return c ? { b, c } : null; }
+
+  function cadernoRender() {
+    const pend = Object.entries(st.cad).filter(([k, v]) => !v.feito && achar(k));
+    const rec = Object.entries(st.rec).filter(([k, v]) => !v.feito && achar(k));
+    $("cd-sum").textContent = pend.length || rec.length ? `${plural(pend.length, "linha", "linhas")}${rec.length ? " · " + plural(rec.length, "recorrente", "recorrentes") : ""}` : "nada pendente";
+    let h = "";
+    if (!pend.length && !rec.length) h += `<p class="note">Quando você errar um cartão do material, a linha para o caderno fica guardada aqui até você anotar.</p>`;
+    const porDisc = {};
+    for (const [k, v] of pend) { const { b } = achar(k); ((porDisc[b.disc] = porDisc[b.disc] || { nome: b.discNome, top: {} }).top[b.topico] = porDisc[b.disc].top[b.topico] || []).push([k, v]); }
+    for (const [disc, g] of Object.entries(porDisc)) {
+      const n = Object.values(g.top).reduce((s, l) => s + l.length, 0);
+      h += `<div class="grupo"><div class="g-head"><b>${esc(g.nome)}</b><span class="note">${plural(n, "linha", "linhas")}</span></div>`;
+      for (const [top, l] of Object.entries(g.top)) {
+        h += `<div class="g-top">${esc(top)}</div>`;
+        for (const [k, v] of l) h += `<div class="linha"><p>${esc(v.linha)}${v.n > 1 ? ` <span class="tag err">errou ${v.n}×</span>` : ""}${v.de_novo ? ' <span class="tag err">errou de novo depois de anotar</span>' : ""}</p><div class="btns"><button class="btn" data-cp="${esc(k)}" type="button">Copiar</button><button class="btn ok" data-anotei="${esc(k)}" type="button">Anotei</button></div></div>`;
+      }
+      h += `<div class="btns"><button class="btn primary" data-cpd="${disc}" type="button">Copiar todas de ${esc(g.nome)}</button><button class="btn" data-anod="${disc}" type="button">Marcar todas como anotadas</button></div></div>`;
+    }
+    if (rec.length) {
+      h += `<div class="grupo"><div class="g-head"><b>Erros recorrentes</b><span class="note">já estão no caderno: destaque a linha</span></div>`;
+      for (const [k, v] of rec.sort((x, y) => y[1].n - x[1].n)) {
+        const { b, c } = achar(k);
+        h += `<div class="linha"><div class="note">${esc(b.discNome)} · ${esc(curto(b.topico))} · errou ${v.n}× aqui</div><p>${esc(c.a)}</p><div class="btns"><button class="btn ok" data-dest="${esc(k)}" type="button">Destaquei</button></div></div>`;
+      }
+      h += `</div>`;
+    }
+    $("cd-body").innerHTML = h;
+    const B_ = $("cd-body");
+    B_.querySelectorAll("[data-cp]").forEach(el => el.onclick = () => copiar(st.cad[el.dataset.cp].linha, null, el));
+    B_.querySelectorAll("[data-anotei]").forEach(el => el.onclick = () => { st.cad[el.dataset.anotei].feito = true; salvar(); cadernoRender(); });
+    B_.querySelectorAll("[data-dest]").forEach(el => el.onclick = () => { st.rec[el.dataset.dest].feito = true; salvar(); cadernoRender(); });
+    B_.querySelectorAll("[data-cpd]").forEach(el => el.onclick = () => {
+      const g = porDisc[el.dataset.cpd];
+      const txt = `Caderno de erros – ${g.nome}\n\n` + Object.entries(g.top).map(([t, l]) => `${t}\n${l.map(([, v]) => v.linha).join("\n")}`).join("\n\n");
+      copiar(txt, null, el);
+    });
+    B_.querySelectorAll("[data-anod]").forEach(el => el.onclick = () => {
+      if (el.dataset.conf !== "1") { el.dataset.conf = "1"; el.textContent = "Confirmar: já anotei todas"; return; }
+      for (const l of Object.values(porDisc[el.dataset.anod].top)) for (const [k] of l) st.cad[k].feito = true;
+      salvar(); cadernoRender();
+    });
+  }
+
+  // ---------- Desempenho ----------
+  function desempenhoRender() {
+    const disc = {}, piores = [];
+    for (const [k, e] of Object.entries(st.e)) {
+      const f = achar(k); if (!f || !(e.ok + e.er)) continue;
+      const { b, c } = f;
+      const d = disc[b.disc] || (disc[b.disc] = { nome: b.discNome, bloco: b.bloco, ok: 0, er: 0, top: {} });
+      const t = d.top[b.topico] || (d.top[b.topico] = { ok: 0, er: 0 });
+      d.ok += e.ok; d.er += e.er; t.ok += e.ok; t.er += e.er;
+      if (e.er) piores.push({ k, b, c, e });
+    }
+    const pct = x => Math.round(100 * x.ok / (x.ok + x.er));
+    const ds = Object.values(disc).sort((x, y) => pct(x) - pct(y));
+    let tot = { ok: 0, er: 0 }; ds.forEach(d => { tot.ok += d.ok; tot.er += d.er; });
+    $("dp-sum").textContent = tot.ok + tot.er ? `${pct(tot)}% de acerto · ${tot.ok + tot.er} respostas` : "sem respostas ainda";
+    if (!ds.length) { $("dp-body").innerHTML = `<p class="note">Responda alguns cartões para ver o seu desempenho por disciplina e assunto.</p>`; return; }
+    const fracos = [];
+    for (const d of ds) for (const [t, x] of Object.entries(d.top)) if (x.ok + x.er >= 3 && pct(x) < 70) fracos.push({ d, t, x });
+    fracos.sort((a, b) => pct(a.x) - pct(b.x));
+    const barra = (x, cls) => `<div class="barra ${cls}"><i style="width:${pct(x)}%"></i></div>`;
+    let h = "";
+    if (fracos.length) {
+      h += `<div class="grupo"><div class="g-head"><b>Assuntos mais fracos</b><span class="note">abaixo de 70%</span></div>`;
+      for (const f of fracos.slice(0, 5)) h += `<div class="lin-dp"><div><span>${esc(f.d.nome)} · ${esc(curto(f.t))}</span>${barra(f.x, f.d.bloco)}</div><span class="mono">${pct(f.x)}%</span></div>`;
+      h += `</div>`;
+    }
+    h += `<div class="grupo"><div class="g-head"><b>Por disciplina</b><span class="note">toque para ver os assuntos</span></div>`;
+    for (const d of ds) {
+      h += `<details class="dp-disc"><summary class="lin-dp"><div><span><b>${esc(d.nome)}</b> · ${plural(d.ok, "acerto", "acertos")}, ${plural(d.er, "erro", "erros")}</span>${barra(d, d.bloco)}</div><span class="mono">${pct(d)}%</span></summary>`;
+      for (const [t, x] of Object.entries(d.top).sort((a, b) => pct(a[1]) - pct(b[1]))) h += `<div class="lin-dp sub"><div><span>${esc(curto(t))} · ${x.ok}/${x.ok + x.er}</span>${barra(x, d.bloco)}</div><span class="mono">${pct(x)}%</span></div>`;
+      h += `</details>`;
+    }
+    h += `</div>`;
+    piores.sort((a, b) => b.e.er - a.e.er || a.e.ok - b.e.ok);
+    const top = piores.slice(0, 10);
+    if (top.length) {
+      h += `<div class="grupo"><div class="g-head"><b>Cartões que você mais erra</b></div>`;
+      for (const p of top) h += `<div class="linha"><div class="note">${esc(p.b.discNome)} · errou ${p.e.er}, acertou ${p.e.ok}</div><p>${esc(p.c.q)}</p></div>`;
+      h += `<div class="btns"><button class="btn primary" id="dp-treinar" type="button">Treinar estes ${top.length}</button></div></div>`;
+    }
+    $("dp-body").innerHTML = h;
+    const tb = $("dp-treinar");
+    if (tb) tb.onclick = () => iniciar("tr-body", "treino", null, top.map(p => ({ ...p.c, _b: p.b.id })), "Treino · os que você mais erra");
   }
 
   // ---------- Backup ----------
@@ -450,7 +588,7 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, v: 2 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, v: 3 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -460,7 +598,7 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }

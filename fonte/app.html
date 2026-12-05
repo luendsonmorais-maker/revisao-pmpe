@@ -93,11 +93,27 @@ details.pontos li { margin: 3px 0; }
 .note { font-size: 13px; color: var(--muted); margin: 0; }
 textarea { width: 100%; min-height: 90px; font: 13px var(--font-mono); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
 .erro { color: var(--b3); font-size: 13px; margin: 6px 0 0; }
-body[data-modo] .stats, body[data-modo] #bk, body[data-modo] #rodape,
+body[data-modo] .stats, body[data-modo] #bk, body[data-modo] #cd, body[data-modo] #dp, body[data-modo] #rodape,
 body[data-modo="rev"] #tr, body[data-modo="treino"] #rv { display: none; }
 body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--navy); }
 .btn.voltar { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center; margin: 2px 0 12px; padding: 14px 18px; font-size: 16px; background: var(--surface-2); border: 1.5px solid var(--navy); color: var(--navy); }
 .btn.voltar span { font-size: 20px; line-height: 1; }
+.grupo { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.grupo:first-child { margin-top: 0; }
+.g-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.g-head b { font-size: 15.5px; }
+.g-top { font-weight: 600; font-size: 13.5px; color: var(--muted); margin: 10px 0 2px; }
+.linha { padding: 8px 0; border-top: 1px dashed var(--line); }
+.linha p { margin: 2px 0 0; font-size: 14.5px; line-height: 1.45; }
+.linha .btns { margin-top: 8px; }
+.linha .btn, .grupo > .btns .btn { padding: 10px 14px; font-size: 14px; }
+.lin-dp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; }
+.lin-dp.sub { padding-left: 12px; font-size: 13.5px; }
+.lin-dp .mono { font-weight: 700; }
+.barra { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+.barra i { display: block; height: 100%; background: var(--c, var(--navy)); }
+details.dp-disc > summary { cursor: pointer; list-style: none; border-top: 1px dashed var(--line); }
+details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webkit-details-marker { display: none; }
 @media (max-width: 420px) { .count .big { font-size: 34px; } .stat .v { font-size: 22px; } }
 </style>
 </head>
@@ -132,6 +148,16 @@ body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--na
     </div>
     <div id="tr-body"></div>
   </section>
+
+  <details class="card" id="cd">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Erros dos cartões</div><h2 class="title" style="font-size:24px">Para o caderno</h2></div><div class="sum" id="cd-sum"></div></summary>
+    <div class="pad" id="cd-body"></div>
+  </details>
+
+  <details class="card" id="dp">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Acertos e erros</div><h2 class="title" style="font-size:24px">Desempenho</h2></div><div class="sum" id="dp-sum"></div></summary>
+    <div class="pad" id="dp-body"></div>
+  </details>
 
   <details class="card" id="bk">
     <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Seu progresso</div><h2 class="title" style="font-size:24px">Backup</h2></div><div class="sum" id="bk-sum"></div></summary>
