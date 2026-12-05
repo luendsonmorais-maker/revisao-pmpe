@@ -1,0 +1,50 @@
+[
+{
+ "disc": "DPM",
+ "t": "1 - Da aplicação da lei penal militar",
+ "d": "2026-11-25",
+ "id": 4,
+ "ref": "Aula 00, págs. 3–36",
+ "p": [
+  "Tempo do crime: atividade (art. 5º). Crime continuado ou permanente (deserção, insubmissão): vale a lei mais grave vigente antes de cessar (Súmula 711 do STF).",
+  "Lugar do crime: comissivo = ubiquidade; omissivo = onde deveria ser feita a ação omitida. Por isso se fala em teoria mista (art. 6º).",
+  "Extraterritorialidade incondicionada: aplica-se o CPM mesmo que o agente esteja sendo processado ou já julgado no estrangeiro (art. 7º).",
+  "Lei mais benéfica: lei anterior e posterior são consideradas separadamente, cada uma no conjunto de suas normas. Não se combinam leis (art. 2º, §2º).",
+  "Prazo penal inclui o dia do começo (art. 16). O CPM não abrange infrações disciplinares (art. 19) e não tem pena de multa nem contravenção."
+ ],
+ "c": [
+  ["A insubmissão é cometida por civil. Pela teoria de Jorge Alberto Romeiro, ela é crime propriamente militar? Por quê?", "Sim. Para Romeiro, propriamente militar é o crime cuja ação penal só pode ser proposta contra militar; o insubmisso só responde depois de se apresentar ou ser capturado e ser incorporado.", "Aula 00"],
+  ["Para saber qual lei é mais favorável, o juiz pode combinar as partes benéficas da lei antiga e da nova?", "Não. A lei posterior e a anterior devem ser consideradas separadamente, cada qual no conjunto de suas normas aplicáveis ao fato.", "CPM, art. 2º, §2º"],
+  ["Qual teoria o CPM adota para o tempo do crime? E no crime permanente, como a deserção?", "Atividade: momento da ação ou omissão, ainda que outro seja o do resultado. No crime continuado ou permanente (deserção e insubmissão, para a maioria) aplica-se a lei mais grave se entrar em vigor antes de cessar a permanência (Súmula 711 do STF).", "CPM, art. 5º"],
+  ["Lugar do crime no CPM: qual a regra para o crime comissivo e para o omissivo? Que nome a doutrina dá ao conjunto?", "Comissivo: ubiquidade (onde se desenvolveu a atividade, no todo ou em parte, ou onde se produziu ou deveria produzir o resultado). Omissivo: lugar onde deveria realizar-se a ação omitida. Conjunto = teoria mista.", "CPM, art. 6º"],
+  ["A extraterritorialidade do CPM é condicionada como a do CP?", "Não. É incondicionada: aplica-se ao crime cometido fora do território nacional ainda que o agente esteja sendo processado ou tenha sido julgado pela justiça estrangeira.", "CPM, art. 7º"],
+  ["Pena cumprida no estrangeiro pelo mesmo crime: quando atenua e quando é computada?", "Atenua a pena imposta no Brasil quando as penas são diversas; é computada quando são idênticas.", "CPM, art. 8º"],
+  ["Sargento da ativa agride um subtenente da reserva. Ainda há relação de superior?", "Sim. O militar da reserva ou reformado conserva as responsabilidades e prerrogativas do posto ou graduação quando pratica crime militar ou quando o crime é praticado contra ele.", "CPM, art. 13"],
+  ["Depois da Lei 14.688/2023, quem é considerado superior para o CPM?", "I) quem ocupa nível hierárquico, posto ou graduação superiores, conforme a antiguidade; II) quem, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação.", "CPM, art. 24"]
+ ]
+},
+{
+ "disc": "DPM",
+ "t": "4 - Do concurso de agentes",
+ "d": "2026-12-04",
+ "id": 35,
+ "ref": "Aula 03, págs. 3–7",
+ "p": [
+  "Requisitos (P-R-I-E-L): pluralidade de condutas e agentes, relevância causal, identidade de infração, existência de fato punível e liame subjetivo.",
+  "Teoria monista temperada: um só crime para todos (art. 53), mas cada um responde pela própria culpabilidade (§1º).",
+  "Circunstância pessoal não se comunica, salvo se elementar do crime: civil ou militar da reserva podem responder por motim junto com militares da ativa (esfera federal).",
+  "Agravantes do §2º (organiza ou dirige, coage, instiga subordinado ou não punível, age por paga) e atenuante da participação de somenos importância (§3º).",
+  "Ajuste, determinação, instigação e auxílio não são puníveis se o crime não chega a ser tentado, salvo disposição em contrário (art. 54)."
+ ],
+ "c": [
+  ["Quais são os requisitos do concurso de pessoas (P-R-I-E-L)?", "Pluralidade de condutas e agentes; Relevância causal das condutas; Identidade (unidade) da infração para todos; Existência de fato punível; Liame (vínculo) subjetivo.", "Aula 03"],
+  ["A e B atiram na mesma vítima sem saber um do outro; só o tiro de A mata. Como cada um responde?", "É autoria colateral: sem liame subjetivo não há concurso. A responde pelo crime consumado e B pela tentativa.", "Aula 03"],
+  ["Para definir autor e partícipe, qual teoria o CPM segue e quando entra o domínio do fato?", "Regra: teoria objetivo-formal (autor executa o núcleo do verbo; partícipe auxilia material ou moralmente). Nos casos de autoria mediata usa-se o domínio do fato.", "Aula 03"],
+  ["Um civil pode responder por motim (art. 149), que exige militares?", "Sim, na esfera federal: a condição de militar da ativa é elementar do tipo e se comunica ao civil ou militar da reserva que concorre com militares da ativa.", "CPM, art. 53, §1º"],
+  ["Quais as quatro agravantes do concurso de agentes no CPM?", "Agente que: I) promove ou organiza a cooperação ou dirige os demais; II) coage outrem à execução material; III) instiga ou determina alguém sujeito à sua autoridade ou não punível por condição pessoal; IV) executa ou participa mediante paga ou promessa de recompensa.", "CPM, art. 53, §2º"],
+  ["Participação de somenos importância e participação inócua: qual a consequência de cada uma?", "Somenos importância (ajuda quase insignificante, mas que contribui): pena atenuada. Inócua (não contribui em nada para o crime): não há punição do partícipe.", "CPM, art. 53, §3º"],
+  ["Motim com vários praças e um tenente, organizado por um sargento. Quem são os cabeças?", "O sargento (dirigiu e organizou) e o tenente: quando há inferiores e oficiais, os oficiais são cabeças, ainda que tenham participado pouco. Também é cabeça o inferior que exerce função de oficial.", "CPM, art. 53, §§4º e 5º"],
+  ["Ajuste, instigação e auxílio são puníveis se o crime não chega a ser tentado?", "Não, salvo disposição em contrário (acessoriedade limitada).", "CPM, art. 54"]
+ ]
+}
+]

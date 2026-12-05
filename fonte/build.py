@@ -8,6 +8,8 @@ Lê os cartões já escritos (fonte/cartoes/*.json), os cadernos de erros (.docx
 (.xlsm, só a aba BD), e gera data.json, index.html, sw.js, manifest e ícones.
 Linhas novas do caderno que ainda não têm cartão escrito entram como cartão provisório.
 Registros de estudo da planilha que ainda não têm cartões vão para fonte/pendentes.json.
+A caixa REVISA da planilha é ignorada: todo registro de ESTUDO entra na revisão, mesmo que só
+FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_caderno".
 """
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
@@ -164,7 +166,12 @@ def main():
     for b in blocos.values():
         for i in b["ids"]:
             por_id[i] = b
-    cobertos = set(por_id) | set(cfg["cobertos_pelo_caderno"]) | set(cfg.get("ignorar", []))
+    # O que conta é o que foi estudado: a caixa REVISA da planilha não é usada (o usuário às vezes
+    # marca FINALIZADO e esquece de marcar REVISA). Todo ESTUDO precisa de bloco de material;
+    # "cobertos_pelo_caderno" só vale para registros que não são ESTUDO (questões).
+    estudo = {r["id"] for r in regs if r["cat"] == "ESTUDO"}
+    cobertos = (set(por_id) | {i for i in cfg["cobertos_pelo_caderno"] if i not in estudo}
+                | set(cfg.get("ignorar", [])))
     pendentes = []
     for r in regs:
         if r["cat"] == "REVISÃO":
