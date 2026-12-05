@@ -288,5 +288,102 @@
 "Aula 13"
 ]
 ]
+},
+{
+"disc": "ADM",
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"id": 40,
+"ref": "Aulas 01 e 02",
+"p": [
+"Direta: entes políticos e seus órgãos. Indireta: autarquias, fundações públicas, empresas públicas e sociedades de economia mista.",
+"Órgão não tem personalidade jurídica; entidade tem.",
+"Entidade de direito público é criada por lei; a de direito privado tem a criação autorizada por lei e nasce com o registro (art. 37, XIX, CF).",
+"Empresa pública: capital integralmente público, qualquer forma societária. Sociedade de economia mista: sociedade anônima, maioria do capital votante com o ente.",
+"Desconcentração tem hierarquia; descentralização não (há vinculação, controle finalístico)."
+],
+"c": [
+[
+"Quem compõe a Administração direta e a indireta?",
+"Direta: União, Estados, DF e Municípios, com seus órgãos. Indireta: autarquias, fundações públicas, empresas públicas e sociedades de economia mista.",
+"Aula 01"
+],
+[
+"Órgão ou entidade: qual tem personalidade jurídica?",
+"Só a entidade. Órgão é unidade de atuação sem personalidade jurídica (Lei 9.784/1999, art. 1º, §2º, I).",
+"Aula 01"
+],
+[
+"Como nasce uma entidade de direito público da indireta? E uma de direito privado?",
+"Direito público: criada diretamente por lei específica (ex.: autarquia). Direito privado: a lei autoriza a criação, e a entidade nasce com o registro do ato constitutivo (ex.: empresa pública, sociedade de economia mista). Art. 37, XIX, CF.",
+"Aula 01"
+],
+[
+"A fundação pública é de direito público ou de direito privado?",
+"Pode ser das duas formas: de direito público, criada por lei específica (fundação autárquica), ou de direito privado, criada pelo registro após autorização legal.",
+"Aula 01"
+],
+[
+"Empresa pública e sociedade de economia mista: qual a diferença de capital e de forma societária?",
+"Empresa pública: capital integralmente público, qualquer forma admitida em direito. Sociedade de economia mista: sociedade anônima, com a maioria do capital votante pertencendo ao ente (Lei 13.303/2016).",
+"Aula 02"
+],
+[
+"A descentralização cria hierarquia entre o ente e a entidade?",
+"Não. Entre a Administração direta e a indireta há vinculação (tutela, controle finalístico), não hierarquia. Hierarquia existe na desconcentração, dentro da mesma pessoa.",
+"Aula 01"
+]
+]
+},
+{
+"disc": "ADM",
+"t": "4 - Atos administrativos",
+"d": "2026-12-05",
+"id": 41,
+"ref": "Aula 04",
+"p": [
+"Elementos: competência, finalidade, forma, motivo e objeto.",
+"Competência, finalidade e forma são sempre vinculados; motivo e objeto podem ser discricionários (mérito).",
+"Atributos (PATI): presunção de legitimidade, autoexecutoriedade, tipicidade e imperatividade.",
+"Convalidação: vício sanável de competência (não exclusiva) e de forma (não essencial).",
+"Anulação: ilegalidade, efeito ex tunc. Revogação: conveniência e oportunidade, efeito ex nunc, só pela Administração."
+],
+"c": [
+[
+"Quais são os elementos (requisitos de validade) do ato administrativo?",
+"Competência, finalidade, forma, motivo e objeto.",
+"Aula 04"
+],
+[
+"Quais elementos do ato são sempre vinculados e quais formam o mérito do ato discricionário?",
+"Sempre vinculados: competência, finalidade e forma. Motivo e objeto podem ser discricionários e formam o mérito.",
+"Aula 04"
+],
+[
+"Quais são os atributos do ato administrativo (PATI)? Quais existem em todos os atos?",
+"Presunção de legitimidade, autoexecutoriedade, tipicidade e imperatividade. Presunção de legitimidade e tipicidade estão em todos; imperatividade e autoexecutoriedade, só em alguns.",
+"Aula 04"
+],
+[
+"A presunção de legitimidade do ato é absoluta? Qual o efeito prático dela?",
+"É relativa (iuris tantum), admite prova em contrário. O ato, mesmo viciado, deve ser cumprido até ser anulado, e o ônus da prova passa para quem alega a ilegalidade.",
+"Aula 04"
+],
+[
+"Quais vícios admitem convalidação?",
+"Em regra, vício de competência (desde que não seja exclusiva) e vício de forma (desde que não seja essencial). Vícios de finalidade, motivo e objeto, em regra, não.",
+"Aula 04"
+],
+[
+"Anulação ou revogação: qual é por ilegalidade e qual por conveniência? Efeitos e quem pode fazer?",
+"Anulação: ilegalidade, efeito ex tunc, pela Administração ou pelo Judiciário (prazo de 5 anos para atos favoráveis ao destinatário, salvo má-fé, Lei 9.784, art. 54). Revogação: conveniência e oportunidade, efeito ex nunc, só pela Administração; ato vinculado não se revoga.",
+"Aula 04"
+],
+[
+"Cassação, caducidade e contraposição: o que extingue o ato em cada uma?",
+"Cassação: o beneficiário descumpre as condições. Caducidade: norma posterior torna o ato incompatível. Contraposição: ato posterior com efeitos opostos ao anterior.",
+"Aula 04"
+]
+]
 }
 ]

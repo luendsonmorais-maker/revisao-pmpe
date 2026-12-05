@@ -34,6 +34,62 @@
 "q": "O poder de polícia retira direitos? E quando cabe decreto autônomo?",
 "a": "Não: o poder de polícia RESTRINGE e CONDICIONA direitos; “retira” = item errado. Para a AOCP, o disciplinar decorre (mediatamente) do hierárquico. Decreto autônomo só no art. 84, VI, CF: organização sem aumento de despesa e sem criar ou extinguir órgão; extinguir cargo ou função VAGOS.",
 "x": "Aula 03, Q30 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Órgão público tem capacidade processual? Qual a exceção? E qual classificação é por posição estatal e qual por esfera de ação?",
+"a": "Em regra, NÃO (é despersonalizado). EXCEÇÃO: órgãos independentes e autônomos podem ir a juízo para DEFENDER SUAS PRERROGATIVAS (ex.: Câmara Municipal em mandado de segurança contra o prefeito). Independente/autônomo/superior/subalterno = POSIÇÃO ESTATAL; central × local = ESFERA DE AÇÃO.",
+"x": "Aula 01, Q2 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Delegação e outorga: o que cada uma transfere e por qual instrumento? Órgão pode ser criado ou extinto por decreto?",
+"a": "DELEGAÇÃO (colaboração) transfere SÓ A EXECUÇÃO, por contrato ou ato, a pessoa que já existe. OUTORGA (serviços) transfere TITULARIDADE + EXECUÇÃO, por LEI. Princípios do art. 6º do DL 200/67: planejamento, coordenação, descentralização, delegação de competência e controle. Órgão só se cria e se extingue por LEI; decreto não (art. 84, VI, “a”, CF).",
+"x": "Aula 01, Q12 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Simples × composto e singular × coletivo: qual é quanto à estrutura e qual quanto à atuação funcional? Ministérios e Secretarias são que tipo de órgão?",
+"a": "Quanto à ESTRUTURA: SIMPLES × COMPOSTO. Quanto à ATUAÇÃO FUNCIONAL: SINGULAR × COLETIVO. “Estrutura + singular/coletivo” = item errado. Ministérios e Secretarias = órgãos AUTÔNOMOS.",
+"x": "Aula 01, Q13 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Descentralização por serviço é outorga ou delegação? Qual o regime das estatais? Conselho profissional paga por precatório?",
+"a": "Por SERVIÇO = OUTORGA: por LEI, cria entidade e transfere titularidade + execução. “Por contrato” = DELEGAÇÃO (colaboração). Estatais têm regime HÍBRIDO (direito privado com concurso e licitação). Conselhos profissionais NÃO pagam por precatório (STF, RE 938.837).",
+"x": "Aula 01, Q14 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "O estatuto do art. 173, §1º, CF vale para as subsidiárias? O planejamento do Estado obriga o setor privado?",
+"a": "Sim: a lei faz o estatuto da EP, da SEM E DE SUAS SUBSIDIÁRIAS que explorem atividade econômica (Lei 13.303/2016); “exceto as subsidiárias” = errado. Art. 174: o planejamento é DETERMINANTE para o setor público e INDICATIVO para o privado.",
+"x": "Aula 02, Q6 · AOCP"
+},
+{
+"t": "4 - Atos administrativos",
+"d": "2026-12-05",
+"q": "Quais são os atos quanto ao conteúdo? O ato abdicativo depende de quê? Existe “ato simplificado”?",
+"a": "Constitutivo, extintivo (desconstitutivo), DECLARATÓRIO (reconhece situação que já existe, ex.: certidão), alienativo e ABDICATIVO (renúncia, depende de autorização legislativa). “Ato SIMPLIFICADO” NÃO EXISTE.",
+"x": "Aula 04, Q3 · AOCP"
+},
+{
+"t": "4 - Atos administrativos",
+"d": "2026-12-05",
+"q": "Despacho de encaminhamento de papéis é ato administrativo? A morte do servidor pode ser anulada ou revogada?",
+"a": "O despacho de encaminhamento NÃO é ato administrativo, porque não exterioriza vontade. Morte do servidor = FATO administrativo, e fato NÃO se anula nem se revoga.",
+"x": "Aula 04, Q16 · AOCP"
+},
+{
+"t": "4 - Atos administrativos",
+"d": "2026-12-05",
+"q": "Autorização: unilateral ou contrato? Vinculada ou discricionária? Tem prazo? E qual ato é unilateral e vinculado?",
+"a": "AUTORIZAÇÃO = ato UNILATERAL, DISCRICIONÁRIO e PRECÁRIO; NÃO é contrato. Em regra não tem prazo, porque pode ser revogada a qualquer tempo. Unilateral e VINCULADO é a LICENÇA.",
+"x": "Aula 04, Q18 · AOCP"
 }
 ],
 "INFO": [
