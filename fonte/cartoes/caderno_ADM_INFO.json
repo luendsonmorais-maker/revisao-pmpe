@@ -1,0 +1,174 @@
+{
+"ADM": [
+{
+"t": "1 - Regime jurídico-administrativo e LINDB",
+"d": "2026-12-05",
+"q": "A moralidade administrativa depende da intenção do agente? Um ato legal pode ser imoral? E o ato imoral é válido?",
+"a": "Moralidade é OBJETIVA: não depende da intenção nem da índole do agente. Legal ≠ moral: o ato pode ser legal e imoral (ex.: nepotismo, SV 13). Ato imoral é INVÁLIDO, porque a moralidade é requisito de validade (art. 37, caput, CF).",
+"x": "Aula 00, Q4 · AOCP"
+},
+{
+"t": "1 - Regime jurídico-administrativo e LINDB",
+"d": "2026-12-05",
+"q": "A Administração anula o próprio ato ilegal e revoga o inconveniente, sem ir ao Judiciário. Qual princípio? E qual a diferença para a tutela?",
+"a": "AUTOTUTELA (Súmulas 346 e 473 do STF; art. 53, Lei 9.784/1999). “Vício de legalidade” no enunciado é isca para a legalidade. TUTELA é outra coisa: a direta controla a indireta.",
+"x": "Aula 00, Q6 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "O poder disciplinar pode aplicar pena criminal ou impor reparação civil?",
+"a": "Não. O poder DISCIPLINAR aplica APENAS sanções ADMINISTRATIVAS por infração funcional (servidor ou particular com vínculo especial). Pena criminal e reparação civil vêm do poder punitivo do Estado, via Judiciário.",
+"x": "Aula 03, Q11 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "Subordinação e vinculação: qual tem hierarquia? E o que a AOCP já deu como gabarito?",
+"a": "Na doutrina: SUBORDINAÇÃO = dentro da mesma pessoa, COM hierarquia; VINCULAÇÃO = direta × indireta, SEM hierarquia, só tutela. A AOCP deu “vinculação e subordinação” como relações da hierarquia (questão polêmica): se repetir na AOCP, marque o gabarito dela.",
+"x": "Aula 03, Q17 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "O poder de polícia retira direitos? E quando cabe decreto autônomo?",
+"a": "Não: o poder de polícia RESTRINGE e CONDICIONA direitos; “retira” = item errado. Para a AOCP, o disciplinar decorre (mediatamente) do hierárquico. Decreto autônomo só no art. 84, VI, CF: organização sem aumento de despesa e sem criar ou extinguir órgão; extinguir cargo ou função VAGOS.",
+"x": "Aula 03, Q30 · AOCP"
+}
+],
+"INFO": [
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "WWW e internet são a mesma coisa?",
+"a": "Não. WWW é um SERVIÇO da internet baseado em hipertexto, para consultar e recuperar informações espalhadas por vários computadores.",
+"x": "Aula 00, p. 56"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "Download e upload: qual é entrada e qual é saída?",
+"a": "Download = ENTRADA (internet → meu computador); upload = SAÍDA (meu computador → internet). Em “assinale a INCORRETA”, a banca inverte os dois.",
+"x": "Aula 00, p. 64"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "A LAN depende da internet? Dar conectividade em tempo integral à internet é função dela?",
+"a": "Não e não. LAN é rede local e funciona sem internet.",
+"x": "Aula 00, p. 66"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "O que é o backbone? Ele é um protocolo?",
+"a": "Backbone = espinha dorsal da internet: equipamentos e links de alta capacidade no núcleo da rede. Não é protocolo: protocolo é regra, não equipamento.",
+"x": "Aula 00, p. 68"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "O domínio .onion e o site Silk Road são da deep web ou da dark web? Qual a diferença?",
+"a": "São da DARK web (acesso pelo Tor). Deep web = tudo o que os buscadores não indexam; a dark web é uma parte dela.",
+"x": "Aula 00, p. 77"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "A conexão com a internet cai. A intranet continua funcionando?",
+"a": "Sim. Serviços internos e navegador (páginas internas) seguem normais; só o acesso externo para.",
+"x": "Aula 01, p. 19"
+},
+{
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"q": "O domínio da intranet precisa ter o nome oficial da empresa? A página de acesso pode ficar na internet?",
+"a": "O domínio é escolhido pelo administrador e pode não ter o nome oficial. A página de acesso pode ficar na internet (ex.: tela de login). Desconfie de “nenhum/apenas”.",
+"x": "Aula 01, p. 21"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Armazenamento e backup, servidores e rede são qual modelo de nuvem? E gerenciar banco de dados, hospedar site, e-mail?",
+"a": "IaaS = infraestrutura (armazenamento/backup, servidores, rede). Gerenciar banco de dados e hospedar site = PaaS (ou SaaS); e-mail e edição de documentos = SaaS.",
+"x": "Aula 13, p. 22–23"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "IaaS, PaaS e SaaS: qual dá mais autonomia ao cliente, e como um suporta o outro?",
+"a": "IaaS suporta PaaS, que suporta SaaS. Quanto mais perto do IaaS, mais coisa o cliente gerencia: IaaS dá MAIS autonomia (cliente cuida de SO, dados e aplicação); SaaS dá menos.",
+"x": "Aula 13, p. 10–12 · incidência altíssima"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "No IaaS, o que o cliente controla e o que não controla? Dê um exemplo.",
+"a": "Oferece processamento, armazenamento (backup), rede e máquinas virtuais. O cliente controla a VM, o SO e os apps; não mexe no hardware físico. Ex.: AWS.",
+"x": "Aula 13, p. 10"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "O que o PaaS oferece e o que o cliente controla nele? Dê exemplos.",
+"a": "Ambiente para desenvolver, testar e implantar aplicações (linguagens, ferramentas, banco de dados). O cliente só controla a aplicação e as configurações dela. Ex.: Google App Engine, Azure.",
+"x": "Aula 13, p. 10–11"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "O que é SaaS? Dê exemplos.",
+"a": "Programa pronto, usado pelo navegador; o provedor cuida de tudo e o usuário só usa. Ex.: Google Drive/Docs, OneDrive, iCloud, Word Online, e-mail.",
+"x": "Aula 13, p. 11"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Em qual modelo o sistema operacional passa a ser responsabilidade do provedor?",
+"a": "No PaaS (é a teoria que vale para a prova). No IaaS, quem cuida do SO é o cliente.",
+"x": "Aula 13, p. 12, nota 2"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Nuvem pública, privada, comunitária e híbrida: o que é cada uma? Pública é gratuita?",
+"a": "PÚBLICA = aberta a todos, paga por uso (pública ≠ gratuita); PRIVADA = exclusiva de uma organização, no datacenter dela ou de terceiro; COMUNITÁRIA = várias organizações com interesses comuns dividem os custos; HÍBRIDA = duas ou mais nuvens interligadas (ex.: dados sensíveis na privada, picos na pública).",
+"x": "Aula 13, p. 13–15"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Quais são as 5 características essenciais da nuvem? Autosserviço e elasticidade: quem age em cada uma?",
+"a": "Autosserviço sob demanda (o USUÁRIO provisiona sozinho), elasticidade rápida (o SISTEMA aumenta ou reduz sozinho), amplo acesso à rede, agrupamento de recursos (vários clientes na mesma infraestrutura) e serviço mensurável.",
+"x": "Aula 13, p. 9"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Ambiente para equipes desenvolverem, testarem, integrarem e implantarem aplicativos é qual modelo? O acesso pelo navegador é exclusivo do SaaS?",
+"a": "PaaS. “Provedor cuida do SO” já exclui o IaaS. O acesso pelo navegador também vale para o PaaS, não só para o SaaS.",
+"x": "Aula 13, p. 25"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Qual a vantagem da nuvem privada? Qual delas tem contingência melhor, e qual custa mais para administrar?",
+"a": "Privada: mais controle e estabilidade (não divide recursos). Contingência melhor é da PÚBLICA (data centers pelo mundo). A privada tem custo de administração MAIOR.",
+"x": "Aula 13, p. 26"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "No Google Drive, o que é a opção “Densidade” (Configurações › Geral)?",
+"a": "Quanta informação aparece na tela (mais ou menos compacta). Não tem nada a ver com espaço ou tamanho de arquivo.",
+"x": "Aula 13, p. 30"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Qual o cuidado ao armazenar na nuvem? Existe backup e dá para configurar compartilhamento?",
+"a": "Usar criptografia e recursos de segurança. Na nuvem EXISTE backup e DÁ para configurar permissões de compartilhamento.",
+"x": "Aula 13, p. 30"
+}
+]
+}

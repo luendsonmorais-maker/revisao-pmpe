@@ -15,6 +15,7 @@ import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 INTERVALOS = [1, 7, 30, 60, 120, 240]
+INTERVALOS_ERRO = [1, 3, 7, 14, 30, 60, 120]  # erros revisam mais vezes
 ANO = 2026
 SEM_DATA = "2026-12-02"  # linhas antigas do caderno, sem data
 
@@ -144,7 +145,7 @@ def main():
                 b = blocos.setdefault(bid, {"id": bid, "disc": disc, "topico": tit.get(n, c["t"]), "data": c["d"],
                                             "origem": "caderno", "ref": "seu caderno de erros", "pontos": [],
                                             "cards": [], "ids": [], "feitas": []})
-                b["cards"].append({"q": c["q"], "a": c["a"], "s": c.get("x", "seu caderno"), "e": 1})
+                b["cards"].append({"q": c["q"], "a": c["a"], "s": c.get("x", "seu caderno"), "e": 1, "o": "c"})
 
     # 3) Linhas do caderno: viram "suas anotações"; as novas ganham cartão provisório
     novas = 0
@@ -157,7 +158,7 @@ def main():
                                         "ref": "seu caderno de erros", "pontos": [], "cards": [], "ids": [], "feitas": []})
             b["pontos"].append(corpo.strip())
             if h(bruto) not in conh:
-                b["cards"].append(provisoria(titulo, data, corpo))
+                b["cards"].append({**provisoria(titulo, data, corpo), "e": 1, "o": "c"})
                 novas += 1
 
     # 4) Planilha: revisões já feitas e estudos ainda sem cartões
@@ -186,6 +187,15 @@ def main():
             pendentes.append(r)
     json.dump(pendentes, open(os.path.join(AQUI, "pendentes.json"), "w"), ensure_ascii=False, indent=1, default=str)
 
+    for bid in [k for k in blocos if k.startswith("c-")]:
+        cb = blocos[bid]
+        alvo = next((m for m in blocos.values() if m["origem"] == "material" and m["disc"] == cb["disc"]
+                     and m["data"] == cb["data"] and num(m["topico"]) == num(cb["topico"])), None)
+        if alvo and cb["cards"]:
+            alvo["cards"] = cb["cards"] + alvo["cards"]
+            alvo["erros"] = cb["pontos"]
+            alvo["topico"] = cb["topico"]
+            del blocos[bid]
     lista = sorted((b for b in blocos.values() if b["cards"]), key=lambda b: (b["data"], b["disc"], b["topico"]))
     for b in lista:
         vistos = set()
@@ -198,7 +208,7 @@ def main():
         b["discNome"], b["bloco"] = DISC.get(b["disc"], (b["disc"], "b1"))
         b.pop("ids")
     agora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
-    dados = {"gerado": agora.strftime("%Y-%m-%d %H:%M"), "intervalos": INTERVALOS, "blocos": lista}
+    dados = {"gerado": agora.strftime("%Y-%m-%d %H:%M"), "intervalos": INTERVALOS, "intervalosErro": INTERVALOS_ERRO, "blocos": lista}
 
     os.makedirs(a.saida, exist_ok=True)
     json.dump(dados, open(os.path.join(a.saida, "data.json"), "w"), ensure_ascii=False, separators=(",", ":"))

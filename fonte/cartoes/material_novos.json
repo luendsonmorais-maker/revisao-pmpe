@@ -1,50 +1,292 @@
 [
 {
- "disc": "DPM",
- "t": "1 - Da aplicação da lei penal militar",
- "d": "2026-11-25",
- "id": 4,
- "ref": "Aula 00, págs. 3–36",
- "p": [
-  "Tempo do crime: atividade (art. 5º). Crime continuado ou permanente (deserção, insubmissão): vale a lei mais grave vigente antes de cessar (Súmula 711 do STF).",
-  "Lugar do crime: comissivo = ubiquidade; omissivo = onde deveria ser feita a ação omitida. Por isso se fala em teoria mista (art. 6º).",
-  "Extraterritorialidade incondicionada: aplica-se o CPM mesmo que o agente esteja sendo processado ou já julgado no estrangeiro (art. 7º).",
-  "Lei mais benéfica: lei anterior e posterior são consideradas separadamente, cada uma no conjunto de suas normas. Não se combinam leis (art. 2º, §2º).",
-  "Prazo penal inclui o dia do começo (art. 16). O CPM não abrange infrações disciplinares (art. 19) e não tem pena de multa nem contravenção."
- ],
- "c": [
-  ["A insubmissão é cometida por civil. Pela teoria de Jorge Alberto Romeiro, ela é crime propriamente militar? Por quê?", "Sim. Para Romeiro, propriamente militar é o crime cuja ação penal só pode ser proposta contra militar; o insubmisso só responde depois de se apresentar ou ser capturado e ser incorporado.", "Aula 00"],
-  ["Para saber qual lei é mais favorável, o juiz pode combinar as partes benéficas da lei antiga e da nova?", "Não. A lei posterior e a anterior devem ser consideradas separadamente, cada qual no conjunto de suas normas aplicáveis ao fato.", "CPM, art. 2º, §2º"],
-  ["Qual teoria o CPM adota para o tempo do crime? E no crime permanente, como a deserção?", "Atividade: momento da ação ou omissão, ainda que outro seja o do resultado. No crime continuado ou permanente (deserção e insubmissão, para a maioria) aplica-se a lei mais grave se entrar em vigor antes de cessar a permanência (Súmula 711 do STF).", "CPM, art. 5º"],
-  ["Lugar do crime no CPM: qual a regra para o crime comissivo e para o omissivo? Que nome a doutrina dá ao conjunto?", "Comissivo: ubiquidade (onde se desenvolveu a atividade, no todo ou em parte, ou onde se produziu ou deveria produzir o resultado). Omissivo: lugar onde deveria realizar-se a ação omitida. Conjunto = teoria mista.", "CPM, art. 6º"],
-  ["A extraterritorialidade do CPM é condicionada como a do CP?", "Não. É incondicionada: aplica-se ao crime cometido fora do território nacional ainda que o agente esteja sendo processado ou tenha sido julgado pela justiça estrangeira.", "CPM, art. 7º"],
-  ["Pena cumprida no estrangeiro pelo mesmo crime: quando atenua e quando é computada?", "Atenua a pena imposta no Brasil quando as penas são diversas; é computada quando são idênticas.", "CPM, art. 8º"],
-  ["Sargento da ativa agride um subtenente da reserva. Ainda há relação de superior?", "Sim. O militar da reserva ou reformado conserva as responsabilidades e prerrogativas do posto ou graduação quando pratica crime militar ou quando o crime é praticado contra ele.", "CPM, art. 13"],
-  ["Depois da Lei 14.688/2023, quem é considerado superior para o CPM?", "I) quem ocupa nível hierárquico, posto ou graduação superiores, conforme a antiguidade; II) quem, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação.", "CPM, art. 24"]
- ]
+"disc": "DPM",
+"t": "1 - Da aplicação da lei penal militar",
+"d": "2026-11-25",
+"id": 4,
+"ref": "Aula 00, págs. 3–36",
+"p": [
+"Tempo do crime: atividade (art. 5º). Crime continuado ou permanente (deserção, insubmissão): vale a lei mais grave vigente antes de cessar (Súmula 711 do STF).",
+"Lugar do crime: comissivo = ubiquidade; omissivo = onde deveria ser feita a ação omitida. Por isso se fala em teoria mista (art. 6º).",
+"Extraterritorialidade incondicionada: aplica-se o CPM mesmo que o agente esteja sendo processado ou já julgado no estrangeiro (art. 7º).",
+"Lei mais benéfica: lei anterior e posterior são consideradas separadamente, cada uma no conjunto de suas normas. Não se combinam leis (art. 2º, §2º).",
+"Prazo penal inclui o dia do começo (art. 16). O CPM não abrange infrações disciplinares (art. 19) e não tem pena de multa nem contravenção."
+],
+"c": [
+[
+"A insubmissão é cometida por civil. Pela teoria de Jorge Alberto Romeiro, ela é crime propriamente militar? Por quê?",
+"Sim. Para Romeiro, propriamente militar é o crime cuja ação penal só pode ser proposta contra militar; o insubmisso só responde depois de se apresentar ou ser capturado e ser incorporado.",
+"Aula 00"
+],
+[
+"Para saber qual lei é mais favorável, o juiz pode combinar as partes benéficas da lei antiga e da nova?",
+"Não. A lei posterior e a anterior devem ser consideradas separadamente, cada qual no conjunto de suas normas aplicáveis ao fato.",
+"CPM, art. 2º, §2º"
+],
+[
+"Qual teoria o CPM adota para o tempo do crime? E no crime permanente, como a deserção?",
+"Atividade: momento da ação ou omissão, ainda que outro seja o do resultado. No crime continuado ou permanente (deserção e insubmissão, para a maioria) aplica-se a lei mais grave se entrar em vigor antes de cessar a permanência (Súmula 711 do STF).",
+"CPM, art. 5º"
+],
+[
+"Lugar do crime no CPM: qual a regra para o crime comissivo e para o omissivo? Que nome a doutrina dá ao conjunto?",
+"Comissivo: ubiquidade (onde se desenvolveu a atividade, no todo ou em parte, ou onde se produziu ou deveria produzir o resultado). Omissivo: lugar onde deveria realizar-se a ação omitida. Conjunto = teoria mista.",
+"CPM, art. 6º"
+],
+[
+"A extraterritorialidade do CPM é condicionada como a do CP?",
+"Não. É incondicionada: aplica-se ao crime cometido fora do território nacional ainda que o agente esteja sendo processado ou tenha sido julgado pela justiça estrangeira.",
+"CPM, art. 7º"
+],
+[
+"Pena cumprida no estrangeiro pelo mesmo crime: quando atenua e quando é computada?",
+"Atenua a pena imposta no Brasil quando as penas são diversas; é computada quando são idênticas.",
+"CPM, art. 8º"
+],
+[
+"Sargento da ativa agride um subtenente da reserva. Ainda há relação de superior?",
+"Sim. O militar da reserva ou reformado conserva as responsabilidades e prerrogativas do posto ou graduação quando pratica crime militar ou quando o crime é praticado contra ele.",
+"CPM, art. 13"
+],
+[
+"Depois da Lei 14.688/2023, quem é considerado superior para o CPM?",
+"I) quem ocupa nível hierárquico, posto ou graduação superiores, conforme a antiguidade; II) quem, em virtude da função, exerce autoridade sobre outro de igual posto ou graduação.",
+"CPM, art. 24"
+]
+]
 },
 {
- "disc": "DPM",
- "t": "4 - Do concurso de agentes",
- "d": "2026-12-04",
- "id": 35,
- "ref": "Aula 03, págs. 3–7",
- "p": [
-  "Requisitos (P-R-I-E-L): pluralidade de condutas e agentes, relevância causal, identidade de infração, existência de fato punível e liame subjetivo.",
-  "Teoria monista temperada: um só crime para todos (art. 53), mas cada um responde pela própria culpabilidade (§1º).",
-  "Circunstância pessoal não se comunica, salvo se elementar do crime: civil ou militar da reserva podem responder por motim junto com militares da ativa (esfera federal).",
-  "Agravantes do §2º (organiza ou dirige, coage, instiga subordinado ou não punível, age por paga) e atenuante da participação de somenos importância (§3º).",
-  "Ajuste, determinação, instigação e auxílio não são puníveis se o crime não chega a ser tentado, salvo disposição em contrário (art. 54)."
- ],
- "c": [
-  ["Quais são os requisitos do concurso de pessoas (P-R-I-E-L)?", "Pluralidade de condutas e agentes; Relevância causal das condutas; Identidade (unidade) da infração para todos; Existência de fato punível; Liame (vínculo) subjetivo.", "Aula 03"],
-  ["A e B atiram na mesma vítima sem saber um do outro; só o tiro de A mata. Como cada um responde?", "É autoria colateral: sem liame subjetivo não há concurso. A responde pelo crime consumado e B pela tentativa.", "Aula 03"],
-  ["Para definir autor e partícipe, qual teoria o CPM segue e quando entra o domínio do fato?", "Regra: teoria objetivo-formal (autor executa o núcleo do verbo; partícipe auxilia material ou moralmente). Nos casos de autoria mediata usa-se o domínio do fato.", "Aula 03"],
-  ["Um civil pode responder por motim (art. 149), que exige militares?", "Sim, na esfera federal: a condição de militar da ativa é elementar do tipo e se comunica ao civil ou militar da reserva que concorre com militares da ativa.", "CPM, art. 53, §1º"],
-  ["Quais as quatro agravantes do concurso de agentes no CPM?", "Agente que: I) promove ou organiza a cooperação ou dirige os demais; II) coage outrem à execução material; III) instiga ou determina alguém sujeito à sua autoridade ou não punível por condição pessoal; IV) executa ou participa mediante paga ou promessa de recompensa.", "CPM, art. 53, §2º"],
-  ["Participação de somenos importância e participação inócua: qual a consequência de cada uma?", "Somenos importância (ajuda quase insignificante, mas que contribui): pena atenuada. Inócua (não contribui em nada para o crime): não há punição do partícipe.", "CPM, art. 53, §3º"],
-  ["Motim com vários praças e um tenente, organizado por um sargento. Quem são os cabeças?", "O sargento (dirigiu e organizou) e o tenente: quando há inferiores e oficiais, os oficiais são cabeças, ainda que tenham participado pouco. Também é cabeça o inferior que exerce função de oficial.", "CPM, art. 53, §§4º e 5º"],
-  ["Ajuste, instigação e auxílio são puníveis se o crime não chega a ser tentado?", "Não, salvo disposição em contrário (acessoriedade limitada).", "CPM, art. 54"]
- ]
+"disc": "DPM",
+"t": "4 - Do concurso de agentes",
+"d": "2026-12-04",
+"id": 35,
+"ref": "Aula 03, págs. 3–7",
+"p": [
+"Requisitos (P-R-I-E-L): pluralidade de condutas e agentes, relevância causal, identidade de infração, existência de fato punível e liame subjetivo.",
+"Teoria monista temperada: um só crime para todos (art. 53), mas cada um responde pela própria culpabilidade (§1º).",
+"Circunstância pessoal não se comunica, salvo se elementar do crime: civil ou militar da reserva podem responder por motim junto com militares da ativa (esfera federal).",
+"Agravantes do §2º (organiza ou dirige, coage, instiga subordinado ou não punível, age por paga) e atenuante da participação de somenos importância (§3º).",
+"Ajuste, determinação, instigação e auxílio não são puníveis se o crime não chega a ser tentado, salvo disposição em contrário (art. 54)."
+],
+"c": [
+[
+"Quais são os requisitos do concurso de pessoas (P-R-I-E-L)?",
+"Pluralidade de condutas e agentes; Relevância causal das condutas; Identidade (unidade) da infração para todos; Existência de fato punível; Liame (vínculo) subjetivo.",
+"Aula 03"
+],
+[
+"A e B atiram na mesma vítima sem saber um do outro; só o tiro de A mata. Como cada um responde?",
+"É autoria colateral: sem liame subjetivo não há concurso. A responde pelo crime consumado e B pela tentativa.",
+"Aula 03"
+],
+[
+"Para definir autor e partícipe, qual teoria o CPM segue e quando entra o domínio do fato?",
+"Regra: teoria objetivo-formal (autor executa o núcleo do verbo; partícipe auxilia material ou moralmente). Nos casos de autoria mediata usa-se o domínio do fato.",
+"Aula 03"
+],
+[
+"Um civil pode responder por motim (art. 149), que exige militares?",
+"Sim, na esfera federal: a condição de militar da ativa é elementar do tipo e se comunica ao civil ou militar da reserva que concorre com militares da ativa.",
+"CPM, art. 53, §1º"
+],
+[
+"Quais as quatro agravantes do concurso de agentes no CPM?",
+"Agente que: I) promove ou organiza a cooperação ou dirige os demais; II) coage outrem à execução material; III) instiga ou determina alguém sujeito à sua autoridade ou não punível por condição pessoal; IV) executa ou participa mediante paga ou promessa de recompensa.",
+"CPM, art. 53, §2º"
+],
+[
+"Participação de somenos importância e participação inócua: qual a consequência de cada uma?",
+"Somenos importância (ajuda quase insignificante, mas que contribui): pena atenuada. Inócua (não contribui em nada para o crime): não há punição do partícipe.",
+"CPM, art. 53, §3º"
+],
+[
+"Motim com vários praças e um tenente, organizado por um sargento. Quem são os cabeças?",
+"O sargento (dirigiu e organizou) e o tenente: quando há inferiores e oficiais, os oficiais são cabeças, ainda que tenham participado pouco. Também é cabeça o inferior que exerce função de oficial.",
+"CPM, art. 53, §§4º e 5º"
+],
+[
+"Ajuste, instigação e auxílio são puníveis se o crime não chega a ser tentado?",
+"Não, salvo disposição em contrário (acessoriedade limitada).",
+"CPM, art. 54"
+]
+]
+},
+{
+"disc": "ADM",
+"t": "1 - Regime jurídico-administrativo e LINDB",
+"d": "2026-12-05",
+"id": 38,
+"ref": "Aula 00 e LINDB",
+"p": [
+"Regime jurídico-administrativo = prerrogativas (supremacia do interesse público) + sujeições (indisponibilidade do interesse público).",
+"Expressos no art. 37 da CF: legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE).",
+"Eficiência entrou com a EC 19/1998.",
+"Impessoalidade proíbe a promoção pessoal do agente em publicidade oficial (art. 37, §1º).",
+"LINDB: decidir com base em valores abstratos exige considerar as consequências práticas (art. 20); o agente só responde por dolo ou erro grosseiro (art. 28)."
+],
+"c": [
+[
+"Quais são os dois princípios que formam o regime jurídico-administrativo, e o que cada um dá à Administração?",
+"Supremacia do interesse público sobre o privado (prerrogativas) e indisponibilidade do interesse público (sujeições, limites).",
+"Aula 00"
+],
+[
+"A Administração pode invocar a supremacia do interesse público quando atua como empresário?",
+"Não. Quando atua como particular (ex.: atividade econômica), não lhe cabe invocar a supremacia.",
+"Aula 00"
+],
+[
+"Quais são os princípios expressos no caput do art. 37 da CF? Qual entrou depois?",
+"Legalidade, impessoalidade, moralidade, publicidade e eficiência (LIMPE). A eficiência entrou com a EC 19/1998.",
+"CF, art. 37"
+],
+[
+"Legalidade para o particular e para a Administração: qual é a diferença?",
+"O particular pode fazer tudo o que a lei não proíbe; a Administração só pode fazer o que a lei permite ou determina.",
+"Aula 00"
+],
+[
+"Publicidade oficial pode ter nome, símbolo ou imagem que promova o agente?",
+"Não. A publicidade deve ter caráter educativo, informativo ou de orientação social, sem promoção pessoal (art. 37, §1º, CF): é a impessoalidade.",
+"CF, art. 37, §1º"
+],
+[
+"Pela LINDB, o que a autoridade deve considerar ao decidir com base em valores jurídicos abstratos?",
+"As consequências práticas da decisão (art. 20). A motivação deve demonstrar a necessidade e a adequação da medida, inclusive diante das alternativas.",
+"LINDB, art. 20"
+],
+[
+"Pela LINDB, em que casos o agente público responde pessoalmente por suas decisões e opiniões técnicas?",
+"Só em caso de dolo ou erro grosseiro (art. 28).",
+"LINDB, art. 28"
+]
+]
+},
+{
+"disc": "ADM",
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"id": 39,
+"ref": "Aula 03",
+"p": [
+"Poderes são instrumentos para cumprir deveres (poder-dever): vinculado e discricionário, hierárquico, disciplinar, regulamentar e de polícia.",
+"Hierárquico: dar ordens, fiscalizar, rever, delegar e avocar. Delegação é discricionária, temporária e revogável.",
+"Regulamentar: decreto executivo fiel à lei; decreto autônomo só nas hipóteses do art. 84, VI, CF.",
+"Polícia: atributos discricionariedade, autoexecutoriedade e coercibilidade.",
+"Abuso de poder: excesso (fora da competência) ou desvio de finalidade."
+],
+"c": [
+[
+"Quais são os atributos do poder de polícia, segundo Hely Lopes Meirelles?",
+"Discricionariedade, autoexecutoriedade e coercibilidade.",
+"Aula 03"
+],
+[
+"O poder de polícia é sempre discricionário? Dê um exemplo.",
+"Não. Pode ser vinculado: na licença para construir, preenchidos os requisitos legais, o agente é obrigado a conceder.",
+"Aula 03"
+],
+[
+"Exigibilidade e executoriedade: qual usa meio indireto e qual usa meio direto de coação?",
+"Exigibilidade = meio indireto (multa, não licenciar o veículo com multas pendentes). Executoriedade = meio direto (dissolver reunião, apreender mercadoria, interditar fábrica). Para Di Pietro, a exigibilidade está em todas as medidas de polícia; a executoriedade, não.",
+"Aula 03"
+],
+[
+"Polícia administrativa e polícia judiciária: qual é predominantemente preventiva e qual se encerra em si mesma?",
+"A administrativa é predominantemente preventiva e se encerra em si mesma (emite, fiscaliza e sanciona). A judiciária é predominantemente repressiva e prepara a função jurisdicional.",
+"Aula 03"
+],
+[
+"Excesso de poder ou desvio de poder: qual é atuar fora da competência e qual é atuar com finalidade diversa?",
+"Excesso de poder = fora dos limites da competência. Desvio de poder (de finalidade) = dentro da competência, mas com finalidade diversa (ex.: remover servidor para puni-lo).",
+"Aula 03"
+],
+[
+"Quais são as características da delegação de competência? Ela transfere a titularidade?",
+"É discricionária, temporária e revogável a qualquer tempo, e pode ocorrer mesmo sem hierarquia. Só transfere o exercício, não a titularidade da competência.",
+"Aula 03"
+],
+[
+"O decreto autônomo do art. 84, VI, pode ser delegado? A quem?",
+"Sim: a ministros de Estado, ao Advogado-Geral da União e ao Procurador-Geral da República.",
+"CF, art. 84, parágrafo único"
+]
+]
+},
+{
+"disc": "INFO",
+"t": "1 - Conceito de internet e intranet",
+"d": "2026-12-05",
+"id": 36,
+"ref": "Aulas 00 e 01",
+"p": [
+"Internet: rede mundial pública que usa o TCP/IP.",
+"Intranet: rede privada da organização que usa os mesmos protocolos e serviços da internet (TCP/IP, HTTP, HTTPS, e-mail).",
+"Extranet: extensão da intranet para usuários externos (parceiros, fornecedores, clientes), em geral via VPN.",
+"Funcionário acessando a rede interna de fora = intranet remotamente; parceiro de fora = extranet.",
+"E-mail: SMTP envia; POP3 e IMAP recebem."
+],
+"c": [
+[
+"A intranet usa protocolos diferentes dos da internet?",
+"Não. Usa o mesmo conjunto TCP/IP e os mesmos serviços (HTTP, HTTPS, e-mail), só que de forma privada, para a organização.",
+"Aula 01"
+],
+[
+"O que é extranet?",
+"Uma extensão da intranet para usuários externos autorizados (parceiros, fornecedores, clientes), em geral acessada pela internet com VPN.",
+"Aula 01"
+],
+[
+"Funcionário acessa de casa a rede interna da empresa pela internet. É intranet ou extranet? E se for um parceiro comercial?",
+"Funcionário: intranet, acessada remotamente. Parceiro comercial: extranet.",
+"Aula 01"
+],
+[
+"O que é uma VPN?",
+"Rede privada virtual: usa a infraestrutura da internet para transmitir informações de forma segura (túnel criptografado), por exemplo para acessar a extranet.",
+"Aula 01"
+],
+[
+"No e-mail, qual protocolo envia e quais recebem? Qual a diferença entre POP3 e IMAP?",
+"SMTP envia. POP3 e IMAP recebem: o POP3 baixa as mensagens para a máquina (bom para ler offline); o IMAP mantém no servidor e sincroniza entre vários dispositivos.",
+"Aula 00"
+],
+[
+"Qual arquitetura de protocolos é o padrão da internet?",
+"TCP/IP (Transmission Control Protocol / Internet Protocol).",
+"Aula 00"
+]
+]
+},
+{
+"disc": "INFO",
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"id": 37,
+"ref": "Aula 13",
+"p": [
+"Nuvem: recursos de computação acessados pela rede, sob demanda, pagos conforme o uso.",
+"Modelos de serviço: IaaS, PaaS e SaaS (incidência altíssima).",
+"Modelos de implantação: pública, privada, comunitária e híbrida.",
+"Seus erros de hoje cobrem bem este tema: os cartões abaixo complementam."
+],
+"c": [
+[
+"Na nuvem, o cliente paga como?",
+"Conforme o uso (serviço mensurável), sem precisar comprar e manter a própria infraestrutura.",
+"Aula 13"
+],
+[
+"O que é agrupamento de recursos (multilocação) na nuvem?",
+"Os recursos do provedor atendem vários clientes ao mesmo tempo, alocados dinamicamente conforme a demanda; o cliente não sabe onde exatamente estão.",
+"Aula 13"
+],
+[
+"Google Drive, OneDrive e iCloud são exemplos de qual modelo de serviço?",
+"SaaS: o usuário só usa o serviço pronto pelo navegador ou aplicativo.",
+"Aula 13"
+]
+]
 }
 ]

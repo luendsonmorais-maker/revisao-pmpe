@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   const CHAVE = "revisao-pmpe-v2", ANTIGA = "revisao-pmpe-v1";
-  const LIMITE = 30;            // cartões por dia antes de empurrar os atrasados
+  const LIMITE = 30;            // cartões por dia antes de empurrar o material atrasado
+  const COTA_ERROS = 20;        // cartões de erros atrasados por dia, além do estudo de ontem
   const PROVA = "2027-02-21";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -15,7 +16,8 @@
   const curto = t => t.replace(/^\d+(\.\d+)?\s*-\s*/, "").replace(/\s*\((junto|itens)[^)]*\)\s*$/, "");
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
-  let D = null, B = {}, INT = [1, 7, 30, 60, 120, 240];
+  let D = null, B = {}, INT = [1, 7, 30, 60, 120, 240], IE = [1, 3, 7, 14, 30, 60, 120];
+  const escada = c => (c.e ? IE : INT); // cartões de erro revisam mais vezes
   let st = carregar();
   const runs = {};
 
@@ -54,24 +56,25 @@
 
   // Estado de um cartão: base (data de partida), x (etapa atual em INT)
   function est(b, c) {
+    const L = escada(c);
     const s = st.c[`${b.id}|${c.k}`];
-    if (s) return s;
+    if (s) return { ...s, L };
     const f = new Set(b.feitas || []); let x = 0;
-    while (x < INT.length && f.has(INT[x])) x++;
-    return { b: b.data, x, u: null, ok: 0, er: 0, novo: 1 };
+    while (x < L.length && f.has(L[x])) x++;
+    return { b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L };
   }
-  function vence(s) { return s.x < INT.length ? mais(s.b, INT[s.x]) : mais(s.u || s.b, INT[INT.length - 1]); }
+  function vence(s) { const L = s.L || INT; return s.x < L.length ? mais(s.b, L[s.x]) : mais(s.u || s.b, L[L.length - 1]); }
   function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
-    let j = Math.min(s.x, INT.length - 1);
-    while (j + 1 < INT.length && mais(s.b, INT[j + 1]) <= t) j++;
-    return INT[j];
+    const L = s.L || INT;
+    let j = Math.min(s.x, L.length - 1);
+    while (j + 1 < L.length && mais(s.b, L[j + 1]) <= t) j++;
+    return L[j];
   }
   function lembrei(b, c, t) {
-    const s = { ...est(b, c) }; delete s.novo;
+    const s = est(b, c), L = s.L;
     let x = s.x + 1;
-    while (x < INT.length && mais(s.b, INT[x]) <= t) x++;
-    Object.assign(s, { x, u: t, ok: (s.ok || 0) + 1 });
-    st.c[`${b.id}|${c.k}`] = s;
+    while (x < L.length && mais(s.b, L[x]) <= t) x++;
+    st.c[`${b.id}|${c.k}`] = { b: s.b, x, u: t, ok: (s.ok || 0) + 1, er: s.er || 0 };
   }
   function errei(b, c, t) {
     const s = est(b, c);
@@ -88,15 +91,25 @@
   function montarDia() {
     const t = HOJE();
     if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], carga: 0 };
-    const venc = D.blocos.map(b => { const d = devidos(b, t); return { b, d, v: d.map(c => vence(est(b, c))).sort()[0] }; })
-      .filter(x => x.d.length).sort((x, y) => x.v < y.v ? -1 : x.v > y.v ? 1 : x.b.data < y.b.data ? -1 : 1);
+    // Prioridade: 0 = estudado ontem ou errado no app ontem (entra sempre); 1 = tem erro vencido; 2 = só material
+    const ontem = mais(t, -1);
+    const venc = D.blocos.map(b => {
+      const d = devidos(b, t);
+      const ss = d.map(c => est(b, c));
+      const pr = b.data === ontem || ss.some(s => s.b === ontem && s.b !== b.data) ? 0 : d.some(c => c.e) ? 1 : 2;
+      return { b, d, pr, v: ss.map(vence).sort()[0] };
+    }).filter(x => x.d.length).sort((x, y) => (x.pr - y.pr) || (x.v < y.v ? -1 : x.v > y.v ? 1 : x.b.data < y.b.data ? -1 : 1));
     st.dia.ids = st.dia.ids.filter(id => B[id]);
-    let n = st.dia.carga || 0;
+    // Cotas: estudo de ontem entra inteiro; erros atrasados têm até COTA_ERROS cartões por dia,
+    // mesmo em dia cheio; material atrasado só entra se o dia ainda estiver abaixo do LIMITE.
+    let n = st.dia.carga || 0, n1 = st.dia.c1 || 0;
     for (const x of venc) {
       if (st.dia.ids.includes(x.b.id)) continue;
-      if (n && n + x.d.length > LIMITE) continue;
-      st.dia.ids.push(x.b.id); n += x.d.length;
+      if (x.pr === 1 && n1 && n1 + x.d.length > COTA_ERROS) continue;
+      if (x.pr === 2 && n && n + x.d.length > LIMITE) continue;
+      st.dia.ids.push(x.b.id); n += x.d.length; if (x.pr === 1) n1 += x.d.length;
     }
+    st.dia.c1 = n1;
     st.dia.carga = n;
     salvar();
     return venc.filter(x => !st.dia.ids.includes(x.b.id));
@@ -110,8 +123,10 @@
     const atras = ss.some(s => vence(s) < t);
     const etapas = ss.filter(s => s.b === b.data).map(s => etapaHoje(s, t));
     let h = "";
+    const ne = d.filter(c => c.e).length;
+    if (ne) h += `<span class="tag err">${plural(ne, "erro", "erros")}</span>`;
     if (etapas.length) h += `<span class="tag${atras ? " late" : ""}">D+${Math.max(...etapas)}${atras ? " atrasada" : ""}</span>`;
-    if (rep) h += `<span class="tag err">${rep} ${rep === 1 ? "errado" : "errados"} antes</span>`;
+    if (rep) h += `<span class="tag err">${rep} ${rep === 1 ? "errado" : "errados"} no app</span>`;
     return h;
   }
 
@@ -196,12 +211,14 @@
     h += `</div>`;
     if (r.b) {
       h += `<h3>${esc(curto(r.b.topico))}</h3>`;
-      if (r.b.pontos.length) h += `<details class="pontos"${r.k === 0 && !r.fim ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Suas anotações" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+      const ini = r.k === 0 && !r.fim;
+      if (r.b.erros && r.b.erros.length) h += `<details class="pontos erros"${ini ? " open" : ""}><summary>Seus erros deste tema (${r.b.erros.length})</summary><ul>${r.b.erros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+      if (r.b.pontos.length) h += `<details class="pontos"${ini && !(r.b.erros && r.b.erros.length) ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Seus erros (caderno)" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
     }
     if (r.fim) h += fim(r);
     else {
       const { c, b, antes } = r.itens[r.k];
-      const marca = antes ? "você errou antes" : c.e ? (c.p ? "anotação nova do caderno" : "veio de um erro seu") : "";
+      const marca = antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
       h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
       if (r.aberto) h += `<p class="a">${esc(c.a)}</p><div class="s">${esc(c.s)}</div>`;
       if (r.nota) h += r.nota;
@@ -237,7 +254,7 @@
     if (a === "no") {
       r.er++; marcarHist(false); contar(b, c, false); errei(b, c, t);
       const key = `${b.id}|${c.k}`;
-      if (b.origem === "material") {
+      if (c.o !== "c") {
         const ant = st.cad[key];
         r.linha = ant && !ant.feito ? ant.linha : `${br(t)} – (${c.s}) ${c.q} → ${c.a}`;
         st.cad[key] = ant && !ant.feito ? { ...ant, n: ant.n + 1 } : { d: t, linha: r.linha, n: 1, feito: false, de_novo: !!(ant && ant.feito) };
@@ -325,7 +342,7 @@
       if (!(e.er > 0) || st.cad[k] || st.rec[k]) continue;
       const f = achar(k); if (!f) continue;
       const d = (st.c[k] && st.c[k].u) || HOJE();
-      if (f.b.origem === "material") st.cad[k] = { d, linha: `${br(d)} – (${f.c.s}) ${f.c.q} → ${f.c.a}`, n: e.er, feito: false };
+      if (f.c.o !== "c") st.cad[k] = { d, linha: `${br(d)} – (${f.c.s}) ${f.c.q} → ${f.c.a}`, n: e.er, feito: false };
       else st.rec[k] = { d, n: e.er, feito: false };
     }
     st.recup = 1; salvar();
@@ -456,7 +473,7 @@
 
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-    D = d; INT = d.intervalos || INT; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
+    D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
     migrar(); recuperarErros(); lista(); treinoInicio(); backup();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
