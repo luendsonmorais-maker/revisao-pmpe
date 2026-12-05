@@ -487,6 +487,19 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
   }
 
 
+  // Erros feitos antes desta versão também entram na lista (uma vez só)
+  function recuperarErros() {
+    if (st.recup) return;
+    for (const [k, e] of Object.entries(st.e)) {
+      if (!(e.er > 0) || st.cad[k] || st.rec[k]) continue;
+      const f = achar(k); if (!f) continue;
+      const d = (st.c[k] && st.c[k].u) || HOJE();
+      if (f.b.origem === "material") st.cad[k] = { d, linha: `${br(d)} – (${f.c.s}) ${f.c.q} → ${f.c.a}`, n: e.er, feito: false };
+      else st.rec[k] = { d, n: e.er, feito: false };
+    }
+    st.recup = 1; salvar();
+  }
+
   // ---------- Para o caderno ----------
   function paineis() { if (D) { cadernoRender(); desempenhoRender(); } }
   function achar(key) { const [bid, k] = key.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === k); return c ? { b, c } : null; }
@@ -613,7 +626,7 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     D = d; INT = d.intervalos || INT; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    migrar(); lista(); treinoInicio(); backup();
+    migrar(); recuperarErros(); lista(); treinoInicio(); backup();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";
