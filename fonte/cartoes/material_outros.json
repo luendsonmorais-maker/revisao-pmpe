@@ -1,561 +1,721 @@
 [
-{
-"disc": "PT",
-"t": "5 - Ortografia oficial",
-"d": "2026-11-24",
-"id": 1,
-"ref": "Aula 00, págs. 3–51",
-"p": [
-"Acento gráfico não é acento tônico. Agudo marca timbre aberto (avó); circunflexo, fechado (avô).",
-"Proparoxítonas: todas acentuadas. Oxítonas: terminadas em a(s), e(s), o(s), em, ens.",
-"Paroxítonas: acentuadas se terminam em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns ou ditongo.",
-"Hiato: i e u tônicos levam acento sozinhos ou com s (saída, país); não antes de nh (rainha). Leem, voo: sem acento.",
-"Os porquês caíram em 2024 (págs. 43–46)."
-],
-"c": [
-[
-"Os quatro porquês: quando usar cada um?",
-"Por que: pergunta ou “pelo qual”. Por quê: no fim da frase. Porque: causa ou explicação. Porquê: substantivo, vem com artigo (“o porquê”).",
-"Aula 00, págs. 43–46"
-],
-[
-"Por que “hífen” tem acento, mas “hifens” não?",
-"“Hífen” é paroxítona terminada em -en (n), que se acentua. “Hifens” termina em -ens, e paroxítona em -ens não leva acento.",
-"Aula 00, regra das paroxítonas"
-],
-[
-"Quais paroxítonas levam acento?",
-"As terminadas em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns e em ditongo (fácil, álbum, cadáver, série).",
-"Aula 00, acentuação"
-],
-[
-"Quais oxítonas levam acento?",
-"As terminadas em a(s), e(s), o(s), em e ens (sofá, café, avô, também, parabéns).",
-"Aula 00, acentuação"
-],
-[
-"Quando o i e o u tônicos do hiato levam acento? Cite as exceções.",
-"Quando ficam sozinhos na sílaba ou com s, depois de vogal ou ditongo (saída, saúde, país, Piauí). Não levam se vier nh depois (rainha) ou se formam sílaba com outra letra que não s (juiz, ruim, Raul).",
-"Aula 00, acentuação do hiato"
-],
-[
-"“Leem”, “creem”, “voo” e “enjoo” têm acento?",
-"Não. Os hiatos eem e oo não se acentuam.",
-"Aula 00, acentuação do hiato"
-],
-[
-"Ditongo aberto éi e ói: quando leva acento?",
-"Só em oxítonas e monossílabos (papéis, herói, dói). Em paroxítonas, não (ideia, heroico, assembleia).",
-"Aula 00, acentuação"
-],
-[
-"Para que serve o acento que diferencia “sabia”, “sabiá” e “sábia”?",
-"Diferenciar palavras: muda a classe gramatical (verbo, substantivo, adjetivo).",
-"Aula 00"
-]
-]
-},
-{
-"disc": "PT",
-"t": "1 - Compreensão e interpretação de textos",
-"d": "2026-12-03",
-"id": 30,
-"ref": "Aula 10, págs. 32–44",
-"p": [
-"Compreender = achar a informação explícita, quase sempre parafraseada (recorrência).",
-"Interpretar = deduzir a partir de pistas do texto (inferência). Ir além das pistas é extrapolar.",
-"Pressuposto está marcado nas palavras; subentendido é insinuação, fica nas entrelinhas.",
-"Assertivas erradas: extrapolar, reduzir, acrescentar opinião, contradizer, tangenciar o tema."
-],
-"c": [
-[
-"Qual a diferença entre compreender e interpretar um texto?",
-"Compreender é localizar informação explícita, em geral reescrita com outras palavras (recorrência). Interpretar é deduzir o que não está escrito a partir de pistas do texto (inferência).",
-"Aula 10"
-],
-[
-"Pressuposto ou subentendido: qual está marcado nas palavras?",
-"O pressuposto, que está marcado linguisticamente. O subentendido é uma insinuação que não está nas palavras: depende do contexto.",
-"Aula 10"
-],
-[
-"“Douglas parou de fumar.” O que se pode inferir, e de onde vem a pista?",
-"Que Douglas fumava. A pista é o verbo “parar”: só para quem começou (pressuposto).",
-"Aula 10"
-],
-[
-"Qual é o erro mais comum nas assertivas, e qual a versão mais perigosa dele?",
-"Extrapolar: ir além do que o texto diz. A versão mais perigosa é a informação verdadeira no mundo, mas que não está no texto.",
-"Aula 10"
-],
-[
-"O que é uma assertiva reducionista?",
-"A que omite parte essencial do que foi dito ou restringe o fato a um universo menor de possibilidades.",
-"Aula 10"
-],
-[
-"Como a banca costuma disfarçar uma assertiva que contradiz o texto?",
-"Usa muitas palavras do texto, numa paráfrase parecida, e troca um vocábulo crucial que inverte o sentido.",
-"Aula 10"
-],
-[
-"O que pede um enunciado do tipo “depreende-se das ideias do texto”?",
-"Inferência: deduzir com base nas pistas do texto, sem extrapolar.",
-"Aula 10"
-]
-]
-},
-{
-"disc": "PT",
-"t": "2 - Tipologias e gêneros textuais",
-"d": "2026-12-03",
-"id": 32,
-"ref": "Aula 10, págs. 4–25",
-"p": [
-"Tipo se define pela finalidade (narrar, descrever, dissertar, instruir); gênero é a forma concreta e mais específica.",
-"Dissertação: ideias ligadas por lógica, introdução, desenvolvimento e conclusão, verbos no presente.",
-"Expositiva (objetiva) apresenta; argumentativa (opinativa) defende um ponto de vista.",
-"Injunção: instruções (leis, contratos, manuais, receitas).",
-"Em 2024 caíram as características linguísticas de um trecho dissertativo."
-],
-"c": [
-[
-"Tipo textual ou gênero textual: qual se define pela finalidade?",
-"O tipo (narrar, descrever, dissertar, instruir). O gênero é a forma concreta e mais específica em que o texto circula (crônica, notícia, receita, lei).",
-"Aula 10"
-],
-[
-"Quais marcas linguísticas indicam um texto dissertativo?",
-"Ideias ligadas por relações lógicas, estrutura de introdução, desenvolvimento e conclusão, sem progressão temporal, com verbos no presente (verdades gerais).",
-"Aula 10"
-],
-[
-"Dissertação expositiva ou argumentativa: qual é a diferença?",
-"A expositiva (objetiva) apresenta conceitos e informações. A argumentativa (subjetiva ou opinativa) defende um ponto de vista.",
-"Aula 10"
-],
-[
-"O que é um texto injuntivo, e em que gêneros aparece?",
-"Dá instruções ao leitor para realizar uma tarefa: leis, regulamentos, contratos, manuais e receitas.",
-"Aula 10"
-],
-[
-"Quais são as características da crônica?",
-"Reflexão sobre fatos do cotidiano, em geral em 1ª pessoa, com linguagem direta e muitas vezes informal. Pode ter humor, crítica, lirismo e ironia.",
-"Aula 10"
-],
-[
-"Um texto argumentativo que relata um crime vira narrativo?",
-"Não. O que define o tipo é a finalidade predominante, não a presença de um relato.",
-"Aula 10"
-],
-[
-"Paráfrase ou paródia: qual tem finalidade humorística?",
-"A paródia (humor ou ironia). A paráfrase reescreve com outras palavras, mantendo o sentido.",
-"Aula 10"
-]
-]
-},
-{
-"disc": "CONS",
-"t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
-"d": "2026-11-26",
-"id": 9,
-"ref": "Aula 00",
-"p": [
-"Sentidos: sociológico (Lassalle), político (Schmitt) e jurídico (Kelsen). Caiu em 2024.",
-"Poder originário: inicial, ilimitado, autônomo e incondicionado. Derivado (reformador, decorrente, revisor): limitado e condicionado.",
-"Eficácia: plena, contida (lei pode restringir) e limitada (depende de lei).",
-"Recepção olha só o conteúdo. Repristinação só se expressa. Desconstitucionalização, em regra, não.",
-"CF/88 é rígida; para Alexandre de Moraes, super-rígida."
-],
-"c": [
-[
-"Lassalle, Schmitt e Kelsen: qual sentido de Constituição é de cada um?",
-"Lassalle: sociológico (soma dos fatores reais de poder; a escrita seria “folha de papel”). Schmitt: político (decisão política fundamental). Kelsen: jurídico (norma pura, fundamento na hierarquia das normas).",
-"Aula 00"
-],
-[
-"Para Schmitt, qual a diferença entre Constituição e leis constitucionais?",
-"Constituição é só a decisão política fundamental (estrutura do Estado, direitos fundamentais). O resto do texto, que não trata disso, são leis constitucionais.",
-"Aula 00"
-],
-[
-"Quais as características do poder constituinte originário?",
-"Inicial, ilimitado (juridicamente), autônomo e incondicionado.",
-"Aula 00, poder constituinte"
-],
-[
-"Eficácia contida ou limitada: em qual a lei pode restringir um direito que já vale plenamente? Dê exemplos.",
-"Na contida: o direito vale desde já, mas a lei pode restringir (art. 5º, XIII, liberdade profissional). Na limitada, o direito depende de lei para produzir todos os efeitos (art. 37, VII, greve do servidor).",
-"Aula 00"
-],
-[
-"Como se classifica a CF/88 quanto à estabilidade?",
-"Rígida: alteração mais difícil que a das leis. Para Alexandre de Moraes, super-rígida, por causa das cláusulas pétreas.",
-"Aula 00"
-],
-[
-"Na recepção de uma lei anterior, importa a forma ou o conteúdo?",
-"Só o conteúdo (compatibilidade material). A lei pode ser recebida com outro status, como o CTN, recebido como lei complementar.",
-"Aula 00, recepção"
-],
-[
-"Existe repristinação automática? E desconstitucionalização?",
-"Não. A repristinação só ocorre se for expressa. A desconstitucionalização, em regra, não é admitida.",
-"Aula 00, direito intertemporal"
-],
-[
-"O que é mutação constitucional?",
-"Mudança de interpretação da Constituição sem alteração do texto (poder constituinte difuso).",
-"Aula 00, poder constituinte"
-]
-]
-},
-{
-"disc": "CONS",
-"t": "5 - Controle de constitucionalidade",
-"d": "2026-11-27",
-"id": 10,
-"ref": "Aula 17, págs. 3–56",
-"p": [
-"Preventivo (antes da lei: CCJ, veto jurídico, MS de parlamentar) e repressivo (depois).",
-"Difuso: qualquer juiz, caso concreto, efeito entre as partes. Concentrado: ADI, ADC, ADO e ADPF no STF.",
-"Reserva de plenário (art. 97): maioria absoluta do tribunal ou do órgão especial. SV 10.",
-"Modulação dos efeitos: 2/3 dos ministros.",
-"Senado pode suspender lei declarada inconstitucional no difuso (art. 52, X)."
-],
-"c": [
-[
-"Quem pode impetrar mandado de segurança no STF contra a tramitação de um projeto ou PEC?",
-"Só o parlamentar da Casa onde o projeto tramita, por vício no processo legislativo (ou PEC que ofende cláusula pétrea).",
-"Aula 17"
-],
-[
-"O que exige a cláusula de reserva de plenário, e o que diz a Súmula Vinculante 10?",
-"Inconstitucionalidade em tribunal só pelo voto da maioria absoluta dos membros ou do órgão especial (art. 97). A SV 10 diz que viola a cláusula o órgão fracionário que afasta a lei sem declará-la inconstitucional.",
-"Aula 17"
-],
-[
-"A reserva de plenário vale para decidir se uma lei anterior foi recepcionada?",
-"Não. Recepção não é declaração de inconstitucionalidade.",
-"Aula 17"
-],
-[
-"Qual o quórum para o STF modular os efeitos da declaração de inconstitucionalidade?",
-"2/3 dos ministros (8 de 11), por segurança jurídica ou excepcional interesse social.",
-"Aula 17"
-],
-[
-"Qual o papel do Senado no controle difuso?",
-"Suspender a execução da lei declarada inconstitucional pelo STF (art. 52, X). Em interpretação mais recente, o STF entende que o Senado só dá publicidade à decisão.",
-"Aula 17"
-],
-[
-"Quais legitimados do art. 103 precisam demonstrar pertinência temática?",
-"Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF, Governador, e confederação sindical ou entidade de classe de âmbito nacional.",
-"Aula 17, legitimados"
-],
-[
-"O que a ADC exige além dos requisitos comuns? E qual a característica da ADPF?",
-"ADC: controvérsia judicial relevante sobre a lei. ADPF: é subsidiária, só cabe se não houver outro meio eficaz.",
-"Aula 17, ações do controle concentrado"
-]
-]
-},
-{
-"disc": "DPM",
-"t": "2 - Do crime",
-"d": "2026-12-04",
-"id": 33,
-"ref": "Aula 01, págs. 3–28",
-"p": [
-"Omissão relevante igual à do CP (art. 29, §2º).",
-"Tentativa: pena reduzida de 1/3 a 2/3, mas o juiz pode aplicar a do consumado em caso de excepcional gravidade.",
-"Não existe arrependimento posterior no CPM: foi vetado na Lei 14.688/2023.",
-"Erro de direito (art. 35) só atenua ou substitui a pena; erro de fato (art. 36) isenta.",
-"Coação irresistível e obediência hierárquica excluem a culpabilidade; ordem manifestamente criminosa, não."
-],
-"c": [
-[
-"Como o CPM pune a tentativa, e qual a diferença em relação ao CP?",
-"Pena do crime reduzida de 1/3 a 2/3, mas o juiz pode aplicar a pena do consumado em caso de excepcional gravidade (art. 30, parágrafo único).",
-"CPM, art. 30"
-],
-[
-"Existe arrependimento posterior no CPM?",
-"Não. A Lei 14.688/2023 tentou criar o art. 31-A, mas ele foi vetado.",
-"Aula 01"
-],
-[
-"Erro de direito no CPM: isenta de pena?",
-"Não. Se escusável, a pena pode ser atenuada ou substituída por outra menos grave, salvo em crime contra o dever militar (art. 35).",
-"CPM, art. 35 (caiu em 2024)"
-],
-[
-"Erro de fato no CPM: qual o efeito?",
-"Isenta de pena quem, por erro plenamente escusável, supõe a inexistência de circunstância do crime ou uma situação que tornaria a ação legítima (art. 36).",
-"CPM, art. 36 (caiu em 2024)"
-],
-[
-"Erro de fato culposo no CPM: o agente responde?",
-"Responde por culpa, se o fato for previsto como crime culposo (art. 36, §1º).",
-"CPM, art. 36 (caiu em 2024)"
-],
-[
-"Militar cumpre ordem do superior. Quando ele também responde?",
-"Quando a ordem é manifestamente criminosa ou há excesso nos atos ou na forma de execução (art. 38, §2º). Fora disso, só responde quem deu a ordem.",
-"CPM, art. 38"
-],
-[
-"Em crime com violação do dever militar, o agente pode alegar coação moral irresistível?",
-"Não. Só a coação física ou material (art. 40).",
-"CPM, art. 40"
-],
-[
-"Que teoria o CPM adota para o estado de necessidade?",
-"A diferenciadora: há o estado de necessidade exculpante (art. 39) e o justificante (art. 43).",
-"CPM, arts. 39 e 43"
-],
-[
-"Estado de necessidade exculpante (art. 39 do CPM): o que ele permite?",
-"Proteger direito próprio ou de pessoa próxima sacrificando direito alheio, mesmo maior, quando não era exigível outra conduta. Exclui a culpabilidade.",
-"CPM, arts. 39 e 43"
-],
-[
-"Estado de necessidade justificante (art. 43 do CPM): qual a exigência?",
-"O mal causado deve ser consideravelmente inferior ao mal evitado. Exclui o crime.",
-"CPM, arts. 39 e 43"
-],
-[
-"Que excludente especial o CPM dá ao comandante de navio, aeronave ou praça de guerra?",
-"Não há crime se, diante de perigo iminente ou grave calamidade, ele obriga os subalternos, por meios violentos, a executar manobras urgentes (art. 42, parágrafo único).",
-"CPM, art. 42"
-],
-[
-"Para que fins o comandante pode usar meios violentos contra os subalternos (art. 42, parágrafo único, CPM)?",
-"Salvar a unidade ou vidas, ou evitar desânimo, terror, desordem, rendição, revolta ou saque.",
-"CPM, art. 42"
-]
-]
-},
-{
-"disc": "DPM",
-"t": "3 - Da imputabilidade penal",
-"d": "2026-12-04",
-"id": 34,
-"ref": "Aula 02, págs. 3–9",
-"p": [
-"Critério biopsicológico (art. 48): doença ou desenvolvimento incompleto + incapacidade de entender no momento.",
-"Semi-imputável: pena reduzida de 1/3 a 2/3 (Lei 14.688/2023).",
-"Embriaguez completa acidental: inimputável. Incompleta acidental: reduz 1/3 a 2/3 (art. 49).",
-"Embriaguez voluntária não isenta; a preordenada agrava.",
-"Menor de 18 anos: inimputável (art. 50)."
-],
-"c": [
-[
-"Qual critério o CPM usa para a inimputabilidade?",
-"Biopsicológico: doença mental ou desenvolvimento mental incompleto ou retardado que, no momento da conduta, tire a capacidade de entender o caráter ilícito ou de se determinar (art. 48).",
-"CPM, art. 48"
-],
-[
-"Semi-imputável no CPM: o que acontece com a pena depois da Lei 14.688/2023?",
-"Pode ser reduzida de 1/3 a 2/3, sem prejuízo da medida de segurança do art. 113. Antes, era só uma atenuação genérica.",
-"CPM, art. 48, parágrafo único"
-],
-[
-"Embriaguez completa por caso fortuito ou força maior: qual o efeito? E a incompleta?",
-"Completa: o agente não é imputável. Incompleta: a pena pode ser reduzida de 1/3 a 2/3 (art. 49).",
-"CPM, art. 49"
-],
-[
-"Embriaguez voluntária isenta de pena? E a preordenada?",
-"Não isenta. A preordenada (beber para criar coragem) agrava a pena.",
-"Aula 02"
-],
-[
-"Como se chama a sentença que absolve o inimputável e aplica medida de segurança?",
-"Sentença absolutória imprópria. O processo segue até as alegações finais, porque pode haver absolvição por outro motivo.",
-"Aula 02"
-],
-[
-"A capacidade civil importa para a imputabilidade penal militar?",
-"Não. O que importa é o entendimento do agente no momento da conduta, mesmo que seja interdito.",
-"Aula 02"
-],
-[
-"Como o CPM trata hoje o menor de 18 anos?",
-"É penalmente inimputável e fica sujeito à legislação especial (art. 50).",
-"CPM, art. 50"
-]
-]
-},
-{
-"disc": "DPPM",
-"t": "1 - Da lei de processo penal militar e da sua aplicação",
-"d": "2026-11-28",
-"id": 13,
-"ref": "Aula 00, págs. 3–18",
-"p": [
-"CPPM (Decreto-lei 1.002/1969) vale em tempo de paz e de guerra.",
-"Conflito com tratado de que o Brasil é signatário: prevalece o tratado (art. 1º, §1º).",
-"Interpretação literal; extensiva ou restritiva só se não cercear a defesa (art. 2º).",
-"Casos omissos (art. 3º): processo penal comum, jurisprudência, usos e costumes militares, princípios gerais e analogia.",
-"Lei nova vale de imediato, inclusive em processos pendentes (art. 5º)."
-],
-"c": [
-[
-"O CPPM entra em conflito com um tratado de que o Brasil é signatário. Qual prevalece?",
-"O tratado ou a convenção (art. 1º, §1º).",
-"CPPM, art. 1º"
-],
-[
-"Qual a regra de interpretação do CPPM, e quando ela não pode ser extensiva nem restritiva?",
-"Literal. Admite extensiva ou restritiva quando a lei disse menos ou mais do que queria, mas nunca para cercear a defesa do acusado ou prejudicar o curso normal do processo (art. 2º).",
-"CPPM, art. 2º"
-],
-[
-"Como se suprem os casos omissos do CPPM?",
-"Pelo processo penal comum (se aplicável e sem prejuízo da índole do processo militar), pela jurisprudência, pelos usos e costumes militares, pelos princípios gerais de Direito e pela analogia (art. 3º).",
-"CPPM, art. 3º"
-],
-[
-"Lei processual penal militar nova se aplica a processo que já está em andamento?",
-"Sim, de imediato, inclusive nos processos pendentes, sem invalidar os atos feitos sob a lei anterior (art. 5º, tempus regit actum).",
-"CPPM, art. 5º"
-],
-[
-"Em que a Justiça Militar Estadual não segue o CPPM?",
-"Na organização de Justiça, nos recursos e na execução de sentença (art. 6º).",
-"CPPM, art. 6º"
-],
-[
-"O CPPM vale em tempo de guerra?",
-"Sim, em tempo de paz e de guerra, salvo legislação especial estritamente aplicável (art. 1º).",
-"CPPM, art. 1º"
-],
-[
-"No IPM há contraditório e ampla defesa? Qual sistema processual vale para prova objetiva?",
-"Não há no IPM, que é procedimento investigativo. Para prova objetiva, o sistema é o acusatório.",
-"Aula 00"
-],
-[
-"O CPPM se aplica a bordo de navio ou aeronave particular?",
-"Sim, se estiver sob comando militar ou for militarmente utilizado ou ocupado por ordem de autoridade militar (art. 4º, I, d).",
-"CPPM, art. 4º"
-]
-]
-},
-{
-"disc": "DPPM",
-"t": "2 - Da polícia judiciária militar",
-"d": "2026-11-28",
-"id": 14,
-"ref": "Aula 01, págs. 3–19",
-"p": [
-"Base implícita na CF: art. 144, §4º (polícia civil apura infrações, exceto as militares).",
-"Nas PMs: Comandante-Geral, Subcomandante, Chefe do Estado-Maior, comandantes de batalhão e de unidade.",
-"Delegação a oficial da ativa, para fins específicos e por tempo limitado.",
-"IPM delegado a oficial de posto superior ao do indiciado; se não houver, do mesmo posto e mais antigo.",
-"PJM representa pela preventiva; não decreta."
-],
-"c": [
-[
-"Onde a Constituição prevê, implicitamente, a polícia judiciária militar?",
-"No art. 144, §4º: as polícias civis apuram as infrações penais, exceto as militares.",
-"Aula 01"
-],
-[
-"Quem exerce a polícia judiciária militar nas PMs?",
-"Pela doutrina e jurisprudência: Comandante-Geral, Subcomandante-Geral, Chefe do Estado-Maior, comandantes de batalhão ou brigada e demais comandantes de unidade.",
-"Aula 01"
-],
-[
-"As atribuições de polícia judiciária militar podem ser delegadas? Como?",
-"Sim, a oficiais da ativa, para fins especificados e por tempo limitado, obedecidas jurisdição, hierarquia e comando (art. 7º, §1º).",
-"CPPM, art. 7º, §1º"
-],
-[
-"Delegação para instaurar IPM: quem pode receber?",
-"Oficial de posto superior ao do indiciado, esteja o indiciado na ativa, na reserva ou reformado. Se não for possível, oficial do mesmo posto, desde que mais antigo (art. 7º, §§2º e 3º).",
-"CPPM, art. 7º"
-],
-[
-"A polícia judiciária militar decreta prisão preventiva?",
-"Não. Ela representa à autoridade judiciária militar pela preventiva e pelo exame de insanidade do indiciado (art. 8º, d).",
-"CPPM, art. 8º"
-],
-[
-"A polícia judiciária militar pode pedir exames à polícia civil?",
-"Sim: pode requisitar da polícia civil e das repartições técnicas civis pesquisas e exames para o IPM (art. 8º, g).",
-"CPPM, art. 8º"
-],
-[
-"Qual a principal atribuição da polícia judiciária militar?",
-"Apurar os crimes militares, e os que lei especial sujeita à jurisdição militar, e sua autoria (art. 8º, a).",
-"CPPM, art. 8º"
-]
-]
-},
-{
-"disc": "RL",
-"t": "1 - Estruturas lógicas",
-"d": "2026-11-30",
-"id": 17,
-"ref": "Aula 00, págs. 6–70",
-"p": [
-"Proposição: frase declarativa com valor lógico V ou F.",
-"Não são proposições: perguntas, exclamações, ordens, sentenças abertas e paradoxos.",
-"Princípios: identidade, não contradição e terceiro excluído.",
-"Conectivos: não, e, ou, ou... ou, se... então, se e somente se.",
-"Tabela-verdade: 2^n linhas."
-],
-"c": [
-[
-"O que é uma proposição, e que tipos de frase não são?",
-"Frase declarativa que pode ser julgada verdadeira ou falsa. Não são: perguntas, exclamações, ordens, sentenças abertas e paradoxos.",
-"Aula 00"
-],
-[
-"“x + 9 = 10” é uma proposição?",
-"Não. É uma sentença aberta: o valor depende da variável x.",
-"Aula 00"
-],
-[
-"“Esta frase é uma mentira” é uma proposição?",
-"Não. É um paradoxo: não dá para atribuir V nem F.",
-"Aula 00"
-],
-[
-"“Ninguém ensina ninguém” é sentença aberta?",
-"Não. Não tem variável; é uma proposição.",
-"Aula 00, questão SEBRAE"
-],
-[
-"Quais são os três princípios da lógica proposicional?",
-"Identidade; não contradição (não pode ser V e F ao mesmo tempo); terceiro excluído (ou é V ou é F, sem terceira opção).",
-"Aula 00"
-],
-[
-"Quando “p e q” é verdadeira? Quando “p ou q” é falsa?",
-"“p e q”: só quando as duas são V. “p ou q”: só é falsa quando as duas são F.",
-"Aula 00, conectivos"
-],
-[
-"Quando “ou p ou q” (disjunção exclusiva) é verdadeira?",
-"Quando p e q têm valores diferentes. Caiu em 2024.",
-"Aula 00, conectivos"
-],
-[
-"Quando “se p, então q” é falsa? O que é condição suficiente e o que é necessária?",
-"Só quando p é V e q é F. O antecedente (p) é condição suficiente; o consequente (q) é condição necessária.",
-"Aula 00, condicional"
-],
-[
-"Quantas linhas tem a tabela-verdade de uma proposição com n proposições simples?",
-"2^n linhas (3 proposições = 8 linhas).",
-"Aula 00, tabela-verdade"
-]
-]
-}
+ {
+  "disc": "PT",
+  "t": "5 - Ortografia oficial",
+  "d": "2026-11-24",
+  "id": 1,
+  "ref": "Aula 00, págs. 3–51",
+  "p": [
+   "Acento gráfico não é acento tônico. Agudo marca timbre aberto (avó); circunflexo, fechado (avô).",
+   "Proparoxítonas: todas acentuadas. Oxítonas: terminadas em a(s), e(s), o(s), em, ens.",
+   "Paroxítonas: acentuadas se terminam em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns ou ditongo.",
+   "Hiato: i e u tônicos levam acento sozinhos ou com s (saída, país); não antes de nh (rainha). Leem, voo: sem acento.",
+   "Os porquês caíram em 2024 (págs. 43–46)."
+  ],
+  "c": [
+   {
+    "q": "Complete: \"Não sei ___ ele faltou.\" / \"Ele faltou ___?\" / \"Faltou ___ estava doente.\" / \"Ninguém sabe o ___.\"",
+    "a": "por que / por quê / porque / porquê.",
+    "w": "Por que = pergunta ou \"pelo qual\". Por quê = no fim da frase, antes de pontuação. Porque = causa ou explicação. Porquê = substantivo, vem com artigo (\"o porquê\").",
+    "s": "Aula 00, págs. 43–46",
+    "chave": "f5d6a5e6"
+   },
+   {
+    "q": "Por que \"hífen\" tem acento, mas \"hifens\" não?",
+    "a": "\"Hífen\" é paroxítona terminada em -n, que se acentua. \"Hifens\" termina em -ens, e paroxítona em -ens não leva acento.",
+    "w": "A regra é da terminação, não da palavra. O mesmo vale para \"pólen\" e \"polens\". A banca usa o plural para testar se você aplica a regra ou só decorou a palavra.",
+    "s": "Aula 00, regra das paroxítonas",
+    "chave": "1f7aae68"
+   },
+   {
+    "q": "\"Fácil\", \"álbum\", \"cadáver\" e \"série\" levam acento pela mesma regra. Qual?",
+    "a": "São paroxítonas acentuadas por terminarem em l, um, r e ditongo.",
+    "w": "Acentuam-se as paroxítonas terminadas em l, n, r, x, ps, ã(s), ão(s), i(s), us, um, uns e ditongo. As terminadas em a, e, o, em e ens, não, porque são a maioria.",
+    "s": "Aula 00, acentuação",
+    "chave": "5bb029fa"
+   },
+   {
+    "q": "Por que \"sofá\" e \"também\" levam acento, mas \"caju\" e \"tatu\" não?",
+    "a": "Oxítonas só levam acento quando terminam em a(s), e(s), o(s), em e ens.",
+    "w": "É o inverso das paroxítonas: as oxítonas em i e u não se acentuam (caju, tatu, aqui). Por isso \"Piauí\" leva acento por outra regra, a do hiato.",
+    "s": "Aula 00, acentuação",
+    "chave": "8c066e03"
+   },
+   {
+    "q": "Por que \"saúde\" e \"país\" têm acento, mas \"rainha\" e \"juiz\" não?",
+    "a": "O i e o u tônicos do hiato levam acento quando ficam sozinhos na sílaba ou com s. Não levam antes de nh, nem quando formam sílaba com outra letra que não s.",
+    "w": "Sa-ú-de e pa-ís: o u e o i estão sozinhos (ou com s). Ra-i-nha: vem nh depois. Ju-iz: o i forma sílaba com z. A banca escolhe exemplos-limite para testar a exceção.",
+    "s": "Aula 00, acentuação do hiato",
+    "chave": "f3a3d81a"
+   },
+   {
+    "q": "\"Eles lêem\" e \"o vôo\": a grafia está correta pelo Acordo Ortográfico?",
+    "a": "Não. O certo é \"leem\" e \"voo\": os hiatos eem e oo não se acentuam.",
+    "w": "O Acordo de 1990 retirou esses acentos. Também perdem: creem, deem, veem, enjoo, perdoo.",
+    "s": "Aula 00, acentuação do hiato",
+    "chave": "d3881151"
+   },
+   {
+    "q": "Por que \"herói\" e \"papéis\" têm acento, mas \"heroico\" e \"ideia\" não?",
+    "a": "O ditongo aberto éi e ói só leva acento em oxítonas e monossílabos. Em paroxítonas, não.",
+    "w": "He-rói é oxítona; he-roi-co é paroxítona. O Acordo tirou o acento das paroxítonas (ideia, assembleia, jiboia). A banca usa as duas formas da mesma família.",
+    "s": "Aula 00, acentuação",
+    "chave": "c40a4339"
+   },
+   {
+    "q": "\"Sabia\", \"sabiá\" e \"sábia\": o que o acento muda entre elas?",
+    "a": "A classe da palavra: verbo (sabia), substantivo (sabiá) e adjetivo (sábia).",
+    "w": "O acento marca a sílaba tônica, e a mudança da tônica muda a palavra. A banca cobra a função do acento num trecho do texto.",
+    "s": "Aula 00",
+    "chave": "94e8e209"
+   }
+  ]
+ },
+ {
+  "disc": "PT",
+  "t": "1 - Compreensão e interpretação de textos",
+  "d": "2026-12-03",
+  "id": 30,
+  "ref": "Aula 10, págs. 32–44",
+  "p": [
+   "Compreender = achar a informação explícita, quase sempre parafraseada (recorrência).",
+   "Interpretar = deduzir a partir de pistas do texto (inferência). Ir além das pistas é extrapolar.",
+   "Pressuposto está marcado nas palavras; subentendido é insinuação, fica nas entrelinhas.",
+   "Assertivas erradas: extrapolar, reduzir, acrescentar opinião, contradizer, tangenciar o tema."
+  ],
+  "c": [
+   {
+    "q": "A questão pede uma informação que está escrita no texto com outras palavras. Isso é compreender ou interpretar?",
+    "a": "Compreender: localizar informação explícita, em geral reescrita (recorrência).",
+    "w": "Interpretar é deduzir o que não está escrito, a partir de pistas do texto (inferência). Identificar o tipo de comando ajuda a saber onde procurar a resposta.",
+    "s": "Aula 10",
+    "chave": "913dfb2f"
+   },
+   {
+    "q": "Pressuposto ou subentendido: qual está marcado nas palavras do texto?",
+    "a": "O pressuposto. O subentendido é uma insinuação que não está nas palavras e depende do contexto.",
+    "w": "O pressuposto não pode ser negado sem contradizer a frase. O subentendido o autor pode negar (\"eu não quis dizer isso\").",
+    "s": "Aula 10",
+    "chave": "4dac6540"
+   },
+   {
+    "q": "\"Douglas parou de fumar.\" O que se pode inferir, e de onde vem a pista?",
+    "a": "Que Douglas fumava. A pista é o verbo \"parar\": só para quem começou (pressuposto).",
+    "w": "Verbos como parar, continuar e deixar de trazem pressupostos. É uma inferência segura, porque está marcada na própria palavra.",
+    "s": "Aula 10",
+    "chave": "70fae026"
+   },
+   {
+    "q": "O texto diz que a cidade cresceu. A alternativa diz que o crescimento causou mais violência, o que é verdade no mundo real. Está certa?",
+    "a": "Não. É extrapolação: vai além do que o texto diz.",
+    "w": "A versão mais perigosa do erro é a informação verdadeira no mundo, mas ausente no texto. A resposta tem de sair do texto, não do seu conhecimento.",
+    "s": "Aula 10",
+    "chave": "091d60f3"
+   },
+   {
+    "q": "O texto fala de três causas, e a alternativa cita só uma como se fosse a única. Que erro é esse?",
+    "a": "Assertiva reducionista: omite parte essencial ou restringe o fato a um universo menor.",
+    "w": "Palavras como \"apenas\", \"somente\" e \"exclusivamente\" costumam marcar a redução.",
+    "s": "Aula 10",
+    "chave": "b200f5ea"
+   },
+   {
+    "q": "A alternativa repete quase todas as palavras do texto, mas troca uma. Por que desconfiar?",
+    "a": "É a forma típica de disfarçar uma contradição: paráfrase parecida, com um vocábulo crucial trocado que inverte o sentido.",
+    "w": "Leia procurando a palavra-chave trocada (sempre × às vezes, causa × consequência, aumentou × diminuiu).",
+    "s": "Aula 10",
+    "chave": "50b71309"
+   },
+   {
+    "q": "O enunciado diz \"depreende-se das ideias do texto\". O que ele pede?",
+    "a": "Inferência: deduzir com base nas pistas do texto, sem extrapolar.",
+    "w": "\"Depreende-se\", \"infere-se\" e \"conclui-se\" pedem algo que não está escrito, mas tem de ser sustentado pelo texto.",
+    "s": "Aula 10",
+    "chave": "2e0d9417"
+   }
+  ]
+ },
+ {
+  "disc": "PT",
+  "t": "2 - Tipologias e gêneros textuais",
+  "d": "2026-12-03",
+  "id": 32,
+  "ref": "Aula 10, págs. 4–25",
+  "p": [
+   "Tipo se define pela finalidade (narrar, descrever, dissertar, instruir); gênero é a forma concreta e mais específica.",
+   "Dissertação: ideias ligadas por lógica, introdução, desenvolvimento e conclusão, verbos no presente.",
+   "Expositiva (objetiva) apresenta; argumentativa (opinativa) defende um ponto de vista.",
+   "Injunção: instruções (leis, contratos, manuais, receitas).",
+   "Em 2024 caíram as características linguísticas de um trecho dissertativo."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"Notícia, crônica e receita são tipos textuais.\" Certo?",
+    "a": "Errado. São gêneros textuais. Os tipos são poucos: narrar, descrever, dissertar, instruir (injuntivo).",
+    "w": "O tipo se define pela finalidade e pela estrutura. O gênero é a forma concreta em que o texto circula. Um mesmo gênero pode misturar tipos.",
+    "s": "Aula 10",
+    "chave": "ba3d2af6"
+   },
+   {
+    "q": "Um texto liga ideias por relações lógicas, não tem progressão no tempo e usa verbos no presente. Que tipo é?",
+    "a": "Dissertativo.",
+    "w": "O presente expressa verdades gerais, e a estrutura costuma ter introdução, desenvolvimento e conclusão. Narração, ao contrário, tem progressão temporal e verbos no passado.",
+    "s": "Aula 10",
+    "chave": "2569b077"
+   },
+   {
+    "q": "Um texto apresenta dados sobre a dengue sem defender opinião. É dissertação expositiva ou argumentativa?",
+    "a": "Expositiva: apresenta conceitos e informações de forma objetiva.",
+    "w": "A argumentativa defende um ponto de vista e tenta convencer. Procure marcas de opinião (\"é preciso\", \"deve-se\") para diferenciá-las.",
+    "s": "Aula 10",
+    "chave": "cfb653e1"
+   },
+   {
+    "q": "Leis, manuais e receitas pertencem a qual tipo textual?",
+    "a": "Injuntivo (instrucional): dá instruções ao leitor para realizar algo.",
+    "w": "As marcas são verbos no imperativo ou no infinitivo e a sequência de passos. A lei entra porque prescreve condutas.",
+    "s": "Aula 10",
+    "chave": "9c2e1813"
+   },
+   {
+    "q": "Um texto curto reflete sobre um fato do cotidiano, em 1ª pessoa, com humor e linguagem informal. Que gênero é?",
+    "a": "Crônica.",
+    "w": "A crônica parte de um fato do dia a dia para refletir, com tom pessoal. Pode ter humor, crítica, lirismo e ironia. Não confunda com a notícia, que é impessoal e informativa.",
+    "s": "Aula 10",
+    "chave": "f56eeb5f"
+   },
+   {
+    "q": "Um artigo de opinião relata um crime para depois defender uma tese. Ele passa a ser narrativo?",
+    "a": "Não. O tipo é definido pela finalidade predominante, e aqui é argumentar.",
+    "w": "Textos misturam sequências. O relato está a serviço da tese, então o texto continua dissertativo-argumentativo.",
+    "s": "Aula 10",
+    "chave": "344ef525"
+   },
+   {
+    "q": "Um texto reescreve uma fábula com outras palavras, mas com o mesmo sentido. É paráfrase ou paródia?",
+    "a": "Paráfrase.",
+    "w": "Paráfrase mantém o sentido com outras palavras. Paródia retoma o texto para fazer humor ou ironia, mudando o sentido.",
+    "s": "Aula 10",
+    "chave": "6e24a3b2"
+   }
+  ]
+ },
+ {
+  "disc": "CONS",
+  "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+  "d": "2026-11-26",
+  "id": 9,
+  "ref": "Aula 00",
+  "p": [
+   "Sentidos: sociológico (Lassalle), político (Schmitt) e jurídico (Kelsen). Caiu em 2024.",
+   "Poder originário: inicial, ilimitado, autônomo e incondicionado. Derivado (reformador, decorrente, revisor): limitado e condicionado.",
+   "Eficácia: plena, contida (lei pode restringir) e limitada (depende de lei).",
+   "Recepção olha só o conteúdo. Repristinação só se expressa. Desconstitucionalização, em regra, não.",
+   "CF/88 é rígida; para Alexandre de Moraes, super-rígida."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"Para Lassalle, a Constituição é a decisão política fundamental do povo.\" Certo?",
+    "a": "Errado. Essa é a visão de Schmitt (sentido político). Para Lassalle, a Constituição é a soma dos fatores reais de poder (sentido sociológico).",
+    "w": "Lassalle: a Constituição escrita que não reflete o poder real é só uma \"folha de papel\". Kelsen: sentido jurídico, norma pura que fundamenta o ordenamento. A banca troca os autores.",
+    "s": "Aula 00",
+    "chave": "04a4682b"
+   },
+   {
+    "q": "Para Schmitt, uma norma sobre o Colégio Pedro II, que está na CF, é Constituição ou lei constitucional?",
+    "a": "Lei constitucional.",
+    "w": "Para Schmitt, Constituição é só a decisão política fundamental (estrutura do Estado, direitos fundamentais). O resto do texto, mesmo dentro da Constituição, são leis constitucionais.",
+    "s": "Aula 00",
+    "chave": "fc70bb7b"
+   },
+   {
+    "q": "Item de prova: \"O poder constituinte originário é limitado pelas cláusulas pétreas da Constituição anterior.\" Certo?",
+    "a": "Errado. O originário é inicial, ilimitado juridicamente, autônomo e incondicionado.",
+    "w": "Ele cria uma nova ordem jurídica e não deve obediência à anterior. Quem se submete a limites (cláusulas pétreas) é o poder derivado reformador.",
+    "s": "Aula 00, poder constituinte",
+    "chave": "5e8267d7"
+   },
+   {
+    "q": "O art. 5º, XIII (liberdade de profissão) já vale sem lei, mas a lei pode exigir qualificações. É norma de eficácia contida ou limitada?",
+    "a": "Contida: o direito vale desde já, e a lei pode restringi-lo.",
+    "w": "Na limitada, o direito depende de lei para produzir todos os efeitos, como a greve do servidor (art. 37, VII). Pergunte: sem a lei, dá para exercer o direito? Se sim, é contida.",
+    "s": "Aula 00",
+    "chave": "04826ba7"
+   },
+   {
+    "q": "Como se classifica a CF/88 quanto à estabilidade?",
+    "a": "Rígida: muda por processo mais difícil que o das leis. Para Alexandre de Moraes, super-rígida, por causa das cláusulas pétreas.",
+    "w": "A rigidez vem do rito da emenda: 3/5, em dois turnos, nas duas Casas. Não confunda estabilidade com extensão (analítica) ou com origem (promulgada).",
+    "s": "Aula 00",
+    "chave": "884da445"
+   },
+   {
+    "q": "O CTN foi editado como lei ordinária em 1966. Com a CF/88, que exige lei complementar para normas gerais tributárias, ele foi recebido? Com que status?",
+    "a": "Foi recebido, com status de lei complementar.",
+    "w": "Na recepção, importa só o conteúdo (compatibilidade material), não a forma. A lei anterior compatível passa a valer com o status que a nova Constituição exige para o tema.",
+    "s": "Aula 00, recepção",
+    "chave": "9d7e5cb3"
+   },
+   {
+    "q": "Lei A é revogada pela Lei B, que depois é revogada pela Lei C. A Lei A volta a valer automaticamente?",
+    "a": "Não. Repristinação só ocorre se for expressa.",
+    "w": "A mesma lógica vale para uma nova Constituição: a lei revogada antes dela não volta sozinha. E a desconstitucionalização (norma da Constituição antiga virar lei comum) em regra não é admitida.",
+    "s": "Aula 00, direito intertemporal",
+    "chave": "f38b3a04"
+   },
+   {
+    "q": "O STF passa a interpretar um artigo da CF de outra forma, sem mudar o texto. O que é isso?",
+    "a": "Mutação constitucional.",
+    "w": "É uma mudança informal, feita pelo poder constituinte difuso, por interpretação ou costume. A reforma, ao contrário, altera o texto por emenda.",
+    "s": "Aula 00, poder constituinte",
+    "chave": "de299e7a"
+   }
+  ]
+ },
+ {
+  "disc": "CONS",
+  "t": "5 - Controle de constitucionalidade",
+  "d": "2026-11-27",
+  "id": 10,
+  "ref": "Aula 17, págs. 3–56",
+  "p": [
+   "Preventivo (antes da lei: CCJ, veto jurídico, MS de parlamentar) e repressivo (depois).",
+   "Difuso: qualquer juiz, caso concreto, efeito entre as partes. Concentrado: ADI, ADC, ADO e ADPF no STF.",
+   "Reserva de plenário (art. 97): maioria absoluta do tribunal ou do órgão especial. SV 10.",
+   "Modulação dos efeitos: 2/3 dos ministros.",
+   "Senado pode suspender lei declarada inconstitucional no difuso (art. 52, X)."
+  ],
+  "c": [
+   {
+    "q": "Um partido político pode impetrar mandado de segurança no STF para barrar a tramitação de uma PEC?",
+    "a": "Não. Só o parlamentar da Casa onde o projeto tramita pode, por vício no processo legislativo ou PEC que ofende cláusula pétrea.",
+    "w": "É o único controle preventivo judicial. O parlamentar defende seu direito ao devido processo legislativo; por isso a legitimidade é só dele.",
+    "s": "Aula 17",
+    "chave": "0b89fb20"
+   },
+   {
+    "q": "Uma turma de tribunal deixa de aplicar uma lei, sem declará-la inconstitucional, por achá-la incompatível com a CF. Isso é permitido?",
+    "a": "Não. Viola a cláusula de reserva de plenário (SV 10).",
+    "w": "Inconstitucionalidade em tribunal só pelo voto da maioria absoluta dos membros ou do órgão especial (art. 97). Afastar a lei \"por baixo\" equivale a declarar a inconstitucionalidade sem o quórum.",
+    "s": "Aula 17",
+    "chave": "a037a607"
+   },
+   {
+    "q": "Uma turma decide que uma lei anterior à CF/88 não foi recepcionada. Precisa observar a reserva de plenário?",
+    "a": "Não. Recepção não é declaração de inconstitucionalidade.",
+    "w": "Lei anterior incompatível é simplesmente revogada (não recepcionada). A reserva de plenário só vale para declarar inconstitucional lei posterior à Constituição.",
+    "s": "Aula 17",
+    "chave": "c297e6f7"
+   },
+   {
+    "q": "O STF declara uma lei inconstitucional e quer que a decisão só valha daqui para frente. Qual o quórum?",
+    "a": "2/3 dos ministros (8 de 11), por segurança jurídica ou excepcional interesse social.",
+    "w": "Modular é exceção, porque a regra é a nulidade desde a origem (ex tunc). Por isso o quórum é maior que o da própria declaração (maioria absoluta).",
+    "s": "Aula 17",
+    "chave": "930d1331"
+   },
+   {
+    "q": "O STF declara uma lei inconstitucional num recurso extraordinário. Qual o papel do Senado?",
+    "a": "Pelo texto, suspender a execução da lei (art. 52, X). Para o STF hoje, o Senado só dá publicidade à decisão, que já tem efeito para todos.",
+    "w": "É a chamada abstrativização do controle difuso. A banca pode cobrar a letra da CF ou o entendimento atual; veja se o enunciado pede um ou outro.",
+    "s": "Aula 17",
+    "chave": "b40fb947"
+   },
+   {
+    "q": "Um governador ajuíza ADI contra lei federal que não afeta seu Estado. Ele precisa demonstrar pertinência temática?",
+    "a": "Sim. Governador, Mesa de Assembleia Legislativa ou da Câmara Legislativa do DF, e confederação sindical ou entidade de classe nacional precisam demonstrar.",
+    "w": "São os legitimados especiais: só podem impugnar normas ligadas aos seus interesses. Os universais (Presidente, PGR, Conselho Federal da OAB, partido com representação no Congresso, Mesas do Senado e da Câmara) não precisam.",
+    "s": "Aula 17, legitimados",
+    "chave": "6c18236e"
+   },
+   {
+    "q": "Cabe ADPF quando há outro meio eficaz de sanar a lesão? E o que a ADC exige a mais?",
+    "a": "Não cabe: a ADPF é subsidiária. A ADC exige controvérsia judicial relevante sobre a lei.",
+    "w": "A ADC serve para confirmar a constitucionalidade de lei que já é presumida constitucional; por isso precisa mostrar que há disputa nos tribunais.",
+    "s": "Aula 17, ações do controle concentrado",
+    "chave": "3ac71a83"
+   }
+  ]
+ },
+ {
+  "disc": "DPM",
+  "t": "2 - Do crime",
+  "d": "2026-12-04",
+  "id": 33,
+  "ref": "Aula 01, págs. 3–28",
+  "p": [
+   "Omissão relevante igual à do CP (art. 29, §2º).",
+   "Tentativa: pena reduzida de 1/3 a 2/3, mas o juiz pode aplicar a do consumado em caso de excepcional gravidade.",
+   "Não existe arrependimento posterior no CPM: foi vetado na Lei 14.688/2023.",
+   "Erro de direito (art. 35) só atenua ou substitui a pena; erro de fato (art. 36) isenta.",
+   "Coação irresistível e obediência hierárquica excluem a culpabilidade; ordem manifestamente criminosa, não."
+  ],
+  "c": [
+   {
+    "q": "No CPM, o juiz pode aplicar à tentativa a mesma pena do crime consumado?",
+    "a": "Pode, em caso de excepcional gravidade (art. 30, parágrafo único). A regra é reduzir de 1/3 a 2/3.",
+    "w": "No CP, a tentativa sempre tem a pena reduzida. A possibilidade de pena igual à do consumado é traço próprio do CPM, ligado à proteção da hierarquia e da disciplina.",
+    "s": "CPM, art. 30",
+    "chave": "0682e324"
+   },
+   {
+    "q": "O militar furta e, antes da denúncia, devolve tudo. No CPM, a pena é reduzida por arrependimento posterior?",
+    "a": "Não. O CPM não tem arrependimento posterior: o art. 31-A, criado pela Lei 14.688/2023, foi vetado.",
+    "w": "No CP, o arrependimento posterior (art. 16) reduz a pena. A banca transporta o instituto do CP para o CPM.",
+    "s": "Aula 01",
+    "chave": "70d12857"
+   },
+   {
+    "q": "Militar pratica fato supondo, por erro escusável de interpretação da lei, que era lícito. No CPM, ele fica isento de pena?",
+    "a": "Não. A pena pode ser atenuada ou substituída por outra menos grave, salvo em crime contra o dever militar (art. 35).",
+    "w": "O erro de direito no CPM nunca isenta. É diferente do CP, em que o erro de proibição inevitável isenta. Caiu em 2024.",
+    "s": "CPM, art. 35 (caiu em 2024)",
+    "chave": "3fc81536"
+   },
+   {
+    "q": "Militar atira em colega supondo, por erro plenamente escusável, que estava sendo atacado. Qual o efeito no CPM?",
+    "a": "Isenção de pena: erro de fato (art. 36).",
+    "w": "O erro de fato recai sobre a situação, não sobre a lei: o agente supõe a inexistência de uma circunstância do crime ou uma situação que tornaria a ação legítima. Caiu em 2024.",
+    "s": "CPM, art. 36 (caiu em 2024)",
+    "chave": "9275408f"
+   },
+   {
+    "q": "No mesmo caso de erro de fato, o erro decorreu de descuido do militar. Ele responde?",
+    "a": "Responde por crime culposo, se o fato for previsto como crime culposo (art. 36, §1º).",
+    "w": "Erro escusável isenta; erro que vem de culpa permite punir a título de culpa. Se não houver forma culposa do crime, não há punição.",
+    "s": "CPM, art. 36 (caiu em 2024)",
+    "chave": "4f6e3d2d"
+   },
+   {
+    "q": "Militar cumpre ordem do superior para algo manifestamente criminoso. Quem responde?",
+    "a": "Os dois: o superior e também o inferior (art. 38, §2º).",
+    "w": "A obediência hierárquica só protege o inferior quando a ordem não é manifestamente criminosa e ele não se excede na execução. Fora disso, só quem deu a ordem responde.",
+    "s": "CPM, art. 38",
+    "chave": "c7f3bdbb"
+   },
+   {
+    "q": "Em crime com violação do dever militar, o agente pode alegar coação moral irresistível?",
+    "a": "Não. Só a coação física ou material (art. 40).",
+    "w": "O dever militar exige resistir à pressão psicológica. No CP, a coação moral irresistível exclui a culpabilidade; no CPM, nesses crimes, não.",
+    "s": "CPM, art. 40",
+    "chave": "c64eb5e5"
+   },
+   {
+    "q": "Que teoria o CPM adota para o estado de necessidade?",
+    "a": "A diferenciadora: há o estado de necessidade exculpante (art. 39) e o justificante (art. 43).",
+    "w": "O CP adota a teoria unitária (só o justificante). No CPM, a diferença está no valor do bem sacrificado, como mostram os próximos cartões.",
+    "s": "CPM, arts. 39 e 43",
+    "chave": "b34e01e7"
+   },
+   {
+    "q": "Para salvar a própria vida, o militar sacrifica um bem alheio de valor maior, quando não se podia exigir outra conduta. Qual o efeito no CPM?",
+    "a": "Exclui a culpabilidade: estado de necessidade exculpante (art. 39).",
+    "w": "O exculpante admite sacrificar bem até maior, porque o fundamento é a inexigibilidade de conduta diversa. O fato continua ilícito, mas o agente não é culpável.",
+    "s": "CPM, arts. 39 e 43",
+    "chave": "95d29637"
+   },
+   {
+    "q": "No estado de necessidade justificante do CPM (art. 43), qual a exigência sobre os males?",
+    "a": "O mal causado deve ser consideravelmente inferior ao mal evitado. Aí o crime fica excluído.",
+    "w": "É a diferença para o exculpante: no justificante a balança pende claramente para o bem salvo, e o fato se torna lícito.",
+    "s": "CPM, arts. 39 e 43",
+    "chave": "b8f84814"
+   },
+   {
+    "q": "Num naufrágio iminente, o comandante força os subalternos, com violência, a executar manobras urgentes. Ele comete crime?",
+    "a": "Não. É excludente especial do comandante de navio, aeronave ou praça de guerra (art. 42, parágrafo único).",
+    "w": "A lei reconhece que, diante de perigo iminente ou grave calamidade, a disciplina pode exigir meios extremos para salvar a unidade e as vidas.",
+    "s": "CPM, art. 42",
+    "chave": "e710b1ba"
+   },
+   {
+    "q": "Para quais fins o comandante pode usar meios violentos contra os subalternos (art. 42, parágrafo único, CPM)?",
+    "a": "Salvar a unidade ou vidas, ou evitar desânimo, terror, desordem, rendição, revolta ou saque.",
+    "w": "Fora desses fins, a violência contra subordinado é crime. A banca inclui fins que não estão na lista, como punir uma falta disciplinar.",
+    "s": "CPM, art. 42",
+    "chave": "24c551b0"
+   }
+  ]
+ },
+ {
+  "disc": "DPM",
+  "t": "3 - Da imputabilidade penal",
+  "d": "2026-12-04",
+  "id": 34,
+  "ref": "Aula 02, págs. 3–9",
+  "p": [
+   "Critério biopsicológico (art. 48): doença ou desenvolvimento incompleto + incapacidade de entender no momento.",
+   "Semi-imputável: pena reduzida de 1/3 a 2/3 (Lei 14.688/2023).",
+   "Embriaguez completa acidental: inimputável. Incompleta acidental: reduz 1/3 a 2/3 (art. 49).",
+   "Embriaguez voluntária não isenta; a preordenada agrava.",
+   "Menor de 18 anos: inimputável (art. 50)."
+  ],
+  "c": [
+   {
+    "q": "Militar com doença mental, que no momento do crime não entendia o caráter ilícito do fato, é inimputável pelo CPM? Que critério é esse?",
+    "a": "Sim. Critério biopsicológico (art. 48).",
+    "w": "Não basta a doença (biológico) nem só a falta de entendimento (psicológico): é preciso a causa mental somada à incapacidade no momento da conduta.",
+    "s": "CPM, art. 48",
+    "chave": "3a01885c"
+   },
+   {
+    "q": "Militar semi-imputável é condenado. O que acontece com a pena depois da Lei 14.688/2023?",
+    "a": "Pode ser reduzida de 1/3 a 2/3, sem prejuízo da medida de segurança do art. 113 (art. 48, parágrafo único).",
+    "w": "Antes da lei, a redução era só uma atenuação genérica. A reforma aproximou o CPM do CP. A banca pode cobrar a regra antiga.",
+    "s": "CPM, art. 48, parágrafo único",
+    "chave": "0c5de40a"
+   },
+   {
+    "q": "Militar fica completamente embriagado porque colocaram álcool na bebida dele sem que soubesse. E se a embriaguez fosse incompleta?",
+    "a": "Completa, por caso fortuito ou força maior: não é imputável. Incompleta: pena reduzida de 1/3 a 2/3 (art. 49).",
+    "w": "Só a embriaguez involuntária (fortuita ou por força maior) afeta a imputabilidade. Quem bebeu por vontade própria responde normalmente.",
+    "s": "CPM, art. 49",
+    "chave": "29d08be6"
+   },
+   {
+    "q": "Militar bebe de propósito para criar coragem e cometer o crime. Ele fica isento?",
+    "a": "Não. A embriaguez preordenada agrava a pena.",
+    "w": "Embriaguez voluntária ou culposa não isenta (actio libera in causa). A preordenada é pior: o agente usou a bebida como instrumento do crime.",
+    "s": "Aula 02",
+    "chave": "c832fafa"
+   },
+   {
+    "q": "O juiz absolve o inimputável e aplica medida de segurança. Como se chama essa sentença?",
+    "a": "Sentença absolutória imprópria.",
+    "w": "É absolutória porque não há pena, mas imprópria porque impõe medida de segurança. O processo segue até as alegações finais, porque pode haver absolvição por outro motivo (própria), que é melhor para o réu.",
+    "s": "Aula 02",
+    "chave": "acad165a"
+   },
+   {
+    "q": "Militar interditado civilmente comete crime, mas no momento entendia o que fazia. Ele é inimputável?",
+    "a": "Não. A capacidade civil não importa; vale o entendimento no momento da conduta.",
+    "w": "Imputabilidade penal e capacidade civil são coisas diferentes. A interdição não prova, sozinha, que faltava entendimento na hora do crime.",
+    "s": "Aula 02",
+    "chave": "345264c6"
+   },
+   {
+    "q": "Um jovem de 17 anos pratica fato descrito como crime militar. Como o CPM trata hoje o menor de 18 anos?",
+    "a": "É penalmente inimputável e fica sujeito à legislação especial (art. 50).",
+    "w": "A Lei 14.688/2023 alinhou o CPM à CF (art. 228). A redação antiga permitia, em certos casos, tratar o menor de 16 a 18 anos como imputável, e a banca pode cobrar essa regra superada.",
+    "s": "CPM, art. 50",
+    "chave": "a2e6fc57"
+   }
+  ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "1 - Da lei de processo penal militar e da sua aplicação",
+  "d": "2026-11-28",
+  "id": 13,
+  "ref": "Aula 00, págs. 3–18",
+  "p": [
+   "CPPM (Decreto-lei 1.002/1969) vale em tempo de paz e de guerra.",
+   "Conflito com tratado de que o Brasil é signatário: prevalece o tratado (art. 1º, §1º).",
+   "Interpretação literal; extensiva ou restritiva só se não cercear a defesa (art. 2º).",
+   "Casos omissos (art. 3º): processo penal comum, jurisprudência, usos e costumes militares, princípios gerais e analogia.",
+   "Lei nova vale de imediato, inclusive em processos pendentes (art. 5º)."
+  ],
+  "c": [
+   {
+    "q": "Uma regra do CPPM contraria um tratado de que o Brasil é signatário. Qual prevalece?",
+    "a": "O tratado ou a convenção (art. 1º, §1º, do CPPM).",
+    "w": "O próprio CPPM reconhece a prevalência dos tratados. É a mesma lógica do art. 1º, I, do CPP comum.",
+    "s": "CPPM, art. 1º",
+    "chave": "0c6a137d"
+   },
+   {
+    "q": "O juiz interpreta o CPPM de forma extensiva para prejudicar a defesa do acusado. Pode?",
+    "a": "Não. A interpretação extensiva ou restritiva é admitida quando a lei disse menos ou mais do que queria, mas nunca para cercear a defesa ou prejudicar o curso normal do processo (art. 2º).",
+    "w": "A regra geral do CPPM é a interpretação literal. A extensão e a restrição são exceções, com esse limite.",
+    "s": "CPPM, art. 2º",
+    "chave": "0d29685f"
+   },
+   {
+    "q": "O CPPM é omisso sobre um ponto. Como o juiz supre a lacuna?",
+    "a": "Pelo processo penal comum (se aplicável e sem prejudicar a índole do processo militar), pela jurisprudência, pelos usos e costumes militares, pelos princípios gerais de Direito e pela analogia (art. 3º).",
+    "w": "A ressalva da \"índole do processo militar\" é o ponto: o CPP comum só entra se não ferir a hierarquia e a disciplina. A banca omite essa ressalva.",
+    "s": "CPPM, art. 3º",
+    "chave": "d716d303"
+   },
+   {
+    "q": "Uma nova lei processual penal militar entra em vigor durante um processo. Ela se aplica? E os atos já praticados?",
+    "a": "Aplica-se de imediato, inclusive aos processos pendentes, sem invalidar os atos feitos sob a lei anterior (art. 5º).",
+    "w": "É o tempus regit actum: cada ato segue a lei do seu tempo. Diferente da lei penal, que retroage se benéfica, a processual não retroage nem anula o que já foi feito.",
+    "s": "CPPM, art. 5º",
+    "chave": "cc4d349c"
+   },
+   {
+    "q": "Em quais matérias a Justiça Militar Estadual não segue o CPPM?",
+    "a": "Organização de Justiça, recursos e execução de sentença (art. 6º).",
+    "w": "Nessas matérias valem as normas locais e a legislação comum. No resto, o CPPM se aplica aos processos contra PMs e bombeiros militares.",
+    "s": "CPPM, art. 6º",
+    "chave": "f32d6f86"
+   },
+   {
+    "q": "Item de prova: \"O CPPM aplica-se somente em tempo de paz.\" Certo?",
+    "a": "Errado. Aplica-se em tempo de paz e de guerra, salvo legislação especial estritamente aplicável (art. 1º).",
+    "w": "A ressalva existe porque a guerra pode trazer regras processuais próprias.",
+    "s": "CPPM, art. 1º",
+    "chave": "ad8986fe"
+   },
+   {
+    "q": "Item de prova: \"No IPM é obrigatório assegurar contraditório e ampla defesa.\" Certo?",
+    "a": "Errado. O IPM é procedimento investigativo, sem contraditório e ampla defesa.",
+    "w": "Como o inquérito comum, ele só reúne elementos para a denúncia. Para a prova objetiva, o sistema processual adotado é o acusatório.",
+    "s": "Aula 00",
+    "chave": "9da73aaa"
+   },
+   {
+    "q": "Um avião particular, militarmente utilizado por ordem de autoridade militar, está em voo. O CPPM se aplica a bordo dele?",
+    "a": "Sim, se estiver sob comando militar ou for militarmente utilizado ou ocupado por ordem de autoridade militar (art. 4º).",
+    "w": "O que importa é o uso militar, não a propriedade. É o paralelo processual da regra do art. 7º, §1º, do CPM.",
+    "s": "CPPM, art. 4º",
+    "chave": "7fc38986"
+   }
+  ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "2 - Da polícia judiciária militar",
+  "d": "2026-11-28",
+  "id": 14,
+  "ref": "Aula 01, págs. 3–19",
+  "p": [
+   "Base implícita na CF: art. 144, §4º (polícia civil apura infrações, exceto as militares).",
+   "Nas PMs: Comandante-Geral, Subcomandante, Chefe do Estado-Maior, comandantes de batalhão e de unidade.",
+   "Delegação a oficial da ativa, para fins específicos e por tempo limitado.",
+   "IPM delegado a oficial de posto superior ao do indiciado; se não houver, do mesmo posto e mais antigo.",
+   "PJM representa pela preventiva; não decreta."
+  ],
+  "c": [
+   {
+    "q": "Onde a Constituição prevê, ainda que implicitamente, a polícia judiciária militar?",
+    "a": "No art. 144, §4º: as polícias civis apuram as infrações penais, exceto as militares.",
+    "w": "Se a polícia civil não apura crime militar, alguém tem de apurar: a polícia judiciária militar, exercida pelas próprias corporações.",
+    "s": "Aula 01",
+    "chave": "bc8fdafb"
+   },
+   {
+    "q": "Nas PMs, quem exerce a polícia judiciária militar?",
+    "a": "Pela doutrina e jurisprudência: Comandante-Geral, Subcomandante-Geral, Chefe do Estado-Maior, comandantes de batalhão ou brigada e demais comandantes de unidade.",
+    "w": "É exercida pelas autoridades de comando, ligadas à hierarquia. Elas podem delegar a oficiais, como mostram os próximos cartões.",
+    "s": "Aula 01",
+    "chave": "02b3bbb8"
+   },
+   {
+    "q": "O comandante pode delegar a polícia judiciária militar a um oficial por prazo indeterminado e para fins gerais?",
+    "a": "Não. A delegação é a oficial da ativa, para fins especificados e por tempo limitado, respeitando jurisdição, hierarquia e comando (art. 7º, §1º).",
+    "w": "A banca tira um dos limites: \"para qualquer fim\" ou \"sem prazo\" tornam o item errado.",
+    "s": "CPPM, art. 7º, §1º",
+    "chave": "9fd2411e"
+   },
+   {
+    "q": "O indiciado é major. O IPM pode ser delegado a um capitão?",
+    "a": "Não. A delegação vai para oficial de posto superior ao do indiciado; se não for possível, para oficial do mesmo posto, desde que mais antigo (art. 7º, §§2º e 3º).",
+    "w": "A regra preserva a hierarquia: o investigador não pode estar abaixo do investigado. Vale mesmo se o indiciado for da reserva ou reformado.",
+    "s": "CPPM, art. 7º",
+    "chave": "2ee5cba4"
+   },
+   {
+    "q": "O encarregado do IPM entende que o indiciado deve ficar preso. Ele mesmo decreta a preventiva?",
+    "a": "Não. A polícia judiciária militar representa à autoridade judiciária militar pela preventiva e pelo exame de insanidade do indiciado (art. 8º).",
+    "w": "Prisão preventiva é ato de juiz. A autoridade policial militar só pede.",
+    "s": "CPPM, art. 8º",
+    "chave": "76fbb4b2"
+   },
+   {
+    "q": "A polícia judiciária militar pode pedir à polícia civil exames para o IPM?",
+    "a": "Pode: requisitar da polícia civil e das repartições técnicas civis pesquisas e exames (art. 8º).",
+    "w": "A investigação militar pode usar a estrutura técnica civil. A banca diz que ela depende exclusivamente de peritos militares.",
+    "s": "CPPM, art. 8º",
+    "chave": "5cc51248"
+   },
+   {
+    "q": "Qual a principal atribuição da polícia judiciária militar?",
+    "a": "Apurar os crimes militares, e os que lei especial sujeita à jurisdição militar, e sua autoria (art. 8º).",
+    "w": "Ela não julga nem aplica punição penal: apura e reúne elementos, como faz a polícia civil no crime comum.",
+    "s": "CPPM, art. 8º",
+    "chave": "7e3ac78d"
+   }
+  ]
+ },
+ {
+  "disc": "RL",
+  "t": "1 - Estruturas lógicas",
+  "d": "2026-11-30",
+  "id": 17,
+  "ref": "Aula 00, págs. 6–70",
+  "p": [
+   "Proposição: frase declarativa com valor lógico V ou F.",
+   "Não são proposições: perguntas, exclamações, ordens, sentenças abertas e paradoxos.",
+   "Princípios: identidade, não contradição e terceiro excluído.",
+   "Conectivos: não, e, ou, ou... ou, se... então, se e somente se.",
+   "Tabela-verdade: 2^n linhas."
+  ],
+  "c": [
+   {
+    "q": "\"Feche a porta!\", \"Que horas são?\" e \"Brasília é a capital do Brasil.\": qual delas é proposição?",
+    "a": "Só \"Brasília é a capital do Brasil\".",
+    "w": "Proposição é frase declarativa que pode ser julgada verdadeira ou falsa. Ordens, perguntas, exclamações, sentenças abertas e paradoxos não são.",
+    "s": "Aula 00",
+    "chave": "b33f945c"
+   },
+   {
+    "q": "\"x + 9 = 10\" é uma proposição?",
+    "a": "Não. É uma sentença aberta: o valor depende da variável x.",
+    "w": "Só vira proposição quando a variável recebe valor (\"1 + 9 = 10\") ou é quantificada (\"existe x tal que...\").",
+    "s": "Aula 00",
+    "chave": "71442dd1"
+   },
+   {
+    "q": "\"Esta frase é uma mentira\" é uma proposição?",
+    "a": "Não. É um paradoxo: não dá para atribuir V nem F.",
+    "w": "Se for verdadeira, é mentira; se for mentira, é verdadeira. Como viola o princípio do terceiro excluído, fica fora da lógica proposicional.",
+    "s": "Aula 00",
+    "chave": "219ab5f8"
+   },
+   {
+    "q": "\"Ninguém ensina ninguém\" é sentença aberta?",
+    "a": "Não. Não tem variável: é uma proposição.",
+    "w": "Sentença aberta tem variável (x, ele, alguém indeterminado). Aqui a frase pode ser julgada V ou F como está.",
+    "s": "Aula 00, questão SEBRAE",
+    "chave": "492a657b"
+   },
+   {
+    "q": "Item de prova: \"Pelo princípio do terceiro excluído, uma proposição não pode ser verdadeira e falsa ao mesmo tempo.\" Certo?",
+    "a": "Errado. Isso é o princípio da não contradição. O terceiro excluído diz que ela é V ou F, sem terceira opção.",
+    "w": "Os três princípios: identidade, não contradição e terceiro excluído. A banca troca as definições entre eles.",
+    "s": "Aula 00",
+    "chave": "6a6f9097"
+   },
+   {
+    "q": "p é verdadeira e q é falsa. Qual o valor de \"p e q\"? E de \"p ou q\"?",
+    "a": "\"p e q\" é falsa; \"p ou q\" é verdadeira.",
+    "w": "A conjunção só é V quando as duas são V. A disjunção só é F quando as duas são F.",
+    "s": "Aula 00, conectivos",
+    "chave": "ab3f10b5"
+   },
+   {
+    "q": "p e q são ambas verdadeiras. \"Ou p ou q\" é verdadeira?",
+    "a": "Não. A disjunção exclusiva só é verdadeira quando p e q têm valores diferentes.",
+    "w": "\"Ou... ou\" exige que só uma aconteça. Caiu em 2024.",
+    "s": "Aula 00, conectivos",
+    "chave": "9cdb46b9"
+   },
+   {
+    "q": "\"Se chove, a rua molha.\" A rua está molhada. Dá para concluir que choveu?",
+    "a": "Não. A condicional só é falsa quando o antecedente é V e o consequente é F; a rua pode ter molhado por outro motivo.",
+    "w": "O antecedente (chover) é condição suficiente; o consequente (rua molhada) é condição necessária. Concluir o antecedente a partir do consequente é a falácia de afirmar o consequente.",
+    "s": "Aula 00, condicional",
+    "chave": "dcadd59a"
+   },
+   {
+    "q": "Quantas linhas tem a tabela-verdade de uma proposição com 4 proposições simples?",
+    "a": "16 linhas (2^4).",
+    "w": "A regra é 2^n, porque cada proposição simples tem dois valores possíveis. 3 proposições = 8 linhas; 5 = 32.",
+    "s": "Aula 00, tabela-verdade",
+    "chave": "47162811"
+   }
+  ]
+ }
 ]
