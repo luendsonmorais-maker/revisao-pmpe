@@ -55,13 +55,21 @@
   }
 
   // Estado de um cartão: base (data de partida), x (etapa atual em INT)
+  // Atrasos zerados em D.zerado: etapas que venciam antes dessa data e não foram feitas são puladas
+  function pular(s, L) {
+    const Z = D && D.zerado;
+    if (!Z || (s.u && s.u >= Z)) return s;
+    let x = s.x;
+    while (x < L.length && mais(s.b, L[x]) < Z) x++;
+    return x === s.x ? s : { ...s, x };
+  }
   function est(b, c) {
     const L = escada(c);
     const s = st.c[`${b.id}|${c.k}`];
-    if (s) return { ...s, L };
+    if (s) return pular({ ...s, L }, L);
     const f = new Set(b.feitas || []); let x = 0;
     while (x < L.length && f.has(L[x])) x++;
-    return { b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L };
+    return pular({ b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L }, L);
   }
   function vence(s) { const L = s.L || INT; return s.x < L.length ? mais(s.b, L[s.x]) : mais(s.u || s.b, L[L.length - 1]); }
   function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
@@ -91,6 +99,11 @@
   function montarDia() {
     const t = HOJE();
     if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], carga: 0 };
+    if (D.zerado && st.dia.zerado !== D.zerado) {
+      st.dia.zerado = D.zerado;
+      st.dia.ids = st.dia.ids.filter(id => st.dia.feitos.includes(id));
+      st.dia.carga = 0; st.dia.c1 = 0;
+    }
     // Prioridade: 0 = estudado ontem ou errado no app ontem (entra sempre); 1 = tem erro vencido; 2 = só material
     const ontem = mais(t, -1);
     const venc = D.blocos.map(b => {
@@ -158,7 +171,7 @@
       h += `</ul>`;
     }
     h += `<div class="foot">`;
-    if (resto.length) h += `<span>${resto.length === 1 ? "1 assunto atrasado ficou" : resto.length + " assuntos atrasados ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
+    if (resto.length) h += `<span>${resto.length === 1 ? "1 assunto vencido ficou" : resto.length + " assuntos vencidos ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
     h += `<span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
     $("rv-body").innerHTML = h;
     $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));

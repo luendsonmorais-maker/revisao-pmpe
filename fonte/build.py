@@ -215,7 +215,8 @@ def main():
         b["discNome"], b["bloco"] = DISC.get(b["disc"], (b["disc"], "b1"))
         b.pop("ids")
     agora = dt.datetime.now(dt.timezone(dt.timedelta(hours=-3)))
-    dados = {"gerado": agora.strftime("%Y-%m-%d %H:%M"), "intervalos": INTERVALOS, "intervalosErro": INTERVALOS_ERRO, "blocos": lista}
+    dados = {"gerado": agora.strftime("%Y-%m-%d %H:%M"), "intervalos": INTERVALOS, "intervalosErro": INTERVALOS_ERRO,
+             "zerado": cfg.get("zerar_atrasos_em"), "blocos": lista}
 
     os.makedirs(a.saida, exist_ok=True)
     json.dump(dados, open(os.path.join(a.saida, "data.json"), "w"), ensure_ascii=False, separators=(",", ":"))
