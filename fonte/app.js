@@ -1,8 +1,8 @@
 (() => {
   "use strict";
   const CHAVE = "revisao-pmpe-v2", ANTIGA = "revisao-pmpe-v1";
-  const LIMITE = 30;            // cartões por dia antes de empurrar o material atrasado
-  const COTA_ERROS = 20;        // cartões de erros atrasados por dia, além do estudo de ontem
+  const META_ESP = 20;          // meta diária de cartões das revisões espaçadas (o estudo de ontem não conta)
+  const LOTE = 10;              // cartões por lote das revisões espaçadas
   const PROVA = "2027-02-21";
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -96,36 +96,52 @@
 
   function devidos(b, t) { return b.cards.filter(c => vence(est(b, c)) <= t); }
 
+  // Último dia de estudo antes de hoje (na segunda-feira, é o sábado).
+  function ultimoEstudo(t) {
+    let u = null;
+    for (const b of D.blocos) if (b.data < t && (!u || b.data > u)) u = b.data;
+    return u;
+  }
+
+  // Parte 1 do dia: o que foi estudado no último dia de estudo e o que foi errado ontem no app.
+  // A lista é fixada no primeiro acesso do dia, e cresce se a atualização das 11h trouxer cartões novos.
   function montarDia() {
     const t = HOJE();
-    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], carga: 0 };
-    if (D.zerado && st.dia.zerado !== D.zerado) {
-      st.dia.zerado = D.zerado;
-      st.dia.ids = st.dia.ids.filter(id => st.dia.feitos.includes(id));
-      st.dia.carga = 0; st.dia.c1 = 0;
+    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], esp: 0 };
+    if (st.dia.esp === undefined) st.dia = { data: t, ids: st.dia.ids || [], feitos: st.dia.feitos || [], esp: 0 };
+    const u = ultimoEstudo(t), ontem = mais(t, -1);
+    for (const b of D.blocos) {
+      if (st.dia.ids.includes(b.id)) continue;
+      const d = devidos(b, t); if (!d.length) continue;
+      if (b.data === u || d.some(c => { const s = est(b, c); return s.b === ontem && s.b !== b.data; })) st.dia.ids.push(b.id);
     }
-    // Prioridade: 0 = estudado ontem ou errado no app ontem (entra sempre); 1 = tem erro vencido; 2 = só material
-    const ontem = mais(t, -1);
-    const venc = D.blocos.map(b => {
-      const d = devidos(b, t);
-      const ss = d.map(c => est(b, c));
-      const pr = b.data === ontem || ss.some(s => s.b === ontem && s.b !== b.data) ? 0 : d.some(c => c.e) ? 1 : 2;
-      return { b, d, pr, v: ss.map(vence).sort()[0] };
-    }).filter(x => x.d.length).sort((x, y) => (x.pr - y.pr) || (x.v < y.v ? -1 : x.v > y.v ? 1 : x.b.data < y.b.data ? -1 : 1));
     st.dia.ids = st.dia.ids.filter(id => B[id]);
-    // Cotas: estudo de ontem entra inteiro; erros atrasados têm até COTA_ERROS cartões por dia,
-    // mesmo em dia cheio; material atrasado só entra se o dia ainda estiver abaixo do LIMITE.
-    let n = st.dia.carga || 0, n1 = st.dia.c1 || 0;
-    for (const x of venc) {
-      if (st.dia.ids.includes(x.b.id)) continue;
-      if (x.pr === 1 && n1 && n1 + x.d.length > COTA_ERROS) continue;
-      if (x.pr === 2 && n && n + x.d.length > LIMITE) continue;
-      st.dia.ids.push(x.b.id); n += x.d.length; if (x.pr === 1) n1 += x.d.length;
-    }
-    st.dia.c1 = n1;
-    st.dia.carga = n;
     salvar();
-    return venc.filter(x => !st.dia.ids.includes(x.b.id));
+    return u;
+  }
+
+  // Parte 2 do dia: fila das revisões espaçadas, cartão a cartão. Erros primeiro, depois o mais atrasado.
+  function fila(t) {
+    const fora = new Set(st.dia.ids), f = [];
+    for (const b of D.blocos) {
+      if (fora.has(b.id)) continue;
+      for (const c of devidos(b, t)) f.push({ c, b, v: vence(est(b, c)) });
+    }
+    return f.sort((x, y) => ((y.c.e ? 1 : 0) - (x.c.e ? 1 : 0)) || (x.v < y.v ? -1 : x.v > y.v ? 1 : 0));
+  }
+
+  function loteIniciar() {
+    const t = HOJE(), f = fila(t).slice(0, LOTE);
+    if (!f.length) return lista();
+    // Etapa de cada assunto no início do lote, para a linha da planilha quando o assunto ficar em dia.
+    const etapas = {};
+    for (const { b } of f) if (!(b.id in etapas)) {
+      const es = b.cards.map(c => est(b, c)).filter(s => s.b === b.data && vence(s) <= t).map(s => etapaHoje(s, t));
+      etapas[b.id] = es.length ? Math.max(...es) : null;
+    }
+    iniciar("rv-body", "rev", null, f.map(x => ({ ...x.c, _b: x.b.id })), "Revisões espaçadas");
+    const r = runs["rv-body"]; r.esp = true; r.etapas = etapas;
+    passo("rv-body", true);
   }
 
   function rotulo(b, t) {
@@ -152,16 +168,19 @@
     if (!runs["tr-body"]) foco(null);
     paineis();
     const t = HOJE();
-    const resto = montarDia();
+    const u = montarDia();
     const feitos = new Set(st.dia.feitos);
     const ids = st.dia.ids;
-    const restantes = ids.filter(id => !feitos.has(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
-    $("rv-sum").textContent = ids.length ? `${feitos.size} de ${ids.length} assuntos` : "nada vencido";
-    let h = "";
-    if (!ids.length) h += `<p class="vazio">Nenhum cartão vence hoje. Pode ir direto para a sessão do plano.</p>`;
+    const pend = ids.filter(id => !feitos.has(id));
+    const nOntem = pend.reduce((s, id) => s + devidos(B[id], t).length, 0);
+    const f = fila(t), feitosEsp = st.dia.esp || 0, metaOk = feitosEsp >= META_ESP;
+    $("rv-sum").textContent = !ids.length ? "nada de ontem" : pend.length ? `${feitos.size} de ${ids.length} assuntos` : "dia cumprido";
+    let h = `<div class="parte"><div class="parte-h"><b>Do último estudo</b><span>${u ? sem(u) + " " + br(u) : ""}${pend.length ? ` · ${plural(nOntem, "cartão", "cartões")} em ${plural(pend.length, "assunto", "assuntos")}` : ""}</span></div>`;
+    if (!ids.length) h += `<p class="vazio">Nada do último estudo para revisar agora. Se você estudou ontem, os cartões entram na atualização das 11h.</p>`;
     else {
+      if (!pend.length) h += `<div class="cumprido"><b>Dia cumprido.</b> A revisão do que você estudou está feita. As revisões espaçadas abaixo são um extra.</div>`;
       h += `<ul class="lista">`;
-      const prim = ids.find(id => !feitos.has(id));
+      const prim = pend[0];
       for (const id of ids) {
         const b = B[id], ok = feitos.has(id), n = devidos(b, t).length;
         h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b>` +
@@ -170,14 +189,24 @@
       }
       h += `</ul>`;
     }
-    h += `<div class="foot">`;
-    if (resto.length) h += `<span>${resto.length === 1 ? "1 assunto vencido ficou" : resto.length + " assuntos vencidos ficaram"} para os próximos dias, para não pesar.</span><button class="link" id="rv-mais" type="button">Adiantar mais um</button>`;
-    h += `<span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
+    h += `</div>`;
+    // Revisões espaçadas: sem lista nem total, só a meta do dia e lotes de 10.
+    const aberta = !pend.length || st.dia.espAberta;
+    h += `<details class="parte esp"${aberta ? " open" : ""}><summary class="parte-h"><b>Revisões espaçadas</b><span>${!f.length ? "em dia" : metaOk ? "meta cumprida" : `${Math.min(feitosEsp, META_ESP)} de ${META_ESP} hoje`}</span></summary>`;
+    if (!f.length) h += `<p class="vazio">Tudo em dia. Nada mais para revisar hoje.</p>`;
+    else {
+      h += `<div class="meta"><div class="barra-meta"><i style="width:${Math.min(100, Math.round(100 * feitosEsp / META_ESP))}%"></i></div>`;
+      h += metaOk ? `<p class="note">Meta de hoje cumprida. O que sobrou volta nos próximos dias, sem acumular aqui.</p>` : `<p class="note">Os assuntos de dias anteriores que voltaram pelo calendário, seus erros primeiro. Faça em lotes de ${LOTE}; a meta é ${META_ESP} por dia.</p>`;
+      h += `<div class="btns"><button class="btn${pend.length || metaOk ? "" : " primary"}" id="rv-lote" type="button">${metaOk ? `Adiantar mais ${Math.min(LOTE, f.length)}` : `Revisar um lote de ${Math.min(LOTE, f.length)}`}</button></div></div>`;
+    }
+    h += `</details>`;
+    h += `<div class="foot"><span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
     $("rv-body").innerHTML = h;
     $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));
     $("rv-body").querySelectorAll("[data-ref]").forEach(el => el.onclick = () => iniciar("rv-body", "treino", B[el.dataset.ref], B[el.dataset.ref].cards));
-    const m = $("rv-mais"); if (m) m.onclick = () => { st.dia.ids.push(resto[0].b.id); st.dia.carga += resto[0].d.length; salvar(); lista(); };
-    resumo(restantes);
+    const lt = $("rv-lote"); if (lt) lt.onclick = loteIniciar;
+    const de = $("rv-body").querySelector("details.esp"); if (de) de.ontoggle = () => { st.dia.espAberta = de.open; salvar(); };
+    resumo(nOntem);
   }
 
   function proximos() {
@@ -191,7 +220,7 @@
   function restantesHoje() {
     if (!st.dia) return undefined;
     const t = HOJE();
-    return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0);
+    return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0); // só a parte "último estudo"
   }
 
   function resumo(restantes) {
@@ -234,7 +263,7 @@
     else {
       const { c, b, antes, rep: repete } = r.itens[r.k];
       const marca = repete ? "de novo, até acertar" : antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
-      h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
+      h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) + (r.esp ? " · " + esc(curto(b.topico)) : "") : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
       if (r.aberto) h += `<p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>Por quê:</b> ${esc(c.w)}</p>` : ""}<div class="s">${esc(c.s)}</div>`;
       if (r.nota) h += r.nota;
       h += `<div class="btns">`;
@@ -247,11 +276,11 @@
     box.innerHTML = h;
     foco(alvo === "rv-body" ? "rev" : "treino");
     if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.du} dúvida · ${r.er} errei`;
-    box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a));
+    box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a, el));
     if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function acao(alvo, a) {
+  function acao(alvo, a, el) {
     const r = runs[alvo], t = HOJE();
     if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "lista") { lista(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
@@ -259,9 +288,12 @@
     if (a === "denovo") { treinoComecar(); return; }
     if (a === "cp") { copiar(r.reg, alvo); return; }
     if (a === "cpl") { copiar(r.linha, alvo); return; }
+    if (a === "lote") { loteIniciar(); return; }
+    if (a === "cpr") { copiar(r.regs[+el.dataset.i].reg, alvo, el); return; }
     const item = r.itens[r.k], { c, b } = item;
     if (a === "ver") { r.aberto = true; passo(alvo); return; }
     // Cartão que já voltou nesta sessão: só conta acertar; o calendário já foi ajustado no primeiro erro.
+    if (r.esp && !item.rep && (a === "ok" || a === "du" || a === "no")) st.dia.esp = (st.dia.esp || 0) + 1;
     if (item.rep && (a === "ok" || a === "du" || a === "no")) {
       if (a !== "ok") repetir(r, item);
       avancar(alvo); return;
@@ -308,6 +340,13 @@
     r.aberto = false; r.nota = null; r.k++;
     if (r.k >= r.itens.length) {
       r.fim = true;
+      if (r.esp) {
+        const t = HOJE();
+        r.regs = Object.keys(r.etapas).map(id => B[id]).filter(b => b && !devidos(b, t).length).map(b => ({
+          b, reg: b.origem === "material" ? `${r.etapas[b.id] ? r.etapas[b.id] + "R" : "Revisão"} (ID = ${b.id.slice(1)})` : `Revisão do caderno de erros · ${curto(b.topico)}`,
+        }));
+        salvar();
+      }
       if (r.modo === "rev" && r.b) {
         if (!st.dia.feitos.includes(r.b.id)) st.dia.feitos.push(r.b.id);
         r.reg = r.b.origem === "material" ? `${r.etapa ? r.etapa + "R" : "Revisão"} (ID = ${r.b.id.slice(1)})` : `Revisão do caderno de erros · ${curto(r.b.topico)}`;
@@ -322,6 +361,16 @@
     const tent = r.ok + r.du + r.er;
     let h = `<div class="fim"><b>Lembrei ${r.ok} · com dúvida ${r.du} · errei ${r.er}.</b> `;
     if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="prox-passo"><b>Assunto fraco hoje.</b> O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
+    if (r.esp) {
+      const resta = fila(HOJE()).length, dia = st.dia.esp || 0;
+      h += dia >= META_ESP ? "Meta de hoje cumprida. " : `Hoje: ${Math.min(dia, META_ESP)} de ${META_ESP}. `;
+      h += r.er + r.du ? "Os que você errou ou marcou com dúvida voltam amanhã." : "";
+      if (r.regs && r.regs.length) {
+        h += `<div class="regs"><b>Revisões completas para a planilha</b> (categoria <code>REVISÃO</code>):<ul>${r.regs.map((x, i) => `<li>${esc(x.b.discNome)} · <code>${esc(x.reg)}</code> <button class="link" data-a="cpr" data-i="${i}" type="button">copiar</button></li>`).join("")}</ul></div>`;
+      }
+      h += `</div><div class="btns">${resta ? `<button class="btn${dia >= META_ESP ? "" : " primary"}" data-a="lote" type="button">${dia >= META_ESP ? "Adiantar mais um lote" : "Próximo lote"}</button>` : ""}<button class="btn${resta && dia < META_ESP ? "" : " primary"}" data-a="lista" type="button">Voltar à lista</button></div>`;
+      return h;
+    }
     if (r.modo === "rev" && r.b) {
       const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
       if (vs.length) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
