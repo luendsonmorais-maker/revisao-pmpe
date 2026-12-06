@@ -119,8 +119,11 @@ details.pontos.erros summary { color: var(--b3); }
 textarea { width: 100%; min-height: 90px; font: 13px var(--font-mono); padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
 .erro { color: var(--b3); font-size: 13px; margin: 6px 0 0; }
 body[data-modo] .stats, body[data-modo] #bk, body[data-modo] #cd, body[data-modo] #dp, body[data-modo] #rodape,
-body[data-modo="rev"] #tr, body[data-modo="treino"] #rv { display: none; }
-body[data-modo] .card.main, body[data-modo] #tr { border-top: 5px solid var(--navy); }
+body[data-modo="rev"] #tr, body[data-modo="treino"] #rv,
+body[data-modo="rev"] #fc, body[data-modo="treino"] #fc, body[data-modo="foco"] #rv, body[data-modo="foco"] #tr { display: none; }
+.pad-x { padding: 0 18px 10px; }
+#fc .lista { padding-bottom: 14px; }
+body[data-modo] .card.main, body[data-modo] #tr, body[data-modo] #fc { border-top: 5px solid var(--navy); }
 .btn.voltar { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center; margin: 2px 0 12px; padding: 14px 18px; font-size: 16px; background: var(--surface-2); border: 1.5px solid var(--navy); color: var(--navy); }
 .btn.voltar span { font-size: 20px; line-height: 1; }
 .grupo { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
@@ -164,6 +167,14 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
       <div class="sum" id="rv-sum">carregando…</div>
     </div>
     <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
+  </section>
+
+  <section class="card" id="fc">
+    <div class="head">
+      <div><div class="eyebrow">Encontrar e recuperar</div><h2 class="title">Foco da semana</h2></div>
+      <div class="sum" id="fc-sum"></div>
+    </div>
+    <div id="fc-body"></div>
   </section>
 
   <section class="card" id="tr">

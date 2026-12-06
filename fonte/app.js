@@ -4,6 +4,9 @@
   const META_ESP = 20;          // meta diária de cartões das revisões espaçadas (o estudo de ontem não conta)
   const LOTE = 10;              // cartões por lote das revisões espaçadas
   const PROVA = "2027-02-21";
+  const RETA = "2027-02-01";    // na reta final, cada cartão aposentado volta uma vez
+  const APOS = "9999-12-31";    // cartão aposentado: só volta por diagnóstico (erro, foco) ou na reta final
+  const FOCO_MAX = 3;           // assuntos em foco ao mesmo tempo
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -16,14 +19,14 @@
   const curto = t => t.replace(/^\d+(\.\d+)?\s*-\s*/, "").replace(/\s*\((junto|itens)[^)]*\)\s*$/, "");
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
-  let D = null, B = {}, INT = [1, 7, 30, 60, 120, 240], IE = [1, 3, 7, 14, 30, 60, 120];
+  let D = null, B = {}, INT = [1, 7], IE = [1, 3, 7];
   const escada = c => (c.e ? IE : INT); // cartões de erro revisam mais vezes
   let st = carregar();
   const runs = {};
 
   function carregar() {
-    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, ...s }); } catch (_) {}
-    return { c: {}, h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, migrar: true };
+    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, ...s }); } catch (_) {}
+    return { c: {}, h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, migrar: true };
   }
   // Placar por cartão (st.e) nasce do que já havia no calendário
   function semear(s) {
@@ -71,7 +74,14 @@
     while (x < L.length && f.has(L[x])) x++;
     return pular({ b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L }, L);
   }
-  function vence(s) { const L = s.L || INT; return s.x < L.length ? mais(s.b, L[s.x]) : mais(s.u || s.b, L[L.length - 1]); }
+  // Revisão por diagnóstico: passada a escada, o cartão se aposenta. Erro nunca acertado no app ainda precisa de uma checagem.
+  function vence(s) {
+    const L = s.L || INT;
+    if (s.x < L.length) return mais(s.b, L[s.x]);
+    if (L === IE && !(s.ok > 0)) return mais(s.b, L[L.length - 1]);
+    if (HOJE() >= RETA && !(s.u && s.u >= RETA)) return RETA;
+    return APOS;
+  }
   function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
     const L = s.L || INT;
     let j = Math.min(s.x, L.length - 1);
@@ -248,7 +258,7 @@
   function passo(alvo, rolar) {
     const r = runs[alvo]; if (!r) return;
     const box = $(alvo);
-    let h = `<div class="run"><button class="btn voltar" data-a="sair" type="button"><span aria-hidden="true">←</span> ${alvo === "rv-body" ? "Voltar à lista" : "Sair do treino"}</button><div class="topo">`;
+    let h = `<div class="run"><button class="btn voltar" data-a="sair" type="button"><span aria-hidden="true">←</span> ${alvo === "rv-body" ? "Voltar à lista" : alvo === "fc-body" ? "Sair do reforço" : "Sair do treino"}</button><div class="topo">`;
     if (r.b) h += `<span class="eyebrow">${esc(r.b.discNome)}${r.modo === "treino" ? " · treino" : ""}</span>`;
     else h += `<span class="eyebrow">${esc(r.titulo || "Treino rápido")}</span>`;
     h += `</div>`;
@@ -275,7 +285,7 @@
     }
     h += `</div>`;
     box.innerHTML = h;
-    foco(alvo === "rv-body" ? "rev" : "treino");
+    foco(alvo === "rv-body" ? "rev" : alvo === "fc-body" ? "foco" : "treino");
     if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.du} dúvida · ${r.er} errei`;
     box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a, el));
     if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -283,7 +293,8 @@
 
   function acao(alvo, a, el) {
     const r = runs[alvo], t = HOJE();
-    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : alvo === "fc-body" ? focoSair() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    if (a === "fcvolta") { delete runs[alvo]; focoSair(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "lista") { lista(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
     if (a === "denovo") { treinoComecar(); return; }
@@ -341,6 +352,7 @@
     r.aberto = false; r.nota = null; r.k++;
     if (r.k >= r.itens.length) {
       r.fim = true;
+      if (r.modo === "foco") reforcoRegistrar(r);
       if (r.esp) {
         const t = HOJE();
         r.regs = Object.keys(r.etapas).map(id => B[id]).filter(b => b && !devidos(b, t).length).map(b => ({
@@ -362,6 +374,12 @@
     const tent = r.ok + r.du + r.er;
     let h = `<div class="fim"><b>Lembrei ${r.ok} · com dúvida ${r.du} · errei ${r.er}.</b> `;
     if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="prox-passo"><b>Assunto fraco hoje.</b> O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
+    if (r.modo === "foco") {
+      h += r.saiu ? `<div class="cumprido" style="margin:8px 0 0"><b>Assunto recuperado.</b> Duas sessões seguidas acima de 80%: ele sai do foco e abre vaga para o próximo.</div>` :
+        `Reforço com ${r.pct}% de acerto. `;
+      h += `<div class="prox-passo"><b>Agora a parte que mais conta:</b> resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã na revisão.</div>`;
+      return h + `</div><div class="btns"><button class="btn primary" data-a="fcvolta" type="button">Voltar ao foco</button></div>`;
+    }
     if (r.esp) {
       const resta = fila(HOJE()).length, dia = st.dia.esp || 0;
       h += dia >= META_ESP ? "Meta de hoje cumprida. " : `Hoje: ${Math.min(dia, META_ESP)} de ${META_ESP}. `;
@@ -374,7 +392,8 @@
     }
     if (r.modo === "rev" && r.b) {
       const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
-      if (vs.length) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
+      if (vs.length && vs[0] < APOS) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
+      else if (vs.length) h += "Assunto em dia: os cartões só voltam se você errar o tema em questões, no treino ou no foco.";
       h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button>`;
     } else h += r.er + r.du ? "Os que você errou ou respondeu com dúvida voltam amanhã na revisão." : "Nenhum erro.";
     h += `</div><div class="btns">`;
@@ -434,7 +453,7 @@
   }
 
   // ---------- Para o caderno ----------
-  function paineis() { if (D) { cadernoRender(); desempenhoRender(); } }
+  function paineis() { if (D) { cadernoRender(); desempenhoRender(); if (!runs["fc-body"] && !focoPrep) focoRender(); } }
   function achar(key) { const [bid, k] = key.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === k); return c ? { b, c } : null; }
 
   function cadernoRender() {
@@ -524,6 +543,96 @@
     if (tb) tb.onclick = () => iniciar("tr-body", "treino", null, top.map(p => ({ ...p.c, _b: p.b.id })), "Treino · os que você mais erra");
   }
 
+  // ---------- Foco da semana: encontrar e recuperar ----------
+  // Assunto = disciplina + número do item do edital (ou o nome, se não houver número).
+  function temaChave(b) { const m = b.topico.match(/^(\d+(\.\d+)?)/); return `${b.disc}|${m ? m[1] : curto(b.topico).toLowerCase()}`; }
+  function temas() {
+    const T = {};
+    for (const b of D.blocos) {
+      const k = temaChave(b);
+      const x = T[k] || (T[k] = { k, disc: b.disc, discNome: b.discNome, bloco: b.bloco, nome: curto(b.topico), blocos: [], cards: [], ok: 0, er: 0, cad: 0, rep: 0 });
+      x.blocos.push(b);
+      if (b.origem === "material") x.nome = curto(b.topico);
+      for (const c of b.cards) {
+        x.cards.push({ c, b });
+        const e = st.e[`${b.id}|${c.k}`];
+        if (e) { x.ok += e.ok; x.er += e.er; }
+        if (c.o === "c") { x.cad++; if (e && e.er > e.ok) x.rep++; } // erro do caderno que você ainda erra mais do que acerta
+      }
+    }
+    for (const x of Object.values(T)) { x.n = x.ok + x.er; x.pct = x.n ? Math.round(100 * x.ok / x.n) : null; }
+    return T;
+  }
+  // Crítico: abaixo de 70% com pelo menos 5 respostas, ou 2 ou mais erros do caderno repetidos no app.
+  const critico = x => (x.n >= 5 && x.pct < 70) || x.rep >= 2;
+  function focoAtualizar(T) {
+    const t = HOJE();
+    st.foco = (st.foco || []).filter(f => T[f.k]);
+    st.focoFeito = st.focoFeito || {};
+    const cand = Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k) && !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14))
+      .sort((a, b) => (a.pct ?? 100) - (b.pct ?? 100) || b.rep - a.rep);
+    while (st.foco.length < FOCO_MAX && cand.length) st.foco.push({ k: cand.shift().k, desde: t, s: [] });
+    salvar();
+    return Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k)).length;
+  }
+  let focoPrep = false;
+  function focoSair() { focoPrep = false; if (!runs["rv-body"] && !runs["tr-body"]) foco(null); focoRender(); }
+  function focoRender() {
+    const T = temas(), espera = focoAtualizar(T), t = HOJE();
+    $("fc-sum").textContent = st.foco.length ? `${plural(st.foco.length, "assunto", "assuntos")}` : "nenhum crítico";
+    let h = "";
+    if (!st.foco.length) h += `<p class="vazio">Nenhum assunto crítico agora. Continue avançando no edital: seus erros em questões e nos cartões vão apontar o próximo foco.</p>`;
+    else {
+      h += `<p class="note pad-x">Só os assuntos em que você está errando, no máximo ${FOCO_MAX} por vez. Um reforço por semana em cada um: cartões do tema e depois questões novas. O assunto sai do foco com duas sessões seguidas acima de 80%.</p><ul class="lista">`;
+      for (const f of st.foco) {
+        const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
+        const info = [x.pct !== null ? `${x.pct}% em ${plural(x.n, "resposta", "respostas")}` : "", x.rep ? `${plural(x.rep, "erro do caderno repetido", "erros do caderno repetidos")} no app` : ""].filter(Boolean).join(" · ");
+        const hist = f.s.length ? `Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}` : "Ainda sem reforço";
+        h += `<li class="item ${x.bloco}"><span class="barc"></span><div><b>${esc(x.discNome)} · ${esc(x.nome)}</b><span class="m">${esc(info)}</span><span class="m">${esc(hist)}${cedo ? ` · próximo a partir de ${br(mais(ult, 7))}` : ""}</span></div>` +
+          `<button class="btn${cedo ? "" : " primary"}" data-fc="${esc(f.k)}" type="button">Reforçar</button></li>`;
+      }
+      h += `</ul>`;
+      if (espera) h += `<p class="note pad-x">${plural(espera, "outro assunto crítico espera", "outros assuntos críticos esperam")} a vez.</p>`;
+    }
+    $("fc-body").innerHTML = h;
+    $("fc-body").querySelectorAll("[data-fc]").forEach(el => el.onclick = () => reforcoPrep(el.dataset.fc));
+  }
+  // Primeiro relê os erros e os pontos-chave (reaprender), depois faz os cartões do tema.
+  function reforcoPrep(k) {
+    const x = temas()[k]; if (!x) return focoRender();
+    focoPrep = true; foco("foco");
+    const erros = x.blocos.flatMap(b => b.erros || (b.origem === "caderno" ? b.pontos : []));
+    const pontos = x.blocos.filter(b => b.origem === "material").flatMap(b => b.pontos);
+    const sel = reforcoCartoes(x);
+    let h = `<div class="run"><button class="btn voltar" id="fc-voltar" type="button"><span aria-hidden="true">←</span> Voltar ao foco</button><div class="topo"><span class="eyebrow">${esc(x.discNome)} · reforço</span></div><h3>${esc(x.nome)}</h3>`;
+    h += `<p class="note" style="margin:0 0 8px">Passo 1: releia com calma o que você errou e os pontos-chave. Passo 2: cartões do tema. Passo 3: questões novas.</p>`;
+    if (erros.length) h += `<details class="pontos erros" open><summary>Seus erros neste assunto (${erros.length})</summary><ul>${[...new Set(erros)].map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+    if (pontos.length) h += `<details class="pontos" open><summary>Pontos-chave</summary><ul>${pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+    h += `<div class="btns"><button class="btn primary" id="fc-go" type="button">Começar os cartões (${sel.length})</button></div></div>`;
+    $("fc-body").innerHTML = h;
+    $("fc-voltar").onclick = () => { focoSair(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    $("fc-go").onclick = () => {
+      focoPrep = false;
+      iniciar("fc-body", "foco", null, sel.map(y => ({ ...y.c, _b: y.b.id })), "Reforço · " + x.nome);
+      runs["fc-body"].tema = x;
+    };
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  // Até 15 cartões: os mais errados e os do caderno primeiro.
+  function reforcoCartoes(x) {
+    const peso = y => { const e = st.e[`${y.b.id}|${y.c.k}`] || {}; return 3 * (e.er || 0) + (y.c.e ? 2 : 0) - (e.ok || 0) * 0.5; };
+    return [...x.cards].sort((a, b) => peso(b) - peso(a)).slice(0, 15);
+  }
+  function reforcoRegistrar(r) {
+    const tent = r.ok + r.du + r.er;
+    r.pct = tent ? Math.round(100 * r.ok / tent) : 0;
+    const f = st.foco.find(z => z.k === r.tema.k); if (!f) return;
+    f.s.push({ d: HOJE(), pct: r.pct });
+    const ult = f.s.slice(-2);
+    if (ult.length === 2 && ult.every(z => z.pct >= 80)) { st.foco = st.foco.filter(z => z !== f); st.focoFeito[f.k] = HOJE(); r.saiu = true; }
+    salvar();
+  }
+
   // ---------- Backup ----------
   const enc = o => "PMPE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^PMPE1:/, "")))));
@@ -534,7 +643,7 @@
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, v: 3 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, v: 4 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -544,7 +653,7 @@
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }
@@ -559,7 +668,7 @@
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    migrar(); recuperarErros(); lista(); treinoInicio(); backup();
+    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";

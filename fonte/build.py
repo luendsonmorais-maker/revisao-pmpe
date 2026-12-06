@@ -28,8 +28,8 @@ FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_c
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-INTERVALOS = [1, 7, 30, 60, 120, 240]
-INTERVALOS_ERRO = [1, 3, 7, 14, 30, 60, 120]  # erros revisam mais vezes
+INTERVALOS = [1, 7]  # material: dia seguinte e 7 dias; acertando, o cartão se aposenta (revisão por diagnóstico)
+INTERVALOS_ERRO = [1, 3, 7]  # erros: 3 acertos seguidos para se aposentar
 ANO = 2026
 SEM_DATA = "2026-12-02"  # linhas sem data (exceções por item em config.json → datas_linhas_sem_data)
 
