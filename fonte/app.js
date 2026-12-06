@@ -224,9 +224,11 @@
     h += `</div>`;
     if (r.b) {
       h += `<h3>${esc(curto(r.b.topico))}</h3>`;
-      const ini = r.k === 0 && !r.fim;
-      if (r.b.erros && r.b.erros.length) h += `<details class="pontos erros"${ini ? " open" : ""}><summary>Seus erros deste tema (${r.b.erros.length})</summary><ul>${r.b.erros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
-      if (r.b.pontos.length) h += `<details class="pontos"${ini && !(r.b.erros && r.b.erros.length) ? " open" : ""}><summary>${r.b.origem === "caderno" ? "Seus erros (caderno)" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+      // O resumo só aparece no fim do bloco: primeiro você tenta lembrar, depois confere.
+      if (r.fim) {
+        if (r.b.erros && r.b.erros.length) h += `<details class="pontos erros" open><summary>Seus erros deste tema (${r.b.erros.length})</summary><ul>${r.b.erros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+        if (r.b.pontos.length) h += `<details class="pontos"${r.b.erros && r.b.erros.length ? "" : " open"}><summary>${r.b.origem === "caderno" ? "Seus erros (caderno)" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+      }
     }
     if (r.fim) h += fim(r);
     else {
