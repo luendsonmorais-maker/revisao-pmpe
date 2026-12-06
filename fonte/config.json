@@ -75,5 +75,9 @@
     28
   ],
   "ignorar": [],
-  "zerar_atrasos_em": "2026-12-05"
+  "zerar_atrasos_em": "2026-12-05",
+  "datas_linhas_sem_data": {
+    "ADM-3": "2026-12-05",
+    "ADM-4": "2026-12-05"
+  }
 }

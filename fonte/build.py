@@ -24,7 +24,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 INTERVALOS = [1, 7, 30, 60, 120, 240]
 INTERVALOS_ERRO = [1, 3, 7, 14, 30, 60, 120]  # erros revisam mais vezes
 ANO = 2026
-SEM_DATA = "2026-12-02"  # linhas antigas do caderno, sem data
+SEM_DATA = "2026-12-02"  # linhas sem data (exceções por item em config.json → datas_linhas_sem_data)
 
 DISC = {
     "PT": ("Português", "b1"), "RL": ("Raciocínio Lógico", "b1"), "INFO": ("Informática", "b1"),
@@ -50,7 +50,7 @@ def num(titulo):
     return m.group(1) if m else titulo
 
 
-def ler_cadernos(pasta):
+def ler_cadernos(pasta, datas_sem_data=None):
     """{disc: {"titulos": {num: titulo}, "linhas": [(titulo, data, texto)]}}"""
     import docx
     out = {}
@@ -76,8 +76,8 @@ def ler_cadernos(pasta):
                 ano = ANO if mes >= 6 else ANO + 1
                 data = f"{ano}-{mes:02d}-{dia:02d}"
                 corpo = m.group(3)
-            else:
-                data, corpo = SEM_DATA, t
+            else:  # linha sem data: usa a data definida em config.json para o item, senão SEM_DATA
+                data, corpo = (datas_sem_data or {}).get(f"{cod}-{num(atual)}", SEM_DATA), t
             linhas.append((atual, data, corpo, t))
         out[cod] = {"titulos": titulos, "linhas": linhas}
     return out
@@ -122,7 +122,7 @@ def main():
     conhecidas_arq = os.path.join(AQUI, "cartoes", "linhas_conhecidas.json")
     conhecidas = json.load(open(conhecidas_arq)) if os.path.exists(conhecidas_arq) else {}
 
-    cad = ler_cadernos(a.cadernos)
+    cad = ler_cadernos(a.cadernos, cfg.get("datas_linhas_sem_data"))
     for d in a.marcar_conhecidas:
         conhecidas[d] = sorted({h(l[3]) for l in cad.get(d, {}).get("linhas", [])})
     json.dump(conhecidas, open(conhecidas_arq, "w"), ensure_ascii=False, indent=1)
