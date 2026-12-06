@@ -1,334 +1,434 @@
 {
-"DP": [
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Mnemônico LUTA: que teoria vale para o lugar e qual vale para o tempo do crime?",
-"a": "Lugar = ubiquidade ou mista (art. 6º). Tempo = atividade (art. 4º)."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Em que casos a teoria da ubiquidade não se aplica?",
-"a": "Crimes conexos, crimes plurilocais (CPP, art. 70), JECRIM e atos infracionais."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Analogia ou interpretação analógica: qual preenche lacuna e qual usa exemplos + fórmula genérica?",
-"a": "Analogia preenche lacuna e só in bonam partem. Interpretação analógica = exemplos + fórmula genérica (“outro motivo torpe”)."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Lei temporária ou lei excepcional: qual tem data certa e qual depende de situação anormal?",
-"a": "Temporária = data certa de vigência. Excepcional = enquanto durar a situação anormal."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Quais hipóteses se resolvem por consunção? O crime continuado entra?",
-"a": "Crime complexo, progressivo, progressão criminosa e atos impuníveis. Crime continuado não entra."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "“Crime que o Brasil se obrigou por tratado a reprimir”: qual princípio e qual tipo de extraterritorialidade?",
-"a": "Justiça universal (universalidade ou cosmopolita), art. 7º, II, “a”: condicionada. A nacionalidade do agente e da vítima não importa."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Onde aparece o princípio do domicílio no art. 7º? E o da personalidade exige o quê?",
-"a": "Domicílio só no genocídio (art. 7º, I, “d”). Personalidade só se agente ou vítima for brasileiro."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Brasileiro comete crime no exterior e é absolvido ou cumpre a pena lá. Responde no Brasil?",
-"a": "É extraterritorialidade condicionada (art. 7º, II, “b”): não responde (§2º, “d”). Na incondicionada responderia, descontando a pena de lá: idênticas, computa; diversas, atenua (art. 8º)."
-},
-{
-"t": "1 - Lei penal",
-"d": "2026-12-02",
-"q": "Sentença estrangeira precisa ser homologada para gerar reincidência?",
-"a": "Não (art. 63). Homologação só para reparação do dano e medida de segurança (art. 9º)."
-},
-{
-"t": "2 - Teoria geral do crime",
-"d": "2026-12-02",
-"q": "Quem tem o dever de agir na omissão penalmente relevante?",
-"a": "Quem tem por lei obrigação de cuidado, proteção ou vigilância; quem assumiu a responsabilidade de impedir o resultado; quem criou o risco com o comportamento anterior. E só se podia agir (art. 13, §2º).",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "2 - Teoria geral do crime",
-"d": "2026-12-02",
-"q": "O que é crime de empreendimento (ou de atentado)? Admite tentativa?",
-"a": "Pune o “tentar” com a mesma pena do “consumar” (ex.: art. 352, evadir-se ou tentar evadir-se). Não admite tentativa: tentar já consuma."
-},
-{
-"t": "2 - Teoria geral do crime",
-"d": "2026-12-02",
-"q": "Quais são as fases interna e externa do iter criminis?",
-"a": "Interna: cogitação (idealização, deliberação e resolução). Externa: preparação, execução e consumação."
-},
-{
-"t": "2.12 - Culpabilidade e concurso de pessoas",
-"d": "2026-12-02",
-"q": "Que teoria o CP adota no concurso de pessoas? Cite duas exceções.",
-"a": "Monista ou unitária (art. 29): mesmo crime para todos. Exceções pluralistas: aborto (arts. 124 x 126) e corrupção (arts. 317 x 333)."
-},
-{
-"t": "3 - Das penas",
-"d": "2026-12-02",
-"q": "O que é a atenuante genérica do art. 66?",
-"a": "A pena pode ser atenuada por circunstância relevante, anterior ou posterior ao crime, mesmo sem previsão expressa em lei.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "5 - Parte Especial",
-"d": "2026-12-02",
-"q": "Quem cede conta bancária para receber dinheiro de atividade criminosa responde pelo quê?",
-"a": "Pelas mesmas penas do estelionato, cedendo de graça ou não.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "5 - Parte Especial",
-"d": "2026-12-02",
-"q": "Celular, notebook ou tablet: no furto é qualificadora ou aumento? E no roubo?",
-"a": "Furto: qualificadora. Roubo: causa de aumento de 1/3 até a metade.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "5 - Parte Especial",
-"d": "2026-12-02",
-"q": "Cite três qualificadoras do homicídio que estão no seu caderno.",
-"a": "Contra menor de 14 anos; com arma de uso restrito ou proibido; contra as autoridades e agentes dos arts. 142 e 144 da CF.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "5 - Parte Especial",
-"d": "2026-12-02",
-"q": "Homicídio contra menor de 14 anos: quando a pena aumenta e quanto?",
-"a": "De 1/3 até a metade se a vítima é deficiente ou tem doença que aumente a vulnerabilidade. De 2/3 se o autor é ascendente, padrasto, madrasta, tio, irmão, cônjuge, companheiro, tutor etc.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "5 - Parte Especial",
-"d": "2026-12-02",
-"q": "Feminicídio ainda é qualificadora do homicídio?",
-"a": "Não. Desde a Lei 14.994/2024 é crime autônomo (art. 121-A), com pena de 20 a 40 anos."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "O que o princípio da insignificância analisa, e o que ele exclui?",
-"a": "A lesão ao bem jurídico: se é ínfima, exclui a tipicidade material (4 vetores do STF)."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "O que a adequação social analisa? Dê um exemplo.",
-"a": "A aceitação social da conduta, mesmo com lesão (ex.: furar a orelha para o brinco). É causa supralegal de exclusão da tipicidade."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Bagatela própria e bagatela imprópria: o que cada uma exclui?",
-"a": "Própria (insignificância): exclui a tipicidade material. Imprópria: o crime existe, mas a pena é desnecessária, então exclui a punibilidade (art. 59)."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Outro crime no mesmo contexto, desconhecido na primeira ação, pode ser processado depois sem bis in idem?",
-"a": "Sim. Ne bis in idem exige o mesmo fato."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Por que a autolesão não é punida? E o que diz a fragmentariedade?",
-"a": "Alteridade: só se pune lesão a bem jurídico de outro. Fragmentariedade: o Direito Penal protege só os bens mais importantes contra os ataques mais graves."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Criminologia, Política Criminal e Dogmática: o que cada uma faz?",
-"a": "Criminologia estuda as causas do crime (ser). Política Criminal propõe estratégias e reformas (ponte). Dogmática interpreta a norma (dever ser)."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Tratado internacional internalizado pode criar crime ou pena?",
-"a": "Não. Só lei em sentido estrito (CF, art. 5º, XXXIX; STF, HC 96.007)."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Cabe insignificância em crime contra a fé pública?",
-"a": "Em regra não, mas a AOCP já deu como certa a insignificância no uso de atestado médico falso (julgado isolado do STJ)."
-},
-{
-"t": "6 - Princípios",
-"d": "2026-12-02",
-"q": "Cabe insignificância no Estatuto do Desarmamento?",
-"a": "Em regra não (perigo abstrato). Excepcionalmente sim: pequena quantidade de munição, sem arma apta e fora do contexto de outro crime (STJ, Teses 219). Na AOCP, “não se admite” sem ressalva: desconfie."
-},
-{
-"t": "7 - Legislação especial",
-"d": "2026-12-02",
-"q": "Tráfico praticado por integrante de organização criminosa ultraviolenta: o que acontece com a pena?",
-"a": "As penas do tráfico e dos crimes conexos são aplicadas em dobro.",
-"x": "anotação da Polícia Penal"
-},
-{
-"t": "7 - Legislação especial",
-"d": "2026-12-02",
-"q": "Tráfico privilegiado é compatível com associação para o tráfico?",
-"a": "Não. Um dos requisitos do privilégio é não integrar organização criminosa nem se dedicar a atividades criminosas.",
-"x": "anotação da Polícia Penal"
-}
-],
-"DPM": [
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "No CPM, qual lei se aplica à medida de segurança?",
-"a": "A do tempo da sentença; se diversa, a do tempo da execução. Nunca a do tempo da ação (art. 3º). Truque: S com S. Combinar leis é proibido (art. 2º, §2º).",
-"x": "Aula 00, Q1"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "PM mata um civil dolosamente. Quem julga?",
-"a": "O Tribunal do Júri (art. 9º, §1º; CF, art. 125, §4º). A exceção do §2º é só para as Forças Armadas. PM e BM: sempre Júri.",
-"x": "Aula 00, Q6 e TEC, Q3"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Militar em serviço mata civil culposamente. É crime militar?",
-"a": "Sim. O Júri é só para o crime doloso contra a vida (art. 9º, II, c e §1º).",
-"x": "Aula 00, Q8"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Como reconhecer, pela redação do tipo, um crime propriamente militar?",
-"a": "Começa com “o militar”, “dois ou mais militares” ou exige superior e inferior (ex.: arts. 140, 150, 161, 166, 175). Se qualquer pessoa pode cometer, é impropriamente militar (ex.: arts. 147 e 172).",
-"x": "TEC, Q1"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "A insubmissão é cometida por civil. Ela é propriamente ou impropriamente militar?",
-"a": "Propriamente militar, por exceção (art. 183).",
-"x": "TEC, Q9"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Art. 9º, III (militar da reserva, reformado ou civil): contra o que o crime precisa ser para ser militar?",
-"a": "Contra as instituições militares.",
-"x": "TEC, Q2"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "O que significa o PLFF do art. 9º, III do CPM?",
-"a": "Patrimônio; Lugar militar contra militar da ativa ou servidor; Formatura e afins; Fora do lugar contra militar em função ou serviço requisitado.",
-"x": "TEC, Q2"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "“Presidente”, “Ministro da Defesa” e “GLO” aparecem em qual parte do art. 9º do CPM?",
-"a": "No §2º, não no inciso III.",
-"x": "TEC, Q2"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Militar da ativa contra militar da ativa: em que lugar é crime militar?",
-"a": "Em qualquer lugar (art. 9º, II, a). Em serviço vale “ainda que fora” do lugar militar (II, c); manobra é “durante” (II, d). Inativo nunca entra no inciso II, salvo se empregado na administração militar (art. 12).",
-"x": "TEC, Q7"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Civil furta bem de um particular dentro de área militar. É crime militar?",
-"a": "Não, é crime comum. Para o civil, o lugar militar não basta: tem de atingir a instituição militar (art. 9º, III).",
-"x": "TEC, Q10"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Crime em navio ou aeronave estrangeiro: quando se aplica o CPM?",
-"a": "Com duas condições juntas: lugar sujeito à administração militar e crime contra as instituições militares (art. 7º, §2º).",
-"x": "TEC, Q4"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Navio ou aeronave brasileiro particular pode ser território nacional para o CPM?",
-"a": "Sim, se estiver sob comando militar ou for militarmente utilizado (art. 7º, §1º).",
-"x": "TEC, Q5"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Militar da reserva ou reformado empregado na administração militar equivale a quê? E a lei temporária?",
-"a": "Equivale a militar da ativa (art. 12). A lei temporária vale para o fato praticado na sua vigência, sem condição (art. 4º).",
-"x": "TEC, Q6"
-},
-{
-"t": "1 - Aplicação da lei penal militar",
-"d": "2026-12-04",
-"q": "Abolitio criminis no CPM: o que cessa? E a lei benéfica depois da sentença irrecorrível?",
-"a": "Cessam a execução e os efeitos penais; os civis ficam (art. 2º). A lei benéfica retroage ainda quando houver sentença irrecorrível (§1º). Tempo do crime = ação ou omissão (art. 5º).",
-"x": "TEC, Q8"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "No concurso de agentes do CPM, a circunstância pessoal se comunica? E quem coage outro?",
-"a": "Não se comunica, salvo se for elementar do crime (art. 53, §1º). Cada um responde pela sua culpabilidade. Quem coage tem a pena agravada, não “qualificada” (§2º, II).",
-"x": "Aula 03, Q1"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "Ajuste, instigação e auxílio são punidos se o crime nem chega a ser tentado?",
-"a": "Não. É caso de impunibilidade (art. 54).",
-"x": "Aula 03, Q1"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "Que teoria o CPM adota no concurso de agentes?",
-"a": "Monista temperada: autor e partícipe respondem pelo mesmo crime, mas cada um com a pena da sua culpabilidade (art. 53, caput e §1º).",
-"x": "Aula 03, Q2"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "Em que crimes existe o “cabeça” no CPM, e quem ele é?",
-"a": "Só em crime de autoria coletiva necessária (ex.: motim): quem dirige, provoca, instiga ou excita a ação.",
-"x": "Aula 03"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "Crime com oficial e praças: quem é considerado cabeça?",
-"a": "O oficial, e também o praça que exerce função de oficial (art. 53, §§4º e 5º).",
-"x": "Aula 03"
-},
-{
-"t": "4 - Concurso de agentes",
-"d": "2026-12-04",
-"q": "A condição de cabeça se soma à agravante do art. 53, §2º, do CPM?",
-"a": "Não.",
-"x": "Aula 03"
-}
-]
+ "DP": [
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Do lado brasileiro da fronteira, alguém atira e mata uma vítima do lado paraguaio. Para o CP, onde e quando o crime foi praticado?",
+   "a": "Lugar: Brasil e Paraguai (ubiquidade, art. 6º). Tempo: o momento do disparo (atividade, art. 4º).",
+   "chave": "e3182949",
+   "w": "Mnemônico LUTA: Lugar = Ubiquidade; Tempo = Atividade. O lugar é onde houve a conduta e onde houve o resultado. O tempo é o da conduta, ainda que o resultado venha depois; isso define, por exemplo, a imputabilidade."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "A ubiquidade (art. 6º do CP) também define o foro quando conduta e resultado ocorrem em cidades diferentes do Brasil?",
+   "a": "Não. A ubiquidade é para crime à distância, entre o Brasil e outro país. Dentro do Brasil, vale a regra do CPP (art. 70).",
+   "chave": "1d44d5ca",
+   "w": "Também não se aplica a crimes conexos, aos do JECRIM e aos atos infracionais, que têm regras próprias. A banca usa a ubiquidade como se valesse para tudo."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Faltando norma, o juiz aplica por analogia uma regra que piora a situação do réu. Pode? E \"outro motivo torpe\" no homicídio, é analogia?",
+   "a": "Não pode: analogia penal só a favor do réu. \"Outro motivo torpe\" é interpretação analógica, que é permitida.",
+   "chave": "dfd8d2bb",
+   "w": "Analogia preenche lacuna aplicando a regra de um caso a outro parecido; contra o réu, viola a legalidade. Na interpretação analógica não há lacuna: a lei dá exemplos e uma fórmula genérica, e o juiz só encaixa casos semelhantes."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Uma lei excepcional, feita para uma calamidade, aumenta a pena de um crime. O fato ocorre durante a calamidade e é julgado depois que ela acaba. Qual lei se aplica?",
+   "a": "A lei excepcional, mesmo já sem vigência (ultratividade, art. 3º do CP).",
+   "chave": "5f38515b",
+   "w": "Se ela perdesse efeito no fim da situação, bastaria atrasar o processo para escapar da pena. Temporária = vigência com data certa; excepcional = dura enquanto durar a situação anormal. As duas são ultrativas."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "O agente pratica vários furtos em sequência, nas mesmas condições. O primeiro absorve os outros por consunção?",
+   "a": "Não. Crime continuado não é consunção: é concurso de crimes, com a pena de um aumentada (art. 71).",
+   "chave": "1b6ee27e",
+   "w": "Consunção é quando um crime é meio ou etapa de outro, mais grave, e fica absorvido: crime complexo, progressivo, progressão criminosa e atos impuníveis. No continuado, todos os crimes existem; só a pena é unificada."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Estrangeiro comete no exterior um crime que o Brasil se obrigou por tratado a reprimir. A lei brasileira pode alcançá-lo? Por qual princípio?",
+   "a": "Pode, pela justiça universal, numa hipótese de extraterritorialidade condicionada (art. 7º, II, \"a\").",
+   "chave": "ad151797",
+   "w": "Na justiça universal, a nacionalidade do agente e da vítima não importa: o crime interessa a toda a comunidade internacional. Por ser condicionada, exige as condições do §2º, como o agente entrar no Brasil."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Em qual hipótese do art. 7º do CP basta o agente ser domiciliado no Brasil para a lei brasileira alcançá-lo?",
+   "a": "Só no genocídio (art. 7º, I, \"d\"): agente brasileiro ou domiciliado no Brasil.",
+   "chave": "9cb9ce83",
+   "w": "É a única aplicação do princípio do domicílio. Nos outros casos conta a nacionalidade: a personalidade exige que o agente (ativa) ou a vítima (passiva) seja brasileiro."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Brasileiro comete crime comum no exterior, é processado lá e absolvido. Pode ser processado no Brasil?",
+   "a": "Não. É extraterritorialidade condicionada (art. 7º, II, \"b\"), e a absolvição lá impede (§2º, \"d\").",
+   "chave": "99406a77",
+   "w": "Na condicionada, uma das condições é não ter sido absolvido nem ter cumprido pena no estrangeiro. Na incondicionada (art. 7º, I), responderia mesmo assim, descontando a pena de lá: computada se idêntica, atenuada se diversa (art. 8º)."
+  },
+  {
+   "t": "1 - Lei penal",
+   "d": "2026-12-02",
+   "q": "Condenação definitiva no exterior gera reincidência no Brasil sem homologação pelo STJ?",
+   "a": "Sim. Para reincidência, não precisa homologar (art. 63).",
+   "chave": "d6d4d26e",
+   "w": "A homologação só é exigida para efeitos que dependem de execução aqui: obrigar à reparação do dano e aplicar medida de segurança (art. 9º)."
+  },
+  {
+   "t": "2 - Teoria geral do crime",
+   "d": "2026-12-02",
+   "q": "A mãe deixa de alimentar o filho bebê, podendo fazê-lo, e ele morre. Ela responde por omissão de socorro ou pela morte?",
+   "a": "Pela morte (homicídio), porque tinha o dever legal de agir (art. 13, §2º, \"a\").",
+   "x": "anotação da Polícia Penal",
+   "chave": "47a8ee51",
+   "w": "Quem tem o dever de agir e podia agir responde como se tivesse causado o resultado (omissão imprópria). O dever vem da lei, de quem assumiu a responsabilidade de impedir o resultado ou de quem criou o risco. Sem esse dever, seria só omissão de socorro."
+  },
+  {
+   "t": "2 - Teoria geral do crime",
+   "d": "2026-12-02",
+   "q": "O preso usa violência e tenta fugir, mas é recapturado no muro. Responde por tentativa de evasão?",
+   "a": "Não. Responde pelo crime consumado: o tipo já pune o \"tentar evadir-se\" (art. 352).",
+   "chave": "f0ccfe56",
+   "w": "É o crime de atentado (ou de empreendimento): a lei dá à tentativa a mesma pena da consumação. Por isso não cabe a figura da tentativa: tentar já é consumar."
+  },
+  {
+   "t": "2 - Teoria geral do crime",
+   "d": "2026-12-02",
+   "q": "O agente compra uma faca para matar o vizinho, mas é descoberto antes de agir. Responde por tentativa de homicídio?",
+   "a": "Não. Comprar a faca é ato preparatório, que em regra não é punido.",
+   "chave": "17627a74",
+   "w": "Iter criminis: fase interna (cogitação) e externa (preparação, execução e consumação). Tentativa só depois de iniciada a execução. A preparação só é punida quando a lei a torna crime autônomo, como a associação criminosa."
+  },
+  {
+   "t": "2.12 - Culpabilidade e concurso de pessoas",
+   "d": "2026-12-02",
+   "q": "A gestante consente, e o médico faz o aborto. Os dois respondem pelo mesmo crime?",
+   "a": "Não. A gestante responde pelo art. 124, e o médico, pelo art. 126.",
+   "chave": "cc4662b0",
+   "w": "O CP adota a teoria monista (art. 29): todos respondem pelo mesmo crime. A lei abre exceções pluralistas, com crimes diferentes para cada um; outro exemplo é a corrupção passiva (art. 317) e a ativa (art. 333)."
+  },
+  {
+   "t": "3 - Das penas",
+   "d": "2026-12-02",
+   "q": "O juiz pode atenuar a pena por uma circunstância relevante que não está na lista do art. 65 do CP?",
+   "a": "Pode. É a atenuante inominada do art. 66, anterior ou posterior ao crime.",
+   "x": "anotação da Polícia Penal",
+   "chave": "b953fa0d",
+   "w": "A lista de atenuantes não é fechada: o art. 66 deixa o juiz considerar outra circunstância relevante. As agravantes não admitem isso, porque piorariam a situação do réu sem lei."
+  },
+  {
+   "t": "5 - Parte Especial",
+   "d": "2026-12-02",
+   "q": "Alguém cede, de graça, sua conta bancária para receber dinheiro de golpes. Responde por algum crime?",
+   "a": "Sim: pelas mesmas penas do estelionato, cedendo de graça ou não.",
+   "x": "anotação da Polícia Penal",
+   "chave": "722a810b",
+   "w": "A lei passou a punir quem empresta a conta (a \"conta laranja\"), porque ela é peça essencial do golpe. Não cobrar nada pela cessão não afasta o crime."
+  },
+  {
+   "t": "5 - Parte Especial",
+   "d": "2026-12-02",
+   "q": "Furtar um celular é furto simples? E no roubo de celular, muda alguma coisa?",
+   "a": "No furto, é qualificadora. No roubo, é causa de aumento de 1/3 até a metade.",
+   "x": "anotação da Polícia Penal",
+   "chave": "6040e674",
+   "w": "A lei endureceu a pena para subtração de celular, notebook e tablet. A pegadinha é a técnica: no furto muda a pena-base (qualificadora); no roubo, aumenta na terceira fase (majorante)."
+  },
+  {
+   "t": "5 - Parte Especial",
+   "d": "2026-12-02",
+   "q": "O agente mata um policial civil em serviço por causa da função. É homicídio simples ou qualificado?",
+   "a": "Qualificado (art. 121, §2º, VII): crime contra agente dos arts. 142 ou 144 da CF, no exercício ou em razão da função.",
+   "x": "anotação da Polícia Penal",
+   "chave": "bcaee6a0",
+   "w": "Também qualificam o homicídio a vítima menor de 14 anos e o uso de arma de fogo de uso restrito ou proibido. A qualificadora da função se estende a cônjuge, companheiro ou parente até o 3º grau, atingidos por essa condição."
+  },
+  {
+   "t": "5 - Parte Especial",
+   "d": "2026-12-02",
+   "q": "Homicídio contra menor de 14 anos, cometido pelo padrasto. A pena aumenta? Quanto?",
+   "a": "Sim, de 2/3, porque o autor é padrasto.",
+   "x": "anotação da Polícia Penal",
+   "chave": "0d5cbe85",
+   "w": "Sobe de 1/3 até a metade se a vítima tem deficiência ou doença que aumente sua vulnerabilidade. Sobe de 2/3 se o autor é ascendente, padrasto, madrasta, tio, irmão, cônjuge, companheiro, tutor ou tem autoridade sobre a vítima."
+  },
+  {
+   "t": "5 - Parte Especial",
+   "d": "2026-12-02",
+   "q": "Item de prova: \"O feminicídio é qualificadora do homicídio (art. 121, §2º).\" Certo?",
+   "a": "Errado. Desde a Lei 14.994/2024 é crime autônomo (art. 121-A), com pena de 20 a 40 anos.",
+   "chave": "3a33dccc",
+   "w": "A lei tirou o feminicídio do art. 121 e criou tipo próprio, com pena maior que a do homicídio qualificado (12 a 30 anos). Questões e resumos antigos ainda o tratam como qualificadora."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "O agente furta um chiclete de R$ 1. Há crime?",
+   "a": "Em regra, não: pela insignificância, falta tipicidade material.",
+   "chave": "e1ab8482",
+   "w": "O fato se encaixa na lei (tipicidade formal), mas a lesão ao bem jurídico é ínfima. O STF exige 4 vetores: mínima ofensividade, nenhuma periculosidade social, reduzida reprovabilidade e inexpressividade da lesão."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "Furar a orelha de uma criança para colocar brinco é lesão corporal?",
+   "a": "Não. Pela adequação social, a conduta aceita pela sociedade não é típica.",
+   "chave": "e7fcc59e",
+   "w": "A lesão existe, mas a sociedade aceita a conduta como normal. É causa supralegal de exclusão da tipicidade. Não confunda com a insignificância, que olha o tamanho da lesão."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "O crime existe, mas, no caso concreto, a pena se mostra desnecessária. Que princípio é esse, e o que ele exclui?",
+   "a": "Bagatela imprópria: exclui a punibilidade, não o crime.",
+   "chave": "f18fb0ea",
+   "w": "Na bagatela própria (insignificância), não há crime, por falta de tipicidade material. Na imprópria, o crime existe, mas o juiz deixa de aplicar a pena por desnecessária, avaliando o caso no art. 59."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "Depois da condenação por um roubo, descobre-se outro crime cometido no mesmo contexto, que ninguém conhecia. Pode ser processado sem bis in idem?",
+   "a": "Pode. O ne bis in idem proíbe punir duas vezes o mesmo fato, e este é outro fato.",
+   "chave": "3b8035e5",
+   "w": "A proibição exige identidade de fato. Um crime diferente, ainda que no mesmo contexto, não foi julgado e pode ser processado."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "O agente se fere de propósito. Comete lesão corporal?",
+   "a": "Não. Pela alteridade, só se pune lesão a bem jurídico de outra pessoa.",
+   "chave": "07d79bfc",
+   "w": "Quem só prejudica a si mesmo não é punido; se a autolesão atinge bem de terceiro, há crime (ex.: ferir-se para fraudar seguro). Fragmentariedade é outra ideia: o Direito Penal protege só os bens mais importantes contra os ataques mais graves."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "Um estudo sobre por que jovens entram no tráfico é Criminologia, Política Criminal ou Dogmática?",
+   "a": "Criminologia: estuda as causas do crime.",
+   "chave": "b101362f",
+   "w": "Criminologia olha a realidade (o ser). A Política Criminal transforma esses dados em estratégias e reformas, como ponte. A Dogmática interpreta e sistematiza a norma (o dever ser)."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "Um tratado internacional incorporado ao direito brasileiro pode criar um crime?",
+   "a": "Não. Só lei em sentido estrito cria crime e pena (CF, art. 5º, XXXIX; STF, HC 96.007).",
+   "chave": "d8364548",
+   "w": "É a reserva legal: só lei aprovada pelo Congresso define crime e comina pena. O tratado pode obrigar o Brasil a criminalizar uma conduta, mas a tipificação depende de lei interna."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "O agente usa atestado médico falso para justificar uma falta. Cabe insignificância?",
+   "a": "Em regra, não cabe em crime contra a fé pública. Mas a AOCP já deu como certa a insignificância nesse caso, com base em julgado isolado do STJ.",
+   "chave": "d336cf2d",
+   "w": "O bem protegido é a confiança coletiva nos documentos, que não se mede pelo valor; por isso STF e STJ costumam negar. Se a AOCP repetir esse caso, considere o gabarito dela."
+  },
+  {
+   "t": "6 - Princípios",
+   "d": "2026-12-02",
+   "q": "O agente é flagrado com 2 munições, sem arma, sem outro crime envolvido. Cabe insignificância?",
+   "a": "Excepcionalmente, sim (STJ, Jurisprudência em Teses, ed. 219).",
+   "chave": "be0b1b22",
+   "w": "A regra é não caber, porque os crimes do Estatuto do Desarmamento são de perigo abstrato. A exceção exige pouca munição, nenhuma arma apta e nenhum outro crime no contexto. Na AOCP, \"não se admite\" sem ressalva: desconfie."
+  },
+  {
+   "t": "7 - Legislação especial",
+   "d": "2026-12-02",
+   "q": "O traficante integra organização criminosa ultraviolenta. O que acontece com a pena?",
+   "a": "As penas do tráfico e dos crimes conexos são aplicadas em dobro.",
+   "x": "anotação da Polícia Penal",
+   "chave": "f9af3484",
+   "w": "A lei endureceu a resposta ao tráfico ligado a facções violentas, dobrando a pena. Atenção ao alcance: o dobro vale também para os crimes conexos."
+  },
+  {
+   "t": "7 - Legislação especial",
+   "d": "2026-12-02",
+   "q": "Condenado também por associação para o tráfico, o réu pode ter o tráfico privilegiado?",
+   "a": "Não. O privilégio exige não se dedicar a atividades criminosas nem integrar organização criminosa.",
+   "x": "anotação da Polícia Penal",
+   "chave": "18ca2f3e",
+   "w": "O tráfico privilegiado (art. 33, §4º, da Lei 11.343/2006) é para o traficante eventual: primário, de bons antecedentes e sem ligação com o crime organizado. Quem se associa de forma estável para traficar não tem esse perfil."
+  }
+ ],
+ "DPM": [
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "A lei sobre medida de segurança muda entre o crime e a sentença, no CPM. Qual lei se aplica?",
+   "a": "A do tempo da sentença; se mudar de novo até a execução, a do tempo da execução (art. 3º). Nunca a do tempo da ação.",
+   "x": "Aula 00, Q1",
+   "chave": "27410c99",
+   "w": "Truque: medida de Segurança = Sentença. Ela olha a periculosidade atual, não o fato passado. E, para achar a lei mais benéfica, não se combinam partes das duas leis (art. 2º, §2º)."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Policial militar de serviço mata um civil dolosamente. Quem julga?",
+   "a": "O Tribunal do Júri (art. 9º, §1º, do CPM; CF, art. 125, §4º).",
+   "x": "Aula 00, Q6 e TEC, Q3",
+   "chave": "cbe3283c",
+   "w": "Crime doloso contra a vida de civil praticado por militar estadual vai sempre para o Júri. A exceção do §2º, que mantém na Justiça Militar, vale só para militares das Forças Armadas em certas missões."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Policial militar em serviço dispara a arma por imprudência e mata um civil. É crime militar? Vai ao Júri?",
+   "a": "É crime militar (art. 9º, II, \"c\"), julgado pela Justiça Militar. Não vai ao Júri.",
+   "x": "Aula 00, Q8",
+   "chave": "87ecd8c6",
+   "w": "O Júri julga só crime DOLOSO contra a vida. O homicídio culposo de militar em serviço continua sendo crime militar."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Como saber, pela redação do tipo, se o crime é propriamente militar? Furto é?",
+   "a": "Se o tipo exige ser militar (\"o militar\", \"militares\", superior e inferior), é propriamente militar. Furto (art. 240) qualquer pessoa comete: é impropriamente militar.",
+   "x": "TEC, Q1",
+   "chave": "1108eb7f",
+   "w": "Propriamente militar só o militar pratica, como a deserção (art. 187) e o motim (art. 149). Impropriamente militar também existe na lei comum ou pode ser praticado por civil; vira militar pelas circunstâncias do art. 9º."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "A insubmissão é cometida por civil. Ela é propriamente ou impropriamente militar?",
+   "a": "Propriamente militar, por exceção (art. 183).",
+   "x": "TEC, Q9",
+   "chave": "888cdde1",
+   "w": "Pela regra, só militar comete crime propriamente militar. A insubmissão é a exceção: quem a comete é o civil convocado que não se apresenta à incorporação. Só existe no CPM."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Militar da reserva comete crime contra um particular, fora de área militar e sem ligação com a caserna. É crime militar?",
+   "a": "Não. Para inativo ou civil, o crime só é militar se for contra as instituições militares (art. 9º, III).",
+   "x": "TEC, Q2",
+   "chave": "332fc0a1",
+   "w": "O inciso III protege a instituição. O fato precisa atingir o patrimônio ou a ordem administrativa militar, ou militar nas situações que a lei lista (ver o PLFF)."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Um civil agride um militar da ativa que está numa formatura na praça da cidade. É crime militar?",
+   "a": "Sim (art. 9º, III, \"c\"): crime contra militar em formatura.",
+   "x": "TEC, Q2",
+   "chave": "9b0f9f3d",
+   "w": "Mnemônico PLFF do inciso III: Patrimônio ou ordem administrativa militar; Lugar militar, contra militar da ativa ou servidor; Formatura, prontidão, exercício e afins; Fora do lugar militar, contra militar em função ou serviço requisitado."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Militar do Exército, numa operação de GLO, mata um civil dolosamente. Quem julga? E se fosse um PM?",
+   "a": "Exército em GLO: Justiça Militar da União (art. 9º, §2º). PM: Tribunal do Júri.",
+   "x": "TEC, Q2",
+   "chave": "ee05e7c0",
+   "w": "O §2º só vale para as Forças Armadas: missões definidas pelo Presidente ou pelo Ministro da Defesa, segurança de instituição militar, atividade militar, operação de paz ou GLO. Essa lista está no §2º, não no inciso III: é a pegadinha."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Dois militares da ativa brigam de folga, num bar. Pela letra do CPM, é crime militar?",
+   "a": "Sim: militar da ativa contra militar da ativa é crime militar em qualquer lugar (art. 9º, II, \"a\").",
+   "x": "TEC, Q7",
+   "chave": "92cf6c01",
+   "w": "A jurisprudência pede algum vínculo com a função, mas a prova costuma cobrar a letra da lei. Em serviço vale \"ainda que fora\" do lugar militar (II, \"c\"). O inativo só entra no inciso II se empregado na administração militar (art. 12)."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Um civil furta o celular de outro civil dentro do quartel. É crime militar?",
+   "a": "Não, é crime comum. Para o civil, o lugar militar não basta: o crime precisa atingir a instituição militar (art. 9º, III).",
+   "x": "TEC, Q10",
+   "chave": "6e880ce4",
+   "w": "Se o celular fosse da Administração Militar, seria crime militar (patrimônio sob administração militar). Vítima civil e bem particular deixam o fato fora do CPM."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Crime cometido a bordo de navio estrangeiro: quando o CPM se aplica?",
+   "a": "Quando o navio está em lugar sujeito à administração militar E o crime atenta contra as instituições militares (art. 7º, §2º).",
+   "x": "TEC, Q4",
+   "chave": "ae358349",
+   "w": "As duas condições são cumulativas. A banca costuma trazer só uma delas, o que torna o item errado."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Um navio particular brasileiro, militarmente utilizado, está em alto-mar. Para o CPM, é território nacional?",
+   "a": "Sim. Navios e aeronaves brasileiros sob comando militar ou militarmente utilizados são extensão do território, mesmo sendo privados (art. 7º, §1º).",
+   "x": "TEC, Q5",
+   "chave": "f0c2eca7",
+   "w": "O que importa é o uso militar, não a propriedade. Sem comando nem uso militar, o navio particular não entra nessa regra."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Militar da reserva empregado na administração militar comete crime. Para o CPM, ele é tratado como?",
+   "a": "Como militar da ativa (art. 12).",
+   "x": "TEC, Q6",
+   "chave": "4cea0a5f",
+   "w": "A equiparação existe porque ele volta a exercer função militar; sem esse emprego, é tratado como civil para o art. 9º. Lembrete do mesmo erro: a lei temporária do CPM vale para o fato praticado na sua vigência, sem condição (art. 4º)."
+  },
+  {
+   "t": "1 - Aplicação da lei penal militar",
+   "d": "2026-12-04",
+   "q": "Depois da condenação definitiva por crime militar, uma lei deixa de considerar o fato crime. O que acontece com a condenação?",
+   "a": "Cessam a execução e os efeitos penais; os efeitos civis continuam (art. 2º do CPM).",
+   "x": "TEC, Q8",
+   "chave": "1e230e50",
+   "w": "Abolitio criminis apaga o crime para o passado. A lei que de outro modo beneficia também retroage, mesmo após sentença irrecorrível (§1º). O tempo do crime é o da ação ou omissão (art. 5º)."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "No concurso de agentes do CPM, a circunstância pessoal de um se comunica aos outros?",
+   "a": "Não, salvo quando for elementar do crime (art. 53, §1º).",
+   "x": "Aula 03, Q1",
+   "chave": "9c5159e1",
+   "w": "Cada um responde segundo a própria culpabilidade. Quem coage outro a executar o crime tem a pena AGRAVADA (§2º, II); a banca troca por \"qualificada\"."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "Dois militares combinam um crime, mas desistem antes de começar a execução. Respondem pelo ajuste?",
+   "a": "Não. Ajuste, instigação e auxílio não são puníveis se o crime nem chega a ser tentado, salvo disposição em contrário (art. 54).",
+   "x": "Aula 03, Q1",
+   "chave": "1d4d2f77",
+   "w": "A participação só importa se o fato principal ao menos começar a ser executado. A ressalva existe porque alguns tipos punem o próprio ajuste, como a conspiração."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "No CPM, autor e partícipe respondem pelo mesmo crime? Com a mesma pena?",
+   "a": "Pelo mesmo crime, sim. A pena, não necessariamente: cada um responde segundo sua culpabilidade (teoria monista temperada, art. 53).",
+   "x": "Aula 03, Q2",
+   "chave": "236cbc39",
+   "w": "Monista porque há um só crime para todos. Temperada porque a pena é individualizada, com agravantes e atenuantes ligadas à participação de cada um."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "Num crime cometido por um só militar, pode haver \"cabeça\"?",
+   "a": "Não. Só há cabeça em crime de autoria coletiva necessária, como o motim (art. 53, §4º).",
+   "x": "Aula 03",
+   "chave": "e41a024d",
+   "w": "Cabeça é quem dirige, provoca, instiga ou excita a ação coletiva. A figura existe porque esses crimes dependem de várias pessoas, e quem lidera merece resposta mais dura."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "Motim com um oficial e vários praças. Quem é considerado cabeça?",
+   "a": "O oficial, e também o praça que exerce função de oficial (art. 53, §5º).",
+   "x": "Aula 03",
+   "chave": "5e3d97a7",
+   "w": "A lei presume que o oficial lidera, pela posição hierárquica. O praça entra quando exerce função de oficial."
+  },
+  {
+   "t": "4 - Concurso de agentes",
+   "d": "2026-12-04",
+   "q": "O cabeça de um motim recebe também a agravante de quem dirige a atividade dos demais (art. 53, §2º, I)?",
+   "a": "Não.",
+   "x": "Aula 03",
+   "chave": "df19009f",
+   "w": "A pena mais dura do cabeça já vem no próprio tipo. Somar a agravante seria punir duas vezes pela mesma liderança."
+  }
+ ]
 }

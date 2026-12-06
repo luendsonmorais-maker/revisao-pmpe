@@ -233,7 +233,7 @@
       const { c, b, antes } = r.itens[r.k];
       const marca = antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
       h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
-      if (r.aberto) h += `<p class="a">${esc(c.a)}</p><div class="s">${esc(c.s)}</div>`;
+      if (r.aberto) h += `<p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>Por quê:</b> ${esc(c.w)}</p>` : ""}<div class="s">${esc(c.s)}</div>`;
       if (r.nota) h += r.nota;
       h += `<div class="btns">`;
       if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;

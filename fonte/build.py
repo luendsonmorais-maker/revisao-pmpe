@@ -10,10 +10,17 @@ Linhas novas do caderno que ainda não têm cartão escrito entram como cartão 
 Registros de estudo da planilha que ainda não têm cartões vão para fonte/pendentes.json.
 
 Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diária):
-- Um fato por cartão: a resposta cabe em uma ou duas frases (até uns 200 caracteres).
-- Linha do caderno com várias regras vira vários cartões, um por regra, todos com a mesma "t", "d" e "x".
-- Evite perguntas "A ou B: qual é qual?"; pergunte cada coisa separadamente.
-- Lista é aceitável só quando a própria prova cobra a lista (ex.: elementos do ato administrativo).
+- O cartão treina a questão de prova, não a letra da lei. Nunca pergunte "o que diz o art. X":
+  pergunte a situação, a distinção, a exceção ou a pegadinha que a banca cobra
+  (ex.: "Brasileiro naturalizado pode ser extraditado?", e não "O que dispõe o art. 5º, LI?").
+- "q": um caso concreto, um item "certo ou errado?" ou uma pergunta direta sobre o ponto que confunde.
+- "a": resposta direta, em uma ou duas frases (até uns 200 caracteres). O artigo vai entre parênteses, só como referência.
+- "w" (por quê): duas ou três frases que fazem entender: a lógica da regra, a diferença para o caso
+  parecido e onde a banca troca as palavras. Quem erra o cartão tem de entender o tema sem abrir o PDF.
+- Cartão de erro do caderno: mostre a armadilha em que o aluno caiu e por que a alternativa errada está errada.
+- Uma ideia por cartão. Linha do caderno com várias regras vira vários cartões, com a mesma "t", "d" e "x".
+- Lista só quando a própria prova cobra a lista; mesmo assim, prefira um item "certo ou errado?" com a troca típica.
+- Ao reescrever um cartão que já existe, guarde em "chave" a chave antiga (h(q antiga)[:8]) para não perder o progresso.
 O resumo final avisa as respostas longas, para serem divididas.
 A caixa REVISA da planilha é ignorada: todo registro de ESTUDO entra na revisão, mesmo que só
 FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_caderno".
@@ -39,6 +46,13 @@ CADERNO_ARQ = {
     "DP": "Direito Penal", "DPP": "Processo Penal", "DGF": "Direitos e Garantias Fundamentais",
     "DPM": "Direito Penal Militar", "DPPM": "Processo Penal Militar",
 }
+
+
+def cartao_material(c):
+    """Cartão de bloco de material: lista [q, a, fonte, erro?] ou objeto {"q", "a", "s", "w", "e", "chave"}."""
+    if isinstance(c, dict):
+        return {k: c[k] for k in ("q", "a", "s", "w", "e", "chave") if c.get(k)}
+    return {"q": c[0], "a": c[1], "s": c[2], **({"e": 1} if len(c) > 3 and c[3] else {})}
 
 
 def h(txt):
@@ -137,7 +151,7 @@ def main():
             bid = f"m{b['id']}"
             blocos[bid] = {"id": bid, "disc": b["disc"], "topico": b["t"], "data": b["d"], "origem": "material",
                            "ref": b.get("ref", ""), "pontos": b.get("p", []),
-                           "cards": [{"q": c[0], "a": c[1], "s": c[2], **({"e": 1} if len(c) > 3 and c[3] else {})} for c in b["c"]],
+                           "cards": [cartao_material(c) for c in b["c"]],
                            "ids": cfg["cobertura"].get(str(b["id"]), [b["id"]]), "feitas": []}
 
     # 2) Cartões escritos a partir do caderno
@@ -152,7 +166,10 @@ def main():
                 b = blocos.setdefault(bid, {"id": bid, "disc": disc, "topico": tit.get(n, c["t"]), "data": c["d"],
                                             "origem": "caderno", "ref": "seu caderno de erros", "pontos": [],
                                             "cards": [], "ids": [], "feitas": []})
-                b["cards"].append({"q": c["q"], "a": c["a"], "s": c.get("x", "seu caderno"), "e": 1, "o": "c"})
+                card = {"q": c["q"], "a": c["a"], "s": c.get("x", "seu caderno"), "e": 1, "o": "c"}
+                if c.get("w"): card["w"] = c["w"]
+                if c.get("chave"): card["chave"] = c["chave"]
+                b["cards"].append(card)
 
     # 3) Linhas do caderno: viram "suas anotações"; as novas ganham cartão provisório
     novas = 0
@@ -207,7 +224,7 @@ def main():
     for b in lista:
         vistos = set()
         for c in b["cards"]:
-            k = h(c["q"])[:8]
+            k = c.pop("chave", None) or h(c["q"])[:8]  # "chave" mantém o progresso de cartão reescrito
             while k in vistos:
                 k = h(k)[:8]
             vistos.add(k)

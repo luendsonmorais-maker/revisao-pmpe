@@ -1,342 +1,438 @@
 {
-"ADM": [
-{
-"t": "1 - Regime jurídico-administrativo e LINDB",
-"d": "2026-12-05",
-"q": "A moralidade administrativa depende da intenção do agente?",
-"a": "Não. A moralidade é OBJETIVA: não depende da intenção nem da índole do agente.",
-"x": "Aula 00, Q4 · AOCP"
-},
-{
-"t": "1 - Regime jurídico-administrativo e LINDB",
-"d": "2026-12-05",
-"q": "Um ato administrativo pode ser legal e imoral? Dê um exemplo.",
-"a": "Sim: legal ≠ moral (ex.: nepotismo, SV 13).",
-"x": "Aula 00, Q4 · AOCP"
-},
-{
-"t": "1 - Regime jurídico-administrativo e LINDB",
-"d": "2026-12-05",
-"q": "O ato administrativo imoral é válido?",
-"a": "Não: é INVÁLIDO, porque a moralidade é requisito de validade (art. 37, caput, CF).",
-"x": "Aula 00, Q4 · AOCP"
-},
-{
-"t": "1 - Regime jurídico-administrativo e LINDB",
-"d": "2026-12-05",
-"q": "A Administração anula o próprio ato ilegal e revoga o inconveniente, sem ir ao Judiciário. Qual princípio? E qual a diferença para a tutela?",
-"a": "AUTOTUTELA (Súmulas 346 e 473 do STF; art. 53, Lei 9.784/1999). “Vício de legalidade” no enunciado é isca para a legalidade. TUTELA é outra coisa: a direta controla a indireta.",
-"x": "Aula 00, Q6 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "O poder disciplinar pode aplicar pena criminal ou impor reparação civil?",
-"a": "Não. O poder DISCIPLINAR aplica APENAS sanções ADMINISTRATIVAS por infração funcional (servidor ou particular com vínculo especial). Pena criminal e reparação civil vêm do poder punitivo do Estado, via Judiciário.",
-"x": "Aula 03, Q11 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "Na doutrina, o que é subordinação e o que é vinculação?",
-"a": "SUBORDINAÇÃO = dentro da mesma pessoa, COM hierarquia. VINCULAÇÃO = direta × indireta, SEM hierarquia, só tutela.",
-"x": "Aula 03, Q17 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "O que a AOCP já deu como gabarito sobre as relações que decorrem da hierarquia?",
-"a": "“Vinculação e subordinação” (questão polêmica). Se repetir na AOCP, marque o gabarito dela.",
-"x": "Aula 03, Q17 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "O poder de polícia retira direitos?",
-"a": "Não: RESTRINGE e CONDICIONA. “Retira” = item errado.",
-"x": "Aula 03, Q30 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "Para a AOCP, o poder disciplinar decorre de qual outro poder?",
-"a": "Do hierárquico (mediatamente).",
-"x": "Aula 03, Q30 · AOCP"
-},
-{
-"t": "2 - Poderes administrativos",
-"d": "2026-12-05",
-"q": "Em que casos cabe decreto autônomo?",
-"a": "Só no art. 84, VI, CF: organização sem aumento de despesa e sem criar ou extinguir órgão; e extinção de cargo ou função VAGOS.",
-"x": "Aula 03, Q30 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Órgão público tem capacidade processual?",
-"a": "Em regra, NÃO (é despersonalizado).",
-"x": "Aula 01, Q2 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Que órgãos podem ir a juízo, e para quê?",
-"a": "Órgãos independentes e autônomos, para DEFENDER SUAS PRERROGATIVAS (ex.: Câmara Municipal em mandado de segurança contra o prefeito).",
-"x": "Aula 01, Q2 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Independente/autônomo/superior/subalterno e central × local: cada uma é classificação quanto a quê?",
-"a": "Independente/autônomo/superior/subalterno = quanto à POSIÇÃO ESTATAL. Central × local = quanto à ESFERA DE AÇÃO.",
-"x": "Aula 01, Q2 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Delegação e outorga: o que cada uma transfere e por qual instrumento?",
-"a": "DELEGAÇÃO (colaboração): SÓ A EXECUÇÃO, por contrato ou ato, a pessoa que já existe. OUTORGA (serviços): TITULARIDADE + EXECUÇÃO, por LEI.",
-"x": "Aula 01, Q12 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Quais são os princípios do art. 6º do DL 200/67?",
-"a": "Planejamento, coordenação, descentralização, delegação de competência e controle.",
-"x": "Aula 01, Q12 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Órgão público pode ser criado ou extinto por decreto?",
-"a": "Não. Só por LEI (art. 84, VI, “a”, CF).",
-"x": "Aula 01, Q12 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Simples × composto e singular × coletivo: qual é quanto à estrutura e qual quanto à atuação funcional? Ministérios e Secretarias são que tipo de órgão?",
-"a": "Quanto à ESTRUTURA: SIMPLES × COMPOSTO. Quanto à ATUAÇÃO FUNCIONAL: SINGULAR × COLETIVO. “Estrutura + singular/coletivo” = item errado. Ministérios e Secretarias = órgãos AUTÔNOMOS.",
-"x": "Aula 01, Q13 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Descentralização por serviço é outorga ou delegação? Por qual instrumento?",
-"a": "OUTORGA: por LEI, cria entidade e transfere titularidade + execução. “Por contrato” = DELEGAÇÃO (colaboração).",
-"x": "Aula 01, Q14 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Qual é o regime jurídico das estatais?",
-"a": "HÍBRIDO: direito privado, com concurso e licitação.",
-"x": "Aula 01, Q14 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "Conselho profissional paga suas dívidas por precatório?",
-"a": "Não (STF, RE 938.837).",
-"x": "Aula 01, Q14 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "O estatuto do art. 173, §1º, CF vale para as subsidiárias das estatais?",
-"a": "Sim: a lei faz o estatuto da EP, da SEM E DE SUAS SUBSIDIÁRIAS que explorem atividade econômica (Lei 13.303/2016). “Exceto as subsidiárias” = errado.",
-"x": "Aula 02, Q6 · AOCP"
-},
-{
-"t": "3 - Organização administrativa",
-"d": "2026-12-05",
-"q": "O planejamento do Estado (art. 174, CF) obriga o setor privado?",
-"a": "Não: é DETERMINANTE para o setor público e INDICATIVO para o privado.",
-"x": "Aula 02, Q6 · AOCP"
-},
-{
-"t": "4 - Atos administrativos",
-"d": "2026-12-05",
-"q": "Quais são os atos quanto ao conteúdo? O ato abdicativo depende de quê? Existe “ato simplificado”?",
-"a": "Constitutivo, extintivo (desconstitutivo), DECLARATÓRIO (reconhece situação que já existe, ex.: certidão), alienativo e ABDICATIVO (renúncia, depende de autorização legislativa). “Ato SIMPLIFICADO” NÃO EXISTE.",
-"x": "Aula 04, Q3 · AOCP"
-},
-{
-"t": "4 - Atos administrativos",
-"d": "2026-12-05",
-"q": "Despacho de encaminhamento de papéis é ato administrativo? A morte do servidor pode ser anulada ou revogada?",
-"a": "O despacho de encaminhamento NÃO é ato administrativo, porque não exterioriza vontade. Morte do servidor = FATO administrativo, e fato NÃO se anula nem se revoga.",
-"x": "Aula 04, Q16 · AOCP"
-},
-{
-"t": "4 - Atos administrativos",
-"d": "2026-12-05",
-"q": "Autorização: unilateral ou contrato? Vinculada ou discricionária? Tem prazo? E qual ato é unilateral e vinculado?",
-"a": "AUTORIZAÇÃO = ato UNILATERAL, DISCRICIONÁRIO e PRECÁRIO; NÃO é contrato. Em regra não tem prazo, porque pode ser revogada a qualquer tempo. Unilateral e VINCULADO é a LICENÇA.",
-"x": "Aula 04, Q18 · AOCP"
-}
-],
-"INFO": [
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "WWW e internet são a mesma coisa?",
-"a": "Não. WWW é um SERVIÇO da internet baseado em hipertexto, para consultar e recuperar informações espalhadas por vários computadores.",
-"x": "Aula 00, p. 56"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "Download e upload: qual é entrada e qual é saída?",
-"a": "Download = ENTRADA (internet → meu computador); upload = SAÍDA (meu computador → internet). Em “assinale a INCORRETA”, a banca inverte os dois.",
-"x": "Aula 00, p. 64"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "A LAN depende da internet? Dar conectividade em tempo integral à internet é função dela?",
-"a": "Não e não. LAN é rede local e funciona sem internet.",
-"x": "Aula 00, p. 66"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "O que é o backbone? Ele é um protocolo?",
-"a": "Backbone = espinha dorsal da internet: equipamentos e links de alta capacidade no núcleo da rede. Não é protocolo: protocolo é regra, não equipamento.",
-"x": "Aula 00, p. 68"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "O domínio .onion e o site Silk Road são da deep web ou da dark web? Qual a diferença?",
-"a": "São da DARK web (acesso pelo Tor). Deep web = tudo o que os buscadores não indexam; a dark web é uma parte dela.",
-"x": "Aula 00, p. 77"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "A conexão com a internet cai. A intranet continua funcionando?",
-"a": "Sim. Serviços internos e navegador (páginas internas) seguem normais; só o acesso externo para.",
-"x": "Aula 01, p. 19"
-},
-{
-"t": "1 - Conceito de internet e intranet",
-"d": "2026-12-05",
-"q": "O domínio da intranet precisa ter o nome oficial da empresa? A página de acesso pode ficar na internet?",
-"a": "O domínio é escolhido pelo administrador e pode não ter o nome oficial. A página de acesso pode ficar na internet (ex.: tela de login). Desconfie de “nenhum/apenas”.",
-"x": "Aula 01, p. 21"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Armazenamento e backup, servidores e rede são qual modelo de nuvem? E gerenciar banco de dados, hospedar site, e-mail?",
-"a": "IaaS = infraestrutura (armazenamento/backup, servidores, rede). Gerenciar banco de dados e hospedar site = PaaS (ou SaaS); e-mail e edição de documentos = SaaS.",
-"x": "Aula 13, p. 22–23"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "IaaS, PaaS e SaaS: qual dá mais autonomia ao cliente, e como um suporta o outro?",
-"a": "IaaS suporta PaaS, que suporta SaaS. Quanto mais perto do IaaS, mais coisa o cliente gerencia: IaaS dá MAIS autonomia (cliente cuida de SO, dados e aplicação); SaaS dá menos.",
-"x": "Aula 13, p. 10–12 · incidência altíssima"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "No IaaS, o que o cliente controla e o que não controla? Dê um exemplo.",
-"a": "Oferece processamento, armazenamento (backup), rede e máquinas virtuais. O cliente controla a VM, o SO e os apps; não mexe no hardware físico. Ex.: AWS.",
-"x": "Aula 13, p. 10"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que o PaaS oferece e o que o cliente controla nele? Dê exemplos.",
-"a": "Ambiente para desenvolver, testar e implantar aplicações (linguagens, ferramentas, banco de dados). O cliente só controla a aplicação e as configurações dela. Ex.: Google App Engine, Azure.",
-"x": "Aula 13, p. 10–11"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que é SaaS? Dê exemplos.",
-"a": "Programa pronto, usado pelo navegador; o provedor cuida de tudo e o usuário só usa. Ex.: Google Drive/Docs, OneDrive, iCloud, Word Online, e-mail.",
-"x": "Aula 13, p. 11"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Em qual modelo o sistema operacional passa a ser responsabilidade do provedor?",
-"a": "No PaaS (é a teoria que vale para a prova). No IaaS, quem cuida do SO é o cliente.",
-"x": "Aula 13, p. 12, nota 2"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que é nuvem pública? Ela é gratuita?",
-"a": "Aberta a todos, paga por uso. Pública ≠ gratuita.",
-"x": "Aula 13, p. 13–15"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que é nuvem privada?",
-"a": "Exclusiva de uma organização, no datacenter dela ou de terceiro.",
-"x": "Aula 13, p. 13–15"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que é nuvem comunitária?",
-"a": "Várias organizações com interesses comuns dividem os custos.",
-"x": "Aula 13, p. 13–15"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "O que é nuvem híbrida? Dê um exemplo de uso.",
-"a": "Duas ou mais nuvens interligadas (ex.: dados sensíveis na privada, picos de demanda na pública).",
-"x": "Aula 13, p. 13–15"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Quais são as 5 características essenciais da nuvem?",
-"a": "Autosserviço sob demanda, elasticidade rápida, amplo acesso à rede, agrupamento de recursos e serviço mensurável.",
-"x": "Aula 13, p. 9"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Autosserviço sob demanda ou elasticidade rápida: em qual age o usuário e em qual age o sistema?",
-"a": "Autosserviço: o USUÁRIO provisiona sozinho. Elasticidade: o SISTEMA aumenta ou reduz sozinho.",
-"x": "Aula 13, p. 9"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Ambiente para equipes desenvolverem, testarem, integrarem e implantarem aplicativos é qual modelo? O acesso pelo navegador é exclusivo do SaaS?",
-"a": "PaaS. “Provedor cuida do SO” já exclui o IaaS. O acesso pelo navegador também vale para o PaaS, não só para o SaaS.",
-"x": "Aula 13, p. 25"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Qual a vantagem da nuvem privada? Qual delas tem contingência melhor, e qual custa mais para administrar?",
-"a": "Privada: mais controle e estabilidade (não divide recursos). Contingência melhor é da PÚBLICA (data centers pelo mundo). A privada tem custo de administração MAIOR.",
-"x": "Aula 13, p. 26"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "No Google Drive, o que é a opção “Densidade” (Configurações › Geral)?",
-"a": "Quanta informação aparece na tela (mais ou menos compacta). Não tem nada a ver com espaço ou tamanho de arquivo.",
-"x": "Aula 13, p. 30"
-},
-{
-"t": "2 - Tecnologias da internet, navegadores e nuvem",
-"d": "2026-12-05",
-"q": "Qual o cuidado ao armazenar na nuvem? Existe backup e dá para configurar compartilhamento?",
-"a": "Usar criptografia e recursos de segurança. Na nuvem EXISTE backup e DÁ para configurar permissões de compartilhamento.",
-"x": "Aula 13, p. 30"
-}
-]
+ "ADM": [
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-05",
+   "q": "Servidor pratica um ato com boa intenção, mas contrário à ética administrativa. A boa-fé salva a moralidade?",
+   "a": "Não. A moralidade é objetiva: não depende da intenção nem da índole do agente.",
+   "x": "Aula 00, Q4 · AOCP",
+   "chave": "21cf61d4",
+   "w": "Avalia-se se a conduta respeita os padrões de ética, lealdade e boa-fé da Administração, não o que o agente queria. Por isso a moralidade pode ser violada mesmo sem má-fé."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-05",
+   "q": "O prefeito nomeia o irmão para cargo em comissão, e nenhuma lei municipal proíbe. O ato é válido?",
+   "a": "Não. É nepotismo, vedado pela SV 13: o ato pode ser legal e mesmo assim imoral.",
+   "x": "Aula 00, Q4 · AOCP",
+   "chave": "cb307db2",
+   "w": "Legalidade e moralidade são princípios separados: não basta a lei não proibir. A SV 13 vale sem lei específica porque decorre direto do art. 37 da CF (a exceção é o cargo de natureza política, como secretário)."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-05",
+   "q": "Ato imoral, mas sem ilegalidade formal: a Administração pode mantê-lo?",
+   "a": "Não. É inválido e deve ser anulado, porque a moralidade é requisito de validade (art. 37, caput, CF).",
+   "x": "Aula 00, Q4 · AOCP",
+   "chave": "cb242783",
+   "w": "Vício de moralidade leva à anulação, não à revogação (que é para ato válido, mas inconveniente). O Judiciário também pode anular, por exemplo em ação popular."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-05",
+   "q": "A Administração percebe que um ato seu é ilegal e o anula sozinha, sem ir ao Judiciário. Que princípio é esse? É o mesmo que tutela?",
+   "a": "Autotutela (Súmulas 346 e 473 do STF; art. 53 da Lei 9.784/1999). Tutela é outra coisa.",
+   "x": "Aula 00, Q6 · AOCP",
+   "chave": "e7c02b84",
+   "w": "Autotutela = a Administração controla os próprios atos: anula os ilegais e revoga os inconvenientes. Tutela = a direta controla as entidades da indireta. A palavra \"ilegalidade\" no enunciado puxa para \"legalidade\", mas quem desfaz o ato é a autotutela."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "Ao punir um servidor por falta funcional, a Administração pode, no mesmo processo, aplicar prisão ou mandar indenizar terceiros?",
+   "a": "Não. O poder disciplinar só aplica sanções administrativas.",
+   "x": "Aula 03, Q11 · AOCP",
+   "chave": "5b431d6a",
+   "w": "Ele alcança servidores e particulares com vínculo especial (como contratados). Prisão é pena criminal e indenização é responsabilidade civil: vêm de processos próprios, no Judiciário. As esferas são independentes."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "A relação entre um ministério e uma autarquia vinculada a ele é de subordinação?",
+   "a": "Não. É vinculação: entre direta e indireta não há hierarquia, só tutela.",
+   "x": "Aula 03, Q17 · AOCP",
+   "chave": "d237c410",
+   "w": "Subordinação existe dentro da mesma pessoa jurídica, entre órgãos, e decorre da hierarquia. Entre pessoas diferentes há vinculação e controle finalístico (supervisão ministerial)."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "Questão da AOCP: \"Da hierarquia decorrem as relações de...\" Que gabarito a banca já deu?",
+   "a": "\"Vinculação e subordinação\" (questão polêmica). Se o enunciado se repetir, marque o gabarito da AOCP.",
+   "x": "Aula 03, Q17 · AOCP",
+   "chave": "632018f4",
+   "w": "Pela doutrina, só a subordinação decorre da hierarquia; vinculação é a relação entre direta e indireta. Se a questão pedir o conceito, use a doutrina; se repetir esse enunciado, siga a banca."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "A licença para construir impõe recuo e altura máxima. Isso é o poder de polícia retirando o direito de propriedade?",
+   "a": "Não. O poder de polícia restringe e condiciona direitos; não os retira.",
+   "x": "Aula 03, Q30 · AOCP",
+   "chave": "2602958f",
+   "w": "O direito de construir continua existindo; a Administração só define como ele é exercido, em nome do interesse público. Item que diga que o poder de polícia \"retira\" ou \"suprime\" direitos está errado."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "Para a AOCP, de qual poder decorre o poder disciplinar?",
+   "a": "Do poder hierárquico, de forma mediata.",
+   "x": "Aula 03, Q30 · AOCP",
+   "chave": "e96c2150",
+   "w": "Quem tem hierarquia sobre o servidor pode fiscalizar e punir as faltas dele. Mas o disciplinar também alcança particulares com vínculo especial, que não são subordinados; por isso a ligação é mediata."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-05",
+   "q": "O Presidente pode, por decreto, extinguir um cargo público ocupado? E criar um órgão?",
+   "a": "Não e não. Decreto autônomo só extingue cargo ou função VAGOS e só organiza a administração sem aumentar despesa nem criar ou extinguir órgão (art. 84, VI, CF).",
+   "x": "Aula 03, Q30 · AOCP",
+   "chave": "bc86c0b0",
+   "w": "São os dois únicos casos em que o decreto inova sem lei. Cargo ocupado e criação de órgão exigem lei. A banca troca \"vago\" por \"ocupado\" ou inclui \"criar órgão\"."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Uma secretaria municipal pode, em regra, entrar com ação em nome próprio?",
+   "a": "Em regra, não: o órgão não tem personalidade jurídica; quem vai a juízo é o ente (o município).",
+   "x": "Aula 01, Q2 · AOCP",
+   "chave": "785d554b",
+   "w": "Órgão é parte da pessoa jurídica, sem personalidade própria. A exceção é a capacidade processual de alguns órgãos para defender suas prerrogativas (próximo cartão)."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "A Câmara Municipal impetra mandado de segurança contra o prefeito que reteve seus repasses. Ela pode, sendo órgão?",
+   "a": "Pode. Órgãos independentes e autônomos têm capacidade processual para defender suas prerrogativas.",
+   "x": "Aula 01, Q2 · AOCP",
+   "chave": "9604f4b0",
+   "w": "É exceção à regra de que órgão não vai a juízo, e vale só para defender direitos institucionais (Súmula 525 do STJ). Para interesses patrimoniais comuns, quem age é o município."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"Quanto à esfera de ação, os órgãos se classificam em independentes, autônomos, superiores e subalternos.\" Certo?",
+   "a": "Errado. Essa é a classificação quanto à posição estatal. Quanto à esfera de ação: centrais e locais.",
+   "x": "Aula 01, Q2 · AOCP",
+   "chave": "b5a83ba5",
+   "w": "Posição estatal mede o lugar na hierarquia (independentes no topo, subalternos executam). Esfera de ação mede o alcance territorial: central atua em todo o território, local em parte dele."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "O Estado contrata uma empresa para executar o transporte público. Ela passa a ser titular do serviço?",
+   "a": "Não. É delegação: transfere só a execução, por contrato ou ato. Titularidade + execução só por outorga, mediante lei.",
+   "x": "Aula 01, Q12 · AOCP",
+   "chave": "8a3c8096",
+   "w": "Delegação (descentralização por colaboração) vai para um particular que já existe, e o Estado continua titular. Outorga (descentralização por serviço) cria por lei uma entidade da indireta, que recebe titularidade e execução."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"São princípios do DL 200/67: planejamento, coordenação, hierarquia, delegação de competência e controle.\" Certo?",
+   "a": "Errado. Os cinco são planejamento, coordenação, descentralização, delegação de competência e controle.",
+   "x": "Aula 01, Q12 · AOCP",
+   "chave": "9b370ae4",
+   "w": "Hierarquia não está no art. 6º. Pense na ordem de uma gestão: planejar, coordenar, descentralizar, delegar e controlar. A banca troca descentralização por hierarquia ou eficiência."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "O governador quer extinguir uma secretaria que perdeu a função. Pode fazer por decreto?",
+   "a": "Não. Criar ou extinguir órgão exige lei (art. 84, VI, \"a\", CF).",
+   "x": "Aula 01, Q12 · AOCP",
+   "chave": "b3b04c14",
+   "w": "O decreto autônomo só reorganiza, sem criar ou extinguir órgão e sem aumentar despesa. Extinguir órgão muda a estrutura da Administração, e isso é matéria de lei."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"Quanto à estrutura, os órgãos são singulares ou coletivos.\" Certo? E Ministérios e Secretarias, que tipo de órgão são?",
+   "a": "Errado: quanto à estrutura são simples ou compostos; singular × coletivo é quanto à atuação funcional. Ministérios e Secretarias são órgãos autônomos.",
+   "x": "Aula 01, Q13 · AOCP",
+   "chave": "aa3a07d4",
+   "w": "Estrutura = se o órgão tem outros órgãos dentro (composto) ou não (simples). Atuação funcional = se decide uma pessoa (singular) ou um colegiado (coletivo). Autônomos ficam logo abaixo dos independentes."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "A União cria, por lei, uma autarquia para prestar um serviço. Isso é outorga ou delegação?",
+   "a": "Outorga (descentralização por serviço): por lei, com titularidade + execução.",
+   "x": "Aula 01, Q14 · AOCP",
+   "chave": "19d000f4",
+   "w": "Lei criando entidade = outorga. Contrato ou ato com particular = delegação (por colaboração), que transfere só a execução."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Uma empresa pública precisa fazer concurso e licitação, mesmo sendo de direito privado?",
+   "a": "Sim. O regime das estatais é híbrido: base privada, com regras públicas como concurso e licitação.",
+   "x": "Aula 01, Q14 · AOCP",
+   "chave": "49f1a8d4",
+   "w": "Por envolver dinheiro público, seguem o art. 37 (concurso) e a Lei 13.303/2016 (licitação), mas no resto atuam como empresas. Item que diga \"regime exclusivamente privado\" está errado."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "O CREA perde uma ação e precisa pagar a condenação. Paga por precatório?",
+   "a": "Não. Conselhos de fiscalização profissional não se submetem ao regime de precatórios (STF, RE 938.837).",
+   "x": "Aula 01, Q14 · AOCP",
+   "chave": "c6e17770",
+   "w": "Embora sejam autarquias, os conselhos se mantêm com recursos próprios, fora do orçamento público; por isso o STF afastou o precatório. É exceção que a banca gosta de cobrar."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"O estatuto do art. 173, §1º, da CF vale para empresas públicas e sociedades de economia mista, exceto suas subsidiárias.\" Certo?",
+   "a": "Errado. Vale também para as subsidiárias que explorem atividade econômica (Lei 13.303/2016).",
+   "x": "Aula 02, Q6 · AOCP",
+   "chave": "9b76126c",
+   "w": "A Constituição fala em EP, SEM \"e de suas subsidiárias\". O \"exceto\" é a pegadinha."
+  },
+  {
+   "t": "3 - Organização administrativa",
+   "d": "2026-12-05",
+   "q": "O planejamento econômico do Estado obriga as empresas privadas a segui-lo?",
+   "a": "Não. É determinante para o setor público e indicativo para o setor privado (art. 174, CF).",
+   "x": "Aula 02, Q6 · AOCP",
+   "chave": "7c28b073",
+   "w": "Com livre iniciativa, o Estado não impõe seu plano às empresas: orienta e incentiva. Só a Administração fica obrigada a cumpri-lo."
+  },
+  {
+   "t": "4 - Atos administrativos",
+   "d": "2026-12-05",
+   "q": "A Administração renuncia a um crédito que tem. Que tipo de ato é, e ele depende de quê? Existe \"ato simplificado\"?",
+   "a": "Ato abdicativo, que depende de autorização legislativa. \"Ato simplificado\" não existe.",
+   "x": "Aula 04, Q3 · AOCP",
+   "chave": "ed33770a",
+   "w": "Quanto ao conteúdo: constitutivo, extintivo, declaratório (reconhece o que já existe, como a certidão), alienativo e abdicativo. Abrir mão de bem ou direito público exige lei, porque a Administração não dispõe livremente do que é de todos."
+  },
+  {
+   "t": "4 - Atos administrativos",
+   "d": "2026-12-05",
+   "q": "Morte de servidor e despacho que só encaminha papéis: algum deles é ato administrativo?",
+   "a": "Nenhum. A morte é fato administrativo; o despacho de encaminhamento não exterioriza vontade.",
+   "x": "Aula 04, Q16 · AOCP",
+   "chave": "b6302471",
+   "w": "Ato administrativo é manifestação de vontade que produz efeitos jurídicos. Fato administrativo é acontecimento sem vontade; por isso não se anula nem se revoga."
+  },
+  {
+   "t": "4 - Atos administrativos",
+   "d": "2026-12-05",
+   "q": "Autorização de uso de bem público para um evento: é contrato? Tem prazo? E qual ato é unilateral e vinculado?",
+   "a": "Não é contrato: é ato unilateral, discricionário e precário, revogável a qualquer tempo. Unilateral e vinculado é a licença.",
+   "x": "Aula 04, Q18 · AOCP",
+   "chave": "81d30709",
+   "w": "A autorização atende interesse do particular, e a Administração decide se concede. A licença é dada a quem cumpre os requisitos legais (ex.: licença para construir): preenchidos, a Administração é obrigada a conceder."
+  }
+ ],
+ "INFO": [
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"A internet e a World Wide Web são a mesma coisa.\" Certo?",
+   "a": "Errado. A web é um serviço da internet, baseado em hipertexto.",
+   "x": "Aula 00, p. 56",
+   "chave": "4e3b88db",
+   "w": "Internet é a rede mundial de redes, a infraestrutura. Sobre ela rodam vários serviços: web, e-mail, transferência de arquivos, voz. Usar e-mail sem abrir página nenhuma mostra que internet não é só a web."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "Você anexa um arquivo do seu PC a um e-mail no Gmail. Isso é download ou upload?",
+   "a": "Upload: os dados saem do seu computador para a internet.",
+   "x": "Aula 00, p. 64",
+   "chave": "f92e8649",
+   "w": "Download = receber (internet → seu computador). Upload = enviar (seu computador → internet). Em \"assinale a incorreta\", a banca costuma inverter os dois."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "A internet da empresa cai. A rede local (LAN) para de funcionar?",
+   "a": "Não. A LAN funciona sem internet; dar conexão à internet não é função dela.",
+   "x": "Aula 00, p. 66",
+   "chave": "107b6569",
+   "w": "LAN liga computadores próximos para compartilhar arquivos e impressoras. O acesso à internet depende de outro equipamento e do provedor; se ele cai, a rede interna continua."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"Backbone é o protocolo que garante a comunicação entre as redes da internet.\" Certo?",
+   "a": "Errado. Backbone é a espinha dorsal física da internet: equipamentos e links de alta capacidade. Não é protocolo.",
+   "x": "Aula 00, p. 68",
+   "chave": "5d62393a",
+   "w": "Protocolo é regra de comunicação (TCP/IP, HTTP). Backbone é infraestrutura, a rede principal que interliga grandes redes. A banca mistura os dois."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "Um site com domínio .onion, acessado pelo Tor, fica na deep web ou na dark web?",
+   "a": "Na dark web, que é uma parte da deep web.",
+   "x": "Aula 00, p. 77",
+   "chave": "e397e2bb",
+   "w": "Deep web = tudo o que os buscadores não indexam, inclusive coisas comuns, como a área logada do banco. Dark web = a parte que exige software específico (Tor) e busca anonimato; o antigo Silk Road era exemplo."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "A conexão com a internet cai. A intranet da empresa continua funcionando?",
+   "a": "Sim. Os serviços internos seguem normais; só o acesso externo para.",
+   "x": "Aula 01, p. 19",
+   "chave": "56056f77",
+   "w": "A intranet usa as tecnologias da internet (navegador, protocolos), mas roda na rede interna. A banca confunde \"usar a tecnologia da internet\" com \"depender da internet\"."
+  },
+  {
+   "t": "1 - Conceito de internet e intranet",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"O domínio da intranet deve conter o nome oficial da empresa, e nenhuma página dela pode ficar na internet.\" Certo?",
+   "a": "Errado nas duas partes.",
+   "x": "Aula 01, p. 21",
+   "chave": "223da668",
+   "w": "O administrador escolhe o domínio livremente, e a tela de login, por exemplo, pode ficar na internet para acesso externo. Palavras absolutas como \"deve\", \"nenhuma\" e \"apenas\" costumam marcar o item errado."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "A empresa aluga servidores virtuais, armazenamento e rede na nuvem e instala o próprio sistema operacional. Que modelo é? E um e-mail pronto, usado pelo navegador?",
+   "a": "Servidores, armazenamento e rede = IaaS. E-mail pronto = SaaS.",
+   "x": "Aula 13, p. 22–23",
+   "chave": "ebab73a7",
+   "w": "IaaS entrega a infraestrutura crua; o cliente monta o resto. Ambiente pronto para hospedar site ou gerenciar banco de dados é PaaS. Programa pronto (e-mail, editor de texto) é SaaS."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Qual modelo de nuvem dá mais autonomia ao cliente: IaaS, PaaS ou SaaS?",
+   "a": "IaaS. O cliente gerencia o sistema operacional, os dados e as aplicações.",
+   "x": "Aula 13, p. 10–12 · incidência altíssima",
+   "chave": "46820fff",
+   "w": "Os modelos se apoiam: IaaS sustenta PaaS, que sustenta SaaS. Quanto mais perto do IaaS, mais o cliente controla e mais trabalho tem; no SaaS ele só usa o programa. Incidência altíssima."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Um cliente contrata IaaS. Ele pode trocar o sistema operacional da máquina virtual? E mexer no hardware físico?",
+   "a": "Pode trocar o sistema operacional; não mexe no hardware físico.",
+   "x": "Aula 13, p. 10",
+   "chave": "8841e2b6",
+   "w": "No IaaS o provedor entrega processamento, armazenamento, rede e máquinas virtuais (ex.: AWS). Do sistema operacional para cima, tudo é do cliente; o hardware fica com o provedor."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Uma equipe quer um ambiente pronto para programar, testar e publicar seu aplicativo, sem cuidar de servidor. Que modelo usa? O que ela controla?",
+   "a": "PaaS. Ela controla só a aplicação e as configurações dela.",
+   "x": "Aula 13, p. 10–11",
+   "chave": "cce02e22",
+   "w": "O provedor entrega linguagens, ferramentas e banco de dados, e cuida do sistema operacional e da infraestrutura. Exemplos: Google App Engine e Azure."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Google Docs, OneDrive e Word Online são qual modelo de nuvem?",
+   "a": "SaaS: software pronto, usado pelo navegador.",
+   "x": "Aula 13, p. 11",
+   "chave": "e61b03dc",
+   "w": "No SaaS o provedor cuida de tudo (infraestrutura, sistema, atualizações) e o usuário só usa o programa."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Em qual modelo o sistema operacional deixa de ser responsabilidade do cliente e passa ao provedor?",
+   "a": "No PaaS. No IaaS, quem cuida do sistema operacional é o cliente.",
+   "x": "Aula 13, p. 12, nota 2",
+   "chave": "dcb558b3",
+   "w": "É a fronteira entre IaaS e PaaS na teoria cobrada em prova. Se o enunciado diz que o provedor cuida do sistema operacional, o IaaS já está fora."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"Nuvem pública é aquela oferecida gratuitamente a qualquer pessoa.\" Certo?",
+   "a": "Errado. Pública é aberta a todos, mas em regra é paga por uso.",
+   "x": "Aula 13, p. 13–15",
+   "chave": "f77432a4",
+   "w": "\"Pública\" diz quem pode contratar, não o preço. AWS e Azure são nuvens públicas pagas."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Um banco mantém uma nuvem só para ele, num datacenter terceirizado. Ainda é nuvem privada?",
+   "a": "Sim. Privada é exclusiva de uma organização, no datacenter dela ou de um terceiro.",
+   "x": "Aula 13, p. 13–15",
+   "chave": "7e2d9ec9",
+   "w": "O que define a privada é o uso exclusivo, não onde ficam os servidores."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Vários hospitais públicos dividem uma mesma nuvem e seus custos. Que modelo é?",
+   "a": "Nuvem comunitária.",
+   "x": "Aula 13, p. 13–15",
+   "chave": "2bf66c81",
+   "w": "É compartilhada por organizações com interesses ou exigências em comum, que dividem os custos. Fica entre a privada (uma organização) e a pública (todos)."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Uma loja guarda dados de clientes na nuvem privada e usa a pública só na Black Friday. Que modelo é?",
+   "a": "Nuvem híbrida.",
+   "x": "Aula 13, p. 13–15",
+   "chave": "422d436a",
+   "w": "Híbrida = duas ou mais nuvens interligadas. Uso típico: o que é sensível fica na privada, e a pública absorve os picos de demanda."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"São características essenciais da nuvem: autosserviço sob demanda, elasticidade rápida, amplo acesso à rede, agrupamento de recursos e gratuidade.\" Certo?",
+   "a": "Errado. A quinta característica é o serviço mensurável, não a gratuidade.",
+   "x": "Aula 13, p. 9",
+   "chave": "9cc5421e",
+   "w": "\"Mensurável\" significa que o uso é medido, e por isso pode ser cobrado. As cinco: autosserviço sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço mensurável."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Num pico de acessos, o sistema aumenta sozinho a capacidade do site. Isso é autosserviço sob demanda ou elasticidade rápida?",
+   "a": "Elasticidade rápida.",
+   "x": "Aula 13, p. 9",
+   "chave": "9acf00c8",
+   "w": "Elasticidade = o sistema aumenta ou reduz os recursos sozinho. Autosserviço = o usuário contrata ou ajusta os recursos sem falar com o provedor. Pergunte quem agiu: o sistema ou o usuário."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Ambiente para equipes desenvolverem, testarem e implantarem aplicativos, acessado pelo navegador. É SaaS por causa do navegador?",
+   "a": "Não. É PaaS; o acesso pelo navegador também existe no PaaS.",
+   "x": "Aula 13, p. 25",
+   "chave": "a9aa5397",
+   "w": "O que define o modelo é o que se entrega, não como se acessa. Ambiente de desenvolvimento = PaaS. Se o provedor também cuida do sistema operacional, o IaaS está descartado."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"A nuvem privada tem melhor contingência e menor custo de administração que a pública.\" Certo?",
+   "a": "Errado nas duas partes: a pública tem contingência melhor, e a privada custa mais para administrar.",
+   "x": "Aula 13, p. 26",
+   "chave": "e3eb9862",
+   "w": "A privada ganha em controle e estabilidade, porque não divide recursos. A pública tem data centers pelo mundo e dilui os custos entre muitos clientes."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "No Google Drive, a opção \"Densidade\" (Configurações › Geral) muda o espaço de armazenamento?",
+   "a": "Não. Só muda quanta informação aparece na tela (layout mais ou menos compacto).",
+   "x": "Aula 13, p. 30",
+   "chave": "95413b1e",
+   "w": "É uma opção de aparência. A banca usa o nome para sugerir relação com espaço ou tamanho de arquivo."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-05",
+   "q": "Item de prova: \"Na nuvem não há backup, nem é possível configurar permissões de compartilhamento.\" Certo?",
+   "a": "Errado. Existe backup, e dá para configurar quem acessa cada arquivo.",
+   "x": "Aula 13, p. 30",
+   "chave": "c44dd6b3",
+   "w": "O cuidado ao guardar na nuvem é usar criptografia e os recursos de segurança do serviço. Backup e controle de compartilhamento são recursos comuns."
+  }
+ ]
 }
