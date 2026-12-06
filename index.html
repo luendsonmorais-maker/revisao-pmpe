@@ -301,9 +301,9 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
   // A lista é fixada no primeiro acesso do dia, e cresce se a atualização das 11h trouxer cartões novos.
   function montarDia() {
     const t = HOJE();
-    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], esp: 0 };
-    // Lista de hoje montada pela versão antiga (tudo junto): refaz só com o último estudo, guardando o que já foi feito.
-    if (st.dia.esp === undefined) st.dia = { data: t, ids: [], feitos: st.dia.feitos || [], esp: 0 };
+    if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], esp: 0, v: 2 };
+    // Lista de hoje montada por uma versão anterior (tudo junto): refaz só com o último estudo, guardando o que já foi feito.
+    if (st.dia.v !== 2) st.dia = { data: t, ids: [], feitos: st.dia.feitos || [], esp: st.dia.esp || 0, v: 2 };
     const u = ultimoEstudo(t), ontem = mais(t, -1);
     for (const b of D.blocos) {
       if (st.dia.ids.includes(b.id)) continue;
