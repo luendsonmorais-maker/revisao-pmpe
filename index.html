@@ -86,6 +86,9 @@ details.pontos.erros summary { color: var(--b3); }
 .btn.ok { border-color: var(--ok); color: var(--ok); }
 .btn.no { border-color: var(--b3); color: var(--b3); }
 .btn.grow { flex: 1 1 0; }
+.btn.du { border-color: var(--muted); color: var(--muted); }
+.flash .btns .btn.grow { padding-left: 6px; padding-right: 6px; }
+.prox-passo { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
 .btn:focus-visible, .link:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .link { background: none; border: 0; padding: 0; color: var(--navy); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .fim { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; }
@@ -384,7 +387,7 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
     const t = HOJE();
     const lista_ = cards.map(c => { const bb = b || B[c._b]; const s = est(bb, c); return { c, b: bb, antes: s.b !== bb.data && !s.novo }; });
     const etapas = b ? lista_.map(x => est(x.b, x.c)).filter(s => s.b === b.data).map(s => etapaHoje(s, t)) : [];
-    runs[alvo] = { alvo, modo, b, itens: lista_, k: 0, ok: 0, er: 0, aberto: false, titulo, etapa: etapas.length ? Math.max(...etapas) : null };
+    runs[alvo] = { alvo, modo, b, itens: lista_, k: 0, ok: 0, er: 0, du: 0, aberto: false, titulo, etapa: etapas.length ? Math.max(...etapas) : null };
     passo(alvo, true);
   }
 
@@ -405,21 +408,21 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
     }
     if (r.fim) h += fim(r);
     else {
-      const { c, b, antes } = r.itens[r.k];
-      const marca = antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
+      const { c, b, antes, rep: repete } = r.itens[r.k];
+      const marca = repete ? "de novo, até acertar" : antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
       h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
       if (r.aberto) h += `<p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>Por quê:</b> ${esc(c.w)}</p>` : ""}<div class="s">${esc(c.s)}</div>`;
       if (r.nota) h += r.nota;
       h += `<div class="btns">`;
       if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;
-      else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
+      else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn du grow" data-a="du" type="button">Dúvida</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
       else h += `<button class="btn primary grow" data-a="seg" type="button">Próximo</button>`;
       h += `</div></div>`;
     }
     h += `</div>`;
     box.innerHTML = h;
     foco(alvo === "rv-body" ? "rev" : "treino");
-    if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.er} errei`;
+    if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.du} dúvida · ${r.er} errei`;
     box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a));
     if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -432,30 +435,48 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
     if (a === "denovo") { treinoComecar(); return; }
     if (a === "cp") { copiar(r.reg, alvo); return; }
     if (a === "cpl") { copiar(r.linha, alvo); return; }
-    const { c, b } = r.itens[r.k];
+    const item = r.itens[r.k], { c, b } = item;
     if (a === "ver") { r.aberto = true; passo(alvo); return; }
+    // Cartão que já voltou nesta sessão: só conta acertar; o calendário já foi ajustado no primeiro erro.
+    if (item.rep && (a === "ok" || a === "du" || a === "no")) {
+      if (a !== "ok") repetir(r, item);
+      avancar(alvo); return;
+    }
+    if (a === "du") {
+      // Dúvida conta como erro no calendário e no desempenho, mas não gera linha para o caderno.
+      r.du++; marcarHist(false); contar(b, c, false); errei(b, c, t);
+      repetir(r, item); salvar();
+      r.nota = `<div class="cad">Na dúvida conta como erro: o cartão volta no fim desta sessão e amanhã. Releia o “Por quê” antes de seguir.</div>`;
+      passo(alvo); return;
+    }
     if (a === "ok") {
       r.ok++; marcarHist(true); contar(b, c, true);
       if (r.modo === "rev") lembrei(b, c, t);
       salvar(); avancar(alvo); return;
     }
     if (a === "no") {
-      r.er++; marcarHist(false); contar(b, c, false); errei(b, c, t);
+      r.er++; marcarHist(false); contar(b, c, false); errei(b, c, t); repetir(r, item);
       const key = `${b.id}|${c.k}`;
       if (c.o !== "c") {
         const ant = st.cad[key];
         r.linha = ant && !ant.feito ? ant.linha : `${br(t)} – (${c.s}) ${c.q} → ${c.a}`;
         st.cad[key] = ant && !ant.feito ? { ...ant, n: ant.n + 1 } : { d: t, linha: r.linha, n: 1, feito: false, de_novo: !!(ant && ant.feito) };
-        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta amanhã. A linha ficou guardada em “Para o caderno”, na tela inicial (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta no fim desta sessão e amanhã. A linha ficou guardada em “Para o caderno”, na tela inicial (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
       } else {
         const ant = st.rec[key];
         st.rec[key] = { d: t, n: (ant && !ant.feito ? ant.n : 0) + 1, feito: false };
-        r.nota = `<div class="cad">Esse erro já está no seu caderno e foi para “Erros recorrentes”, para você destacar a linha. O cartão volta amanhã.</div>`;
+        r.nota = `<div class="cad">Esse erro já está no seu caderno e foi para “Erros recorrentes”, para você destacar a linha. O cartão volta no fim desta sessão e amanhã.</div>`;
       }
       salvar();
       passo(alvo); return;
     }
     if (a === "seg") avancar(alvo);
+  }
+
+  // Reaprendizagem na mesma sessão: o cartão errado volta para o fim da fila até ser lembrado (no máximo 3 vezes).
+  function repetir(r, item) {
+    const n = (item.n || 0) + 1;
+    if (n <= 3) r.itens.push({ c: item.c, b: item.b, antes: true, rep: true, n });
   }
 
   function avancar(alvo) {
@@ -474,12 +495,14 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
   }
 
   function fim(r) {
-    let h = `<div class="fim"><b>Lembrei ${r.ok} · errei ${r.er}.</b> `;
+    const tent = r.ok + r.du + r.er;
+    let h = `<div class="fim"><b>Lembrei ${r.ok} · com dúvida ${r.du} · errei ${r.er}.</b> `;
+    if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="prox-passo"><b>Assunto fraco hoje.</b> O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
     if (r.modo === "rev" && r.b) {
       const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
       if (vs.length) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
       h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button>`;
-    } else h += r.er ? "Os que você errou voltam amanhã na revisão." : "Nenhum erro.";
+    } else h += r.er + r.du ? "Os que você errou ou respondeu com dúvida voltam amanhã na revisão." : "Nenhum erro.";
     h += `</div><div class="btns">`;
     if (r.alvo === "rv-body") {
       const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
@@ -604,7 +627,7 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
     const barra = (x, cls) => `<div class="barra ${cls}"><i style="width:${pct(x)}%"></i></div>`;
     let h = "";
     if (fracos.length) {
-      h += `<div class="grupo"><div class="g-head"><b>Assuntos mais fracos</b><span class="note">abaixo de 70%</span></div>`;
+      h += `<div class="grupo"><div class="g-head"><b>Assuntos mais fracos</b><span class="note">abaixo de 70%</span></div><p class="prox-passo">Para cada um: resolva de 10 a 20 questões da AOCP do assunto e leve os erros ao caderno. O cartão fixa o que você já errou; a questão nova é que mostra se você aprendeu.</p>`;
       for (const f of fracos.slice(0, 5)) h += `<div class="lin-dp"><div><span>${esc(f.d.nome)} · ${esc(curto(f.t))}</span>${barra(f.x, f.d.bloco)}</div><span class="mono">${pct(f.x)}%</span></div>`;
       h += `</div>`;
     }
