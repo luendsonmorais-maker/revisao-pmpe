@@ -3,8 +3,22 @@
 {
 "t": "1 - Regime jurídico-administrativo e LINDB",
 "d": "2026-12-05",
-"q": "A moralidade administrativa depende da intenção do agente? Um ato legal pode ser imoral? E o ato imoral é válido?",
-"a": "Moralidade é OBJETIVA: não depende da intenção nem da índole do agente. Legal ≠ moral: o ato pode ser legal e imoral (ex.: nepotismo, SV 13). Ato imoral é INVÁLIDO, porque a moralidade é requisito de validade (art. 37, caput, CF).",
+"q": "A moralidade administrativa depende da intenção do agente?",
+"a": "Não. A moralidade é OBJETIVA: não depende da intenção nem da índole do agente.",
+"x": "Aula 00, Q4 · AOCP"
+},
+{
+"t": "1 - Regime jurídico-administrativo e LINDB",
+"d": "2026-12-05",
+"q": "Um ato administrativo pode ser legal e imoral? Dê um exemplo.",
+"a": "Sim: legal ≠ moral (ex.: nepotismo, SV 13).",
+"x": "Aula 00, Q4 · AOCP"
+},
+{
+"t": "1 - Regime jurídico-administrativo e LINDB",
+"d": "2026-12-05",
+"q": "O ato administrativo imoral é válido?",
+"a": "Não: é INVÁLIDO, porque a moralidade é requisito de validade (art. 37, caput, CF).",
 "x": "Aula 00, Q4 · AOCP"
 },
 {
@@ -24,29 +38,78 @@
 {
 "t": "2 - Poderes administrativos",
 "d": "2026-12-05",
-"q": "Subordinação e vinculação: qual tem hierarquia? E o que a AOCP já deu como gabarito?",
-"a": "Na doutrina: SUBORDINAÇÃO = dentro da mesma pessoa, COM hierarquia; VINCULAÇÃO = direta × indireta, SEM hierarquia, só tutela. A AOCP deu “vinculação e subordinação” como relações da hierarquia (questão polêmica): se repetir na AOCP, marque o gabarito dela.",
+"q": "Na doutrina, o que é subordinação e o que é vinculação?",
+"a": "SUBORDINAÇÃO = dentro da mesma pessoa, COM hierarquia. VINCULAÇÃO = direta × indireta, SEM hierarquia, só tutela.",
 "x": "Aula 03, Q17 · AOCP"
 },
 {
 "t": "2 - Poderes administrativos",
 "d": "2026-12-05",
-"q": "O poder de polícia retira direitos? E quando cabe decreto autônomo?",
-"a": "Não: o poder de polícia RESTRINGE e CONDICIONA direitos; “retira” = item errado. Para a AOCP, o disciplinar decorre (mediatamente) do hierárquico. Decreto autônomo só no art. 84, VI, CF: organização sem aumento de despesa e sem criar ou extinguir órgão; extinguir cargo ou função VAGOS.",
+"q": "O que a AOCP já deu como gabarito sobre as relações que decorrem da hierarquia?",
+"a": "“Vinculação e subordinação” (questão polêmica). Se repetir na AOCP, marque o gabarito dela.",
+"x": "Aula 03, Q17 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "O poder de polícia retira direitos?",
+"a": "Não: RESTRINGE e CONDICIONA. “Retira” = item errado.",
+"x": "Aula 03, Q30 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "Para a AOCP, o poder disciplinar decorre de qual outro poder?",
+"a": "Do hierárquico (mediatamente).",
+"x": "Aula 03, Q30 · AOCP"
+},
+{
+"t": "2 - Poderes administrativos",
+"d": "2026-12-05",
+"q": "Em que casos cabe decreto autônomo?",
+"a": "Só no art. 84, VI, CF: organização sem aumento de despesa e sem criar ou extinguir órgão; e extinção de cargo ou função VAGOS.",
 "x": "Aula 03, Q30 · AOCP"
 },
 {
 "t": "3 - Organização administrativa",
 "d": "2026-12-05",
-"q": "Órgão público tem capacidade processual? Qual a exceção? E qual classificação é por posição estatal e qual por esfera de ação?",
-"a": "Em regra, NÃO (é despersonalizado). EXCEÇÃO: órgãos independentes e autônomos podem ir a juízo para DEFENDER SUAS PRERROGATIVAS (ex.: Câmara Municipal em mandado de segurança contra o prefeito). Independente/autônomo/superior/subalterno = POSIÇÃO ESTATAL; central × local = ESFERA DE AÇÃO.",
+"q": "Órgão público tem capacidade processual?",
+"a": "Em regra, NÃO (é despersonalizado).",
 "x": "Aula 01, Q2 · AOCP"
 },
 {
 "t": "3 - Organização administrativa",
 "d": "2026-12-05",
-"q": "Delegação e outorga: o que cada uma transfere e por qual instrumento? Órgão pode ser criado ou extinto por decreto?",
-"a": "DELEGAÇÃO (colaboração) transfere SÓ A EXECUÇÃO, por contrato ou ato, a pessoa que já existe. OUTORGA (serviços) transfere TITULARIDADE + EXECUÇÃO, por LEI. Princípios do art. 6º do DL 200/67: planejamento, coordenação, descentralização, delegação de competência e controle. Órgão só se cria e se extingue por LEI; decreto não (art. 84, VI, “a”, CF).",
+"q": "Que órgãos podem ir a juízo, e para quê?",
+"a": "Órgãos independentes e autônomos, para DEFENDER SUAS PRERROGATIVAS (ex.: Câmara Municipal em mandado de segurança contra o prefeito).",
+"x": "Aula 01, Q2 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Independente/autônomo/superior/subalterno e central × local: cada uma é classificação quanto a quê?",
+"a": "Independente/autônomo/superior/subalterno = quanto à POSIÇÃO ESTATAL. Central × local = quanto à ESFERA DE AÇÃO.",
+"x": "Aula 01, Q2 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Delegação e outorga: o que cada uma transfere e por qual instrumento?",
+"a": "DELEGAÇÃO (colaboração): SÓ A EXECUÇÃO, por contrato ou ato, a pessoa que já existe. OUTORGA (serviços): TITULARIDADE + EXECUÇÃO, por LEI.",
+"x": "Aula 01, Q12 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Quais são os princípios do art. 6º do DL 200/67?",
+"a": "Planejamento, coordenação, descentralização, delegação de competência e controle.",
+"x": "Aula 01, Q12 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Órgão público pode ser criado ou extinto por decreto?",
+"a": "Não. Só por LEI (art. 84, VI, “a”, CF).",
 "x": "Aula 01, Q12 · AOCP"
 },
 {
@@ -59,15 +122,36 @@
 {
 "t": "3 - Organização administrativa",
 "d": "2026-12-05",
-"q": "Descentralização por serviço é outorga ou delegação? Qual o regime das estatais? Conselho profissional paga por precatório?",
-"a": "Por SERVIÇO = OUTORGA: por LEI, cria entidade e transfere titularidade + execução. “Por contrato” = DELEGAÇÃO (colaboração). Estatais têm regime HÍBRIDO (direito privado com concurso e licitação). Conselhos profissionais NÃO pagam por precatório (STF, RE 938.837).",
+"q": "Descentralização por serviço é outorga ou delegação? Por qual instrumento?",
+"a": "OUTORGA: por LEI, cria entidade e transfere titularidade + execução. “Por contrato” = DELEGAÇÃO (colaboração).",
 "x": "Aula 01, Q14 · AOCP"
 },
 {
 "t": "3 - Organização administrativa",
 "d": "2026-12-05",
-"q": "O estatuto do art. 173, §1º, CF vale para as subsidiárias? O planejamento do Estado obriga o setor privado?",
-"a": "Sim: a lei faz o estatuto da EP, da SEM E DE SUAS SUBSIDIÁRIAS que explorem atividade econômica (Lei 13.303/2016); “exceto as subsidiárias” = errado. Art. 174: o planejamento é DETERMINANTE para o setor público e INDICATIVO para o privado.",
+"q": "Qual é o regime jurídico das estatais?",
+"a": "HÍBRIDO: direito privado, com concurso e licitação.",
+"x": "Aula 01, Q14 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "Conselho profissional paga suas dívidas por precatório?",
+"a": "Não (STF, RE 938.837).",
+"x": "Aula 01, Q14 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "O estatuto do art. 173, §1º, CF vale para as subsidiárias das estatais?",
+"a": "Sim: a lei faz o estatuto da EP, da SEM E DE SUAS SUBSIDIÁRIAS que explorem atividade econômica (Lei 13.303/2016). “Exceto as subsidiárias” = errado.",
+"x": "Aula 02, Q6 · AOCP"
+},
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-05",
+"q": "O planejamento do Estado (art. 174, CF) obriga o setor privado?",
+"a": "Não: é DETERMINANTE para o setor público e INDICATIVO para o privado.",
 "x": "Aula 02, Q6 · AOCP"
 },
 {
@@ -187,15 +271,43 @@
 {
 "t": "2 - Tecnologias da internet, navegadores e nuvem",
 "d": "2026-12-05",
-"q": "Nuvem pública, privada, comunitária e híbrida: o que é cada uma? Pública é gratuita?",
-"a": "PÚBLICA = aberta a todos, paga por uso (pública ≠ gratuita); PRIVADA = exclusiva de uma organização, no datacenter dela ou de terceiro; COMUNITÁRIA = várias organizações com interesses comuns dividem os custos; HÍBRIDA = duas ou mais nuvens interligadas (ex.: dados sensíveis na privada, picos na pública).",
+"q": "O que é nuvem pública? Ela é gratuita?",
+"a": "Aberta a todos, paga por uso. Pública ≠ gratuita.",
 "x": "Aula 13, p. 13–15"
 },
 {
 "t": "2 - Tecnologias da internet, navegadores e nuvem",
 "d": "2026-12-05",
-"q": "Quais são as 5 características essenciais da nuvem? Autosserviço e elasticidade: quem age em cada uma?",
-"a": "Autosserviço sob demanda (o USUÁRIO provisiona sozinho), elasticidade rápida (o SISTEMA aumenta ou reduz sozinho), amplo acesso à rede, agrupamento de recursos (vários clientes na mesma infraestrutura) e serviço mensurável.",
+"q": "O que é nuvem privada?",
+"a": "Exclusiva de uma organização, no datacenter dela ou de terceiro.",
+"x": "Aula 13, p. 13–15"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "O que é nuvem comunitária?",
+"a": "Várias organizações com interesses comuns dividem os custos.",
+"x": "Aula 13, p. 13–15"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "O que é nuvem híbrida? Dê um exemplo de uso.",
+"a": "Duas ou mais nuvens interligadas (ex.: dados sensíveis na privada, picos de demanda na pública).",
+"x": "Aula 13, p. 13–15"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Quais são as 5 características essenciais da nuvem?",
+"a": "Autosserviço sob demanda, elasticidade rápida, amplo acesso à rede, agrupamento de recursos e serviço mensurável.",
+"x": "Aula 13, p. 9"
+},
+{
+"t": "2 - Tecnologias da internet, navegadores e nuvem",
+"d": "2026-12-05",
+"q": "Autosserviço sob demanda ou elasticidade rápida: em qual age o usuário e em qual age o sistema?",
+"a": "Autosserviço: o USUÁRIO provisiona sozinho. Elasticidade: o SISTEMA aumenta ou reduz sozinho.",
 "x": "Aula 13, p. 9"
 },
 {

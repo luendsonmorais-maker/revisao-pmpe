@@ -1,20 +1,132 @@
 {
 "ADM": [
-{"t":"3 - Organização administrativa","d":"2026-12-02","q":"Desconcentração: o que é e acontece dentro de qual pessoa jurídica? Dê o exemplo anotado.","a":"Distribuição interna de competências dentro da mesma pessoa jurídica (ex.: o chefe do Executivo delega atribuições a autoridades subordinadas).","x":"Polícia Penal"},
-{"t":"4 - Atos administrativos","d":"2026-12-02","q":"O que são atos concretos? Cite exemplos.","a":"Disciplinam uma situação individual e se esgotam num caso específico (nomeação, férias, exoneração).","x":"Polícia Penal"},
-{"t":"9 - Improbidade administrativa","d":"2026-12-02","q":"Depois das ADIs 7042 e 7043, só o MP pode propor a ação de improbidade?","a":"Não. A pessoa jurídica lesada também pode propor: o STF derrubou a exclusividade do MP (ADIs 7042 e 7043).","x":"correção do resumo antigo"},
-{"t":"9 - Improbidade administrativa","d":"2026-12-02","q":"O art. 10-A (benefício tributário indevido) ainda existe? Onde está hoje essa conduta?","a":"O art. 10-A foi revogado; o benefício tributário indevido passou para o inciso XXII do art. 10.","x":"correção do resumo antigo"},
-{"t":"9 - Improbidade administrativa","d":"2026-12-02","q":"Na LIA, qual rol é taxativo e quais continuam exemplificativos?","a":"Só o rol do art. 11 é taxativo; os dos arts. 9º e 10 continuam exemplificativos.","x":"correção do resumo antigo"},
-{"t":"9 - Improbidade administrativa","d":"2026-12-02","q":"Ainda existe notificação prévia (defesa prévia) na ação de improbidade?","a":"Não. Acabou a notificação prévia (defesa prévia): o réu é citado para contestar.","x":"correção do resumo antigo"},
-{"t":"9 - Improbidade administrativa","d":"2026-12-02","q":"O terceiro que só se beneficiou do ato responde por improbidade?","a":"Não. O terceiro só responde se induzir ou concorrer dolosamente; não basta ter se beneficiado (art. 3º).","x":"correção do resumo antigo"}
+{
+"t": "3 - Organização administrativa",
+"d": "2026-12-02",
+"q": "Desconcentração: o que é e acontece dentro de qual pessoa jurídica? Dê o exemplo anotado.",
+"a": "Distribuição interna de competências dentro da mesma pessoa jurídica (ex.: o chefe do Executivo delega atribuições a autoridades subordinadas).",
+"x": "Polícia Penal"
+},
+{
+"t": "4 - Atos administrativos",
+"d": "2026-12-02",
+"q": "O que são atos concretos? Cite exemplos.",
+"a": "Disciplinam uma situação individual e se esgotam num caso específico (nomeação, férias, exoneração).",
+"x": "Polícia Penal"
+},
+{
+"t": "9 - Improbidade administrativa",
+"d": "2026-12-02",
+"q": "Depois das ADIs 7042 e 7043, só o MP pode propor a ação de improbidade?",
+"a": "Não. A pessoa jurídica lesada também pode propor: o STF derrubou a exclusividade do MP (ADIs 7042 e 7043).",
+"x": "correção do resumo antigo"
+},
+{
+"t": "9 - Improbidade administrativa",
+"d": "2026-12-02",
+"q": "O art. 10-A (benefício tributário indevido) ainda existe? Onde está hoje essa conduta?",
+"a": "O art. 10-A foi revogado; o benefício tributário indevido passou para o inciso XXII do art. 10.",
+"x": "correção do resumo antigo"
+},
+{
+"t": "9 - Improbidade administrativa",
+"d": "2026-12-02",
+"q": "Na LIA, qual rol é taxativo e quais continuam exemplificativos?",
+"a": "Só o rol do art. 11 é taxativo; os dos arts. 9º e 10 continuam exemplificativos.",
+"x": "correção do resumo antigo"
+},
+{
+"t": "9 - Improbidade administrativa",
+"d": "2026-12-02",
+"q": "Ainda existe notificação prévia (defesa prévia) na ação de improbidade?",
+"a": "Não. Acabou a notificação prévia (defesa prévia): o réu é citado para contestar.",
+"x": "correção do resumo antigo"
+},
+{
+"t": "9 - Improbidade administrativa",
+"d": "2026-12-02",
+"q": "O terceiro que só se beneficiou do ato responde por improbidade?",
+"a": "Não. O terceiro só responde se induzir ou concorrer dolosamente; não basta ter se beneficiado (art. 3º).",
+"x": "correção do resumo antigo"
+}
 ],
 "DPP": [
-{"t":"2 - Investigação preliminar (junto com 2.1 a 2.5)","d":"2026-12-02","q":"Prazo do inquérito no CPP: indiciado preso e solto? Com preso, conta de quando?","a":"10 dias com indiciado preso (contado da prisão) e 30 dias solto.","x":"Polícia Penal"},
-{"t":"2 - Investigação preliminar (junto com 2.1 a 2.5)","d":"2026-12-02","q":"ANPP: o que o juiz faz se achar as condições inadequadas, insuficientes ou abusivas?","a":"Devolve os autos ao MP para reformular a proposta, com concordância do investigado e do defensor.","x":"Polícia Penal"},
-{"t":"2 - Investigação preliminar (junto com 2.1 a 2.5)","d":"2026-12-02","q":"Arquivamento do inquérito depois de agosto de 2023: como fica o art. 28 do CPP?","a":"O STF validou o novo art. 28 do CPP, com ajustes. O MP submete o arquivamento ao juiz e comunica a vítima, o investigado e a autoridade policial. Não vale mais o modelo antigo.","x":"correção do resumo antigo"},
-{"t":"3 - Ação penal e ação civil ex delicto","d":"2026-12-02","q":"Aditamento da queixa pelo MP: qual o prazo, contado de quando, e o que acontece se ele não se manifestar?","a":"3 dias, contados de quando o MP recebe os autos. Se não se manifestar, entende-se que não tem o que aditar.","x":"Polícia Penal"},
-{"t":"5 - Provas (junto com 5.1 e 5.2)","d":"2026-12-02","q":"Cadeia de custódia: quando começa, quem faz a coleta e o que configura fraude processual?","a":"Começa com a preservação do local do crime ou quando o vestígio é detectado. A coleta deve ser feita preferencialmente por perito oficial. Entrar em local isolado ou remover vestígio antes da liberação pelo perito é fraude processual.","x":"Polícia Penal"},
-{"t":"6 - Medidas cautelares de natureza pessoal","d":"2026-12-02","q":"Art. 302 do CPP: diferencie flagrante próprio, impróprio (quase flagrante) e presumido.","a":"Próprio: está cometendo ou acaba de cometer. Impróprio ou quase flagrante: perseguido logo após, em situação que faça presumir a autoria. Presumido: encontrado logo depois com instrumentos, armas ou objetos que façam presumir a autoria.","x":"Polícia Penal"},
-{"t":"12 - Nulidades (junto com o 13, sentença e recursos)","d":"2026-12-02","q":"Qual recurso cabe da decisão que indefere o pedido de reconhecimento da prescrição ou de outra causa extintiva da punibilidade?","a":"Recurso em sentido estrito.","x":"Polícia Penal"}
+{
+"t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+"d": "2026-12-02",
+"q": "Prazo do inquérito no CPP: indiciado preso e solto? Com preso, conta de quando?",
+"a": "10 dias com indiciado preso (contado da prisão) e 30 dias solto.",
+"x": "Polícia Penal"
+},
+{
+"t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+"d": "2026-12-02",
+"q": "ANPP: o que o juiz faz se achar as condições inadequadas, insuficientes ou abusivas?",
+"a": "Devolve os autos ao MP para reformular a proposta, com concordância do investigado e do defensor.",
+"x": "Polícia Penal"
+},
+{
+"t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+"d": "2026-12-02",
+"q": "Arquivamento do inquérito depois de agosto de 2023: como fica o art. 28 do CPP?",
+"a": "O STF validou o novo art. 28 do CPP, com ajustes. O MP submete o arquivamento ao juiz e comunica a vítima, o investigado e a autoridade policial. Não vale mais o modelo antigo.",
+"x": "correção do resumo antigo"
+},
+{
+"t": "3 - Ação penal e ação civil ex delicto",
+"d": "2026-12-02",
+"q": "Aditamento da queixa pelo MP: qual o prazo, contado de quando, e o que acontece se ele não se manifestar?",
+"a": "3 dias, contados de quando o MP recebe os autos. Se não se manifestar, entende-se que não tem o que aditar.",
+"x": "Polícia Penal"
+},
+{
+"t": "5 - Provas (junto com 5.1 e 5.2)",
+"d": "2026-12-02",
+"q": "Quando começa a cadeia de custódia?",
+"a": "Com a preservação do local do crime ou quando o vestígio é detectado.",
+"x": "Polícia Penal"
+},
+{
+"t": "5 - Provas (junto com 5.1 e 5.2)",
+"d": "2026-12-02",
+"q": "Na cadeia de custódia, quem deve fazer a coleta dos vestígios?",
+"a": "Preferencialmente o perito oficial.",
+"x": "Polícia Penal"
+},
+{
+"t": "5 - Provas (junto com 5.1 e 5.2)",
+"d": "2026-12-02",
+"q": "Entrar em local isolado ou remover vestígio antes da liberação pelo perito configura o quê?",
+"a": "Fraude processual.",
+"x": "Polícia Penal"
+},
+{
+"t": "6 - Medidas cautelares de natureza pessoal",
+"d": "2026-12-02",
+"q": "Flagrante próprio (art. 302 do CPP): qual é a situação?",
+"a": "O agente está cometendo a infração ou acaba de cometê-la.",
+"x": "Polícia Penal"
+},
+{
+"t": "6 - Medidas cautelares de natureza pessoal",
+"d": "2026-12-02",
+"q": "Flagrante impróprio, ou quase flagrante (art. 302 do CPP): qual é a situação?",
+"a": "O agente é perseguido logo após, em situação que faça presumir a autoria.",
+"x": "Polícia Penal"
+},
+{
+"t": "6 - Medidas cautelares de natureza pessoal",
+"d": "2026-12-02",
+"q": "Flagrante presumido (art. 302 do CPP): qual é a situação?",
+"a": "O agente é encontrado logo depois com instrumentos, armas ou objetos que façam presumir a autoria.",
+"x": "Polícia Penal"
+},
+{
+"t": "12 - Nulidades (junto com o 13, sentença e recursos)",
+"d": "2026-12-02",
+"q": "Qual recurso cabe da decisão que indefere o pedido de reconhecimento da prescrição ou de outra causa extintiva da punibilidade?",
+"a": "Recurso em sentido estrito.",
+"x": "Polícia Penal"
+}
 ]
 }

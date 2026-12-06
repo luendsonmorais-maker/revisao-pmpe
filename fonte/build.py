@@ -8,6 +8,13 @@ Lê os cartões já escritos (fonte/cartoes/*.json), os cadernos de erros (.docx
 (.xlsm, só a aba BD), e gera data.json, index.html, sw.js, manifest e ícones.
 Linhas novas do caderno que ainda não têm cartão escrito entram como cartão provisório.
 Registros de estudo da planilha que ainda não têm cartões vão para fonte/pendentes.json.
+
+Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diária):
+- Um fato por cartão: a resposta cabe em uma ou duas frases (até uns 200 caracteres).
+- Linha do caderno com várias regras vira vários cartões, um por regra, todos com a mesma "t", "d" e "x".
+- Evite perguntas "A ou B: qual é qual?"; pergunte cada coisa separadamente.
+- Lista é aceitável só quando a própria prova cobra a lista (ex.: elementos do ato administrativo).
+O resumo final avisa as respostas longas, para serem divididas.
 A caixa REVISA da planilha é ignorada: todo registro de ESTUDO entra na revisão, mesmo que só
 FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_caderno".
 """
@@ -229,6 +236,11 @@ def main():
         shutil.copy(os.path.join(AQUI, "icons", f), os.path.join(a.saida, "icons"))
     open(os.path.join(a.saida, ".nojekyll"), "w").close()
 
+    longos = [c["q"] for b in lista for c in b["cards"] if len(c["a"]) > 220]
+    if len(longos) > 2:
+        print(f"Aviso: {len(longos)} respostas com mais de 220 caracteres (divida em um fato por cartão):")
+        for q in longos:
+            print("  -", q[:90])
     tot = sum(len(b["cards"]) for b in lista)
     print(f"{len(lista)} blocos, {tot} cartões ({novas} provisórios). Pendentes na planilha: {len(pendentes)}. Versão {versao}.")
 
