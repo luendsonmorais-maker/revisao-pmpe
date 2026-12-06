@@ -108,7 +108,8 @@
   function montarDia() {
     const t = HOJE();
     if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], esp: 0 };
-    if (st.dia.esp === undefined) st.dia = { data: t, ids: st.dia.ids || [], feitos: st.dia.feitos || [], esp: 0 };
+    // Lista de hoje montada pela versão antiga (tudo junto): refaz só com o último estudo, guardando o que já foi feito.
+    if (st.dia.esp === undefined) st.dia = { data: t, ids: [], feitos: st.dia.feitos || [], esp: 0 };
     const u = ultimoEstudo(t), ontem = mais(t, -1);
     for (const b of D.blocos) {
       if (st.dia.ids.includes(b.id)) continue;
@@ -174,7 +175,7 @@
     const pend = ids.filter(id => !feitos.has(id));
     const nOntem = pend.reduce((s, id) => s + devidos(B[id], t).length, 0);
     const f = fila(t), feitosEsp = st.dia.esp || 0, metaOk = feitosEsp >= META_ESP;
-    $("rv-sum").textContent = !ids.length ? "nada de ontem" : pend.length ? `${feitos.size} de ${ids.length} assuntos` : "dia cumprido";
+    $("rv-sum").textContent = !ids.length ? "nada de ontem" : pend.length ? `${ids.length - pend.length} de ${ids.length} assuntos` : "dia cumprido";
     let h = `<div class="parte"><div class="parte-h"><b>Do último estudo</b><span>${u ? sem(u) + " " + br(u) : ""}${pend.length ? ` · ${plural(nOntem, "cartão", "cartões")} em ${plural(pend.length, "assunto", "assuntos")}` : ""}</span></div>`;
     if (!ids.length) h += `<p class="vazio">Nada do último estudo para revisar agora. Se você estudou ontem, os cartões entram na atualização das 11h.</p>`;
     else {
