@@ -94,10 +94,12 @@
     let x = s.x + 1;
     while (x < L.length && mais(s.b, L[x]) <= t) x++;
     st.c[`${b.id}|${c.k}`] = { b: s.b, x, u: t, ok: (s.ok || 0) + 1, er: s.er || 0 };
+    nuvemEstado(`${b.id}|${c.k}`);
   }
   function errei(b, c, t) {
     const s = est(b, c);
     st.c[`${b.id}|${c.k}`] = { b: t, x: 0, u: t, ok: s.ok || 0, er: (s.er || 0) + 1 };
+    nuvemEstado(`${b.id}|${c.k}`);
   }
   function contar(b, c, ok) {
     const k = `${b.id}|${c.k}`, e = st.e[k] || (st.e[k] = { ok: 0, er: 0 });
@@ -318,6 +320,7 @@
       // Guarda o cartão para você me mandar, tira ele desta sessão e de todas as revisões até ser corrigido.
       st.rep = st.rep || {};
       st.rep[`${b.id}|${c.k}`] = { d: t, m: MOTIVOS[+el.dataset.i], q: c.q, a: c.a, disc: b.discNome, tema: curto(b.topico) };
+      enfileirar("reportes", { chave: `${b.id}|${c.k}`, motivo: MOTIVOS[+el.dataset.i], pergunta: c.q, resposta: c.a });
       r.itens = r.itens.filter((x, i) => i <= r.k || !(x.b.id === b.id && x.c.k === c.k));
       r.reportando = false; salvar(); reportadosRender();
       r.k++; r.aberto = false; r.nota = null;
@@ -326,6 +329,7 @@
     }
     // Cartão que já voltou nesta sessão: só conta acertar; o calendário já foi ajustado no primeiro erro.
     if (r.esp && !item.rep && (a === "ok" || a === "du" || a === "no")) st.dia.esp = (st.dia.esp || 0) + 1;
+    if (a === "ok" || a === "du" || a === "no") nuvemResposta(r, item, a);
     if (item.rep && (a === "ok" || a === "du" || a === "no")) {
       if (a !== "ok") repetir(r, item);
       avancar(alvo); return;
@@ -673,6 +677,137 @@
     salvar();
   }
 
+  // ---------- Nuvem (Supabase): login e sincronização ----------
+  // Tudo é gravado primeiro no aparelho e vai para o banco numa fila; sem internet, a fila espera.
+  const SB = "https://ypewcsybpezsrxoxxwne.supabase.co", SB_KEY = "sb_publishable_KMYYgdjzlD3WH70Pc7TLRw_uDwBlU1t";
+  const CHAVE_AUTH = "revisao-pmpe-auth", SITE = location.origin + location.pathname;
+  let auth = null; try { auth = JSON.parse(localStorage.getItem(CHAVE_AUTH)); } catch (_) {}
+  const guardarAuth = a => { auth = a; try { a ? localStorage.setItem(CHAVE_AUTH, JSON.stringify(a)) : localStorage.removeItem(CHAVE_AUTH); } catch (_) {} };
+  const sessao = j => ({ access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000, email: j.user && j.user.email, uid: j.user && j.user.id });
+
+  async function authReq(caminho, corpo) {
+    const r = await fetch(SB + "/auth/v1/" + caminho, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(traduzErro(j.msg || j.error_description || j.message || j.error || r.status));
+    return j;
+  }
+  function traduzErro(m) {
+    m = String(m);
+    if (/invalid login/i.test(m)) return "E-mail ou senha incorretos.";
+    if (/not confirmed/i.test(m)) return "Confirme o e-mail antes de entrar (veja sua caixa de entrada).";
+    if (/already registered|already exists/i.test(m)) return "Esse e-mail já tem conta. Use Entrar.";
+    if (/password.*(6|characters)/i.test(m)) return "A senha precisa de pelo menos 6 caracteres.";
+    if (/rate limit/i.test(m)) return "Muitas tentativas. Espere um pouco e tente de novo.";
+    return "Não deu certo: " + m;
+  }
+  async function token() {
+    if (!auth) return null;
+    if (Date.now() < auth.exp - 60000) return auth.access;
+    try { const j = await authReq("token?grant_type=refresh_token", { refresh_token: auth.refresh }); guardarAuth({ ...auth, ...sessao(j), email: auth.email, uid: auth.uid }); return auth.access; }
+    catch (_) { return null; }
+  }
+  async function rest(caminho, opt = {}) {
+    const tk = await token(); if (!tk) throw new Error("sem login");
+    const r = await fetch(SB + "/rest/v1/" + caminho, { method: opt.method || "GET", headers: { apikey: SB_KEY, Authorization: "Bearer " + tk, "Content-Type": "application/json", ...(opt.headers || {}) }, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    if (!r.ok) throw new Error(await r.text());
+    return r.status === 204 || opt.method === "POST" ? null : r.json();
+  }
+
+  function enfileirar(tabela, linha) { st.fila = st.fila || []; st.fila.push({ t: tabela, l: linha }); salvar(); agendarEnvio(); }
+  function nuvemEstado(k) { const s = st.c[k]; if (s) enfileirar("estado_cartao", { chave: k, base: s.b, etapa: s.x, ultima: s.u, ok: s.ok || 0, er: s.er || 0, atualizado_em: new Date().toISOString() }); }
+  function nuvemResposta(r, item, a) {
+    enfileirar("respostas", { chave: `${item.b.id}|${item.c.k}`, resultado: a === "ok" ? "lembrei" : a === "du" ? "duvida" : "errei",
+      contexto: r.esp ? "lote" : r.modo === "rev" ? "revisao" : r.modo === "foco" ? "foco" : "treino", repeticao: !!item.rep, em: new Date().toISOString(), dispositivo: navigator.platform || "" });
+  }
+  let envioT = null, enviando = false;
+  function agendarEnvio() { if (!auth) return; clearTimeout(envioT); envioT = setTimeout(enviar, 1500); }
+  async function enviar() {
+    if (!auth || enviando || !(st.fila || []).length) return nuvemStatus();
+    enviando = true;
+    const lote = st.fila.slice(0, 500);
+    try {
+      const por = {};
+      for (const it of lote) (por[it.t] = por[it.t] || []).push(it.l);
+      if (por.estado_cartao) { const u = {}; for (const l of por.estado_cartao) u[l.chave] = l; por.estado_cartao = Object.values(u); }
+      for (const [t, linhas] of Object.entries(por)) {
+        const upsert = t === "estado_cartao";
+        await rest(t + (upsert ? "?on_conflict=user_id,chave" : ""), { method: "POST", body: linhas, headers: { Prefer: (upsert ? "resolution=merge-duplicates," : "") + "return=minimal" } });
+      }
+      st.fila = st.fila.slice(lote.length); st.sync = new Date().toISOString(); salvar();
+      if (st.fila.length) setTimeout(enviar, 500);
+    } catch (_) { /* sem internet ou sessão vencida: tenta de novo depois */ }
+    enviando = false; nuvemStatus();
+  }
+  // Primeira vez neste aparelho: manda o calendário e o placar que já existiam; depois traz o que houver no banco.
+  async function semearNuvem() {
+    if (!st.semeado) {
+      for (const k of Object.keys(st.c)) nuvemEstado(k);
+      // Respostas já na fila não entram de novo na migração do placar.
+      const naFila = {};
+      for (const it of st.fila || []) if (it.t === "respostas" && !it.l.repeticao) {
+        const n = naFila[it.l.chave] || (naFila[it.l.chave] = { ok: 0, er: 0 }); it.l.resultado === "lembrei" ? n.ok++ : n.er++;
+      }
+      for (const [k, e0] of Object.entries(st.e || {})) {
+        const f = naFila[k] || { ok: 0, er: 0 }, e = { ...e0, ok: Math.max(0, (e0.ok || 0) - f.ok), er: Math.max(0, (e0.er || 0) - f.er) };
+        const em = (e.u || HOJE()) + "T12:00:00Z";
+        for (let i = 0; i < (e.ok || 0); i++) enfileirar("respostas", { chave: k, resultado: "lembrei", contexto: "revisao", em, dispositivo: "migração" });
+        for (let i = 0; i < (e.er || 0); i++) enfileirar("respostas", { chave: k, resultado: "errei", contexto: "revisao", em, dispositivo: "migração" });
+      }
+      for (const [k, r] of Object.entries(st.rep || {})) enfileirar("reportes", { chave: k, motivo: r.m, pergunta: r.q, resposta: r.a });
+      st.semeado = auth.uid; salvar();
+    }
+    try {
+      const remoto = await rest("estado_cartao?select=chave,base,etapa,ultima,ok,er");
+      let novos = 0;
+      for (const x of remoto || []) {
+        const l = st.c[x.chave];
+        if (!l || (x.ultima && (!l.u || x.ultima > l.u))) { st.c[x.chave] = { b: x.base, x: x.etapa, u: x.ultima, ok: x.ok, er: x.er }; novos++; }
+      }
+      if (novos) { salvar(); if (!Object.keys(runs).length) lista(); }
+    } catch (_) {}
+    enviar();
+  }
+  function nuvemStatus() {
+    const el = $("nv-sum"); if (!el) return;
+    const pend = (st.fila || []).length;
+    el.textContent = !auth ? "desconectado" : pend ? `${pend} para enviar` : st.sync ? "sincronizado" : "conectado";
+    const info = $("nv-info");
+    if (info && auth) info.textContent = `Conectado como ${auth.email || "você"}. ${pend ? pend + " registros esperando internet." : "Tudo enviado"}${st.sync ? " · último envio " + new Date(st.sync).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""}.`;
+  }
+  function nuvemRender() {
+    let h;
+    if (auth) h = `<p class="note" id="nv-info"></p><div class="btns"><button class="btn" id="nv-sync" type="button">Enviar agora</button><button class="btn" id="nv-sair" type="button">Sair</button></div>`;
+    else h = `<p class="note">Entre para guardar seu progresso no banco, usar em outro aparelho e alimentar o diagnóstico. Sem login, o app continua funcionando só neste aparelho.</p>
+      <form id="nv-form" class="nv-form" autocomplete="on"><label>E-mail<input id="nv-email" type="email" autocomplete="username" required></label>
+      <label>Senha<input id="nv-senha" type="password" autocomplete="current-password" minlength="6" required></label>
+      <p class="erro" id="nv-erro"></p><div class="btns"><button class="btn primary" type="submit">Entrar</button><button class="btn" id="nv-criar" type="button">Criar conta</button></div></form>`;
+    $("nv-body").innerHTML = h;
+    if (auth) {
+      $("nv-sync").onclick = () => { enviar(); };
+      $("nv-sair").onclick = async () => { try { await fetch(SB + "/auth/v1/logout", { method: "POST", headers: { apikey: SB_KEY, Authorization: "Bearer " + auth.access } }); } catch (_) {} guardarAuth(null); nuvemRender(); };
+    } else {
+      const msg = m => { $("nv-erro").textContent = m; };
+      const dados = () => ({ email: $("nv-email").value.trim(), password: $("nv-senha").value });
+      $("nv-form").onsubmit = async ev => {
+        ev.preventDefault(); msg("Entrando…");
+        try { const j = await authReq("token?grant_type=password", dados()); guardarAuth(sessao(j)); nuvemRender(); semearNuvem(); }
+        catch (e) { msg(e.message); }
+      };
+      $("nv-criar").onclick = async () => {
+        if (!$("nv-form").reportValidity()) return;
+        msg("Criando…");
+        try {
+          const j = await authReq("signup?redirect_to=" + encodeURIComponent(SITE), dados());
+          if (j.access_token) { guardarAuth(sessao(j)); nuvemRender(); semearNuvem(); }
+          else msg("Conta criada. Abra o e-mail de confirmação que o Supabase mandou, confirme e depois volte aqui e toque em Entrar.");
+        } catch (e) { msg(e.message); }
+      };
+    }
+    nuvemStatus();
+  }
+  window.addEventListener("online", () => enviar());
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) enviar(); });
+
   // ---------- Backup ----------
   const enc = o => "PMPE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^PMPE1:/, "")))));
@@ -708,7 +843,7 @@
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup();
+    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); if (auth) semearNuvem();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";

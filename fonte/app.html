@@ -110,7 +110,9 @@ details.pontos.erros summary { color: var(--b3); }
 .reportar-link { display: block; margin: 12px auto 0; font-size: 13px; color: var(--muted); font-weight: 500; }
 .reportar { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
 .reportar .chips { padding: 8px 0; }
-body[data-modo] #rp { display: none; }
+body[data-modo] #rp, body[data-modo] #nv { display: none; }
+.nv-form label { display: block; font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+.nv-form input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 10px 12px; font: 16px var(--font-body); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
 .prox-passo { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
 .btn:focus-visible, .link:focus-visible, .chip:focus-visible, summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .link { background: none; border: 0; padding: 0; color: var(--navy); font: 600 14px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -203,6 +205,11 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
   <details class="card" id="dp">
     <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Acertos e erros</div><h2 class="title" style="font-size:24px">Desempenho</h2></div><div class="sum" id="dp-sum"></div></summary>
     <div class="pad" id="dp-body"></div>
+  </details>
+
+  <details class="card" id="nv">
+    <summary class="head" style="cursor:pointer;list-style:none"><div><div class="eyebrow">Banco de dados</div><h2 class="title" style="font-size:24px">Nuvem</h2></div><div class="sum" id="nv-sum"></div></summary>
+    <div class="pad" id="nv-body"></div>
   </details>
 
   <details class="card" id="bk">

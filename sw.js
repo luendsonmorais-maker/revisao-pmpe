@@ -1,4 +1,4 @@
-const CACHE = "revisao-pmpe-3045eaec";
+const CACHE = "revisao-pmpe-50badfdc";
 const BASE = ["./", "index.html", "data.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -14,6 +14,7 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const mesmo = url.origin === location.origin;
+  if (url.hostname.endsWith(".supabase.co")) return; // banco: sempre direto na rede
   const vivo = mesmo && (req.mode === "navigate" || url.pathname.endsWith("/data.json") || url.pathname.endsWith("/index.html"));
   if (vivo) {
     // rede primeiro, para receber os cartões novos; sem internet, usa a cópia salva
