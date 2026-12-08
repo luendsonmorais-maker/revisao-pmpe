@@ -183,11 +183,11 @@
   {
    "t": "3 - Organização administrativa",
    "d": "2026-12-05",
-   "q": "Item de prova: \"O estatuto do art. 173, §1º, da CF vale para empresas públicas e sociedades de economia mista, exceto suas subsidiárias.\" Certo?",
-   "a": "Errado. Vale também para as subsidiárias que explorem atividade econômica (Lei 13.303/2016).",
+   "q": "Uma subsidiária de sociedade de economia mista explora atividade econômica. Ela segue o mesmo estatuto jurídico das estatais (Lei 13.303/2016)?",
+   "a": "Sim. O estatuto das estatais vale para empresas públicas, sociedades de economia mista e também para as subsidiárias delas que explorem atividade econômica.",
    "x": "Aula 02, Q6 · AOCP",
    "chave": "9b76126c",
-   "w": "A Constituição fala em EP, SEM \"e de suas subsidiárias\". O \"exceto\" é a pegadinha."
+   "w": "A subsidiária é braço da estatal e mexe com o mesmo dinheiro público; por isso segue as mesmas regras de governança, licitação e contratos. A pegadinha da banca é dizer que o estatuto vale para EP e SEM \"exceto as subsidiárias\"."
   },
   {
    "t": "3 - Organização administrativa",

@@ -7,6 +7,7 @@
   const RETA = "2027-02-01";    // na reta final, cada cartão aposentado volta uma vez
   const APOS = "9999-12-31";    // cartão aposentado: só volta por diagnóstico (erro, foco) ou na reta final
   const FOCO_MAX = 3;           // assuntos em foco ao mesmo tempo
+  const MOTIVOS = ["Pede decoreba de artigo ou lei", "Resposta errada", "Pergunta confusa", "Não cai na prova", "Outro problema"];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -25,8 +26,8 @@
   const runs = {};
 
   function carregar() {
-    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, ...s }); } catch (_) {}
-    return { c: {}, h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, migrar: true };
+    try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, rep: {}, ...s }); } catch (_) {}
+    return { c: {}, h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, rep: {}, migrar: true };
   }
   // Placar por cartão (st.e) nasce do que já havia no calendário
   function semear(s) {
@@ -104,7 +105,9 @@
   }
   function marcarHist(ok) { const t = HOJE(); const h = st.h[t] || (st.h[t] = { ok: 0, er: 0 }); ok ? h.ok++ : h.er++; }
 
-  function devidos(b, t) { return b.cards.filter(c => vence(est(b, c)) <= t); }
+  // Cartão reportado fica fora de todas as revisões até ser reescrito (a pergunta muda).
+  function suspenso(b, c) { const r = (st.rep || {})[`${b.id}|${c.k}`]; return !!r && r.q === c.q; }
+  function devidos(b, t) { return b.cards.filter(c => !suspenso(b, c) && vence(est(b, c)) <= t); }
 
   // Último dia de estudo antes de hoje (na segunda-feira, é o sábado).
   function ultimoEstudo(t) {
@@ -277,11 +280,16 @@
       h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) + (r.esp ? " · " + esc(curto(b.topico)) : "") : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
       if (r.aberto) h += `<p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>Por quê:</b> ${esc(c.w)}</p>` : ""}<div class="s">${esc(c.s)}</div>`;
       if (r.nota) h += r.nota;
+      if (r.reportando) {
+        h += `<div class="reportar"><b>O que há de errado com este cartão?</b><div class="chips">${MOTIVOS.map((m, i) => `<button class="chip" data-a="rpm" data-i="${i}" type="button">${m}</button>`).join("")}</div><button class="link" data-a="rpx" type="button">Cancelar</button></div></div></div>`;
+        box.innerHTML = h; box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a, el));
+        return;
+      }
       h += `<div class="btns">`;
       if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;
       else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn du grow" data-a="du" type="button">Dúvida</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
       else h += `<button class="btn primary grow" data-a="seg" type="button">Próximo</button>`;
-      h += `</div></div>`;
+      h += `</div><button class="link reportar-link" data-a="rpt" type="button">Reportar cartão</button></div>`;
     }
     h += `</div>`;
     box.innerHTML = h;
@@ -304,6 +312,18 @@
     if (a === "cpr") { copiar(r.regs[+el.dataset.i].reg, alvo, el); return; }
     const item = r.itens[r.k], { c, b } = item;
     if (a === "ver") { r.aberto = true; passo(alvo); return; }
+    if (a === "rpt") { r.reportando = true; passo(alvo); return; }
+    if (a === "rpx") { r.reportando = false; passo(alvo); return; }
+    if (a === "rpm") {
+      // Guarda o cartão para você me mandar, tira ele desta sessão e de todas as revisões até ser corrigido.
+      st.rep = st.rep || {};
+      st.rep[`${b.id}|${c.k}`] = { d: t, m: MOTIVOS[+el.dataset.i], q: c.q, a: c.a, disc: b.discNome, tema: curto(b.topico) };
+      r.itens = r.itens.filter((x, i) => i <= r.k || !(x.b.id === b.id && x.c.k === c.k));
+      r.reportando = false; salvar(); reportadosRender();
+      r.k++; r.aberto = false; r.nota = null;
+      if (r.k >= r.itens.length) { r.k--; avancar(alvo); } else passo(alvo, true);
+      return;
+    }
     // Cartão que já voltou nesta sessão: só conta acertar; o calendário já foi ajustado no primeiro erro.
     if (r.esp && !item.rep && (a === "ok" || a === "du" || a === "no")) st.dia.esp = (st.dia.esp || 0) + 1;
     if (item.rep && (a === "ok" || a === "du" || a === "no")) {
@@ -425,6 +445,7 @@
     for (const b of D.blocos) {
       if (filtro !== "todas" && filtro !== "erros" && b.disc !== filtro) continue;
       for (const c of b.cards) {
+        if (suspenso(b, c)) continue;
         const s = est(b, c);
         const e = st.e[`${b.id}|${c.k}`] || {};
         if (filtro === "erros" && !(e.er > 0)) continue;
@@ -453,7 +474,7 @@
   }
 
   // ---------- Para o caderno ----------
-  function paineis() { if (D) { cadernoRender(); desempenhoRender(); if (!runs["fc-body"] && !focoPrep) focoRender(); } }
+  function paineis() { if (D) { cadernoRender(); desempenhoRender(); reportadosRender(); if (!runs["fc-body"] && !focoPrep) focoRender(); } }
   function achar(key) { const [bid, k] = key.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === k); return c ? { b, c } : null; }
 
   function cadernoRender() {
@@ -543,6 +564,25 @@
     if (tb) tb.onclick = () => iniciar("tr-body", "treino", null, top.map(p => ({ ...p.c, _b: p.b.id })), "Treino · os que você mais erra");
   }
 
+  // ---------- Cartões reportados ----------
+  function reportadosRender() {
+    const lista_ = Object.entries(st.rep || {}).filter(([k, r]) => { const [bid, ck] = k.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === ck); return c && c.q === r.q; });
+    // Cartão que já foi reescrito sai da lista sozinho.
+    const vivos = new Set(lista_.map(([k]) => k));
+    for (const k of Object.keys(st.rep || {})) if (!vivos.has(k)) delete st.rep[k];
+    $("rp").hidden = !lista_.length;
+    $("rp-sum").textContent = lista_.length ? plural(lista_.length, "cartão", "cartões") : "";
+    if (!lista_.length) { $("rp-body").innerHTML = ""; return; }
+    const texto = "Cartões reportados no app de revisão:\n\n" + lista_.map(([k, r], i) => `${i + 1}. [${r.m}] ${r.disc} · ${r.tema}\nPergunta: ${r.q}\nResposta: ${r.a}\nChave: ${k}`).join("\n\n");
+    let h = `<p class="note">Estes cartões estão fora das revisões até serem corrigidos. Copie e cole no chat do Claude para eu reescrever.</p><ul class="rp-l">`;
+    h += lista_.map(([k, r]) => `<li><b>${esc(r.disc)} · ${esc(r.tema)}</b> <span class="tag">${esc(r.m)}</span><br>${esc(r.q)} <button class="link" data-des="${esc(k)}" type="button">desfazer</button></li>`).join("");
+    h += `</ul><div class="btns"><button class="btn primary" id="rp-cp" type="button">Copiar para o Claude</button></div>`;
+    $("rp-body").innerHTML = h;
+    $("rp-cp").onclick = () => copiar(texto, null, $("rp-cp"));
+    $("rp-body").querySelectorAll("[data-des]").forEach(el => el.onclick = () => { delete st.rep[el.dataset.des]; salvar(); reportadosRender(); });
+    salvar();
+  }
+
   // ---------- Foco da semana: encontrar e recuperar ----------
   // Assunto = disciplina + número do item do edital (ou o nome, se não houver número).
   function temaChave(b) { const m = b.topico.match(/^(\d+(\.\d+)?)/); return `${b.disc}|${m ? m[1] : curto(b.topico).toLowerCase()}`; }
@@ -621,7 +661,7 @@
   // Até 15 cartões: os mais errados e os do caderno primeiro.
   function reforcoCartoes(x) {
     const peso = y => { const e = st.e[`${y.b.id}|${y.c.k}`] || {}; return 3 * (e.er || 0) + (y.c.e ? 2 : 0) - (e.ok || 0) * 0.5; };
-    return [...x.cards].sort((a, b) => peso(b) - peso(a)).slice(0, 15);
+    return x.cards.filter(y => !suspenso(y.b, y.c)).sort((a, b) => peso(b) - peso(a)).slice(0, 15);
   }
   function reforcoRegistrar(r) {
     const tent = r.ok + r.du + r.er;
@@ -643,7 +683,7 @@
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, v: 4 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, v: 4 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -653,7 +693,7 @@
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }

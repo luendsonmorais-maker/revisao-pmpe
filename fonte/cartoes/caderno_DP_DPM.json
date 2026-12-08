@@ -11,7 +11,7 @@
   {
    "t": "1 - Lei penal",
    "d": "2026-12-02",
-   "q": "A ubiquidade (art. 6º do CP) também define o foro quando conduta e resultado ocorrem em cidades diferentes do Brasil?",
+   "q": "A teoria da ubiquidade também define o foro quando a conduta e o resultado ocorrem em cidades diferentes do Brasil?",
    "a": "Não. A ubiquidade é para crime à distância, entre o Brasil e outro país. Dentro do Brasil, vale a regra do CPP (art. 70).",
    "chave": "1d44d5ca",
    "w": "Também não se aplica a crimes conexos, aos do JECRIM e aos atos infracionais, que têm regras próprias. A banca usa a ubiquidade como se valesse para tudo."
@@ -51,7 +51,7 @@
   {
    "t": "1 - Lei penal",
    "d": "2026-12-02",
-   "q": "Em qual hipótese do art. 7º do CP basta o agente ser domiciliado no Brasil para a lei brasileira alcançá-lo?",
+   "q": "Um estrangeiro domiciliado no Brasil comete um crime no exterior. Em qual crime só o domicílio dele já basta para a lei brasileira alcançá-lo?",
    "a": "Só no genocídio (art. 7º, I, \"d\"): agente brasileiro ou domiciliado no Brasil.",
    "chave": "9cb9ce83",
    "w": "É a única aplicação do princípio do domicílio. Nos outros casos conta a nacionalidade: a personalidade exige que o agente (ativa) ou a vítima (passiva) seja brasileiro."
@@ -108,7 +108,7 @@
   {
    "t": "3 - Das penas",
    "d": "2026-12-02",
-   "q": "O juiz pode atenuar a pena por uma circunstância relevante que não está na lista do art. 65 do CP?",
+   "q": "O juiz pode atenuar a pena por uma circunstância relevante que não está na lista de atenuantes do CP?",
    "a": "Pode. É a atenuante inominada do art. 66, anterior ou posterior ao crime.",
    "x": "anotação da Polícia Penal",
    "chave": "b953fa0d",
@@ -153,7 +153,7 @@
   {
    "t": "5 - Parte Especial",
    "d": "2026-12-02",
-   "q": "Item de prova: \"O feminicídio é qualificadora do homicídio (art. 121, §2º).\" Certo?",
+   "q": "Item de prova: \"O feminicídio é uma qualificadora do homicídio.\" Certo?",
    "a": "Errado. Desde a Lei 14.994/2024 é crime autônomo (art. 121-A), com pena de 20 a 40 anos.",
    "chave": "3a33dccc",
    "w": "A lei tirou o feminicídio do art. 121 e criou tipo próprio, com pena maior que a do homicídio qualificado (12 a 30 anos). Questões e resumos antigos ainda o tratam como qualificadora."
@@ -424,7 +424,7 @@
   {
    "t": "4 - Concurso de agentes",
    "d": "2026-12-04",
-   "q": "O cabeça de um motim recebe também a agravante de quem dirige a atividade dos demais (art. 53, §2º, I)?",
+   "q": "O cabeça de um motim recebe também a agravante de quem dirige a atividade dos demais?",
    "a": "Não.",
    "x": "Aula 03",
    "chave": "df19009f",
