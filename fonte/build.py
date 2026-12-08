@@ -13,6 +13,8 @@ Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diári
 - O cartão treina a questão de prova, não a letra da lei. Nunca pergunte "o que diz o art. X":
   pergunte a situação, a distinção, a exceção ou a pegadinha que a banca cobra
   (ex.: "Brasileiro naturalizado pode ser extraditado?", e não "O que dispõe o art. 5º, LI?").
+  A pergunta nunca pode depender de saber o número de um artigo ou de uma lei: descreva a regra pelo
+  conteúdo ("o estatuto das estatais", e não "o estatuto do art. 173, §1º"). O número fica só na resposta.
 - "q": um caso concreto, um item "certo ou errado?" ou uma pergunta direta sobre o ponto que confunde.
 - "a": resposta direta, em uma ou duas frases (até uns 200 caracteres). O artigo vai entre parênteses, só como referência.
 - "w" (por quê): duas ou três frases que fazem entender: a lógica da regra, a diferença para o caso
