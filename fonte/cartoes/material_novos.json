@@ -531,5 +531,197 @@
     "chave": "43105b75"
    }
   ]
+ },
+ {
+  "disc": "DGF",
+  "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+  "d": "2026-12-07",
+  "id": 42,
+  "ref": "Lei seca CF/88 (arts. 1º a 5º, 37, 42 e 144, arquivo organizado)",
+  "p": [
+   "Fundamentos (art. 1º): SO-CI-DI-VA-PLU. É pluralismo político, não partidário.",
+   "Objetivos (art. 3º) começam com verbo; dignidade é fundamento e prevalência dos direitos humanos é princípio das relações internacionais (art. 4º).",
+   "Imprescritíveis só racismo e ação de grupos armados (\"RAÇÃO\"); tortura, tráfico, terrorismo e hediondos são inafiançáveis e sem graça ou anistia, mas prescrevem.",
+   "Extradição: nato nunca; naturalizado por crime comum anterior ou tráfico; estrangeiro nunca por crime político ou de opinião.",
+   "Art. 144, §§5º e 6º: PM faz polícia ostensiva e preservação da ordem pública; PM e CBM são forças auxiliares e reserva do Exército, subordinadas ao Governador."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"São fundamentos da República a soberania, a cidadania, a dignidade da pessoa humana, os valores sociais do trabalho e da livre iniciativa e o pluralismo partidário.\" Certo?",
+    "a": "Errado. O quinto fundamento é o pluralismo político (art. 1º, V).",
+    "w": "Macete SO-CI-DI-VA-PLU. Pluralismo político é mais amplo que partidos: abrange a diversidade de ideias, crenças e organizações. A banca troca \"político\" por \"partidário\" ou põe na lista um objetivo (art. 3º) ou um princípio internacional (art. 4º).",
+    "s": "CF, art. 1º"
+   },
+   {
+    "q": "Item de prova: \"Promover a dignidade da pessoa humana é objetivo fundamental da República.\" Certo?",
+    "a": "Errado. Dignidade é fundamento (art. 1º, III). Os objetivos (art. 3º) começam com verbo: construir, garantir, erradicar a pobreza e reduzir as desigualdades, promover o bem de todos.",
+    "w": "Fundamento é a base em que o Estado já se apoia; objetivo é meta a cumprir, por isso vem com verbo. Repare também: erradica-se a pobreza e a marginalização, mas reduzem-se as desigualdades. Prevalência dos direitos humanos é princípio das relações internacionais (art. 4º).",
+    "s": "CF, arts. 1º, 3º e 4º"
+   },
+   {
+    "q": "Com mandado judicial de busca, a PM pode entrar numa casa às 22h, sem consentimento do morador?",
+    "a": "Não. Por ordem judicial, só durante o dia. À noite, só em flagrante delito, desastre ou para prestar socorro (art. 5º, XI).",
+    "w": "Flagrante, desastre e socorro autorizam a entrada a qualquer hora; a ordem judicial, só de dia. A banca escreve \"a qualquer hora, por determinação judicial\" ou põe a ordem judicial junto com as hipóteses sem limite de horário.",
+    "s": "CF, art. 5º, XI"
+   },
+   {
+    "q": "Item de prova: \"A tortura, o tráfico de drogas, o terrorismo e os crimes hediondos são inafiançáveis e imprescritíveis.\" Certo?",
+    "a": "Errado. São inafiançáveis e insuscetíveis de graça ou anistia, mas prescrevem. Imprescritíveis são só o racismo e a ação de grupos armados contra a ordem constitucional (art. 5º, XLII a XLIV).",
+    "w": "Macete \"RAÇÃO\": RAcismo + AÇÃO de grupos armados são inafiançáveis e imprescritíveis. Os 3T + hediondos são inafiançáveis e sem graça ou anistia, mas prescrevem. A banca troca as listas ou dá \"imprescritível\" à tortura.",
+    "s": "CF, art. 5º, XLII a XLIV"
+   },
+   {
+    "q": "Brasileiro naturalizado é acusado de tráfico de drogas cometido depois da naturalização. Pode ser extraditado?",
+    "a": "Pode. O naturalizado é extraditado por crime comum praticado antes da naturalização ou por comprovado envolvimento em tráfico, antes ou depois dela (art. 5º, LI).",
+    "w": "Nato: nunca. Naturalizado: crime comum só se anterior à naturalização; tráfico a qualquer tempo. Estrangeiro: nunca por crime político ou de opinião (LII). A banca troca \"anterior\" por \"posterior\" no crime comum ou estende a proibição absoluta ao naturalizado.",
+    "s": "CF, art. 5º, LI e LII"
+   },
+   {
+    "q": "Sem flagrante e sem ordem judicial, um comandante prende um soldado por crime propriamente militar. A prisão fere a Constituição?",
+    "a": "Não. A CF exige flagrante ou ordem escrita e fundamentada do juiz, salvo transgressão militar ou crime propriamente militar definidos em lei (art. 5º, LXI).",
+    "w": "É a exceção que interessa ao PM: transgressão disciplinar e crime propriamente militar dispensam ordem judicial. Crime impropriamente militar não entra. A prisão deve ser comunicada \"imediatamente\" ao juiz e à família; prazo em horas não está no art. 5º.",
+    "s": "CF, art. 5º, LXI e LXII"
+   },
+   {
+    "q": "O secretário de segurança pode suspender as atividades de uma associação suspeita de fins ilícitos?",
+    "a": "Não. Suspender exige decisão judicial; dissolver compulsoriamente exige decisão judicial com trânsito em julgado (art. 5º, XIX).",
+    "w": "Nenhuma autoridade administrativa suspende ou dissolve associação. A diferença está no grau: suspensão basta decisão judicial; dissolução pede trânsito em julgado. A banca inverte as exigências. Criar associação independe de autorização, e a de caráter paramilitar é vedada.",
+    "s": "CF, art. 5º, XVII a XIX"
+   },
+   {
+    "q": "Item de prova: \"Às polícias militares cabem a polícia ostensiva, a preservação da ordem pública e a apuração das infrações penais militares.\" Certo?",
+    "a": "Errado pela letra da CF: à PM cabem a polícia ostensiva e a preservação da ordem pública (art. 144, §5º).",
+    "w": "A apuração de infrações penais (exceto as militares) é da polícia civil (§4º); a PM não aparece como polícia judiciária no art. 144. Forças auxiliares e reserva do Exército são só PM e CBM, subordinados ao Governador junto com a polícia civil e as polícias penais.",
+    "s": "CF, art. 144, §§4º a 6º"
+   }
+  ]
+ },
+ {
+  "disc": "DGF",
+  "t": "18 - Uso da força (Lei 13.060/2014 e Decreto 12.341/2024)",
+  "d": "2026-12-07",
+  "id": 43,
+  "ref": "Lei seca Lei 13.060/2014 e Decreto 12.341/2024 (arquivo organizado)",
+  "p": [
+   "Lei 13.060: priorizar instrumentos de menor potencial ofensivo, desde que não ponham em risco o policial; princípios: legalidade, necessidade, razoabilidade e proporcionalidade.",
+   "Arma de fogo não é legítima contra pessoa em fuga desarmada ou sem risco imediato, nem contra veículo que fura bloqueio, salvo risco de morte ou lesão.",
+   "Decreto 12.341/2024: 7 princípios (acrescenta precaução, responsabilização e não discriminação); arma de fogo é o último recurso.",
+   "Capacitação obrigatória, anual e no horário de serviço; no mínimo 2 instrumentos de menor potencial ofensivo + EPI para cada profissional em serviço.",
+   "Ferimento: socorro imediato e aviso à família ou pessoa indicada; ferimento ou morte: relatório circunstanciado."
+  ],
+  "c": [
+   {
+    "q": "Um suspeito desarmado foge correndo da abordagem, sem ameaçar ninguém. O PM pode atirar para impedir a fuga?",
+    "a": "Não. Não é legítimo o uso de arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou lesão (Lei 13.060, art. 2º, p.ú., I).",
+    "w": "A fuga, sozinha, não autoriza o tiro; o que legitima é o risco imediato de morte ou lesão a policiais ou terceiros. A banca escreve \"ainda que desarmada\" ou tira a condição de risco. O decreto repete a regra no art. 3º, §3º.",
+    "s": "Lei 13.060/2014, art. 2º"
+   },
+   {
+    "q": "Item de prova: \"É ilegítimo, em qualquer hipótese, o disparo de arma de fogo contra veículo que desrespeite bloqueio policial.\" Certo?",
+    "a": "Errado. É ilegítimo, exceto quando o ato representar risco de morte ou lesão aos agentes ou a terceiros (Lei 13.060, art. 2º, p.ú., II).",
+    "w": "A regra tem exceção, e a banca erra pelos dois lados: torna a proibição absoluta (\"em qualquer hipótese\") ou autoriza o tiro só porque o bloqueio foi furado, sem risco.",
+    "s": "Lei 13.060/2014, art. 2º"
+   },
+   {
+    "q": "Item de prova: \"Os órgãos de segurança pública devem priorizar os instrumentos de menor potencial ofensivo em qualquer circunstância.\" Certo?",
+    "a": "Errado. A prioridade vale desde que o uso não coloque em risco a integridade física ou psíquica dos policiais (Lei 13.060, art. 2º).",
+    "w": "A lei protege o próprio policial: se o instrumento menos lesivo o expõe a risco, a prioridade cede. Os princípios da lei são legalidade, necessidade, razoabilidade e proporcionalidade (3 incisos, 4 princípios).",
+    "s": "Lei 13.060/2014, art. 2º"
+   },
+   {
+    "q": "Item de prova: \"Instrumentos de menor potencial ofensivo são os projetados para conter pessoas sem probabilidade de causar morte ou lesão permanente.\" Certo?",
+    "a": "Errado. São projetados para, com baixa probabilidade de causar morte ou lesão permanente, conter, debilitar ou incapacitar temporariamente (Lei 13.060, art. 4º).",
+    "w": "\"Menor potencial ofensivo\" não é \"inofensivo\": arma de choque e spray podem matar. A banca troca \"baixa\" por \"nenhuma\" e \"temporariamente\" por \"permanentemente\". A mesma lei os chama de \"não letais\" no art. 3º.",
+    "s": "Lei 13.060/2014, art. 4º"
+   },
+   {
+    "q": "Quais princípios do uso da força estão no Decreto 12.341/2024 e não na Lei 13.060/2014?",
+    "a": "Precaução, responsabilização e não discriminação. Legalidade, necessidade, proporcionalidade e razoabilidade estão nos dois (Decreto, art. 2º).",
+    "w": "Macete dos 7 do decreto: LE-PRE-NE-PRO-RA-RES-NÃO DIS. Eficiência, transparência e respeito aos direitos humanos são finalidades do art. 1º do decreto, não princípios; a banca mistura as duas listas.",
+    "s": "Decreto 12.341/2024, arts. 1º e 2º"
+   },
+   {
+    "q": "Item de prova: \"A capacitação sobre uso da força deve ser bienal e realizada fora do horário de serviço.\" Certo?",
+    "a": "Errado. É obrigatória, anual e feita no horário de serviço (Decreto 12.341, art. 4º, I e II).",
+    "w": "O Estado treina o profissional todo ano e no tempo do serviço. Trocas comuns da banca: \"bienal\", \"facultativa\", \"fora do expediente\".",
+    "s": "Decreto 12.341/2024, art. 4º"
+   },
+   {
+    "q": "Quantos instrumentos de menor potencial ofensivo cada profissional de segurança em serviço deve receber?",
+    "a": "No mínimo dois, além de equipamento de proteção individual (Decreto 12.341, art. 6º, III).",
+    "w": "A Lei 13.060 (art. 5º) só diz que o poder público deve fornecer; o número está no decreto. E é diretriz dos órgãos de segurança (art. 6º), não tarefa do Ministério da Justiça (art. 5º); a banca troca um pelo outro.",
+    "s": "Decreto 12.341/2024, art. 6º"
+   },
+   {
+    "q": "Numa ocorrência, o PM fere o suspeito. Quais providências a lei e o decreto exigem?",
+    "a": "Socorro médico imediato e aviso à família ou à pessoa indicada pelo ferido (Lei, art. 6º), além de relatório circunstanciado (Decreto, art. 3º, §5º).",
+    "w": "O aviso vai à família ou a quem o ferido indicar, não ao juiz nem ao MP. O relatório circunstanciado só é exigido quando há ferimento ou morte, não em todo uso da força; a banca generaliza.",
+    "s": "Lei 13.060, art. 6º; Decreto 12.341, art. 3º"
+   }
+  ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "3 - Do inquérito policial militar",
+  "d": "2026-12-07",
+  "id": 44,
+  "ref": "Aula 02",
+  "p": [
+   "IPM: apuração sumária de fato e autoria; instrução provisória, inquisitiva, sigilosa e dispensável. Exames, perícias e avaliações são efetivamente instrutórios.",
+   "Instauração por portaria: de ofício, determinação ou delegação, requisição do MP, decisão do STM, requerimento do ofendido ou sindicância (art. 10).",
+   "Encarregado: sempre que possível, capitão ou capitão-tenente. Escrivão: 2º ou 1º-tenente se o indiciado for oficial; sargento, subtenente ou suboficial nos demais casos.",
+   "Prazos: 20 dias preso (da prisão); 40 dias solto (da instauração), prorrogável por 20. Detenção até 30 + 20 dias. Incomunicabilidade: 3 dias (não recepcionada).",
+   "A autoridade militar não arquiva IPM (art. 24); APF suficiente constitui o inquérito (art. 27); dispensa nos casos do art. 28."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"Os depoimentos colhidos no IPM são efetivamente instrutórios da ação penal e não precisam ser repetidos em juízo.\" Certo?",
+    "a": "Errado. Só os exames, perícias e avaliações feitos regularmente por peritos idôneos são efetivamente instrutórios (CPPM, art. 9º, p.ú.).",
+    "w": "O IPM é instrução provisória: a testemunha ouvida nele, em regra, é ouvida de novo no processo. A exceção são as provas técnicas, difíceis de refazer. A banca estende a exceção a todos os atos do inquérito.",
+    "s": "Aula 02"
+   },
+   {
+    "q": "O encarregado conclui no relatório que o fato não é crime. A autoridade militar pode mandar arquivar o IPM?",
+    "a": "Não. A autoridade militar não pode arquivar o inquérito, ainda que conclua pela inexistência de crime ou pela inimputabilidade (CPPM, art. 24).",
+    "w": "Indisponibilidade: os autos vão à Justiça Militar e ao MP, que decidem. O arquivamento não impede novo IPM se surgirem novas provas, salvo coisa julgada ou extinção da punibilidade (art. 25).",
+    "s": "Aula 02"
+   },
+   {
+    "q": "Item de prova: \"Com indiciado preso, o IPM deve terminar em 20 dias contados da instauração, prorrogáveis por mais 20.\" Certo?",
+    "a": "Errado. Com preso, são 20 dias contados da execução da prisão, sem prorrogação. A prorrogação de 20 dias é só para o prazo de 40 dias do indiciado solto (CPPM, art. 20).",
+    "w": "Preso: conta da prisão. Solto: conta da instauração, 40 dias, e a autoridade militar superior pode prorrogar por mais 20 se faltar perícia ou diligência indispensável. A banca troca o marco inicial ou estende a prorrogação ao preso.",
+    "s": "Aula 02"
+   },
+   {
+    "q": "Item de prova: \"Independentemente de flagrante, o indiciado pode ficar detido durante o IPM por até 30 dias, prorrogáveis por mais 30 pelo juiz.\" Certo?",
+    "a": "Errado. Até 30 dias, com comunicação ao juiz, prorrogáveis por mais 20 pelo comandante da Região, Distrito Naval ou Zona Aérea (CPPM, art. 18).",
+    "w": "Não confunda os números: detenção 30 + 20; IPM com solto 40 + 20; incomunicabilidade 3 dias. Quem prorroga a detenção é a autoridade militar, a pedido fundamentado do encarregado. A doutrina a limita ao crime propriamente militar (CF, art. 5º, LXI).",
+    "s": "Aula 02"
+   },
+   {
+    "q": "Item de prova (\"conforme o CPPM\"): \"O encarregado pode manter incomunicável o indiciado legalmente preso por até 30 dias.\" Certo?",
+    "a": "Errado. Pelo CPPM, no máximo três dias (art. 17). E a doutrina entende que a regra não foi recepcionada pela CF.",
+    "w": "Se a questão pede \"conforme o CPPM\", responda pela letra: 3 dias. Se pergunta sobre a Constituição, a incomunicabilidade do preso é vedada até no estado de defesa (CF, art. 136, §3º, IV).",
+    "s": "Aula 02"
+   },
+   {
+    "q": "O encarregado, um capitão, encontra indícios contra um major. O que ele deve fazer?",
+    "a": "Providenciar para que suas funções sejam delegadas a outro oficial, de posto superior ao do major. O tempo até a nova designação é descontado do prazo (CPPM, arts. 10, §5º, e 20, §3º).",
+    "w": "Hierarquia: o encarregado nunca investiga superior ou mais antigo. Mas pode ouvir o major como testemunha. A lei diz \"interrupção\", mas o efeito é de suspensão do prazo.",
+    "s": "Aula 02"
+   },
+   {
+    "q": "Item de prova: \"No IPM, testemunhas e indiciado podem ser ouvidos de madrugada, independentemente de urgência.\" Certo?",
+    "a": "Errado. A regra é ouvir entre 7h e 18h; fora disso, só em urgência inadiável, registrada na assentada (CPPM, art. 19).",
+    "w": "A testemunha não é inquirida por mais de 4 horas seguidas (pode descansar meia hora). Depoimento não concluído às 18h é encerrado e continua no dia seguinte. Item idêntico foi cobrado no CBM-PA 2024.",
+    "s": "Aula 02"
+   },
+   {
+    "q": "Militar preso em flagrante: o auto de prisão já esclarece o fato e a autoria. É preciso instaurar IPM?",
+    "a": "Não. O auto de flagrante constitui o inquérito, salvo o exame de corpo de delito em crime que deixa vestígios e a identificação e avaliação da coisa quando o valor influir na pena (CPPM, art. 27).",
+    "w": "O IPM é dispensável. Além do flagrante suficiente, o art. 28 dispensa o IPM quando fato e autoria já estão provados por documentos, nos crimes contra a honra por escrito de autor identificado e nos arts. 341 e 349 do CPM. O MP sempre pode requisitar diligências.",
+    "s": "Aula 02"
+   }
+  ]
  }
 ]
