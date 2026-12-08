@@ -115,6 +115,30 @@ details.assuntos > summary::-webkit-details-marker { display: none; }
 .cumprido { padding: 12px 14px; border-radius: 14px; background: var(--ok-bg); color: var(--ok); font-size: 14px; }
 .cumprido b { color: var(--ok); }
 
+/* Edital: barras de vida por matéria */
+.edital { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.ed-h { display: flex; justify-content: space-between; align-items: baseline; }
+.ed-h b { font-size: 15px; } .ed-h span { font-size: 13px; color: var(--muted); }
+.ed-tot { display: flex; align-items: center; gap: 14px; }
+.ed-pct { font-family: var(--font-display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ed-pct small { font-size: 22px; }
+.ed-tx { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.ed-tx b { color: var(--ink); }
+.barra.grossa { height: 10px; border-radius: 5px; overflow: hidden; }
+.barra.grossa i { background: linear-gradient(90deg, var(--gold), var(--ok)); border-radius: 5px; }
+.ed-prox { margin: 0; font-size: 13px; color: var(--soft); padding: 8px 12px; border-radius: 12px; background: var(--gold-bg); }
+.ed-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ed-l li { --c: var(--b1); display: grid; grid-template-columns: minmax(0, 1fr) 40px; grid-template-areas: "n p" "v p"; column-gap: 10px; row-gap: 5px; align-items: center; }
+.ed-l li.b2 { --c: var(--b2); } .ed-l li.b3 { --c: var(--b3); }
+.ed-n { grid-area: n; display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
+.ed-n span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ed-l li.fechada .ed-n span { color: var(--ok); font-weight: 600; }
+.vida { grid-area: v; display: grid; gap: 3px; height: 10px; }
+.vida i { border-radius: 3px; background: var(--line-2); }
+.vida i.on { background: var(--c); box-shadow: 0 0 6px -1px var(--c); }
+.ed-l li.fechada .vida i.on { background: var(--ok); box-shadow: none; }
+.ed-p { grid-area: p; text-align: right; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
 /* Botões gerais */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .btn { font: 600 15px/1 var(--font-body); padding: 13px 18px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 44px; }
@@ -278,6 +302,7 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
       <div class="seq-m"><span>Acerto nos últimos 7 dias</span><b id="st-acerto">–</b></div>
     </section>
     <div id="fc-teaser"></div>
+    <section class="card edital" id="edital"></section>
     <div id="esp-l"></div>
   </section>
 
@@ -580,6 +605,7 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
     const lt = $("rv-lote"); if (lt) lt.onclick = loteIniciar;
     $("rv-sum").textContent = pend.length ? `${feitosN} de ${tot}` : "dia cumprido";
     resumo(nOntem);
+    editalRender();
   }
 
   function proximos() {
@@ -836,6 +862,77 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
       h += tem ? `<button class="cta" data-a="prox" type="button">Próximo assunto</button><button class="cta sec" data-a="lista" type="button">Voltar ao início</button>` : `<button class="cta" data-a="lista" type="button">Voltar ao início</button>`;
     } else h += `<button class="cta" data-a="denovo" type="button">Mais 10 cartões</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
     return h + `</div></div>`;
+  }
+
+  // ---------- Edital: quanto de cada matéria já foi visto (Ordem do Dia, Fase 1) ----------
+  // As 55 sessões da Fase 1 em ordem. SIM = simulado; RED = redação.
+  const PLANO = "PT DPM DGF CONS DPPM RED RL DGF DP PT DPM INFO ADM DGF DPPM INFO DPP RL PT DPM DGF CONS DPPM RL RL DGF DP PT DPM INFO ADM DGF DPPM INFO DPP RL PT DPM DGF CONS DPPM RL RL DGF SIM DP PT DPM INFO ADM DGF DPPM INFO DPP RL".split(" ");
+  const PL_INICIO = "2026-11-24", PL_FOLGAS = ["2026-12-25", "2027-01-01"];
+  const MATERIAS = { PT: ["Português", "b1"], RL: ["Raciocínio Lógico", "b1"], INFO: ["Informática", "b1"], CONS: ["Constitucional", "b2"], ADM: ["Administrativo", "b2"], DP: ["Penal", "b2"], DPP: ["Processo Penal", "b2"], DGF: ["Direitos e Garantias", "b3"], DPM: ["Penal Militar", "b3"], DPPM: ["Proc. Penal Militar", "b3"] };
+  function diasEstudo(de, n) { // n dias de estudo a partir de "de" (sem domingos e folgas)
+    const out = []; let d = de;
+    while (out.length < n) { const w = new Date(d + "T12:00:00").getDay(); if (w !== 0 && !PL_FOLGAS.includes(d)) out.push(d); d = mais(d, 1); }
+    return out;
+  }
+  const PL_DATAS = diasEstudo(PL_INICIO, PLANO.length);
+  // Descobre quantas sessões da Ordem do Dia já foram feitas a partir dos registros da planilha:
+  // cada estudo ou bateria de questões casa com a próxima sessão daquela matéria (até 4 sessões à frente;
+  // as puladas, a redação e o simulado no meio contam como fechadas). Continuação do mesmo assunto não avança.
+  function sessoesFeitas(regs) {
+    let p = 0, ult = null, ultDia = null;
+    for (const r of regs) {
+      if (p >= PLANO.length) break;
+      if (r.d === ultDia && r.s === ult) continue;
+      if (r.s === ult && PLANO[p] !== r.s) continue;
+      let k = -1;
+      for (let j = p; j < Math.min(PLANO.length, p + 5); j++) if (PLANO[j] === r.s) { k = j; break; }
+      if (k < 0) continue;
+      p = k + 1; ult = r.s; ultDia = r.d;
+    }
+    return { feitas: p, ate: ultDia };
+  }
+  async function progressoNuvem() {
+    try {
+      const linhas = await rest(`registros?select=data,categoria,origem_id,disciplinas(sigla)&data=gte.${PL_INICIO}&categoria=neq.revisao&order=data.asc,origem_id.asc&limit=2000`);
+      const regs = (linhas || []).map(l => ({ d: l.data, s: l.disciplinas && l.disciplinas.sigla, o: +l.origem_id || 0 })).filter(r => r.s)
+        .sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.o - b.o);
+      st.prog = { ...sessoesFeitas(regs), em: new Date().toISOString() }; salvar();
+      if (!Object.keys(runs).length) editalRender();
+    } catch (_) {}
+  }
+  function editalRender() {
+    const el = $("edital"); if (!el) return;
+    const t = HOJE();
+    if (!st.prog) {
+      el.innerHTML = `<div class="ed-h"><b>Seu edital</b></div><p class="note">Entre na conta (Mais › Conta e nuvem) para ver quanto de cada matéria você já viu e quando fecha cada uma.</p>`;
+      return;
+    }
+    const F = st.prog.feitas, ate = st.prog.ate || t;
+    // Ritmo real: sessões por dia de estudo desde o início (entre 0,6 e 2 por dia).
+    const decorridos = Math.max(1, PL_DATAS.filter(d => d <= ate).length + (ate < t ? diasEstudo(mais(ate, 1), 400).filter(d => d < t).length : 0));
+    const ritmo = Math.min(2, Math.max(0.6, F / decorridos));
+    const inicio = st.h[t] || ate === t ? mais(t, 1) : t;
+    const futuro = diasEstudo(inicio, 120);
+    const quando = n => n <= F ? null : futuro[Math.min(futuro.length - 1, Math.floor((n - F - 1) / ritmo))]; // n: posição 1..55
+    const pctTot = Math.round(100 * F / PLANO.length);
+    const fimTudo = quando(PLANO.length), fimPlano = PL_DATAS[PL_DATAS.length - 1];
+    const ganho = fimTudo ? diasEstudo(fimTudo, 200).indexOf(fimPlano) : 0;
+    const linhas = Object.entries(MATERIAS).map(([cod, [nome, bloco]]) => {
+      const pos = PLANO.map((c, i) => c === cod ? i + 1 : 0).filter(Boolean);
+      const vistas = pos.filter(n => n <= F).length, ultima = pos[pos.length - 1];
+      return { cod, nome, bloco, tot: pos.length, vistas, pct: Math.round(100 * vistas / pos.length), fecha: quando(ultima), prox: pos.find(n => n > F) };
+    }).sort((a, b) => (a.fecha || "") < (b.fecha || "") ? -1 : 1);
+    const proxFecha = linhas.find(x => x.fecha);
+    let h = `<div class="ed-h"><b>Seu edital</b><span>${F} de ${PLANO.length} sessões</span></div>`;
+    h += `<div class="ed-tot"><span class="ed-pct">${pctTot}<small>%</small></span><div class="ed-tx"><div class="barra grossa"><i style="width:${pctTot}%"></i></div><span>${fimTudo ? `Edital completo por volta de <b>${sem(fimTudo)} ${br(fimTudo)}</b>${ganho > 0 ? `, ${plural(ganho, "dia de estudo", "dias de estudo")} antes do plano` : ganho < 0 ? "" : ""}` : "<b>Edital completo.</b> Agora é revisão e simulado."}</span></div></div>`;
+    if (proxFecha) h += `<p class="ed-prox">Próxima a fechar: <b>${esc(proxFecha.nome)}</b> em ${sem(proxFecha.fecha)} ${br(proxFecha.fecha)}</p>`;
+    h += `<ul class="ed-l">`;
+    for (const x of linhas) {
+      const seg = Array.from({ length: x.tot }, (_, i) => `<i class="${i < x.vistas ? "on" : ""}"></i>`).join("");
+      h += `<li class="${x.bloco}${x.fecha ? "" : " fechada"}"><div class="ed-n"><b>${esc(x.nome)}</b><span>${x.fecha ? `fecha ${br(x.fecha)}` : "fechada ✓"}</span></div><div class="vida" style="grid-template-columns:repeat(${x.tot},minmax(0,1fr))" role="img" aria-label="${x.vistas} de ${x.tot} sessões">${seg}</div><span class="ed-p">${x.pct}%</span></li>`;
+    }
+    h += `</ul><p class="note">Cada bloquinho é uma sessão da Ordem do Dia (três voltas no edital). As datas seguem o seu ritmo real: ${String(Math.round(ritmo * 100) / 100).replace(".", ",")} sessão por dia de estudo.</p>`;
+    el.innerHTML = h;
   }
 
   // ---------- Treino rápido ----------
@@ -1206,7 +1303,7 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
       }
       if (novos) { salvar(); if (!Object.keys(runs).length) lista(); }
     } catch (_) {}
-    enviar(); diagnostico();
+    enviar(); diagnostico(); progressoNuvem();
   }
   // Diagnóstico por tópico calculado no banco (questões da planilha + cartões + caderno).
   async function diagnostico() {
