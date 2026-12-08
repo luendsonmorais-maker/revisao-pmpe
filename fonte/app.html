@@ -128,7 +128,7 @@ details.assuntos > summary::-webkit-details-marker { display: none; }
 .barra.grossa i { background: linear-gradient(90deg, var(--gold), var(--ok)); border-radius: 5px; }
 .ed-prox { margin: 0; font-size: 13px; color: var(--soft); padding: 8px 12px; border-radius: 12px; background: var(--gold-bg); }
 .ed-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.ed-l li { --c: var(--b1); display: grid; grid-template-columns: minmax(0, 1fr) 40px; grid-template-areas: "n p" "v p"; column-gap: 10px; row-gap: 5px; align-items: center; }
+.ed-l li { --c: var(--b1); display: grid; grid-template-columns: minmax(0, 1fr) 40px; grid-template-areas: "n p" "v p" "i i"; column-gap: 10px; row-gap: 5px; align-items: center; }
 .ed-l li.b2 { --c: var(--b2); } .ed-l li.b3 { --c: var(--b3); }
 .ed-n { grid-area: n; display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; }
 .ed-n span { font-size: 12px; color: var(--muted); white-space: nowrap; }
@@ -137,6 +137,7 @@ details.assuntos > summary::-webkit-details-marker { display: none; }
 .vida i { border-radius: 3px; background: var(--line-2); }
 .vida i.on { background: var(--c); box-shadow: 0 0 6px -1px var(--c); }
 .ed-l li.fechada .vida i.on { background: var(--ok); box-shadow: none; }
+.ed-i { grid-area: i; font-size: 11.5px; color: var(--muted); }
 .ed-p { grid-area: p; text-align: right; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
 
 /* Botões gerais */

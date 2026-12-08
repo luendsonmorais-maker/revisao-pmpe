@@ -541,7 +541,11 @@
       const linhas = await rest(`registros?select=data,categoria,origem_id,disciplinas(sigla)&data=gte.${PL_INICIO}&categoria=neq.revisao&order=data.asc,origem_id.asc&limit=2000`);
       const regs = (linhas || []).map(l => ({ d: l.data, s: l.disciplinas && l.disciplinas.sigla, o: +l.origem_id || 0 })).filter(r => r.s)
         .sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.o - b.o);
-      st.prog = { ...sessoesFeitas(regs), em: new Date().toISOString() }; salvar();
+      // Itens do edital marcados como Finalizado na planilha, por matéria.
+      const tops = await rest("topicos?select=concluido,disciplinas(sigla)&limit=2000");
+      const itens = {};
+      for (const t of tops || []) { const sg = t.disciplinas && t.disciplinas.sigla; if (!sg) continue; const x = itens[sg] || (itens[sg] = { t: 0, f: 0 }); x.t++; if (t.concluido) x.f++; }
+      st.prog = { ...sessoesFeitas(regs), itens, em: new Date().toISOString() }; salvar();
       if (!Object.keys(runs).length) editalRender();
     } catch (_) {}
   }
@@ -573,10 +577,11 @@
     if (proxFecha) h += `<p class="ed-prox">Próxima a fechar: <b>${esc(proxFecha.nome)}</b> em ${sem(proxFecha.fecha)} ${br(proxFecha.fecha)}</p>`;
     h += `<ul class="ed-l">`;
     for (const x of linhas) {
+      const it = (st.prog.itens || {})[x.cod];
       const seg = Array.from({ length: x.tot }, (_, i) => `<i class="${i < x.vistas ? "on" : ""}"></i>`).join("");
-      h += `<li class="${x.bloco}${x.fecha ? "" : " fechada"}"><div class="ed-n"><b>${esc(x.nome)}</b><span>${x.fecha ? `fecha ${br(x.fecha)}` : "fechada ✓"}</span></div><div class="vida" style="grid-template-columns:repeat(${x.tot},minmax(0,1fr))" role="img" aria-label="${x.vistas} de ${x.tot} sessões">${seg}</div><span class="ed-p">${x.pct}%</span></li>`;
+      h += `<li class="${x.bloco}${x.fecha ? "" : " fechada"}"><div class="ed-n"><b>${esc(x.nome)}</b><span>${x.fecha ? `fecha ${br(x.fecha)}` : "fechada ✓"}</span></div><div class="vida" style="grid-template-columns:repeat(${x.tot},minmax(0,1fr))" role="img" aria-label="${x.vistas} de ${x.tot} sessões">${seg}</div><span class="ed-p">${x.pct}%</span>${it ? `<span class="ed-i">${it.f} de ${it.t} itens do edital finalizados na planilha</span>` : ""}</li>`;
     }
-    h += `</ul><p class="note">Cada bloquinho é uma sessão da Ordem do Dia (três voltas no edital). As datas seguem o seu ritmo real: ${String(Math.round(ritmo * 100) / 100).replace(".", ",")} sessão por dia de estudo.</p>`;
+    h += `</ul><p class="note">Cada bloquinho é uma sessão da Ordem do Dia (três voltas no edital); a linha de baixo conta os itens que você marcou como Finalizado na planilha. As datas seguem o seu ritmo real: ${String(Math.round(ritmo * 100) / 100).replace(".", ",")} sessão por dia de estudo.</p>`;
     el.innerHTML = h;
   }
 
