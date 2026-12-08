@@ -826,17 +826,22 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
         if (c.o === "c") { x.cad++; if (e && e.er > e.ok) x.rep++; } // erro do caderno que você ainda erra mais do que acerta
       }
     }
-    for (const x of Object.values(T)) { x.n = x.ok + x.er; x.pct = x.n ? Math.round(100 * x.ok / x.n) : null; }
+    const dg = (st.diag && st.diag.t) || {};
+    for (const x of Object.values(T)) {
+      x.n = x.ok + x.er; x.pct = x.n ? Math.round(100 * x.ok / x.n) : null;
+      const q = dg[x.k]; if (q) { x.qn = q.n; x.qpct = q.pct; }
+    }
     return T;
   }
   // Crítico: abaixo de 70% com pelo menos 5 respostas, ou 2 ou mais erros do caderno repetidos no app.
-  const critico = x => (x.n >= 5 && x.pct < 70) || x.rep >= 2;
+  // Com login, entram também as questões da planilha (diagnóstico do banco): 10 ou mais questões abaixo de 70%.
+  const critico = x => (x.n >= 5 && x.pct < 70) || x.rep >= 2 || (x.qn >= 10 && x.qpct < 70);
   function focoAtualizar(T) {
     const t = HOJE();
     st.foco = (st.foco || []).filter(f => T[f.k]);
     st.focoFeito = st.focoFeito || {};
     const cand = Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k) && !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14))
-      .sort((a, b) => (a.pct ?? 100) - (b.pct ?? 100) || b.rep - a.rep);
+      .sort((a, b) => Math.min(a.pct ?? 100, a.qn >= 10 ? a.qpct : 100) - Math.min(b.pct ?? 100, b.qn >= 10 ? b.qpct : 100) || b.rep - a.rep);
     while (st.foco.length < FOCO_MAX && cand.length) st.foco.push({ k: cand.shift().k, desde: t, s: [] });
     salvar();
     return Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k)).length;
@@ -852,7 +857,7 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
       h += `<p class="note pad-x">Só os assuntos em que você está errando, no máximo ${FOCO_MAX} por vez. Um reforço por semana em cada um: cartões do tema e depois questões novas. O assunto sai do foco com duas sessões seguidas acima de 80%.</p><ul class="lista">`;
       for (const f of st.foco) {
         const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
-        const info = [x.pct !== null ? `${x.pct}% em ${plural(x.n, "resposta", "respostas")}` : "", x.rep ? `${plural(x.rep, "erro do caderno repetido", "erros do caderno repetidos")} no app` : ""].filter(Boolean).join(" · ");
+        const info = [x.qn ? `questões ${x.qpct}% em ${x.qn}` : "", x.pct !== null ? `cartões ${x.pct}% em ${x.n}` : "", x.rep ? `${plural(x.rep, "erro do caderno repetido", "erros do caderno repetidos")} no app` : ""].filter(Boolean).join(" · ");
         const hist = f.s.length ? `Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}` : "Ainda sem reforço";
         h += `<li class="item ${x.bloco}"><span class="barc"></span><div><b>${esc(x.discNome)} · ${esc(x.nome)}</b><span class="m">${esc(info)}</span><span class="m">${esc(hist)}${cedo ? ` · próximo a partir de ${br(mais(ult, 7))}` : ""}</span></div>` +
           `<button class="btn${cedo ? "" : " primary"}" data-fc="${esc(f.k)}" type="button">Reforçar</button></li>`;
@@ -987,7 +992,17 @@ details.dp-disc > summary::-webkit-details-marker, details.card > summary::-webk
       }
       if (novos) { salvar(); if (!Object.keys(runs).length) lista(); }
     } catch (_) {}
-    enviar();
+    enviar(); diagnostico();
+  }
+  // Diagnóstico por tópico calculado no banco (questões da planilha + cartões + caderno).
+  async function diagnostico() {
+    try {
+      const linhas = await rest("diagnostico_topico?select=sigla,numero,q_acertos,q_erros,q_pct");
+      const t = {};
+      for (const l of linhas || []) if (l.numero) { const n = (l.q_acertos || 0) + (l.q_erros || 0); if (n) t[`${l.sigla}|${l.numero}`] = { n, pct: l.q_pct }; }
+      st.diag = { em: new Date().toISOString(), t }; salvar();
+      if (!runs["fc-body"] && !focoPrep) focoRender();
+    } catch (_) {}
   }
   function nuvemStatus() {
     const el = $("nv-sum"); if (!el) return;
