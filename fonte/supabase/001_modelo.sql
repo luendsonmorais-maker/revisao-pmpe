@@ -2,7 +2,6 @@
 -- Cada linha pertence a um usuário (user_id = auth.uid()); as regras de acesso (RLS)
 -- garantem que só o dono lê e grava. A chave pública do site não abre nada sem login.
 
-create extension if not exists pgcrypto;
 
 -- ---------- Tipos ----------
 create type categoria_registro as enum ('estudo', 'revisao', 'exercicios');
@@ -188,7 +187,7 @@ begin
   foreach t in array array['concursos','disciplinas','topicos','registros','erros','cartoes','respostas',
                            'estado_cartao','reportes','foco','foco_sessoes','simulados','simulado_itens'] loop
     execute format('alter table %I enable row level security', t);
-    execute format('create policy dono on %I for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid())', t);
+    execute format('create policy dono on %I for all to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()))', t);
   end loop;
 end $$;
 

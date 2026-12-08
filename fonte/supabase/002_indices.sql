@@ -1,0 +1,22 @@
+-- Índices nas chaves estrangeiras e no dono de cada linha (recomendação do Supabase).
+create index on concursos (user_id);
+create index on disciplinas (user_id);
+create index on topicos (user_id);
+create index on topicos (disciplina_id);
+create index on registros (concurso_id);
+create index on registros (disciplina_id);
+create index on registros (revisa_ref);
+create index on erros (disciplina_id);
+create index on cartoes (topico_id);
+create index on cartoes (disciplina_id);
+create index on cartoes (erro_id);
+create index on reportes (user_id);
+create index on foco (user_id);
+create index on foco (topico_id);
+create index on foco_sessoes (user_id);
+create index on foco_sessoes (foco_id);
+create index on simulados (user_id);
+create index on simulados (concurso_id);
+create index on simulado_itens (user_id);
+create index on simulado_itens (simulado_id);
+create index on simulado_itens (disciplina_id);
