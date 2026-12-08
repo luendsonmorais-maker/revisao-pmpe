@@ -24,6 +24,31 @@
   const escada = c => (c.e ? IE : INT); // cartões de erro revisam mais vezes
   let st = carregar();
   const runs = {};
+  // Preferências de aparência ficam só neste aparelho.
+  const CHAVE_PREF = "revisao-pmpe-pref", FS = [0.92, 1, 1.12, 1.25];
+  let pref = { tema: "escuro", fs: 1, gestos: true };
+  try { pref = { ...pref, ...JSON.parse(localStorage.getItem(CHAVE_PREF) || "{}") }; } catch (_) {}
+  function aplicarPref() {
+    const r = document.documentElement;
+    r.dataset.tema = pref.tema === "escuro" ? "" : pref.tema;
+    if (pref.tema === "escuro") delete r.dataset.tema;
+    r.style.setProperty("--fs", FS[pref.fs] || 1);
+    const claro = pref.tema === "claro" || (pref.tema === "auto" && matchMedia("(prefers-color-scheme: light)").matches);
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = claro ? "#F4F1EA" : "#0B1220";
+  }
+  function salvarPref() { try { localStorage.setItem(CHAVE_PREF, JSON.stringify(pref)); } catch (_) {} aplicarPref(); aparenciaRender(); }
+  aplicarPref();
+  function aparenciaRender() {
+    const el = $("ap-body"); if (!el) return;
+    const t = [["auto", "Automático"], ["claro", "Claro"], ["escuro", "Escuro"]];
+    el.innerHTML = `<div class="ajuste"><span>Tema</span><div class="seg" role="group" aria-label="Tema">${t.map(([k, n]) => `<button type="button" data-tema="${k}" aria-pressed="${pref.tema === k}">${n}</button>`).join("")}</div></div>` +
+      `<div class="ajuste" style="margin-top:16px"><span>Tamanho do texto nos cartões</span><div class="fonte"><button type="button" id="fs-menos" aria-label="Diminuir texto">A−</button><div class="nivel">${FS.slice(1).map((_, i) => `<i class="${pref.fs >= i + 1 ? "on" : ""}"></i>`).join("")}</div><button type="button" id="fs-mais" aria-label="Aumentar texto">A+</button></div><div class="previa">Prova que vem, aprovação que fica.</div></div>` +
+      `<div class="chave" style="margin-top:16px"><span>Deslizar o cartão para responder</span><button type="button" id="ap-gestos" aria-pressed="${!!pref.gestos}" aria-label="Deslizar o cartão para responder"></button></div>`;
+    el.querySelectorAll("[data-tema]").forEach(b => b.onclick = () => { pref.tema = b.dataset.tema; salvarPref(); });
+    $("fs-menos").onclick = () => { pref.fs = Math.max(0, pref.fs - 1); salvarPref(); };
+    $("fs-mais").onclick = () => { pref.fs = Math.min(FS.length - 1, pref.fs + 1); salvarPref(); };
+    $("ap-gestos").onclick = () => { pref.gestos = !pref.gestos; salvarPref(); };
+  }
 
   function carregar() {
     try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && s.c) return semear({ h: {}, dia: null, bk: null, e: {}, cad: {}, rec: {}, foco: [], focoFeito: {}, rep: {}, ...s }); } catch (_) {}
@@ -177,51 +202,53 @@
 
   // ---------- Revisão de hoje ----------
   // Durante uma revisão ou treino, só a seção em uso fica na tela
-  function foco(modo) { if (modo) document.body.dataset.modo = modo; else delete document.body.dataset.modo; }
+  function foco(modo) {
+    if (modo) { document.body.dataset.modo = modo; aba(modo === "rev" ? "hoje" : modo === "foco" ? "foco" : "treino", true); }
+    else delete document.body.dataset.modo;
+  }
+  function aba(nome, semRolar) {
+    document.body.dataset.aba = nome;
+    document.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-current", b.dataset.aba === nome ? "page" : "false"));
+    if (!semRolar) window.scrollTo({ top: 0 });
+  }
 
   function lista() {
     delete runs["rv-body"];
-    if (!runs["tr-body"]) foco(null);
+    if (!runs["tr-body"] && !runs["fc-body"]) foco(null);
     paineis();
     const t = HOJE();
     const u = montarDia();
-    const feitos = new Set(st.dia.feitos);
-    const ids = st.dia.ids;
+    const feitos = new Set(st.dia.feitos), ids = st.dia.ids;
     const pend = ids.filter(id => !feitos.has(id));
     const nOntem = pend.reduce((s, id) => s + devidos(B[id], t).length, 0);
     const f = fila(t), feitosEsp = st.dia.esp || 0, metaOk = feitosEsp >= META_ESP;
-    $("rv-sum").textContent = !ids.length ? "nada de ontem" : pend.length ? `${ids.length - pend.length} de ${ids.length} assuntos` : "dia cumprido";
-    let h = `<div class="parte"><div class="parte-h"><b>Do último estudo</b><span>${u ? sem(u) + " " + br(u) : ""}${pend.length ? ` · ${plural(nOntem, "cartão", "cartões")} em ${plural(pend.length, "assunto", "assuntos")}` : ""}</span></div>`;
-    if (!ids.length) h += `<p class="vazio">Nada do último estudo para revisar agora. Se você estudou ontem, os cartões entram na atualização das 11h.</p>`;
-    else {
-      if (!pend.length) h += `<div class="cumprido"><b>Dia cumprido.</b> A revisão do que você estudou está feita. As revisões espaçadas abaixo são um extra.</div>`;
-      h += `<ul class="lista">`;
-      const prim = pend[0];
+    const nomes = [...new Set(pend.map(id => B[id].discNome))];
+    const cartas = nomes.length > 2 ? `${nomes.slice(0, 2).join(", ")} e mais ${nomes.length - 2}` : nomes.join(" e ");
+    const tot = ids.length, feitosN = tot - pend.length;
+    const frac = tot ? feitosN / tot : 1, C = 2 * Math.PI * 48;
+    const anel = `<svg class="anel" width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="${feitosN} de ${tot} assuntos revisados"><circle cx="56" cy="56" r="48" fill="none" stroke="var(--line-2)" stroke-width="10"/><circle cx="56" cy="56" r="48" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" opacity="${frac > 0 ? 1 : 0}" transform="rotate(-90 56 56)"/><text x="56" y="58" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="30" fill="var(--ink)">${tot ? feitosN : "✓"}</text>${tot ? `<text x="56" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--muted)">de ${tot}</text>` : ""}</svg>`;
+    let h = `<div class="hero"><div class="hero-top">${anel}<div class="hero-txt"><span class="eyebrow">Revisão de hoje</span>`;
+    if (!tot) h += `<b>Nada do último estudo para revisar agora</b><span>Se você estudou ontem, os cartões entram na atualização das 11h.</span></div></div>`;
+    else if (pend.length) h += `<b>${esc(cartas)}</b><span>${u ? `estudo de ${sem(u)} ${br(u)} · ` : ""}${plural(nOntem, "cartão", "cartões")} · uns ${Math.max(1, Math.round(nOntem * 25 / 60))} min</span></div></div><button class="cta" id="rv-go" type="button">${feitosN ? "Continuar revisão" : "Começar revisão"} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+    else h += `<b>Missão do dia cumprida</b><span>A revisão do que você estudou está feita.</span></div></div>`;
+    if (tot) {
+      h += `<details class="assuntos"><summary>${pend.length ? "Ver os assuntos" : "Refazer um assunto"} (${tot})</summary><ul class="lista">`;
       for (const id of ids) {
         const b = B[id], ok = feitos.has(id), n = devidos(b, t).length;
-        h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b>` +
-          `<span class="m">${b.origem === "caderno" ? "Seu caderno de erros" : esc(b.ref)} · estudado em ${br(b.data)} · ${ok ? plural(b.cards.length, "cartão", "cartões") : plural(n, "cartão", "cartões") + (n < b.cards.length ? ` de ${b.cards.length}` : "")}</span></div>` +
-          (ok ? `<button class="btn" data-ref="${id}" type="button">Refazer</button>` : `<button class="btn${id === prim ? " primary" : ""}" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
+        h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b><span class="m">${ok ? plural(b.cards.length, "cartão", "cartões") : plural(n, "cartão", "cartões")}</span></div>` +
+          (ok ? `<button class="btn" data-ref="${id}" type="button">Refazer</button>` : `<button class="btn" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
       }
-      h += `</ul>`;
+      h += `</ul></details>`;
     }
     h += `</div>`;
-    // Revisões espaçadas: sem lista nem total, só a meta do dia e lotes de 10.
-    const aberta = !pend.length || st.dia.espAberta;
-    h += `<details class="parte esp"${aberta ? " open" : ""}><summary class="parte-h"><b>Revisões espaçadas</b><span>${!f.length ? "em dia" : metaOk ? "meta cumprida" : `${Math.min(feitosEsp, META_ESP)} de ${META_ESP} hoje`}</span></summary>`;
-    if (!f.length) h += `<p class="vazio">Tudo em dia. Nada mais para revisar hoje.</p>`;
-    else {
-      h += `<div class="meta"><div class="barra-meta"><i style="width:${Math.min(100, Math.round(100 * feitosEsp / META_ESP))}%"></i></div>`;
-      h += metaOk ? `<p class="note">Meta de hoje cumprida. O que sobrou volta nos próximos dias, sem acumular aqui.</p>` : `<p class="note">Os assuntos de dias anteriores que voltaram pelo calendário, seus erros primeiro. Faça em lotes de ${LOTE}; a meta é ${META_ESP} por dia.</p>`;
-      h += `<div class="btns"><button class="btn${pend.length || metaOk ? "" : " primary"}" id="rv-lote" type="button">${metaOk ? `Adiantar mais ${Math.min(LOTE, f.length)}` : `Revisar um lote de ${Math.min(LOTE, f.length)}`}</button></div></div>`;
-    }
-    h += `</details>`;
-    h += `<div class="foot"><span>Cartões de ${esc(br(D.gerado.slice(0, 10)) + " " + D.gerado.slice(11))}</span></div><div class="prox">${proximos()}</div>`;
     $("rv-body").innerHTML = h;
+    const go = $("rv-go"); if (go) go.onclick = () => iniciar("rv-body", "rev", B[pend[0]], devidos(B[pend[0]], t));
     $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));
     $("rv-body").querySelectorAll("[data-ref]").forEach(el => el.onclick = () => iniciar("rv-body", "treino", B[el.dataset.ref], B[el.dataset.ref].cards));
+    // Revisões espaçadas: uma linha discreta, sem total acumulado.
+    $("esp-l").innerHTML = f.length ? `<div class="esp-l"><span>Revisões espaçadas · ${metaOk ? "meta cumprida" : `${Math.min(feitosEsp, META_ESP)} de ${META_ESP} hoje`}</span><button class="link" id="rv-lote" type="button">${metaOk ? "Adiantar 10" : "Lote de " + Math.min(LOTE, f.length)}</button></div><div class="prox">${proximos()}</div>` : `<div class="prox">${proximos()}</div>`;
     const lt = $("rv-lote"); if (lt) lt.onclick = loteIniciar;
-    const de = $("rv-body").querySelector("details.esp"); if (de) de.ontoggle = () => { st.dia.espAberta = de.open; salvar(); };
+    $("rv-sum").textContent = pend.length ? `${feitosN} de ${tot}` : "dia cumprido";
     resumo(nOntem);
   }
 
@@ -239,15 +266,22 @@
     return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0); // só a parte "último estudo"
   }
 
+  function sequencia() { const t = HOJE(); let n = 0, d = st.h[t] ? t : mais(t, -1); while (st.h[d]) { n++; d = mais(d, -1); } return n; }
   function resumo(restantes) {
     const t = HOJE();
     $("st-hoje").textContent = restantes === undefined ? "–" : restantes ? `${restantes}` : "ok";
     let ok = 0, er = 0;
     for (let k = 0; k < 7; k++) { const h = st.h[mais(t, -k)]; if (h) { ok += h.ok; er += h.er; } }
     $("st-acerto").textContent = ok + er ? `${Math.round(100 * ok / (ok + er))}%` : "–";
-    let seq = 0, d = st.h[t] ? t : mais(t, -1);
-    while (st.h[d]) { seq++; d = mais(d, -1); }
-    $("st-seq").textContent = seq;
+    const seq = sequencia();
+    $("st-seq").textContent = plural(seq, "dia seguido", "dias seguidos");
+    const letras = ["D", "S", "T", "Q", "Q", "S", "S"];
+    let d7 = "";
+    for (let k = 6; k >= 0; k--) { const dd = mais(t, -k); const w = new Date(dd + "T12:00:00").getDay(); d7 += `<div class="dia${st.h[dd] ? " on" : ""}${k === 0 ? " hoje" : ""}"><i></i>${letras[w]}</div>`; }
+    $("dias7").innerHTML = d7;
+    const agora = new Date(), hr = agora.getHours();
+    $("ola-data").textContent = agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
+    $("ola-n").textContent = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
     const dd = dias(t, PROVA); $("countdown").textContent = dd > 0 ? dd : dd === 0 ? "Hoje" : "–";
   }
 
@@ -260,46 +294,84 @@
     passo(alvo, true);
   }
 
+  const X_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
   function passo(alvo, rolar) {
     const r = runs[alvo]; if (!r) return;
     const box = $(alvo);
-    let h = `<div class="run"><button class="btn voltar" data-a="sair" type="button"><span aria-hidden="true">←</span> ${alvo === "rv-body" ? "Voltar à lista" : alvo === "fc-body" ? "Sair do reforço" : "Sair do treino"}</button><div class="topo">`;
-    if (r.b) h += `<span class="eyebrow">${esc(r.b.discNome)}${r.modo === "treino" ? " · treino" : ""}</span>`;
-    else h += `<span class="eyebrow">${esc(r.titulo || "Treino rápido")}</span>`;
-    h += `</div>`;
-    if (r.b) {
-      h += `<h3>${esc(curto(r.b.topico))}</h3>`;
-      // O resumo só aparece no fim do bloco: primeiro você tenta lembrar, depois confere.
-      if (r.fim) {
-        if (r.b.erros && r.b.erros.length) h += `<details class="pontos erros" open><summary>Seus erros deste tema (${r.b.erros.length})</summary><ul>${r.b.erros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
-        if (r.b.pontos.length) h += `<details class="pontos"${r.b.erros && r.b.erros.length ? "" : " open"}><summary>${r.b.origem === "caderno" ? "Seus erros (caderno)" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+    const total = r.itens.length, k = Math.min(r.k, total);
+    let h = `<div class="run"><div class="run-top"><button class="run-x" data-a="sair" type="button" aria-label="${alvo === "rv-body" ? "Voltar ao início" : alvo === "fc-body" ? "Sair do reforço" : "Sair do treino"}">${X_SVG}</button><div class="prog"><i style="width:${Math.round(100 * (r.fim ? 1 : k / Math.max(1, total)))}%"></i></div><span class="run-n">${r.fim ? total : k + 1}/${total}</span></div>`;
+    if (r.fim) {
+      let extra = "";
+      if (r.b) {
+        // O resumo só aparece no fim do bloco: primeiro você tenta lembrar, depois confere.
+        if (r.b.erros && r.b.erros.length) extra += `<details class="pontos erros"><summary>Seus erros deste tema (${r.b.erros.length})</summary><ul>${r.b.erros.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
+        if (r.b.pontos.length) extra += `<details class="pontos"><summary>${r.b.origem === "caderno" ? "Seus erros (caderno)" : "Pontos-chave · " + esc(r.b.ref)}</summary><ul>${r.b.pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
       }
-    }
-    if (r.fim) h += fim(r);
-    else {
+      h += fim(r).replace('<div class="fim-acoes">', extra + '<div class="fim-acoes">');
+    } else {
       const { c, b, antes, rep: repete } = r.itens[r.k];
-      const marca = repete ? "de novo, até acertar" : antes ? "você errou no app" : c.o === "c" ? "do seu caderno de erros" : c.e ? "veio de um erro seu" : "";
-      h += `<div class="flash"><div class="eyebrow">Cartão ${r.k + 1} de ${r.itens.length}${!r.b ? " · " + esc(b.discNome) + (r.esp ? " · " + esc(curto(b.topico)) : "") : ""}${marca ? " · " + marca : ""}</div><p class="q">${esc(c.q)}</p>`;
-      if (r.aberto) h += `<p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>Por quê:</b> ${esc(c.w)}</p>` : ""}<div class="s">${esc(c.s)}</div>`;
-      if (r.nota) h += r.nota;
-      if (r.reportando) {
-        h += `<div class="reportar"><b>O que há de errado com este cartão?</b><div class="chips">${MOTIVOS.map((m, i) => `<button class="chip" data-a="rpm" data-i="${i}" type="button">${m}</button>`).join("")}</div><button class="link" data-a="rpx" type="button">Cancelar</button></div></div></div>`;
-        box.innerHTML = h; box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a, el));
-        return;
+      const marca = repete ? "de novo" : antes ? "errou no app" : c.o === "c" ? "seu erro" : c.e ? "veio de um erro" : "";
+      h += `<div class="run-tags"><span class="d">${esc(b.discNome)}</span><span class="t">${esc(curto(b.topico))}</span>${marca ? `<span class="mk">${marca}</span>` : ""}</div>`;
+      h += `<div class="flash${r.aberto ? "" : " fechado"}" id="cartao-${alvo}"${r.aberto ? "" : ` data-a="ver" role="button" tabindex="0" aria-label="Mostrar resposta"`}><p class="q">${esc(c.q)}</p>`;
+      if (!r.aberto) h += `<div class="toque">Pense na resposta e toque para ver</div>`;
+      else {
+        h += `<div class="sep"></div><p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>POR QUÊ</b>${esc(c.w)}</p>` : ""}`;
+        if (r.nota) h += r.nota;
+        if (r.reportando) h += `<div class="reportar"><b>O que há de errado com este cartão?</b><div class="chips">${MOTIVOS.map((m, i) => `<button class="chip" data-a="rpm" data-i="${i}" type="button">${m}</button>`).join("")}</div><button class="link" data-a="rpx" type="button">Cancelar</button></div>`;
+        h += `<div class="rod"><span class="s">${esc(c.s || "")}</span><button class="rep" data-a="rpt" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>Reportar</button></div>`;
       }
-      h += `<div class="btns">`;
-      if (!r.aberto) h += `<button class="btn primary grow" data-a="ver" type="button">Mostrar resposta</button>`;
-      else if (!r.nota) h += `<button class="btn ok grow" data-a="ok" type="button">Lembrei</button><button class="btn du grow" data-a="du" type="button">Dúvida</button><button class="btn no grow" data-a="no" type="button">Errei</button>`;
-      else h += `<button class="btn primary grow" data-a="seg" type="button">Próximo</button>`;
-      h += `</div><button class="link reportar-link" data-a="rpt" type="button">Reportar cartão</button></div>`;
+      h += `</div>`;
+      if (!r.aberto) h += `<div class="acoes um"><button class="ac go" data-a="ver" type="button">Mostrar resposta</button></div>`;
+      else if (r.reportando) h += "";
+      else if (!r.nota) {
+        if (pref.gestos) h += `<div class="dica"><span>← errei</span><span>↑ dúvida</span><span>lembrei →</span></div>`;
+        h += `<div class="acoes"><button class="ac no" data-a="no" type="button">Errei</button><button class="ac" data-a="du" type="button">Dúvida</button><button class="ac ok" data-a="ok" type="button">Lembrei</button></div>`;
+      } else h += `<div class="acoes um"><button class="ac go" data-a="seg" type="button">Próximo</button></div>`;
     }
     h += `</div>`;
     box.innerHTML = h;
     foco(alvo === "rv-body" ? "rev" : alvo === "fc-body" ? "foco" : "treino");
-    if (alvo === "rv-body") $("rv-sum").textContent = r.fim ? "concluído" : `${r.ok} lembrei · ${r.du} dúvida · ${r.er} errei`;
-    box.querySelectorAll("[data-a]").forEach(el => el.onclick = () => acao(alvo, el.dataset.a, el));
-    if (rolar) window.scrollTo({ top: 0, behavior: "smooth" });
+    box.querySelectorAll("[data-a]").forEach(el => el.onclick = ev => { ev.stopPropagation(); acao(alvo, el.dataset.a, el); });
+    const cartao = $("cartao-" + alvo);
+    if (cartao && r.aberto && !r.nota && !r.reportando && pref.gestos) gestos(cartao, alvo);
+    if (rolar) window.scrollTo({ top: 0 });
   }
+
+  // Deslizar o cartão aberto: direita = lembrei, esquerda = errei, para cima = dúvida.
+  function gestos(el, alvo) {
+    let x0 = null, y0 = 0, dx = 0, dy = 0;
+    const limpar = () => { el.style.transform = ""; el.classList.remove("arr-ok", "arr-no", "arr-du"); };
+    el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; x0 = e.clientX; y0 = e.clientY; dx = dy = 0; el.style.transition = "none"; });
+    el.addEventListener("pointermove", e => {
+      if (x0 === null) return;
+      dx = e.clientX - x0; dy = e.clientY - y0;
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      el.style.transform = `translate(${dx}px, ${Math.min(0, dy)}px) rotate(${dx / 25}deg)`;
+      el.classList.toggle("arr-ok", dx > 60); el.classList.toggle("arr-no", dx < -60); el.classList.toggle("arr-du", dy < -60 && Math.abs(dx) < 60);
+    });
+    const fim_ = () => {
+      if (x0 === null) return; x0 = null; el.style.transition = "";
+      const a = dx > 90 ? "ok" : dx < -90 ? "no" : (dy < -90 && Math.abs(dx) < 60) ? "du" : null;
+      if (a) { if (navigator.vibrate) navigator.vibrate(12); acao(alvo, a); } else limpar();
+    };
+    el.addEventListener("pointerup", fim_); el.addEventListener("pointercancel", () => { x0 = null; el.style.transition = ""; limpar(); });
+  }
+
+  // Atalhos no computador: Espaço vira, 1/2/3 avaliam, Enter avança, Esc sai, R reporta.
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("input, textarea")) return;
+    const modo = document.body.dataset.modo; if (!modo) return;
+    const alvo = modo === "rev" ? "rv-body" : modo === "foco" ? "fc-body" : "tr-body";
+    const r = runs[alvo]; if (!r) return;
+    const k = e.key;
+    let a = null;
+    if (k === "Escape") a = "sair";
+    else if (r.fim) return;
+    else if (!r.aberto && (k === " " || k === "Enter")) a = "ver";
+    else if (r.aberto && r.nota && (k === "Enter" || k === " ")) a = "seg";
+    else if (r.aberto && !r.nota && !r.reportando) a = { "1": "ok", "2": "du", "3": "no", "r": "rpt", "R": "rpt" }[k] || null;
+    if (a) { e.preventDefault(); acao(alvo, a); }
+  });
 
   function acao(alvo, a, el) {
     const r = runs[alvo], t = HOJE();
@@ -353,7 +425,7 @@
         const ant = st.cad[key];
         r.linha = ant && !ant.feito ? ant.linha : `${br(t)} – (${c.s}) ${c.q} → ${c.a}`;
         st.cad[key] = ant && !ant.feito ? { ...ant, n: ant.n + 1 } : { d: t, linha: r.linha, n: 1, feito: false, de_novo: !!(ant && ant.feito) };
-        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta no fim desta sessão e amanhã. A linha ficou guardada em “Para o caderno”, na tela inicial (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta no fim desta sessão e amanhã. A linha ficou guardada em Mais › Para o caderno (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
       } else {
         const ant = st.rec[key];
         st.rec[key] = { d: t, n: (ant && !ant.feito ? ant.n : 0) + 1, feito: false };
@@ -394,52 +466,60 @@
     if (alvo === "rv-body" && r.fim) resumo(restantesHoje());
   }
 
+  const ESTRELA = `<svg width="30" height="30" viewBox="0 0 24 24" fill="var(--on-gold)" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
   function fim(r) {
-    const tent = r.ok + r.du + r.er;
-    let h = `<div class="fim"><b>Lembrei ${r.ok} · com dúvida ${r.du} · errei ${r.er}.</b> `;
-    if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="prox-passo"><b>Assunto fraco hoje.</b> O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
+    const tent = r.ok + r.du + r.er, t = HOJE();
+    const diaOk = r.alvo === "rv-body" && r.modo === "rev" && st.dia.ids.length && st.dia.ids.every(i => st.dia.feitos.includes(i));
+    let tit, sub;
+    if (r.modo === "foco") { tit = r.saiu ? "Assunto recuperado" : "Reforço feito"; sub = `${r.pct}% de acerto em ${esc(r.tema.nome)}`; }
+    else if (r.esp) { const dia = st.dia.esp || 0; tit = dia >= META_ESP ? "Meta de hoje cumprida" : "Lote concluído"; sub = dia >= META_ESP ? `${dia} revisões espaçadas hoje` : `${Math.min(dia, META_ESP)} de ${META_ESP} revisões espaçadas hoje`; }
+    else if (diaOk) { tit = "Missão do dia cumprida"; sub = "Você revisou tudo o que estudou."; }
+    else if (r.alvo === "rv-body" && r.b) { tit = "Assunto revisado"; sub = esc(r.b.discNome + " · " + curto(r.b.topico)); }
+    else { tit = "Treino concluído"; sub = plural(tent, "resposta", "respostas"); }
+    let h = `<div class="fim"><div class="fim-top"><div class="medalha">${ESTRELA}</div><h2>${tit}</h2><p>${sub}</p></div>`;
+    h += `<div class="placar"><div><b style="color:var(--ok)">${r.ok}</b><span>lembrei</span></div><div><b>${r.du}</b><span>dúvida</span></div><div><b style="color:var(--no)">${r.er}</b><span>errei</span></div></div>`;
+    if (diaOk) { const n = sequencia(); h += `<div class="caixa"><div class="eyebrow">Sequência</div><b>${plural(n, "dia seguido", "dias seguidos")}</b> de estudo. Amanhã tem mais.</div>`; }
+    if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="caixa alerta"><div class="eyebrow">Assunto fraco hoje</div>O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
     if (r.modo === "foco") {
-      h += r.saiu ? `<div class="cumprido" style="margin:8px 0 0"><b>Assunto recuperado.</b> Duas sessões seguidas acima de 80%: ele sai do foco e abre vaga para o próximo.</div>` :
-        `Reforço com ${r.pct}% de acerto. `;
-      h += `<div class="prox-passo"><b>Agora a parte que mais conta:</b> resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã na revisão.</div>`;
-      return h + `</div><div class="btns"><button class="btn primary" data-a="fcvolta" type="button">Voltar ao foco</button></div>`;
+      if (r.saiu) h += `<div class="caixa"><div class="eyebrow" style="color:var(--ok)">Saiu do foco</div>Duas sessões seguidas acima de 80%: ele sai do foco e abre vaga para o próximo.</div>`;
+      h += `<div class="caixa"><div class="eyebrow">Agora a parte que mais conta</div>Resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã.</div>`;
+      return h + `<div class="fim-acoes"><button class="cta" data-a="fcvolta" type="button">Voltar ao foco</button></div></div>`;
     }
+    const amanha = D.blocos.reduce((s, b) => s + devidos(b, mais(t, 1)).length, 0);
+    const volta = r.er + r.du ? (r.er + r.du === 1 ? "O cartão que você errou ou marcou com dúvida volta amanhã." : `Os ${r.er + r.du} cartões que você errou ou marcou com dúvida voltam amanhã.`) : "Nenhum erro nesta sessão.";
     if (r.esp) {
-      const resta = fila(HOJE()).length, dia = st.dia.esp || 0;
-      h += dia >= META_ESP ? "Meta de hoje cumprida. " : `Hoje: ${Math.min(dia, META_ESP)} de ${META_ESP}. `;
-      h += r.er + r.du ? "Os que você errou ou marcou com dúvida voltam amanhã." : "";
-      if (r.regs && r.regs.length) {
-        h += `<div class="regs"><b>Revisões completas para a planilha</b> (categoria <code>REVISÃO</code>):<ul>${r.regs.map((x, i) => `<li>${esc(x.b.discNome)} · <code>${esc(x.reg)}</code> <button class="link" data-a="cpr" data-i="${i}" type="button">copiar</button></li>`).join("")}</ul></div>`;
-      }
-      h += `</div><div class="btns">${resta ? `<button class="btn${dia >= META_ESP ? "" : " primary"}" data-a="lote" type="button">${dia >= META_ESP ? "Adiantar mais um lote" : "Próximo lote"}</button>` : ""}<button class="btn${resta && dia < META_ESP ? "" : " primary"}" data-a="lista" type="button">Voltar à lista</button></div>`;
+      const resta = fila(t).length, dia = st.dia.esp || 0;
+      h += `<div class="caixa"><div class="eyebrow">O que volta amanhã</div>${volta}</div>`;
+      if (r.regs && r.regs.length) h += `<div class="caixa regs"><div class="eyebrow">Para a planilha · categoria REVISÃO</div><ul>${r.regs.map((x, i) => `<li>${esc(x.b.discNome)} · <code>${esc(x.reg)}</code> <button class="link" data-a="cpr" data-i="${i}" type="button">copiar</button></li>`).join("")}</ul></div>`;
+      h += `<div class="fim-acoes">${resta ? `<button class="cta${dia >= META_ESP ? " sec" : ""}" data-a="lote" type="button">${dia >= META_ESP ? "Adiantar mais um lote" : "Próximo lote"}</button>` : ""}<button class="cta${resta && dia < META_ESP ? " sec" : ""}" data-a="lista" type="button">Voltar ao início</button></div></div>`;
       return h;
     }
     if (r.modo === "rev" && r.b) {
       const vs = r.b.cards.map(c => vence(est(r.b, c))).sort();
-      if (vs.length && vs[0] < APOS) h += `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.`;
-      else if (vs.length) h += "Assunto em dia: os cartões só voltam se você errar o tema em questões, no treino ou no foco.";
-      h += `<br>Na planilha: categoria <code>REVISÃO</code>, ${esc(r.b.discNome)}, comentário <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button>`;
-    } else h += r.er + r.du ? "Os que você errou ou respondeu com dúvida voltam amanhã na revisão." : "Nenhum erro.";
-    h += `</div><div class="btns">`;
+      const prox = vs.length && vs[0] < APOS ? `Próxima revisão deste assunto: ${sem(vs[0])} ${br(vs[0])}.` : vs.length ? "Assunto em dia: os cartões só voltam se você errar o tema em questões, no treino ou no foco." : "";
+      h += `<div class="caixa"><div class="eyebrow">O que volta</div>${volta} ${prox}</div>`;
+      h += `<div class="caixa regs"><div class="eyebrow">Para a planilha · categoria REVISÃO</div>${esc(r.b.discNome)} · <code>${esc(r.reg)}</code> <button class="link" data-a="cp" type="button">copiar</button></div>`;
+    } else h += `<div class="caixa"><div class="eyebrow">O que volta amanhã</div>${volta}${amanha ? ` Amanhã: ${plural(amanha, "cartão", "cartões")} na revisão.` : ""}</div>`;
+    h += `<div class="fim-acoes">`;
     if (r.alvo === "rv-body") {
       const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
-      h += tem ? `<button class="btn primary" data-a="prox" type="button">Próximo assunto</button><button class="btn" data-a="lista" type="button">Ver a lista</button>` : `<button class="btn primary" data-a="lista" type="button">Ver a lista</button>`;
-    } else h += `<button class="btn primary" data-a="denovo" type="button">Mais 10 cartões</button><button class="btn" data-a="sair" type="button">Sair do treino</button>`;
-    return h + `</div>`;
+      h += tem ? `<button class="cta" data-a="prox" type="button">Próximo assunto</button><button class="cta sec" data-a="lista" type="button">Voltar ao início</button>` : `<button class="cta" data-a="lista" type="button">Voltar ao início</button>`;
+    } else h += `<button class="cta" data-a="denovo" type="button">Mais 10 cartões</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
+    return h + `</div></div>`;
   }
 
   // ---------- Treino rápido ----------
   let filtro = "todas";
   function treinoInicio() {
     delete runs["tr-body"];
-    if (!runs["rv-body"]) foco(null);
+    if (!runs["rv-body"] && !runs["fc-body"]) foco(null);
     paineis();
     const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
-    let h = `<div class="chips" role="group" aria-label="Disciplina">`;
+    let h = `<div class="head"><h2 class="title">Escolha o que treinar</h2></div><div class="chips" role="group" aria-label="Disciplina">`;
     h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
     h += `<button class="chip" data-f="erros" aria-pressed="${filtro === "erros"}" type="button">Só os que errei</button>`;
     for (const [k, n] of discs) h += `<button class="chip" data-f="${k}" aria-pressed="${filtro === k}" type="button">${esc(n)}</button>`;
-    h += `</div><div class="pad"><p class="note">Mistura assuntos para fixar. Acertar aqui não mexe no calendário; errar faz o cartão voltar amanhã na revisão.</p><p class="erro" id="tr-erro"></p><div class="btns"><button class="btn primary" id="tr-go" type="button">Começar</button></div></div>`;
+    h += `</div><div class="pad"><p class="erro" id="tr-erro"></p><button class="cta" id="tr-go" type="button">Começar treino</button></div>`;
     $("tr-body").innerHTML = h;
     $("tr-body").querySelectorAll("[data-f]").forEach(el => el.onclick = () => { filtro = el.dataset.f; treinoInicio(); });
     $("tr-go").onclick = treinoComecar;
@@ -478,7 +558,11 @@
   }
 
   // ---------- Para o caderno ----------
-  function paineis() { if (D) { cadernoRender(); desempenhoRender(); reportadosRender(); if (!runs["fc-body"] && !focoPrep) focoRender(); } }
+  function paineis() { if (D) { cadernoRender(); desempenhoRender(); reportadosRender(); if (!runs["fc-body"] && !focoPrep) focoRender(); badge(); } }
+  function badge() {
+    const n = Object.values(st.cad || {}).filter(x => !x.feito).length + Object.values(st.rec || {}).filter(x => !x.feito).length + Object.keys(st.rep || {}).filter(k => { const f = achar(k); return f && f.c.q === st.rep[k].q; }).length;
+    const el = $("badge-mais"); el.hidden = !n; el.textContent = n > 99 ? "99+" : n;
+  }
   function achar(key) { const [bid, k] = key.split("|"); const b = B[bid]; const c = b && b.cards.find(x => x.k === k); return c ? { b, c } : null; }
 
   function cadernoRender() {
@@ -584,7 +668,7 @@
     $("rp-body").innerHTML = h;
     $("rp-cp").onclick = () => copiar(texto, null, $("rp-cp"));
     $("rp-body").querySelectorAll("[data-des]").forEach(el => el.onclick = () => { delete st.rep[el.dataset.des]; salvar(); reportadosRender(); });
-    salvar();
+    salvar(); badge();
   }
 
   // ---------- Foco da semana: encontrar e recuperar ----------
@@ -626,25 +710,47 @@
   }
   let focoPrep = false;
   function focoSair() { focoPrep = false; if (!runs["rv-body"] && !runs["tr-body"]) foco(null); focoRender(); }
+  // Nota do assunto: o pior entre cartões (5+ respostas) e questões da planilha (10+).
+  function notaTema(x) { const v = []; if (x.n >= 5) v.push(x.pct); if (x.qn >= 10) v.push(x.qpct); return v.length ? Math.min(...v) : null; }
   function focoRender() {
     const T = temas(), espera = focoAtualizar(T), t = HOJE();
     $("fc-sum").textContent = st.foco.length ? `${plural(st.foco.length, "assunto", "assuntos")}` : "nenhum crítico";
-    let h = "";
-    if (!st.foco.length) h += `<p class="vazio">Nenhum assunto crítico agora. Continue avançando no edital: seus erros em questões e nos cartões vão apontar o próximo foco.</p>`;
-    else {
-      h += `<p class="note pad-x">Só os assuntos em que você está errando, no máximo ${FOCO_MAX} por vez. Um reforço por semana em cada um: cartões do tema e depois questões novas. O assunto sai do foco com duas sessões seguidas acima de 80%.</p><ul class="lista">`;
-      for (const f of st.foco) {
-        const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
-        const info = [x.qn ? `questões ${x.qpct}% em ${x.qn}` : "", x.pct !== null ? `cartões ${x.pct}% em ${x.n}` : "", x.rep ? `${plural(x.rep, "erro do caderno repetido", "erros do caderno repetidos")} no app` : ""].filter(Boolean).join(" · ");
-        const hist = f.s.length ? `Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}` : "Ainda sem reforço";
-        h += `<li class="item ${x.bloco}"><span class="barc"></span><div><b>${esc(x.discNome)} · ${esc(x.nome)}</b><span class="m">${esc(info)}</span><span class="m">${esc(hist)}${cedo ? ` · próximo a partir de ${br(mais(ult, 7))}` : ""}</span></div>` +
-          `<button class="btn${cedo ? "" : " primary"}" data-fc="${esc(f.k)}" type="button">Reforçar</button></li>`;
-      }
-      h += `</ul>`;
-      if (espera) h += `<p class="note pad-x">${plural(espera, "outro assunto crítico espera", "outros assuntos críticos esperam")} a vez.</p>`;
+    const todos = Object.values(T);
+    const nCr = todos.filter(critico).length;
+    const comNota = todos.map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && !critico(z.x));
+    const nAt = comNota.filter(z => z.v < 85).length, nDo = comNota.filter(z => z.v >= 85).length;
+    let h = `<div class="resumo3"><div class="r-cr"><b>${nCr}</b><span>${nCr === 1 ? "crítico" : "críticos"}</span></div><div class="r-at"><b>${nAt}</b><span>em atenção</span></div><div class="r-do"><b>${nDo}</b><span>${nDo === 1 ? "dominado" : "dominados"}</span></div></div>`;
+    if (!st.foco.length) h += `<div class="caixa">Nenhum assunto crítico agora. Continue avançando no edital: seus erros em questões e nos cartões vão apontar o próximo foco.</div>`;
+    for (const f of st.foco) {
+      const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
+      const v = notaTema(x);
+      const fonte = x.qn >= 10 && (x.n < 5 || x.qpct <= x.pct) ? `em ${x.qn} questões` : x.n ? `em ${x.n} respostas nos cartões` : "";
+      const nCards = reforcoCartoes(x).length;
+      h += `<div class="foco-card"><div class="fh"><b>EM FOCO</b><span>${f.s.length ? `reforço ${f.s.length + 1}` : `desde ${br(f.desde)}`}</span></div><h3>${esc(x.discNome)} · ${esc(x.nome)}</h3>`;
+      if (v !== null) h += `<div class="metr"><div class="l"><span>Acerto ${esc(fonte)}</span><b>${v}%</b></div><div class="barra"><i style="width:${v}%;--c:var(--no)"></i><span class="alvo" title="meta 80%"></span></div></div>`;
+      else if (x.rep) h += `<p class="note">${plural(x.rep, "erro do caderno que você ainda repete", "erros do caderno que você ainda repete")} no app.</p>`;
+      if (f.s.length) h += `<p class="note">Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}</p>`;
+      h += `<div class="passos"><div><b>1</b>Reler erros</div><div><b>2</b>${nCards} cartões</div><div><b>3</b>Questões</div></div>`;
+      h += `<button class="cta${cedo ? " sec" : ""}" data-fc="${esc(f.k)}" type="button">${cedo ? `Reforçar de novo (o ideal é ${br(mais(ult, 7))})` : "Começar reforço"}</button></div>`;
     }
+    const filaF = todos.filter(x => !st.foco.some(f => f.k === x.k)).map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && z.v < 85).sort((a, b) => a.v - b.v).slice(0, 6);
+    if (filaF.length) {
+      h += `<div class="card pad" style="padding-top:16px"><div class="seq-h" style="margin-bottom:10px"><b>Na fila do foco</b><span class="sum">${espera ? plural(espera, "crítico esperando", "críticos esperando") : "em atenção"}</span></div><div class="filafoco">`;
+      for (const { x, v } of filaF) h += `<div class="ff"><span>${esc(x.nome)}</span><div class="barra"><i style="width:${v}%;--c:${critico(x) ? "var(--no)" : "var(--gold)"}"></i></div><span>${v}%</span></div>`;
+      h += `</div></div>`;
+    }
+    h += `<p class="note">No máximo ${FOCO_MAX} assuntos por vez, um reforço por semana em cada. O assunto sai do foco com duas sessões seguidas acima de 80%.</p>`;
     $("fc-body").innerHTML = h;
     $("fc-body").querySelectorAll("[data-fc]").forEach(el => el.onclick = () => reforcoPrep(el.dataset.fc));
+    focoTeaser(T);
+  }
+  // Atalho na tela Hoje para o assunto mais fraco em foco.
+  function focoTeaser(T) {
+    const el = $("fc-teaser"); if (!el) return;
+    const f = st.foco[0]; if (!f || !T[f.k]) { el.innerHTML = ""; return; }
+    const x = T[f.k], v = notaTema(x);
+    el.innerHTML = `<button class="linha-acao" id="fc-atalho" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--no)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="tx"><small>FOCO DA SEMANA${st.foco.length > 1 ? ` · ${st.foco.length}` : ""}</small><b>${esc(x.nome)}</b><span>${v !== null ? `${v}% de acerto · ` : ""}reforço de uns 20 min</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    $("fc-atalho").onclick = () => aba("foco");
   }
   // Primeiro relê os erros e os pontos-chave (reaprender), depois faz os cartões do tema.
   function reforcoPrep(k) {
@@ -653,11 +759,11 @@
     const erros = x.blocos.flatMap(b => b.erros || (b.origem === "caderno" ? b.pontos : []));
     const pontos = x.blocos.filter(b => b.origem === "material").flatMap(b => b.pontos);
     const sel = reforcoCartoes(x);
-    let h = `<div class="run"><button class="btn voltar" id="fc-voltar" type="button"><span aria-hidden="true">←</span> Voltar ao foco</button><div class="topo"><span class="eyebrow">${esc(x.discNome)} · reforço</span></div><h3>${esc(x.nome)}</h3>`;
-    h += `<p class="note" style="margin:0 0 8px">Passo 1: releia com calma o que você errou e os pontos-chave. Passo 2: cartões do tema. Passo 3: questões novas.</p>`;
+    let h = `<div class="run"><div class="run-top"><button class="run-x" id="fc-voltar" type="button" aria-label="Voltar ao foco">${X_SVG}</button><div class="prog"><i style="width:0%"></i></div><span class="run-n">passo 1</span></div><div class="run-tags"><span class="d">${esc(x.discNome)}</span><span class="t">reforço</span></div><h3>${esc(x.nome)}</h3>`;
+    h += `<p class="note">Releia com calma o que você errou e os pontos-chave. Depois vêm os cartões do tema e, por fim, questões novas.</p>`;
     if (erros.length) h += `<details class="pontos erros" open><summary>Seus erros neste assunto (${erros.length})</summary><ul>${[...new Set(erros)].map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
     if (pontos.length) h += `<details class="pontos" open><summary>Pontos-chave</summary><ul>${pontos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`;
-    h += `<div class="btns"><button class="btn primary" id="fc-go" type="button">Começar os cartões (${sel.length})</button></div></div>`;
+    h += `<div class="fim-acoes"><button class="cta" id="fc-go" type="button">Começar os cartões (${sel.length})</button></div></div>`;
     $("fc-body").innerHTML = h;
     $("fc-voltar").onclick = () => { focoSair(); window.scrollTo({ top: 0, behavior: "smooth" }); };
     $("fc-go").onclick = () => {
@@ -855,10 +961,12 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alt); else alt();
   }
 
+  document.querySelectorAll(".aba").forEach(b => b.onclick = () => aba(b.dataset.aba));
+  if (matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", aplicarPref);
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); if (auth) semearNuvem();
+    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); aparenciaRender(); if (auth) semearNuvem();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";
