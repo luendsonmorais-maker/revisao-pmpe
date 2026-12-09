@@ -163,6 +163,78 @@
    "x": "Polícia Penal",
    "chave": "d93d2ce5",
    "w": "Também cabe RESE da decisão que reconhece a prescrição ou outra causa extintiva (art. 581, VIII): deferindo ou indeferindo, o recurso é o mesmo. Na execução da pena, porém, o recurso é o agravo em execução."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 44",
+   "q": "Item de prova: \"O sistema em que acusar e julgar cabem a órgãos distintos, a iniciativa da prova é da acusação e o acusado é sujeito de direitos é o sistema misto.\" Certo ou errado?",
+   "a": "Errado. Essa é a descrição do sistema acusatório (art. 3º-A do CPP). Misto é investigação inquisitiva + fase judicial acusatória.",
+   "w": "O que define o acusatório é a separação das funções e o réu como sujeito de direitos, não objeto da investigação. O misto é um híbrido em fases: a primeira inquisitiva, a segunda acusatória. A banca descreve as características do acusatório e põe o nome \"misto\" ou \"inquisitivo\" no fim."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 50",
+   "q": "Item de prova: \"Desde a redação original de 1941, o CPP adota expressamente o sistema acusatório puro.\" Certo ou errado?",
+   "a": "Errado. O CPP de 1941 não adotou o acusatório puro. A opção expressa veio com o art. 3º-A (Lei 13.964/2019).",
+   "w": "O art. 3º-A proíbe a iniciativa do juiz na fase de investigação e a substituição da atuação probatória da acusação. Antes dele, o acusatório vinha só da Constituição, e o CPP tinha traços inquisitivos. A troca típica é dizer que a opção é \"desde 1941\" ou \"implícita\"."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 41-42 e 49",
+   "q": "Réu condenado em 2º grau por roubo, com recurso especial pendente no STJ. Pode começar a cumprir a pena?",
+   "a": "Não. Nas ADCs 43, 44 e 54 (2019), o STF proibiu executar a pena antes do trânsito em julgado (CF, art. 5º, LVII; CPP, art. 283).",
+   "w": "A presunção de inocência vai até o trânsito em julgado, não até o 2º grau. Antes disso, só a prisão cautelar, com fundamento próprio. A banca cita a fase de 2016 a 2019, quando o STF admitia a execução após o 2º grau."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 41-42 e 49",
+   "q": "Réu condenado pelo Tribunal do Júri a 6 anos. A pena pode ser executada logo, antes do trânsito em julgado?",
+   "a": "Sim. No júri, a execução é imediata, qualquer que seja a pena (Tema 1068 do STF). É a exceção à regra das ADCs 43, 44 e 54.",
+   "w": "O fundamento é a soberania dos veredictos: o tribunal de apelação não pode trocar a decisão dos jurados pela sua. Por isso a regra geral (esperar o trânsito) não vale no júri. A banca põe um limite de pena (\"só acima de 15 anos\"), que o STF afastou."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 53-54",
+   "q": "Item de prova: \"Condenado em 1º grau, o réu deve ser recolhido à prisão para poder apelar.\" Certo ou errado?",
+   "a": "Errado. Não existe prisão automática por sentença de 1º grau. A preventiva é a última opção: só cabe quando as cautelares do art. 319 não bastam (art. 282, § 6º, do CPP).",
+   "w": "Prisão antes do trânsito só como cautelar, com fundamento concreto, e depois de descartadas as medidas diversas. Recolher-se para apelar era regra antiga, revogada. A banca troca \"pode, se fundamentada\" por \"deve\"."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 78 e 82-89",
+   "q": "Item de prova: \"A lei processual penal admite interpretação extensiva, mas não admite aplicação analógica contra o réu.\" Certo ou errado?",
+   "a": "Errado. O art. 3º do CPP admite os três: interpretação extensiva, aplicação analógica e princípios gerais de direito. A analogia vale mesmo contra o réu, ao contrário do Direito Penal.",
+   "w": "Norma processual não cria crime nem pena; por isso a analogia, que é proibida contra o réu no Direito Penal, é aceita no processo. Só a parte material de norma mista segue a regra penal. Desconfie de \"apenas\", \"mas não\" e \"salvo para beneficiar o réu\"."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 88",
+   "q": "A questão pede a INCORRETA. Uma alternativa diz: \"Assim como no Direito Penal, no processo penal sempre se admitem interpretação extensiva e analogia.\" Ela é a resposta?",
+   "a": "Sim, é a incorreta: no Direito Penal não cabe analogia contra o réu, então a comparação \"assim como no Direito Penal\" está errada.",
+   "w": "A frase mistura uma verdade (o processo penal admite analogia) com uma falsidade (o Direito Penal também admitiria sempre). A primeira metade certa faz o candidato aprovar o item. Confira se o comando pede a INCORRETA antes de marcar."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 84-87",
+   "q": "Item de prova: \"A lei processual penal aplica-se desde logo, em prejuízo da validade dos atos praticados sob a lei anterior.\" Certo ou errado?",
+   "a": "Errado. Aplica-se desde logo, SEM prejuízo da validade dos atos já praticados (art. 2º do CPP).",
+   "w": "É o tempus regit actum: a lei nova rege os atos futuros do processo em curso, e os atos válidos feitos sob a lei antiga continuam válidos. A banca troca \"sem\" por \"em\" ou diz que os atos antigos têm de ser refeitos."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-08",
+   "x": "Aula 00, p. 84-87",
+   "q": "Uma lei que altera o CPP foi publicada e está em vacatio legis. Ela já se aplica aos atos do processo em curso?",
+   "a": "Não. Durante a vacatio legis, a lei nova ainda não produz efeitos. A aplicação imediata do art. 2º só começa com a vigência.",
+   "w": "\"Desde logo\" quer dizer desde a vigência, não desde a publicação. Enquanto corre a vacatio, vale a lei antiga. A banca usa \"publicada\" como se fosse \"em vigor\"."
   }
  ]
 }

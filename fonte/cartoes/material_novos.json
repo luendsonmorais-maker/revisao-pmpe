@@ -723,5 +723,191 @@
     "s": "Aula 02"
    }
   ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "4 - Da ação penal militar",
+  "d": "2026-12-08",
+  "id": 45,
+  "ref": "Aula 03 (arts. 29 a 35 do CPPM) + questões do TecConcursos",
+  "p": [
+   "Ação penal militar: pública incondicionada, só por denúncia do MPM (art. 29). Exceção: requisição nos crimes dos arts. 136 a 141 do CPM (art. 31).",
+   "Denúncia obrigatória com prova do fato e indícios de autoria (art. 30); vale o in dubio pro societate.",
+   "Requisição não obriga o MPM a denunciar; oferecida a denúncia, o MP não pode desistir (art. 32), mas pode pedir a absolvição.",
+   "Juiz discorda do arquivamento: remete ao Procurador-Geral da Justiça Militar, que arquiva ou designa outro promotor.",
+   "Processo começa com o recebimento da denúncia, efetiva-se com a citação e termina com a sentença irrecorrível (art. 35)."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"Havendo requisição do Comando Militar nos crimes dos arts. 136 a 141 do CPM, o MPM fica obrigado a oferecer denúncia.\" Certo ou errado?",
+    "a": "Errado. A requisição é condição para agir, mas não obriga o MPM a denunciar; ele continua titular da ação e avalia prova e indícios.",
+    "w": "Requisição funciona como a representação no CPP: abre a porta, não empurra o MP por ela. O MP é dominus litis e não pode ser obrigado por outro Poder. A banca escreve \"vincula\" ou \"obriga\".",
+    "s": "Aula 03 (art. 31 do CPPM)"
+   },
+   {
+    "q": "O promotor recebe o IPM com prova do fato, mas só indícios (não certeza) de quem foi o autor. Ele deve denunciar?",
+    "a": "Sim. Bastam prova do fato que, em tese, seja crime e indícios de autoria (art. 30, CPPM).",
+    "w": "Na denúncia vale o in dubio pro societate: a dúvida sobre a autoria se resolve no processo, não antes dele. A certeza só é exigida para condenar. A banca exige \"prova cabal da autoria\" para denunciar.",
+    "s": "Aula 03 (art. 30 do CPPM)"
+   },
+   {
+    "q": "Durante a instrução, o promotor se convence de que o réu é inocente. Ele pode desistir da ação penal militar?",
+    "a": "Não. Oferecida a denúncia, o MP não pode desistir (art. 32, CPPM). Mas pode pedir a absolvição nas alegações finais.",
+    "w": "É o princípio da indisponibilidade: a ação é do Estado, não do promotor. Desistir e pedir absolvição são coisas diferentes; a segunda é permitida e o juiz decide. A banca diz que ele pode \"retirar a denúncia\".",
+    "s": "Aula 03 (art. 32 do CPPM)"
+   },
+   {
+    "q": "O MPM pede o arquivamento do IPM e o juiz discorda. O que o juiz faz?",
+    "a": "Remete os autos ao Procurador-Geral da Justiça Militar, que pode manter o arquivamento ou designar outro promotor para denunciar.",
+    "w": "O juiz não pode obrigar o promotor a denunciar nem denunciar ele mesmo; quem dá a palavra final é o chefe do MPM. O promotor designado é obrigado a oferecer a denúncia, pois age por delegação. A banca põe o juiz mandando o mesmo promotor denunciar.",
+    "s": "Aula 03"
+   },
+   {
+    "q": "Item de prova: \"Sem inquérito policial militar, o MPM não pode oferecer denúncia.\" Certo ou errado?",
+    "a": "Errado. O MPM tem poderes investigativos próprios e pode denunciar sem IPM, se tiver prova do fato e indícios de autoria.",
+    "w": "O IPM é dispensável: serve para formar a convicção do MP, mas não é a única fonte. O MPM também pode requisitar a instauração de IPM, mas não o instaura ele mesmo. A banca diz que o IPM é \"indispensável\" ou que o MPM \"instaura\" IPM.",
+    "s": "Aula 03 (art. 33 do CPPM)"
+   },
+   {
+    "q": "Item de prova: \"Com a Lei 13.491/2017, os crimes da legislação penal comum julgados pela Justiça Militar passaram a seguir a ação privada ou condicionada à representação prevista no CP.\" Certo ou errado?",
+    "a": "Errado. A lei mudou a competência, não a ação penal: continua pública incondicionada, em regra, salvo a requisição e a privada subsidiária.",
+    "w": "Do CP comum se importa só o tipo penal (preceito e pena); o processo segue o CPPM. Por isso um crime que no CP seria de ação privada vira, na Justiça Militar, ação pública por denúncia. A banca diz que a ação acompanha o código de origem do crime.",
+    "s": "Aula 03"
+   },
+   {
+    "q": "No processo penal militar, quando o processo começa e quando se completa a relação processual?",
+    "a": "Começa com o recebimento da denúncia pelo juiz e se efetiva com a citação do acusado (art. 35, CPPM).",
+    "w": "Oferecer a denúncia não inicia o processo; é o recebimento. A citação completa a relação, trazendo o réu. O processo termina quando a sentença se torna irrecorrível, resolva ou não o mérito. A banca põe o início no oferecimento ou na citação.",
+    "s": "Aula 03 (art. 35 do CPPM)"
+   }
+  ]
+ },
+ {
+  "disc": "DPP",
+  "t": "1 - Noções introdutórias",
+  "d": "2026-12-08",
+  "id": 49,
+  "ref": "Aula 00 (teoria e listas de questões)",
+  "p": [
+   "Lei processual no tempo: aplicação imediata, sem invalidar atos já praticados (art. 2º; isolamento dos atos processuais).",
+   "Norma mista ou material dentro de lei processual (ex.: prescrição) segue a regra penal: só retroage para beneficiar.",
+   "No espaço: territorialidade absoluta (art. 1º); ato feito no exterior por carta rogatória segue a lei do local (locus regit actum).",
+   "Art. 3º: interpretação extensiva (há norma, diz menos que quer) x analogia (não há norma, lacuna) + princípios gerais.",
+   "Fontes formais imediatas: CF, leis, tratados; mediatas: costumes, analogia, princípios gerais. Fonte material: União (art. 22, I, CF)."
+  ],
+  "c": [
+   {
+    "q": "Lei nova suprime um recurso que o réu poderia usar. O réu já tinha interposto esse recurso antes da lei. O tribunal ainda o julga?",
+    "a": "Sim. A lei processual nova vale para os atos futuros, mas não atinge o recurso já interposto, que é ato praticado sob a lei antiga (art. 2º do CPP).",
+    "w": "O CPP adota o isolamento dos atos processuais: cada ato segue a lei do tempo em que foi praticado, mesmo que a lei nova seja pior para o réu. Para a doutrina, se o prazo recursal já corria, também vale a lei antiga. A banca diz que a lei processual mais gravosa \"não se aplica aos processos em curso\".",
+    "s": "Aula 00"
+   },
+   {
+    "q": "Lei inserida no CPP aumenta o prazo de prescrição de um crime. Ela se aplica ao réu cujo processo já está em curso?",
+    "a": "Não. Prescrição é matéria penal; norma penal dentro de lei processual (heterotópica) só retroage para beneficiar o réu.",
+    "w": "O que decide é o conteúdo da norma, não o código em que ela está. Norma que mexe com punibilidade ou liberdade segue a regra penal (retroage se benéfica, não retroage se gravosa); o mesmo vale para a norma mista. A banca aplica o tempus regit actum só porque a norma está no CPP.",
+    "s": "Aula 00"
+   },
+   {
+    "q": "Uma testemunha de processo que corre no Brasil mora na França e será ouvida por carta rogatória. Qual lei processual rege esse depoimento?",
+    "a": "A lei francesa. O ato praticado no exterior segue a lei do local em que é feito (locus regit actum).",
+    "w": "O CPP vale em todo o território brasileiro (territorialidade absoluta: no Brasil nunca se aplica lei processual estrangeira). Por isso mesmo ele não alcança atos feitos em outro país. Não confunda com a extraterritorialidade da lei PENAL, que é outro assunto.",
+    "s": "Aula 00 (art. 1º do CPP)"
+   },
+   {
+    "q": "Item de prova: \"Os processos da competência da Justiça Militar seguem o CPP, e o CPPM só se aplica subsidiariamente.\" Certo ou errado?",
+    "a": "Errado. É o contrário: seguem o CPPM, e o CPP só se aplica subsidiariamente (art. 1º, III, do CPP).",
+    "w": "O art. 1º do CPP lista ressalvas: tratados, jurisdição política (crimes de responsabilidade), Justiça Militar e duas hipóteses superadas (tribunal especial e Lei de Imprensa, derrubada na ADPF 130). Ritos especiais, como o da Lei de Drogas, também vêm primeiro. A banca inverte quem é principal e quem é subsidiário.",
+    "s": "Aula 00 (art. 1º do CPP)"
+   },
+   {
+    "q": "O CPP impede o juiz cujo cônjuge atuou no processo, mas não fala de companheiro. Estender a regra ao companheiro é interpretação extensiva ou analogia?",
+    "a": "Analogia: não há norma para o caso (lacuna), e se aplica a regra de um caso semelhante.",
+    "w": "Na interpretação extensiva a norma existe e alcança o caso, só disse menos do que queria (ex.: \"sequestro\" abrange cárcere privado). Na analogia não há norma e se preenche o vazio. O art. 3º admite as duas; a banca troca os nomes.",
+    "s": "Aula 00 (art. 3º do CPP)"
+   },
+   {
+    "q": "Item de prova: \"A jurisprudência e a doutrina são fontes formais imediatas do processo penal.\" Certo ou errado?",
+    "a": "Errado. Imediatas são CF, leis e tratados; mediatas, os costumes, a analogia e os princípios gerais. Jurisprudência e doutrina, em regra, não são fontes, mas formas de interpretação.",
+    "w": "Há quem inclua a súmula vinculante entre as imediatas, por ser obrigatória. Fonte material (quem produz a norma) é a União, que legisla privativamente sobre processo (CF, art. 22, I). A banca põe a doutrina como fonte ou dá aos Estados competência geral.",
+    "s": "Aula 00"
+   },
+   {
+    "q": "Depois das ADIs do juiz das garantias (2023), quem decide sobre o recebimento da denúncia?",
+    "a": "O juiz da instrução e julgamento. A competência do juiz das garantias cessa com o oferecimento da denúncia.",
+    "w": "O texto da lei dava ao juiz das garantias até o recebimento da denúncia; o STF declarou isso inconstitucional. O juiz das garantias cuida da legalidade da investigação; quem vai julgar decide se a acusação começa. A banca usa o texto original (\"até o recebimento\").",
+    "s": "Aula 00 (art. 3º-B do CPP)"
+   }
+  ]
+ },
+ {
+  "disc": "INFO",
+  "t": "3 - Segurança da informação",
+  "d": "2026-12-08",
+  "id": 47,
+  "ref": "Aula 03 (malwares) e Aula 04 (firewall): teoria e questões erradas",
+  "p": [
+   "Vírus: anexa-se a um arquivo e depende da execução dele; worm: autônomo, propaga-se sozinho pela rede, sem hospedeiro.",
+   "Trojan: disfarça-se de programa útil e não se replica. Spyware não se propaga; keylogger grava teclas, screenlogger grava a tela.",
+   "Rootkit serve para esconder e manter o acesso, não para obtê-lo. Backdoor permite o retorno do invasor.",
+   "Firewall: controla o tráfego entre redes (camadas 3, 4 e também 7). Filtro de estado verifica a conexão TCP em andamento.",
+   "Reprodução automática do Windows executa programa de pendrive ao conectar; pode (e deve) ser desativada."
+  ],
+  "c": [
+   {
+    "q": "João digitou a senha do banco num teclado virtual, clicando com o mouse, e mesmo assim a conta foi invadida. Qual spyware o atacou?",
+    "a": "Screenlogger, que captura a tela (ou a região ao redor do clique). Keylogger não pegaria, porque nada foi digitado no teclado físico.",
+    "w": "O teclado virtual existe justamente para derrotar o keylogger. Por isso a banca cita o teclado virtual: a resposta muda para screenlogger. A armadilha é marcar keylogger por reflexo, porque \"senha\" lembra teclado.",
+    "s": "Aula 03, questão FGV/TCE-TO 2022",
+    "e": 1
+   },
+   {
+    "q": "Qual recurso do Windows executa um programa do pendrive assim que ele é conectado, e é explorado por malware?",
+    "a": "Reprodução automática (AutoPlay). Pode ser desativada, e hoje vem desativada por padrão.",
+    "w": "A banca oferece nomes parecidos (\"execução automática\", \"inicialização automática\") para confundir. O nome do recurso no Windows 10 é Reprodução Automática. Desativá-lo impede o worm que se espalha por mídia removível.",
+    "s": "Aula 03, questão CESGRANRIO/BB 2021",
+    "e": 1
+   },
+   {
+    "q": "Item: \"Vírus e worms agem basicamente enganando o usuário com e-mails e sites falsos para obter senhas e números de cartão.\" Certo ou errado?",
+    "a": "Errado. Isso descreve o phishing (golpe de engenharia social). Vírus e worms se caracterizam por se replicar.",
+    "w": "Na questão, os itens certos eram: worm não precisa se alojar em outro programa, e vírus e worms se replicam. O item do engano por e-mail e site falso é a definição de phishing, que não é praga autorreplicante. A armadilha é aceitar o item por ele descrever um ataque real, só que de outra categoria.",
+    "s": "Aula 03, questão FGV/AGENERSA 2023",
+    "e": 1
+   },
+   {
+    "q": "Item: \"O cavalo de troia se replica automaticamente, infectando outros arquivos do sistema.\" Certo ou errado?",
+    "a": "Errado. O trojan se disfarça de programa útil e só age quando o usuário o executa; não se replica.",
+    "w": "Quem se replica é o vírus (dentro de arquivos) e o worm (pela rede). O trojan engana pela aparência e pode trazer outros malwares (downloader, dropper, backdoor). Há bancas que o chamam de tipo de vírus; a correção mais recente diz que é malware que pode conter ou não um vírus.",
+    "s": "Aula 03"
+   },
+   {
+    "q": "Item: \"Rootkit é o conjunto de técnicas usado para obter acesso privilegiado a um computador.\" Certo ou errado?",
+    "a": "Errado. O rootkit serve para esconder e manter a presença do invasor ou de outro malware, não para obter o acesso.",
+    "w": "O nome engana: \"root\" sugere conseguir privilégio, mas o rootkit entra depois da invasão, para ocultá-la. O backdoor também vem depois e garante o retorno do invasor. A banca troca \"manter\" por \"obter\".",
+    "s": "Aula 03"
+   },
+   {
+    "q": "Item: \"Alguns firewalls analisam continuamente o conteúdo das conexões e filtram vírus, cavalos de troia e outros malwares antes mesmo do antivírus.\" Certo ou errado?",
+    "a": "Certo. Firewalls de inspeção profunda de pacotes (DPI) analisam o conteúdo e bloqueiam ameaças antes do antivírus.",
+    "w": "A ideia geral é que firewall controla tráfego e antivírus remove malware, mas firewalls modernos somam funções. Quando a questão diz \"alguns\" firewalls, ela está certa. A armadilha é julgar o item pelo firewall básico e marcar errado.",
+    "s": "Aula 04, questão CEBRASPE/ANAC 2024",
+    "e": 1
+   },
+   {
+    "q": "Equipamento que verifica as conexões TCP em andamento antes de deixar o pacote passar. Filtro de pacotes ou filtro de estado?",
+    "a": "Filtro de estado (inspeção de estado de sessão). O filtro de pacotes tradicional olha cada pacote isolado.",
+    "w": "O filtro de pacotes decide só por IP, porta e protocolo do pacote, sem memória. O filtro de estado guarda a tabela de conexões e sabe se o pacote pertence a uma conexão já aberta. A chave na questão é \"conexões em andamento\".",
+    "s": "Aula 04, questão FGV/TJDFT 2022",
+    "e": 1
+   },
+   {
+    "q": "No modelo OSI, em quais camadas o firewall atua?",
+    "a": "Rede (3) e transporte (4), e também aplicação (7) nos firewalls de aplicação. Entre as alternativas da questão, a certa era \"3 e 4\".",
+    "w": "O filtro de pacotes lê IP e ICMP (camada 3) e TCP e UDP (camada 4); o proxy ou gateway de aplicação chega à camada 7. Procure a alternativa só com combinações de 3, 4 e 7. Camadas 2 (enlace) e 5 e 6 não são a resposta típica.",
+    "s": "Aula 04, questão VUNESP/TJM-SP 2011",
+    "e": 1
+   }
+  ]
  }
 ]

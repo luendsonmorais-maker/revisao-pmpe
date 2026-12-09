@@ -1,0 +1,89 @@
+{
+ "DPPM": [
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-08",
+   "q": "Item de prova sobre IPM: \"Com o indiciado preso, o inquérito termina em 10 dias; com ele solto, em 30 dias.\" Certo ou errado?",
+   "a": "Errado; esses prazos são do CPP. No IPM: 20 dias com o indiciado preso (contados do dia seguinte à prisão) e 40 dias com ele solto (contados da instauração) (art. 20, CPPM).",
+   "w": "O CPPM dobra os prazos do inquérito comum: 10/30 no CPP, 20/40 no IPM. Muda também o marco: preso conta da prisão, solto conta da instauração. A banca põe os números do CPP numa questão de IPM."
+  },
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-08",
+   "q": "PM investigado em IPM por morte causada com uso da força em serviço recebe a citação. Item: \"Ele tem 24 horas para constituir defensor.\" Certo ou errado?",
+   "a": "Errado. São até 48 horas, contadas da citação (art. 16-A, § 1º, CPPM).",
+   "w": "O art. 16-A (Lei 13.964/2019) garante defensor ao militar ou bombeiro investigado por uso de força letal em serviço. Passadas as 48 h sem defensor, a instituição é intimada para indicar um. A banca troca 48 por 24 h; você já errou isso em 07/12."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Item de prova: \"No processo penal militar, alguns crimes dependem de representação do ofendido.\" Certo ou errado?",
+   "a": "Errado. A ação penal militar é pública incondicionada, por denúncia (art. 29, CPPM). A única condicionada é à requisição, nos crimes dos arts. 136 a 141 do CPM (art. 31).",
+   "w": "O CPPM não tem representação do ofendido: o interesse protegido é a hierarquia e a disciplina, não a vontade da vítima. A condição que existe é política (requisição do governo), e só para os crimes contra a segurança externa. A banca troca \"requisição\" por \"representação\"."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Militar comete crime contra a segurança externa do país (arts. 136 a 141 do CPM). Quem faz a requisição e a quem ela é dirigida?",
+   "a": "É feita pelo Ministério a que o agente está subordinado e dirigida ao Procurador-Geral da Justiça Militar (art. 31, CPPM).",
+   "w": "Na época do CPPM cada força tinha seu ministério; hoje a doutrina lê \"Comando Militar\". O destinatário é sempre o chefe do MPM, que é o titular da ação. A banca inverte o sentido (\"o PGJM requisita ao Ministério\") ou manda a requisição ao juiz."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Civil pratica o crime do art. 141 do CPM (entendimento para gerar conflito com o Brasil), sem coautor militar. De quem é a requisição?",
+   "a": "Do Ministério da Justiça (art. 31, CPPM). Nunca é dirigida ao Judiciário e nunca vem do Itamaraty.",
+   "w": "O art. 141 é o único do grupo que um civil pode cometer sozinho; sem militar envolvido, não há Ministério militar para requisitar, e quem o faz é o da Justiça. A banca sugere o Ministério das Relações Exteriores por ser crime \"contra outro país\"."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Militar injuria outro militar (crime contra a honra do CPM). A ação penal depende de queixa ou de representação?",
+   "a": "Não. É pública incondicionada, por denúncia do MPM (art. 29, CPPM). Sem queixa e sem representação.",
+   "w": "No CP comum, os crimes contra a honra são, em regra, de ação privada; no CPM, não há essa exceção. A banca copia a regra do CP para o crime militar. Lembre: no CPPM, tudo é denúncia, salvo a requisição dos arts. 136 a 141."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Item de prova: \"Nos crimes militares cabe ação penal privada exclusiva quando o ofendido for civil.\" Certo ou errado?",
+   "a": "Errado. Só cabe a privada SUBSIDIÁRIA da pública, se o MP não denunciar no prazo, garantida pela CF (art. 5º, LIX). Não existe privada exclusiva nem personalíssima.",
+   "w": "O CPPM não prevê nem proíbe a subsidiária; ela vale porque é direito constitucional, que lei nenhuma pode afastar. É uma resposta à inércia do MP, e não uma escolha da vítima. A banca diz que o CPPM a prevê expressamente ou que a proíbe."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "x": "STF – Aula 03, pág. 22",
+   "q": "O MPM perde o prazo da denúncia. Uma associação pode ajuizar a ação penal privada subsidiária em nome dos associados ofendidos?",
+   "a": "Não. Segundo o STF, associação não pode ajuizar privada subsidiária em nome dos associados.",
+   "w": "A subsidiária é do ofendido (ou de quem a lei autoriza a representá-lo), não de entidade que defende interesses de um grupo. Associação não substitui a vítima no polo ativo da ação penal. A banca apresenta a associação como legitimada por \"representar\" os associados."
+  },
+  {
+   "t": "4 - Da ação penal militar",
+   "d": "2026-12-08",
+   "q": "Questão de ação penal militar pede a alternativa INCORRETA. O que você faz antes de ler as alternativas?",
+   "a": "Marca o comando (INCORRETA) antes de ler. Você errou de novo por não fazer isso (já tinha acontecido em 07/12).",
+   "w": "Quem sabe a matéria marca a primeira alternativa certa e erra a questão. Sublinhar o comando muda a pergunta que você faz a cada item: \"isto está errado?\". Com dois erros iguais seguidos, é hábito a corrigir, não falta de estudo."
+  },
+  {
+   "t": "7 - Da denúncia",
+   "d": "2026-12-08",
+   "q": "Item de prova: \"No CPPM, o prazo para oferecer denúncia é de 10 dias com o acusado preso e de 30 dias com ele solto.\" Certo ou errado?",
+   "a": "Errado. São 5 dias com o acusado preso e 15 dias com ele solto, contados do recebimento dos autos (art. 79, CPPM); são os mesmos números do CPP.",
+   "w": "Aqui o CPPM não dobra nada: denúncia é 5/15 nos dois códigos. Quem dobra é o prazo do inquérito (10/30 no CPP, 20/40 no IPM). A banca mistura os prazos do inquérito com os da denúncia."
+  },
+  {
+   "t": "7 - Da denúncia",
+   "d": "2026-12-08",
+   "q": "A denúncia do MPM chega com um defeito formal. O juiz pode corrigi-la ele mesmo e recebê-la?",
+   "a": "Não. O juiz recebe ou rejeita a denúncia; não a corrige.",
+   "w": "Corrigir a acusação seria o juiz fazer o papel do MP, o que fere o sistema acusatório. O que ele pode é devolver os autos ao MP para que supra a falha antes de rejeitar. A banca diz que o juiz \"adequará\" ou \"emendará\" a denúncia."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-08",
+   "q": "PM do estado entra com ação para anular uma punição disciplinar. Item: \"A competência é do Conselho de Justiça da Justiça Militar da União.\" Certo ou errado?",
+   "a": "Errado. É da Justiça Militar estadual, julgada pelo juiz de direito sozinho (CF, art. 125, §§ 4º e 5º). A JMU só julga crimes militares (CF, art. 124).",
+   "w": "Só a Justiça Militar estadual tem competência cível, para ações contra atos disciplinares; quem julga é o juiz de direito singular, não o Conselho. A JMU não julga militar estadual nem matéria disciplinar. A banca troca estadual por União ou juiz por Conselho."
+  }
+ ]
+}
