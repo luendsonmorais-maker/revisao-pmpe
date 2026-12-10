@@ -235,6 +235,230 @@
    "q": "Uma lei que altera o CPP foi publicada e está em vacatio legis. Ela já se aplica aos atos do processo em curso?",
    "a": "Não. Durante a vacatio legis, a lei nova ainda não produz efeitos. A aplicação imediata do art. 2º só começa com a vigência.",
    "w": "\"Desde logo\" quer dizer desde a vigência, não desde a publicação. Enquanto corre a vacatio, vale a lei antiga. A banca usa \"publicada\" como se fosse \"em vigor\"."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 15-16 e 26",
+   "q": "Item: \"Discordando do arquivamento promovido pelo MP, o juiz pode determinar o desarquivamento do IP e a realização de novas diligências.\" Certo ou errado?",
+   "a": "Errado. Depois da ADI 6298, o juiz só pode submeter o arquivamento à revisão da instância superior do MP, e apenas se houver ilegalidade evidente ou teratologia (art. 28).",
+   "w": "No sistema acusatório, quem decide se acusa é o MP: o juiz não investiga nem obriga a denunciar. O STF manteve um controle mínimo (a manifestação passa pelo juiz, que pode provocar a revisão ministerial). A banca troca \"submeter à revisão do MP\" por \"desarquivar\", \"requisitar diligências\" ou \"designar outro promotor\"."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 14 e 43",
+   "q": "A vítima discorda do arquivamento do inquérito. Ela pode oferecer queixa-crime subsidiária?",
+   "a": "Não. Ela pode, em 30 dias do recebimento da comunicação, submeter o arquivamento à revisão da instância competente do MP (art. 28, § 1º).",
+   "w": "A queixa subsidiária pressupõe inércia do MP, e arquivar é agir, não ficar inerte. O caminho da vítima é o pedido de revisão dentro do próprio MP. A banca mistura os dois institutos ou troca os 30 dias por 15 dias ou 6 meses."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 14 e 43",
+   "q": "O IP sobre um desvio de verbas de um Município foi arquivado. Quem, além da vítima, pode provocar a revisão do arquivamento?",
+   "a": "A chefia do órgão que faz a representação judicial do ente, no caso a Procuradoria do Município (art. 28, § 2º).",
+   "w": "Quando a vítima é a União, um Estado ou um Município, quem fala por ela em juízo é a advocacia pública, por isso é a chefia desse órgão que pede a revisão. A banca costuma trocar por \"o prefeito\", \"o chefe do Executivo\" ou \"o juiz\"."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 28",
+   "q": "Item: \"Concluído o inquérito, a autoridade policial fará minucioso relatório e enviará os autos diretamente ao Ministério Público.\" Certo ou errado, pelo texto do CPP?",
+   "a": "Errado. Pelo art. 10, § 1º, o relatório segue com os autos ao JUIZ competente.",
+   "w": "Questão de lei seca cobra a letra do CPP: \"enviará autos ao juiz competente\". A tramitação direta entre polícia e MP existe em normas locais, mas não é o que o CPP diz. A troca por \"ao Ministério Público\" ou \"ao chefe de Polícia\" é a pegadinha."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 16 e 29",
+   "q": "Crime de ação penal privada: concluído o IP, para onde vão os autos?",
+   "a": "Para o juízo competente, onde aguardam a iniciativa do ofendido, que também pode pedir que lhe sejam entregues por traslado (art. 19).",
+   "w": "Na ação privada o MP não é o titular, então não faz sentido mandar os autos a ele; também não ficam na delegacia. Ficam no juízo enquanto corre o prazo decadencial da queixa. A banca troca \"juízo\" por \"MP\" ou diz que ficam na delegacia."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 7 e 31",
+   "q": "Item: \"A autoridade policial deverá apreender os objetos que tiverem relação com o fato após liberados pelos investigadores de polícia.\" Certo ou errado?",
+   "a": "Errado. Os objetos são apreendidos depois de liberados pelos PERITOS criminais (art. 6º, II).",
+   "w": "Primeiro o perito examina o local e os vestígios; só depois os objetos podem ser recolhidos, para não contaminar a prova. Por isso o inciso I manda preservar o local \"até a chegada dos peritos\". A troca por \"investigadores\" ou \"agentes\" é a pegadinha."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 3-4 e 34",
+   "q": "O delegado conclui que o fato investigado é atípico. Pode arquivar o IP com base na discricionariedade que tem na condução da investigação?",
+   "a": "Não. A autoridade policial não pode mandar arquivar autos de inquérito em nenhuma hipótese (art. 17).",
+   "w": "Indisponibilidade: depois de instaurado, o IP não pertence ao delegado, e quem decide o arquivamento é o MP. Discricionariedade é só a liberdade para escolher as diligências. A banca usa a palavra \"discricionariedade\" para justificar um arquivamento pelo delegado."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 17 e 45",
+   "q": "IP arquivado por falta de provas. Para a polícia retomar as diligências, é preciso já ter uma prova nova em mãos?",
+   "a": "Não. Basta a NOTÍCIA de outras provas (art. 18). Já para denunciar, o MP precisa de provas novas: com os mesmos elementos, não pode (Súmula 524 do STF).",
+   "w": "São dois momentos diferentes: reabrir a investigação exige só a notícia de provas; oferecer denúncia exige elementos novos, porque os antigos já foram julgados insuficientes. A banca diz \"mesmo que inexista notícia de outras provas\" ou exige \"prova nova\" já para desarquivar."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 8, 47 e 61",
+   "q": "Na investigação de uma extorsão mediante sequestro, o delegado quer os dados cadastrais do suspeito junto à operadora. Precisa de ordem judicial?",
+   "a": "Não. Delegado ou MP requisitam diretamente, e a resposta deve vir em 24 horas (art. 13-A).",
+   "w": "Dado cadastral (nome, endereço, filiação) não é conteúdo de comunicação nem localização, por isso dispensa juiz. Vale para sequestro e cárcere privado, condição análoga à de escravo, tráfico de pessoas, sequestro relâmpago, extorsão mediante sequestro e art. 239 do ECA. A banca acrescenta \"mediante autorização judicial\" ou troca 24h por 12h."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 8, 47 e 61",
+   "q": "Com base no art. 13-A, o delegado pode requisitar direto à operadora a localização (ERB) do celular do suspeito de sequestro?",
+   "a": "Não. O 13-A só dá dados CADASTRAIS. Sinal de localização é o 13-B, que exige juiz e só vale para tráfico de pessoas.",
+   "w": "13-A: cadastro, vários crimes, sem juiz. 13-B: localização, só tráfico de pessoas, com juiz. Interceptação (conteúdo) fica fora dos dois e segue a Lei 9.296/96. A banca mistura o objeto e os crimes dos dois artigos."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 8-9 e 27",
+   "q": "Tráfico de pessoas em curso: o delegado pediu ao juiz os sinais de localização da vítima e não teve resposta em 12 horas. O que pode fazer?",
+   "a": "Requisitar diretamente às operadoras, comunicando de imediato o juiz (art. 13-B).",
+   "w": "A regra é a autorização judicial, porque localização invade mais que cadastro. Mas a vítima está em perigo, então o silêncio do juiz por 12h libera a requisição direta. A banca troca 12h por 24h (que é o prazo de resposta do 13-A) ou diz que o delegado deve aguardar."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 8-9 e 27",
+   "q": "No art. 13-B (tráfico de pessoas), o sinal fornecido pela operadora dá acesso ao conteúdo das comunicações? Por quanto tempo é fornecido?",
+   "a": "Não dá acesso ao conteúdo. É fornecido por até 30 dias, renovável uma vez por mais 30; depois disso, só com ordem judicial (art. 13-B).",
+   "w": "Sinal é só localização; conteúdo exige interceptação com ordem própria. Outro prazo do mesmo artigo que a banca cobra: nesses crimes o IP deve ser instaurado em até 72 horas do registro da ocorrência."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 13 e 48",
+   "q": "Inquérito por tráfico de drogas com indiciado solto: o prazo é de 30 dias, como no CPP?",
+   "a": "Não. Na Lei de Drogas são 90 dias (solto) e 30 (preso), e os dois podem ser duplicados (art. 51 da Lei 11.343/06).",
+   "w": "Lei especial prevalece sobre o CPP. A banca diz que o prazo \"não pode ser duplicado\" ou troca 90 por 60. Na Justiça Federal o desenho é outro: 15 dias preso (prorrogáveis por mais 15) e 30 solto."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 13 e 48",
+   "q": "Indiciado por extorsão simples foi preso em flagrante em 10/03. Até quando o IP deve ser concluído?",
+   "a": "Até 19/03: são 10 dias contados a partir do próprio dia da prisão, porque não há lei especial e vale o CPP (art. 10).",
+   "w": "Com indiciado preso, o prazo é tratado como material: o dia da prisão entra na conta (art. 10 do CP), sem esperar o dia útil seguinte. A banca tenta aplicar prazo de lei especial a crime comum ou começar a contar no dia seguinte."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 6-7 e 54",
+   "q": "Uma pessoa do povo vai à delegacia e comunica um furto que presenciou. Como a doutrina chama essa comunicação?",
+   "a": "Delatio criminis simples (art. 5º, § 3º): comunicação feita por qualquer do povo.",
+   "w": "Delatio é a notitia criminis levada por terceiro. Simples: qualquer pessoa só comunica. Postulatória: a vítima comunica e já pede a instauração (ação condicionada ou privada). Inqualificada: denúncia anônima. A banca troca \"simples\" por \"postulatória\"."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 6-7 e 54",
+   "q": "O delegado descobre um crime na sua rotina de trabalho, sem que ninguém o provoque. Que espécie de notitia criminis é essa?",
+   "a": "De cognição imediata (espontânea). Mediata é quando chega por expediente formal, como a requisição do MP; coercitiva, pela prisão em flagrante.",
+   "w": "O critério é como a notícia chega ao delegado: por ele mesmo, na atividade rotineira (imediata); por um ato formal de alguém (mediata); com o preso em flagrante (coercitiva). A banca troca imediata por mediata."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 18 e 56",
+   "q": "O réu confessou na delegacia e se retratou em juízo, e não há outra prova produzida no processo. O juiz pode condená-lo com base na confissão policial?",
+   "a": "Não. Elementos do IP não fundamentam a condenação sozinhos; é preciso prova produzida em contraditório judicial (art. 155).",
+   "w": "O IP é inquisitivo, sem contraditório, então serve para convencer o acusador, não o juiz. Exceção: provas cautelares, não repetíveis e antecipadas. A banca diz que a confissão policial \"não tem validade nenhuma\" (errado: vale, mas não sozinha) ou que basta para condenar."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 11 e 58-59",
+   "q": "O indiciado é interrogado na delegacia sem advogado, depois de avisado de que poderia tê-lo. O interrogatório é nulo?",
+   "a": "Não. Na fase policial a presença do advogado não é obrigatória (STJ); basta informar o investigado desse direito.",
+   "w": "O IP não tem ampla defesa plena, então a falta de defensor no interrogatório policial não o anula. No interrogatório judicial é diferente: o defensor é obrigatório. A banca transporta a regra do juízo para a delegacia."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 01, p. 8 e 51",
+   "q": "O delegado quer fazer a reprodução simulada de um homicídio. Precisa de autorização judicial?",
+   "a": "Não. Pode fazê-la por conta própria, desde que não contrarie a moralidade ou a ordem pública (art. 7º); o investigado não é obrigado a participar.",
+   "w": "A reconstituição é diligência comum do IP, como ouvir testemunhas. Dependem de juiz as medidas que atingem direitos fundamentais: busca domiciliar, quebra de sigilo financeiro, infiltração, produção antecipada de prova. A banca coloca a reprodução simulada na lista das que exigem juiz."
+  },
+  {
+   "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 63",
+   "q": "Fato de 2018, denúncia recebida em 2019, processo ainda sem trânsito em julgado e réu que nunca confessou. Cabe ANPP?",
+   "a": "Sim. Para fato anterior ao Pacote Anticrime, cabe mesmo após o recebimento da denúncia e sem confissão prévia, se pedido antes do trânsito em julgado (STJ, Tema 1098).",
+   "w": "O ANPP tem natureza mista: além de processual, leva à extinção da punibilidade, então retroage como norma penal benéfica. O limite é o trânsito em julgado: na execução não cabe. A banca diz que só cabe até o recebimento da denúncia ou, no outro extremo, até na execução."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 50",
+   "q": "A vítima de ameaça representou. O MP ofereceu a denúncia e, antes de o juiz recebê-la, a vítima se retratou. A retratação vale?",
+   "a": "Não. A representação é irretratável depois do OFERECIMENTO da denúncia (art. 25), e não do recebimento.",
+   "w": "O marco é o ato do MP (oferecer), não o do juiz (receber). Depois disso o processo segue, e o MP não pode desistir da ação (art. 42). Atenção à exceção da Lei Maria da Penha: lá a retratação é feita perante o juiz, em audiência, antes do recebimento (art. 16)."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 50",
+   "q": "Estelionato cometido em junho de 2026: o MP precisa de representação da vítima para denunciar?",
+   "a": "Não. Pela Lei 15.397/2026 (publicada em 04/05/2026), o estelionato passou a ser de ação pública incondicionada, sem retroagir a fatos anteriores.",
+   "w": "O Pacote Anticrime tinha tornado o estelionato condicionado à representação. A lei nova é mais gravosa ao réu, porque tira a chance de decadência, então só vale para crimes cometidos a partir dela. Em questão sobre fato antigo, ainda vale a exigência de representação."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 54",
+   "q": "A vítima soube quem era o autor do crime em 20/03. Qual é o último dia para representar?",
+   "a": "19/09: são 6 meses contados do dia em que soube a autoria, incluindo esse dia (art. 38 do CPP e art. 10 do CP).",
+   "w": "Decadência é prazo penal, porque extingue a punibilidade: o dia do início entra e não há prorrogação para dia útil. O termo inicial é a ciência da autoria, não a data do fato. A banca conta do dia seguinte ou da data do crime. Em violência doméstica contra a mulher, o prazo passou a 12 meses (Lei 15.438/2026)."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 54",
+   "q": "Antes de oferecer a queixa, a vítima de injúria declara que não vai processar um dos dois autores. Qual o efeito?",
+   "a": "É renúncia, que se estende aos dois autores (art. 49 do CPP) e extingue a punibilidade (art. 107, V, do CP).",
+   "w": "Renúncia é unilateral (não depende de aceitação), irretratável e só cabe antes da queixa. Pela indivisibilidade, renunciar a um é renunciar a todos. A banca chama de perdão um ato anterior à ação, ou diz que a renúncia precisa ser aceita."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 54",
+   "q": "Com a queixa já em curso, o querelante perdoa um dos querelados. O perdão produz efeito sem aceitação?",
+   "a": "Não. O perdão é bilateral: estende-se a todos os querelados, mas só extingue a punibilidade de quem o aceita (art. 51).",
+   "w": "Depois da queixa não há mais renúncia, só perdão. Como o querelado pode querer provar a inocência, ele pode recusar. Intimado, tem 3 dias para dizer se aceita, e o silêncio vale como aceitação."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 62",
+   "q": "Crime de ação pública, réu solto: dentro dos 15 dias, o MP requisitou novas diligências. A vítima pode oferecer queixa subsidiária?",
+   "a": "Não. Só cabe se o MP ficar inerte: não denunciar, não arquivar e não pedir diligências no prazo de 5 dias (preso) ou 15 (solto) (art. 29 do CPP; art. 5º, LIX, da CF).",
+   "w": "A queixa subsidiária combate a omissão do MP, não a discordância com o que ele decidiu. Pedir diligências ou arquivar é agir. A banca descreve um MP que arquivou ou pediu diligências e pergunta se cabe a subsidiária."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 65-66",
+   "q": "O querelante, em plena instrução, perdoa o querelado. Esse poder expressa qual princípio da ação privada: oportunidade ou disponibilidade?",
+   "a": "Disponibilidade: o ofendido pode desistir da ação já proposta. Oportunidade é a escolha de oferecer ou não a queixa.",
+   "w": "Os dois se separam pelo momento: oportunidade é antes (propor ou não); disponibilidade é depois (prosseguir ou não, pelo perdão ou pela perempção). Na ação pública valem os opostos: obrigatoriedade e indisponibilidade (art. 42)."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-09",
+   "x": "Aula 02, p. 65-66",
+   "q": "Item: \"Na ação penal privada vigora a divisibilidade, podendo o querelante escolher qual dos autores do crime irá processar.\" Certo ou errado?",
+   "a": "Errado. A ação privada é INDIVISÍVEL: a queixa contra um obriga ao processo de todos, e o MP zela por isso (art. 48).",
+   "w": "Deixar de fora de propósito um dos autores vale como renúncia, que se estende a todos (art. 49). A divisibilidade é da ação pública, segundo o STF e o STJ: o MP pode denunciar uns agora e outros depois. A banca inverte os dois."
   }
  ]
 }

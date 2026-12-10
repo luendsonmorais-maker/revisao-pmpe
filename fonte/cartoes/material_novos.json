@@ -909,5 +909,197 @@
     "e": 1
    }
   ]
+ },
+ {
+  "disc": "DPP",
+  "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+  "d": "2026-12-09",
+  "id": 50,
+  "ref": "Aula 01: teoria do inquérito policial e lista de questões (págs. 76–95)",
+  "p": [
+   "IP: procedimento administrativo, inquisitivo, escrito, sigiloso (mas não para o advogado: SV 14), dispensável e indisponível para o delegado (art. 17).",
+   "Instauração: de ofício ou por requisição do MP na ação pública incondicionada; na condicionada, só com representação (art. 5º, § 4º); na privada, só com requerimento do ofendido (§ 5º).",
+   "Prazo: 10 dias preso, 30 solto (art. 10). Preso: o STF (ADI 6298) admite mais de uma prorrogação fundamentada, e o atraso não solta automaticamente.",
+   "Arquivamento: o MP ordena, comunica vítima, investigado e polícia e submete ao juiz. Faz coisa julgada material se por atipicidade ou extinção da punibilidade (salvo certidão de óbito falsa).",
+   "Indiciamento é ato privativo do delegado, fundamentado (Lei 12.830/13). Não existe arquivamento implícito (STF)."
+  ],
+  "c": [
+   {
+    "q": "O MP requisita a instauração de IP, com dados suficientes sobre o fato. O delegado pode recusar por achar que a investigação não compensa?",
+    "a": "Não. Requisição do MP é ordem legal: só pode ser recusada se for manifestamente ilegal ou não trouxer os elementos mínimos do fato (art. 5º, II).",
+    "w": "Requisitar é exigir com base na lei. Diferente é o requerimento da vítima, que o delegado pode indeferir, cabendo recurso ao chefe de Polícia (art. 5º, § 2º). A banca troca requisição por requerimento e vice-versa.",
+    "s": "Aula 01, art. 5º do CPP"
+   },
+   {
+    "q": "Crime de ação pública condicionada: o delegado soube do fato e instaurou o IP de ofício, antes de qualquer representação. Pode?",
+    "a": "Não. Sem a representação, o inquérito nem pode ser iniciado (art. 5º, § 4º). Na ação privada, depende de requerimento de quem pode oferecer a queixa (§ 5º).",
+    "w": "A representação é condição para a denúncia e também para o próprio inquérito. A instauração de ofício (oficiosidade) só vale para a ação pública incondicionada. A banca diz que a representação só é exigida \"para o oferecimento da denúncia\".",
+    "s": "Aula 01, art. 5º, §§ 4º e 5º, do CPP"
+   },
+   {
+    "q": "Uma denúncia anônima sobre tráfico chega à delegacia. O delegado deve instaurar o IP de imediato?",
+    "a": "Não. Deve antes verificar a procedência das informações (verificação preliminar) e, confirmados indícios, instaurar o IP.",
+    "w": "A delatio criminis inqualificada (anônima) não basta sozinha, porque a CF veda o anonimato, mas também não pode ser ignorada. A solução da jurisprudência é a apuração prévia. A banca diz que ela \"não pode gerar investigação\" ou que \"autoriza a instauração imediata\".",
+    "s": "Aula 01"
+   },
+   {
+    "q": "Item: \"Em razão do sigilo do inquérito, o advogado do investigado não tem acesso aos autos.\" Certo ou errado?",
+    "a": "Errado. O defensor tem acesso amplo aos elementos de prova já documentados (Súmula Vinculante 14); só ficam de fora as diligências em andamento.",
+    "w": "O sigilo do IP vale para o público, não para a defesa. O que se protege é a diligência ainda não documentada cuja ciência a frustraria, como a interceptação em curso. A banca nega o acesso por completo ou o estende às diligências em andamento.",
+    "s": "Aula 01, Súmula Vinculante 14"
+   },
+   {
+    "q": "IP com indiciado preso não terminou no prazo, mesmo depois de uma prorrogação de 15 dias. A prisão deve ser relaxada automaticamente?",
+    "a": "Não, segundo o STF (ADI 6298): o juiz pode prorrogar mais de uma vez, de forma fundamentada, e o atraso não revoga a preventiva sozinho; o juiz deve reavaliá-la.",
+    "w": "O texto do art. 3º-B, § 2º fala em prorrogação \"uma única vez\" e relaxamento imediato, mas o STF deu interpretação conforme. Se a questão pede o entendimento do STF, vale a leitura flexível; se cobra só a letra da lei, o texto diz \"uma única vez\".",
+    "s": "Aula 01, art. 3º-B, § 2º, do CPP e ADI 6298"
+   },
+   {
+    "q": "O IP foi arquivado por atipicidade do fato. Depois surgem provas novas. A investigação pode ser reaberta?",
+    "a": "Não. Arquivamento por atipicidade faz coisa julgada material. O mesmo vale para extinção da punibilidade, salvo se baseada em certidão de óbito falsa.",
+    "w": "Arquivar por falta de provas é provisório (art. 18 e Súmula 524). Mas se o fato nem é crime, prova nova não muda nada. Na excludente de ilicitude há divergência: o STJ diz que faz coisa julgada; o STF admite reabrir com novas provas.",
+    "s": "Aula 01"
+   },
+   {
+    "q": "O MP denunciou dois dos três investigados e não disse nada sobre o terceiro. Houve arquivamento implícito em relação a ele?",
+    "a": "Não. O STF não reconhece arquivamento implícito; na ação pública vale a divisibilidade, e o MP pode denunciar o terceiro depois.",
+    "w": "Arquivar exige manifestação expressa e fundamentada; o silêncio do MP não equivale a arquivamento. A banca apresenta o arquivamento implícito como tese aceita pela jurisprudência.",
+    "s": "Aula 01 e Aula 02 (STF, HC 104.356)"
+   },
+   {
+    "q": "O juiz pode determinar que o delegado indicie um investigado?",
+    "a": "Não. O indiciamento é ato privativo do delegado, por ato fundamentado (art. 2º, § 6º, da Lei 12.830/13).",
+    "w": "Indiciar é a conclusão técnica do delegado sobre a provável autoria. Juiz e MP podem requisitar diligências, mas não mandar indiciar; ordem judicial nesse sentido fere o sistema acusatório. A banca põe \"por requisição do juiz\" ou \"do MP\".",
+    "s": "Aula 01, Lei 12.830/13"
+   }
+  ]
+ },
+ {
+  "disc": "DPP",
+  "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
+  "d": "2026-12-09",
+  "id": 51,
+  "ref": "Aula 02, págs. 39–49 (acordo de não persecução penal)",
+  "p": [
+   "Requisitos: não ser caso de arquivamento, confissão formal e circunstanciada, infração sem violência ou grave ameaça e pena MÍNIMA inferior a 4 anos (contando aumentos e diminuições).",
+   "Não cabe: se couber transação penal; reincidente ou criminoso habitual; beneficiado em 5 anos por ANPP, transação ou suspensão do processo; violência doméstica ou contra a mulher por razões de gênero; crimes raciais (STF/STJ).",
+   "Juiz homologa em audiência (voluntariedade e legalidade). Condições inadequadas: devolve ao MP. Recusa de homologação: cabe RESE (art. 581, XXV).",
+   "MP se recusa a propor: o investigado pede remessa ao órgão superior do MP (§ 14).",
+   "Cumprido: extinção da punibilidade, sem reincidência e sem constar de antecedentes. Descumprido: rescisão e denúncia."
+  ],
+  "c": [
+   {
+    "q": "Furto qualificado (pena de 2 a 8 anos), sem violência, por réu primário que confessou formalmente. Cabe ANPP?",
+    "a": "Em princípio, sim: pena mínima inferior a 4 anos, sem violência ou grave ameaça, com confissão formal e circunstanciada (art. 28-A).",
+    "w": "O critério é a pena MÍNIMA inferior a 4 anos (com mínima igual a 4 já não cabe). A pena máxima é o critério da transação penal, não do ANPP. A banca troca \"mínima\" por \"máxima\" ou \"inferior\" por \"igual ou inferior\".",
+    "s": "Aula 02, art. 28-A do CPP"
+   },
+   {
+    "q": "Crime sem violência, com pena de 3 a 8 anos e uma causa de aumento de metade. Cabe ANPP?",
+    "a": "Não. Para medir a pena mínima entram as causas de aumento e de diminuição (art. 28-A, § 1º): 3 anos mais metade dá 4 anos e meio.",
+    "w": "Busca-se a menor pena possível no caso concreto. A diminuição também conta: crime de 4 a 8 anos na forma tentada (redução de até 2/3) cai para 1 ano e 4 meses e passa a admitir o acordo. A banca olha só a pena em abstrato.",
+    "s": "Aula 02, art. 28-A, § 1º, do CPP"
+   },
+   {
+    "q": "Lesão corporal grave (pena mínima de 1 ano), autor primário e confesso. Cabe ANPP?",
+    "a": "Não. O crime é cometido com violência à pessoa, o que afasta o ANPP mesmo com pena mínima baixa.",
+    "w": "Os requisitos são cumulativos: pena mínima inferior a 4 anos E ausência de violência ou grave ameaça. A banca destaca só a pena baixa para induzir ao \"cabe\".",
+    "s": "Aula 02, art. 28-A do CPP"
+   },
+   {
+    "q": "Injúria racial praticada por réu primário, sem violência, com pena mínima inferior a 4 anos. Cabe ANPP?",
+    "a": "Não. STF e STJ afastam o ANPP nos crimes raciais, inclusive na injúria racial (STF, RHC 222.599).",
+    "w": "Essa vedação não está no texto do art. 28-A: é construção dos tribunais, pela gravidade do bem protegido, na mesma linha da vedação para violência contra a mulher. A banca aposta que o aluno só confira a pena e a ausência de violência.",
+    "s": "Aula 02, STF, RHC 222.599"
+   },
+   {
+    "q": "Na infração de menor potencial ofensivo em que cabe transação penal, o MP pode preferir oferecer ANPP?",
+    "a": "Não. Se cabe transação penal, o ANPP é vedado (art. 28-A, § 2º, I).",
+    "w": "Os acordos seguem uma escada: primeiro a transação (pena máxima até 2 anos, Lei 9.099/95), depois o ANPP. Também não cabe ANPP a quem recebeu ANPP, transação ou suspensão condicional do processo nos 5 anos anteriores.",
+    "s": "Aula 02, art. 28-A, § 2º, do CPP"
+   },
+   {
+    "q": "O juiz acha abusivas as condições do ANPP. Pode alterá-las ele mesmo e homologar o acordo?",
+    "a": "Não. Devolve os autos ao MP para reformular a proposta (§ 5º); se não houver adequação, recusa a homologação (§ 7º), decisão atacável por RESE.",
+    "w": "O juiz controla a legalidade e a voluntariedade, mas não negocia o acordo, que é do MP com o investigado e o defensor. Da recusa de homologação cabe recurso em sentido estrito (art. 581, XXV). A banca diz que o juiz \"readequa as condições\" ou que cabe apelação.",
+    "s": "Aula 02, art. 28-A, §§ 5º e 7º, do CPP"
+   },
+   {
+    "q": "O MP se recusa a propor ANPP a um investigado que preenche os requisitos. O que o investigado pode fazer?",
+    "a": "Pedir a remessa dos autos ao órgão superior do MP, na forma do art. 28 (art. 28-A, § 14).",
+    "w": "A revisão é interna, no próprio MP: o juiz não pode oferecer o acordo de ofício nem obrigar o MP a propô-lo. A banca diz que o juiz \"supre a recusa\" ou que cabe RESE contra a recusa do MP.",
+    "s": "Aula 02, art. 28-A, § 14, do CPP"
+   },
+   {
+    "q": "José cumpriu integralmente o ANPP. Se cometer outro crime depois, será reincidente?",
+    "a": "Não. O cumprimento gera extinção da punibilidade (§ 13), sem efeito de condenação; o acordo nem consta de antecedentes, salvo para barrar novo benefício em 5 anos (§ 12).",
+    "w": "O ANPP não tem sentença condenatória, então não gera reincidência nem maus antecedentes. Se for descumprido, o acordo é rescindido e o MP denuncia, podendo negar a suspensão condicional do processo por esse motivo (§ 11).",
+    "s": "Aula 02, art. 28-A, §§ 12 e 13, do CPP"
+   }
+  ]
+ },
+ {
+  "disc": "DPP",
+  "t": "3 - Ação penal e ação civil ex delicto",
+  "d": "2026-12-09",
+  "id": 52,
+  "ref": "Aula 02: teoria da ação penal e da ação civil ex delicto; lista de questões (pág. 120); questões no TEC",
+  "p": [
+   "Pública incondicionada é a regra: condicionada ou privada só quando a lei diz. Crime contra bens ou interesses da União, Estado ou Município é sempre de ação pública (art. 24, § 2º).",
+   "Ação pública: obrigatoriedade (mitigada por ANPP e transação), indisponibilidade (art. 42), oficialidade e divisibilidade. Privada: oportunidade, disponibilidade e indivisibilidade.",
+   "Requisição do Ministro da Justiça: sem prazo decadencial, não obriga o MP a denunciar e, para a maioria, não admite retratação.",
+   "Perempção (art. 60): 30 dias seguidos sem andamento, 60 dias sem sucessor após a morte, ausência injustificada ou falta de pedido de condenação nas alegações finais. Não existe na subsidiária.",
+   "Ação civil ex delicto: absolvição por inexistência do fato, negativa de autoria provada ou excludente real impede a ação civil; falta de provas, extinção da punibilidade ou atipicidade não impedem."
+  ],
+  "c": [
+   {
+    "q": "Ao fim da instrução, o MP pede a absolvição do réu. O juiz fica obrigado a absolver?",
+    "a": "Não. O MP não pode desistir da ação (art. 42), e seu pedido de absolvição não vincula o juiz, que pode condenar.",
+    "w": "Pela indisponibilidade, depois de oferecida a denúncia o MP não abre mão da ação, mas pode opinar pela absolvição. Na ação privada é o contrário: se o querelante não pede a condenação nas alegações finais, ocorre perempção.",
+    "s": "Aula 02, art. 42 do CPP"
+   },
+   {
+    "q": "Em crime de ação privada, a vítima morreu 2 meses depois de descobrir quem era o autor, sem oferecer queixa. Quanto tempo o cônjuge tem?",
+    "a": "Os 4 meses que faltavam: o prazo de 6 meses não recomeça para os sucessores.",
+    "w": "O direito passa ao cônjuge (ou companheiro), ascendente, descendente e irmão, nessa ordem (arts. 31 e 36). O prazo continua de onde parou. Se a queixa já tinha sido oferecida, os sucessores têm 60 dias para prosseguir, sob pena de perempção.",
+    "s": "Aula 02, arts. 31, 36 e 38 do CPP"
+   },
+   {
+    "q": "Crime contra a honra do Presidente da República: a requisição do Ministro da Justiça tem prazo e obriga o MP a denunciar?",
+    "a": "Não tem prazo decadencial (cabe enquanto não extinta a punibilidade) e não obriga o MP, que só denuncia se houver justa causa.",
+    "w": "Apesar do nome, a requisição do MJ é uma autorização política, não uma ordem ao MP. Difere da representação, que tem prazo de 6 meses e admite retratação até o oferecimento da denúncia. Para a maioria, a requisição não admite retratação.",
+    "s": "Aula 02"
+   },
+   {
+    "q": "O querelante deixou o processo parado por 20 dias e, meses depois, por mais 25 dias. Houve perempção?",
+    "a": "Não. A perempção do art. 60, I exige 30 dias SEGUIDOS sem andamento; paralisações menores não se somam.",
+    "w": "Perempção é a perda do direito de prosseguir por negligência do querelante, e só existe na ação privada exclusiva ou personalíssima. A banca soma períodos separados ou troca 30 por 60 dias (o prazo dos sucessores).",
+    "s": "Aula 02, art. 60 do CPP"
+   },
+   {
+    "q": "Na ação penal privada subsidiária da pública, o querelante abandona o processo. Ocorre perempção?",
+    "a": "Não. O MP retoma a ação como parte principal (art. 29); renúncia, perdão e perempção não se aplicam à subsidiária.",
+    "w": "A ação continua pública em essência: o MP pode aditar a queixa, repudiá-la (oferecendo denúncia substitutiva) e retomar o processo. Até a decadência da vítima é \"imprópria\": passados os 6 meses, o MP ainda pode denunciar.",
+    "s": "Aula 02, art. 29 do CPP"
+   },
+   {
+    "q": "O réu foi absolvido por falta de provas. A vítima ainda pode ajuizar a ação civil ex delicto?",
+    "a": "Sim. Falta de provas, extinção da punibilidade ou atipicidade não impedem a ação civil; impedem a inexistência do fato, a negativa de autoria provadas e a excludente real.",
+    "w": "Vale a independência das esferas, com exceções: quando o juiz penal afirma que o fato não existiu, que o réu não participou ou que agiu em legítima defesa real, o cível não rediscute (ressalvado o terceiro inocente). Na dúvida penal, o cível pode apurar a culpa.",
+    "s": "Aula 02, arts. 65 a 67 do CPP"
+   },
+   {
+    "q": "José celebrou e cumpriu um ANPP. A vítima pode usar o acordo como título para executar a indenização no cível?",
+    "a": "Não. ANPP e transação penal não produzem efeitos civis; a vítima precisa ajuizar a ação civil ex delicto de conhecimento.",
+    "w": "Só a sentença penal CONDENATÓRIA transitada em julgado é título para a execução ex delicto (art. 63), inclusive pelo valor mínimo fixado na sentença (art. 387, IV). Nos acordos não há condenação, então não há título.",
+    "s": "Aula 02, art. 63 do CPP"
+   },
+   {
+    "q": "A ação civil de reparação foi ajuizada antes da ação penal sobre o mesmo fato. O juiz cível é obrigado a suspendê-la?",
+    "a": "Não. Ele PODE suspender a ação civil até o julgamento da penal (art. 64, parágrafo único), para evitar decisões conflitantes.",
+    "w": "É faculdade do juiz, não dever. A banca troca \"poderá\" por \"deverá\". A vítima escolhe entre ajuizar logo a ação civil ou esperar a condenação e executá-la.",
+    "s": "Aula 02, art. 64 do CPP"
+   }
+  ]
  }
 ]
