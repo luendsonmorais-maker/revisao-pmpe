@@ -1101,5 +1101,69 @@
     "s": "Aula 02, art. 64 do CPP"
    }
   ]
+ },
+ {
+  "disc": "RL",
+  "t": "1 - Estruturas lógicas",
+  "d": "2026-12-10",
+  "id": 54,
+  "ref": "Aula 01, págs. 4–42: conversão para a linguagem proposicional, tabela-verdade, tautologia, contradição e contingência (parou na questão PETROBRAS/2022)",
+  "p": [
+   "Precedência: negação (no menor enunciado) → \"e\" e \"ou\" na ordem em que aparecem → \"ou... ou\" → \"se... então\" → \"se e somente se\". A vírgula pode fazer o papel de parênteses.",
+   "\"Não é verdade que\" e \"é falso que\" no início negam a proposição composta inteira. \"Mas\" vale \"e\"; \"q, pois p\" é p → q.",
+   "Sem conectivo explícito, vale o significado: causa e consequência (\"Ao estudar, eu me dedico\") é condicional. Use só como último recurso.",
+   "Linhas da tabela-verdade = 2^n, com n = proposições simples DISTINTAS. Negação e repetição não aumentam as linhas.",
+   "Tautologia: sempre V (p ∨ ~p). Contradição: sempre F (p ∧ ~p). Contingência: pode ser V ou F. Absurdo: tente F para testar tautologia e V para testar contradição."
+  ],
+  "c": [
+   {
+    "q": "Item de prova: \"Na ordem de precedência, a conjunção é sempre resolvida antes da disjunção inclusiva.\" Certo ou errado?",
+    "a": "Errado, para a prova. Conjunção e disjunção inclusiva têm a mesma prioridade e são resolvidas na ordem em que aparecem; antes delas vem só a negação.",
+    "w": "A ordem é: negação, \"e\"/\"ou\" (na ordem em que aparecem), \"ou... ou\", condicional e bicondicional. Alguns autores põem o \"e\" antes do \"ou\", mas o professor orienta levar para a prova que os dois empatam. A negação alcança o menor enunciado: em ~p → q ∧ r, ela nega só p.",
+    "s": "Aula 01, ordem de precedência"
+   },
+   {
+    "q": "Certo ou errado? \"Hoje não choveu então Maria não foi ao comércio e José não foi à praia\" se escreve ~P → (~R ∧ ~Q).",
+    "a": "Certo. Sem vírgula ou outro sinal, a conjunção é resolvida antes da condicional.",
+    "w": "Pela precedência, o \"e\" se liga antes do \"se... então\", então o consequente é (~R ∧ ~Q). Para ser (~P → ~R) ∧ ~Q, a frase precisaria de um sinal, como a vírgula: \"..., então Maria não foi ao comércio, e José não foi à praia\". A banca também omite o \"se\" para confundir.",
+    "s": "Aula 01, questão TCU/2004"
+   },
+   {
+    "q": "Qual o valor lógico de (2 > 3) ↔ (1 < 0) → (3 ≠ 4)?",
+    "a": "Falso. Resolve-se primeiro a condicional, (F → V) = V; depois a bicondicional, F ↔ V = F.",
+    "w": "A condicional tem precedência sobre a bicondicional, mesmo aparecendo depois na frase. Quem resolve da esquerda para a direita faz (F ↔ F) → V = V e erra. A banca monta a expressão justamente para premiar quem ignora a precedência.",
+    "s": "Aula 01, questão CRA PR/2019"
+   },
+   {
+    "q": "p: Ana fala inglês; q: alemão; r: português. Como fica \"É falso que Ana fala alemão ou português, mas que não fala inglês\"?",
+    "a": "~((q ∨ r) ∧ ~p). O \"é falso que\" nega a composta inteira, e \"mas\" equivale a \"e\".",
+    "w": "Em regra, \"é falso que\" e \"não é verdade que\" no início de uma proposição composta negam o bloco todo, não só a primeira proposição. A armadilha é aplicar a negação só a q, como em ~q ∨ r ∧ ~p.",
+    "s": "Aula 01, questão Pref. Irauçuba/2022"
+   },
+   {
+    "q": "\"Ao estudar para um concurso, eu me dedico com afinco.\" Não há conectivo. Qual é a estrutura lógica?",
+    "a": "Condicional p → q: estudar é a causa, e dedicar-se é a consequência.",
+    "w": "Proposição é o significado da frase, não a forma escrita. Quando faltam os conectivos usuais, interprete: causa e consequência é condicional. O mesmo vale para \"q, pois p\" (p → q, com inversão da ordem) e \"Como p, q\". Se a frase já trouxer um conectivo conhecido, aplique a regra sem interpretar.",
+    "s": "Aula 01, questão Pref. São Cristóvão/2023"
+   },
+   {
+    "q": "\"Se a pessoa trabalha com o que gosta e está de férias, então é feliz ou está de férias.\" A tabela-verdade tem menos de 10 linhas?",
+    "a": "Sim: tem 8 linhas, porque são 3 proposições simples distintas (\"está de férias\" se repete).",
+    "w": "O número de linhas é 2^n, e n conta só as proposições simples DISTINTAS. Repetir uma proposição ou negá-la (~p) não cria linha nova. A armadilha é contar 4 ocorrências e responder 16.",
+    "s": "Aula 01, questão ISS Fortaleza/2023"
+   },
+   {
+    "q": "Pelo método do absurdo, para provar que uma proposição é tautologia, você tenta torná-la verdadeira ou falsa?",
+    "a": "Falsa. Se chegar a um absurdo (a mesma proposição V e F ao mesmo tempo), ela nunca é falsa: é tautologia.",
+    "w": "Para testar contradição, faz-se o contrário: tenta torná-la verdadeira. Se der para torná-la V e também F, é contingência. Numa condicional, tentar F significa forçar antecedente V e consequente F; costuma ser mais rápido que montar a tabela inteira.",
+    "s": "Aula 01, método da prova por absurdo"
+   },
+   {
+    "q": "Certo ou errado? \"P ∨ Q ↔ R ∨ S\" pode ser uma tautologia.",
+    "a": "Errado. Como nenhuma proposição simples se repete, dá para escolher valores que a tornem V e outros que a tornem F: é contingência.",
+    "w": "Tautologia (sempre V, como p ∨ ~p) e contradição (sempre F, como p ∧ ~p) dependem de uma proposição aparecer mais de uma vez, em geral com sua negação. Na questão, a tautologia era P ∨ Q ∨ R ∨ ~S ∨ ~P: para ser falsa, P e ~P teriam de ser falsas juntas, o que é impossível.",
+    "s": "Aula 01, questão Pref. Penedo/2023"
+   }
+  ]
  }
 ]
