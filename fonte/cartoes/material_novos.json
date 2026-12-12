@@ -1165,5 +1165,69 @@
     "s": "Aula 01, questão Pref. Penedo/2023"
    }
   ]
+ },
+ {
+  "disc": "RL",
+  "t": "1 - Estruturas lógicas",
+  "d": "2026-12-11",
+  "id": 55,
+  "ref": "Aula 01, listas de questões de conversão, tabela-verdade e tautologia (comentários nas págs. 46–93), com foco nas questões erradas",
+  "p": [
+   "\"Não só..., como também\" tem sentido de adição: é conjunção (∧), igual ao \"e\". Não equivale a condicional, bicondicional nem \"ou... ou\".",
+   "Para contar linhas V, conte as F: a condicional só é F com V → F; a disjunção só é F com as duas partes F; a conjunção só é V com as duas partes V.",
+   "p → q equivale a ~p ∨ q. Bicondicional entre duas proposições equivalentes é sempre V: tautologia.",
+   "Formas que são tautologia: p ∨ ~p, \"ou p ou ~p\", (p ∧ q) → p, p → (p ∨ q), (p ∧ q) → (p ∨ q) e condicional com antecedente contraditório. Contingências comuns: (p ∨ q) → (p ∧ q) e (q → p) → (p → q).",
+   "Resultado sempre F é contradição (não \"negação\"). Ex.: \"Não é caro, mas custa muito caro\"."
+  ],
+  "c": [
+   {
+    "q": "P: \"O juiz atendeu ao pedido e determinou a suspensão do porte.\" Qual alternativa é equivalente: \"Se atendeu ao pedido, então determinou a suspensão\" ou \"Não só atendeu ao pedido, como também determinou a suspensão\"?",
+    "a": "A segunda. \"Não só..., como também\" tem sentido de adição e equivale à conjunção (∧).",
+    "w": "P é uma conjunção: as duas partes aconteceram. A condicional só diz que, se a primeira acontecer, a segunda acontece; não afirma nenhuma delas, então não equivale ao \"e\". A banca troca o \"e\" pela forma condicional, bicondicional ou \"ou... ou\" porque parecem ligar as mesmas ideias, mas só a expressão de adição mantém o sentido.",
+    "s": "Aula 01, questão CEBRASPE/TRT8/2023"
+   },
+   {
+    "q": "Sem montar a tabela: qual é a coluna final de (p → q) ↔ (~p ∨ q)?",
+    "a": "V – V – V – V. É tautologia, porque p → q e ~p ∨ q são equivalentes.",
+    "w": "As duas parcelas só são F no mesmo caso (p V e q F) e são V em todos os outros, então têm sempre o mesmo valor. A bicondicional é V justamente quando as duas partes têm o mesmo valor. Quem confunde com a condicional isolada marca V – F – V – V, que é a coluna de p → q, não a da bicondicional.",
+    "s": "Aula 01, questão FGV/ALEGO/2026"
+   },
+   {
+    "q": "(AOCP) \"O servidor concluiu a análise e o sistema não emitiu parecer, então o servidor não concluiu a análise.\" Em quantas linhas a proposição é verdadeira?",
+    "a": "Em 3 das 4 linhas. (p ∧ ~q) → ~p só é falsa quando p é V e q é F.",
+    "w": "A condicional só é F com antecedente V e consequente F. O antecedente p ∧ ~q só é V com p V e q F; nessa linha, ~p é F, então dá F. Nas outras 3 o antecedente é F e a condicional é V. Contar as linhas F (aqui, uma) é mais rápido e evita errar a tabela inteira.",
+    "s": "Aula 01, questão Instituto AOCP/TJPR/2025"
+   },
+   {
+    "q": "Quantas das 8 atribuições tornam verdadeira F = [(P ∨ Q) → (P ∧ Q)] ∨ R?",
+    "a": "6. F só é falsa quando R é F e P e Q têm valores diferentes (2 linhas).",
+    "w": "A disjunção só é F com as duas partes F. Com R F, é preciso que (P ∨ Q) → (P ∧ Q) seja F: \"ou\" V e \"e\" F, o que acontece quando P e Q têm valores diferentes. São 2 linhas F; 8 − 2 = 6. Quem monta a tabela coluna por coluna costuma errar na condicional do meio.",
+    "s": "Aula 01, questão Instituto Seletiva/CM Angra dos Reis/2025"
+   },
+   {
+    "q": "Certo ou errado? (q → p) → (p → q) é uma tautologia.",
+    "a": "Errado. É contingência: fica falsa quando p é V e q é F.",
+    "w": "Com p V e q F, q → p é V (antecedente F) e p → q é F, então a condicional externa fica V → F = F. Inverter a condicional não gera tautologia. Já (r ∧ s) → (r ↔ s) é tautologia: o \"e\" só é V com r e s V, e aí a bicondicional também é V. A banca põe as duas tabelas lado a lado para você trocar a classificação.",
+    "s": "Aula 01, questão FUNDATEC/Pref. Xangri-lá/2025"
+   },
+   {
+    "q": "Certo ou errado? \"Aurora tatuou uma estrela ou ela não tatuou uma estrela\" é uma contradição.",
+    "a": "Errado. É tautologia (p ∨ ~p): sempre uma das partes é verdadeira.",
+    "w": "Contradição é sempre F (p ∧ ~p, como \"não é caro, mas custa muito caro\"). Com p e ~p ligados por \"ou\", um dos dois é sempre V, então o todo é sempre V. A forma \"ou p, ou ~p\" também é tautologia, porque exatamente um dos dois é V. O resultado sempre F tem nome próprio, contradição; \"negação\" é só o operador ~.",
+    "s": "Aula 01, questões Quadrix/CRO AL/2025, Quadrix/CRB 5/2025 e FUNDATEC/Pref. Tangará da Serra/2025"
+   },
+   {
+    "q": "Qual é a tautologia: \"Se Maria estuda, então Maria estuda e Pedro trabalha\" ou \"Se Maria estuda, então Maria estuda ou Pedro trabalha\"?",
+    "a": "A segunda, m → (m ∨ p). Se m é V, o \"ou\" já é V, e a condicional nunca fica V → F.",
+    "w": "Para ser F, a condicional precisa de antecedente V e consequente F; com m V, m ∨ p é V, então isso é impossível. Já m → (m ∧ p) fica F quando Maria estuda e Pedro não trabalha. Regra de bolso: p → (p ∨ q) e (p ∧ q) → p são tautologias; trocar \"ou\" por \"e\" no consequente desfaz a tautologia.",
+    "s": "Aula 01, questão FEPESE/Pref. Brusque/2025"
+   },
+   {
+    "q": "Certo ou errado? (p ∧ ~p) → p é tautologia.",
+    "a": "Certo. O antecedente p ∧ ~p é sempre F, e condicional com antecedente F é sempre V.",
+    "w": "Para a condicional ser F, o antecedente teria de ser V, mas p ∧ ~p é contradição. Por isso a proposição nunca é F. Na mesma questão, (p ∨ q) → p é contingência, não contradição, e q ∨ ~q é tautologia, não contradição: a banca troca as três classificações nos itens.",
+    "s": "Aula 01, questão COPS UEL/CM Londrina/2026"
+   }
+  ]
  }
 ]
