@@ -459,6 +459,38 @@
    "q": "Item: \"Na ação penal privada vigora a divisibilidade, podendo o querelante escolher qual dos autores do crime irá processar.\" Certo ou errado?",
    "a": "Errado. A ação privada é INDIVISÍVEL: a queixa contra um obriga ao processo de todos, e o MP zela por isso (art. 48).",
    "w": "Deixar de fora de propósito um dos autores vale como renúncia, que se estende a todos (art. 49). A divisibilidade é da ação pública, segundo o STF e o STJ: o MP pode denunciar uns agora e outros depois. A banca inverte os dois."
+  },
+  {
+   "t": "1 - Noções introdutórias",
+   "d": "2026-12-09",
+   "x": "Aula 00 (art. 1º do CPP)",
+   "q": "Processo criminal corre no Brasil, e uma testemunha que mora na França será ouvida por carta rogatória. Qual lei processual rege esse depoimento?",
+   "a": "A lei francesa. O ato praticado no exterior segue a lei do local em que é feito (locus regit actum).",
+   "w": "O CPP adota a territorialidade: rege os atos praticados no território nacional (art. 1º). O inverso também vale: carta rogatória estrangeira cumprida aqui segue a lei brasileira. A armadilha é aplicar o CPP \"porque o processo corre no Brasil\"; quem define a lei é o lugar do ato."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-11",
+   "x": "Aula 02, arts. 65 a 67 do CPP",
+   "q": "O réu foi absolvido por falta de provas. A vítima ainda pode ajuizar a ação civil ex delicto?",
+   "a": "Sim. Absolvição por falta de provas não impede a ação civil, assim como a extinção da punibilidade e a atipicidade (CPP, arts. 66 e 67).",
+   "w": "No cível a vítima pode provar o dano por outros meios, e um fato que não é crime ainda pode ser ilícito civil. O mesmo vale para o arquivamento do inquérito (art. 67). A banca diz que \"a sentença absolutória faz coisa julgada no cível\" sem distinguir o fundamento: está errado."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-11",
+   "x": "Aula 02, arts. 65 a 67 do CPP",
+   "q": "Item: \"A sentença absolutória que reconhece, categoricamente, a inexistência material do fato não impede a propositura da ação civil.\" Certo ou errado?",
+   "a": "Errado. Inexistência do fato provada, negativa de autoria provada e excludente real (ex.: legítima defesa real) impedem a ação civil (CPP, arts. 65 e 66).",
+   "w": "Se o juiz criminal afirmou com certeza que o fato não existiu, que o réu não foi o autor ou que ele agiu amparado por excludente, o cível não pode dizer o contrário. A chave é a palavra \"provada\": a dúvida sobre o fato ou a autoria deixa a via civil aberta, e a excludente apenas putativa também não impede."
+  },
+  {
+   "t": "3 - Ação penal e ação civil ex delicto",
+   "d": "2026-12-11",
+   "x": "Aula 02, art. 63 do CPP",
+   "q": "José celebrou e cumpriu um ANPP. A vítima pode usar o acordo como título para executar a indenização no cível?",
+   "a": "Não. ANPP e transação penal não produzem efeitos civis; a vítima precisa ajuizar a ação civil ex delicto de conhecimento.",
+   "w": "Só a sentença penal CONDENATÓRIA transitada em julgado é título executivo no cível (art. 63 do CPP). O ANPP não tem condenação; a reparação do dano pode ser uma condição do acordo, mas isso não o transforma em título. A banca troca \"ANPP\" por \"sentença condenatória\" para fazer o item parecer certo."
   }
  ]
 }

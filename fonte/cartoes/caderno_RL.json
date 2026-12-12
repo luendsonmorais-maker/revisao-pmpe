@@ -1,0 +1,28 @@
+{
+ "RL": [
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-12",
+   "x": "Aula 01, questão CRA PR/2019",
+   "q": "Qual o valor lógico de (2 > 3) ↔ (1 < 0) → (3 ≠ 4)?",
+   "a": "Falso. Primeiro a condicional: (F → V) = V; depois a bicondicional: F ↔ V = F.",
+   "w": "Sem parênteses, a bicondicional é o último conectivo a ser resolvido, então a expressão é (2 > 3) ↔ [(1 < 0) → (3 ≠ 4)]. Quem resolve da esquerda para a direita faz (F ↔ F) = V e depois V → V = V, e marca Verdadeiro: essa é a armadilha."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-12",
+   "x": "Aula 01, questão CRA PR/2019",
+   "q": "Sem parênteses, na expressão p ↔ q → r, qual conectivo se resolve primeiro?",
+   "a": "A condicional: a expressão é p ↔ (q → r). A ordem é ~, ∧, ∨, → e, por último, ↔.",
+   "w": "É como na aritmética: a negação age como o sinal, a conjunção como a multiplicação e a disjunção como a soma; condicional e bicondicional são os conectivos mais \"fracos\". Se a questão quiser outra ordem, põe parênteses. Ler da esquerda para a direita só acerta por coincidência."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-12",
+   "x": "Aula 01, questão Pref. Irauçuba/2022",
+   "q": "p: Ana fala inglês; q: Ana fala alemão; r: Ana fala português. Como se simboliza \"É falso que Ana fala alemão ou português, mas que não fala inglês\"?",
+   "a": "~((q ∨ r) ∧ ~p). O \"é falso que\" nega a composta inteira, e \"mas\" equivale a \"e\".",
+   "w": "\"É falso que\" no início, abrangendo toda a frase, põe o ~ fora do parêntese maior; a armadilha é negar só a primeira parte: ~(q ∨ r) ∧ ~p. \"Mas\" tem valor de conjunção (∧), apesar do sentido de oposição, e \"não fala inglês\" é o ~p que fica dentro da frase negada."
+  }
+ ]
+}

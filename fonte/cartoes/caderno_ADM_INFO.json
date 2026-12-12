@@ -224,6 +224,54 @@
    "x": "Aula 04, Q18 · AOCP",
    "chave": "81d30709",
    "w": "A autorização atende interesse do particular, e a Administração decide se concede. A licença é dada a quem cumpre os requisitos legais (ex.: licença para construir): preenchidos, a Administração é obrigada a conceder."
+  },
+  {
+   "t": "2 - Poderes administrativos",
+   "d": "2026-12-06",
+   "x": "Aula 03",
+   "q": "Item: \"Segundo Hely Lopes Meirelles, são atributos do poder de polícia a discricionariedade, a autoexecutoriedade e a imperatividade.\" Certo ou errado?",
+   "a": "Errado. Os atributos de Hely são discricionariedade, autoexecutoriedade e COERCIBILIDADE.",
+   "w": "Coercibilidade é poder impor a medida de polícia ao particular, até pela força, se ele resistir. Imperatividade é o nome do atributo dos atos administrativos em geral (PATI), e a banca o usa para trocar a coercibilidade na lista do poder de polícia. Mnemônico: DAC (Discricionariedade, Autoexecutoriedade, Coercibilidade)."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-07",
+   "x": "CF, art. 37, caput",
+   "q": "Item: \"Os cinco princípios expressos da Administração Pública (LIMPE) constam do texto constitucional desde a promulgação, em 1988.\" Certo ou errado?",
+   "a": "Errado. A EFICIÊNCIA entrou depois, com a EC 19/1998; os outros quatro são do texto original (CF, art. 37, caput).",
+   "w": "A eficiência veio com a Reforma Administrativa de 1998, que buscava uma administração voltada a resultados (modelo gerencial). Por isso o \"E\" é a única letra acrescentada ao LIMPE. A banca diz \"todos desde 1988\" ou atribui a eficiência a outra emenda: guarde EC 19/98."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-07",
+   "x": "LINDB, art. 20",
+   "q": "Um gestor anula um contrato invocando só \"o interesse público\", sem avaliar o que acontecerá depois da anulação. A decisão atende à LINDB?",
+   "a": "Não. Quem decide com base em valor jurídico abstrato tem de considerar as CONSEQUÊNCIAS PRÁTICAS da decisão (LINDB, art. 20).",
+   "w": "A regra vale nas esferas administrativa, controladora e judicial e não proíbe usar valores abstratos: proíbe decidir com eles sem pesar o efeito real da decisão. Não confunda com o art. 21, que manda a decisão de invalidação indicar as consequências \"jurídicas e administrativas\"; a banca troca uma expressão pela outra."
+  },
+  {
+   "t": "1 - Regime jurídico-administrativo e LINDB",
+   "d": "2026-12-07",
+   "x": "LINDB, art. 20",
+   "q": "Item: \"Na decisão fundada em valores jurídicos abstratos, basta ao administrador demonstrar a conveniência e a oportunidade da medida.\" Certo ou errado?",
+   "a": "Errado. A motivação tem de demonstrar a NECESSIDADE e a ADEQUAÇÃO da medida, inclusive diante das possíveis ALTERNATIVAS (LINDB, art. 20, parágrafo único).",
+   "w": "É um teste de proporcionalidade: a medida precisa ser necessária e adequada, e o decisor tem de mostrar por que ela é melhor que as outras opções possíveis. Conveniência e oportunidade são o mérito do ato discricionário, não o que a LINDB exige na motivação; o item troca um pelo outro e omite as alternativas."
+  },
+  {
+   "t": "4 - Atos administrativos",
+   "d": "2026-12-07",
+   "x": "Aula 04",
+   "q": "Item: \"No ato discricionário, o mérito administrativo reside na competência e na finalidade, que o Judiciário não pode rever.\" Certo ou errado?",
+   "a": "Errado. O mérito está no MOTIVO e no OBJETO. Competência, finalidade e forma são sempre vinculados.",
+   "w": "Nos cinco elementos (COM-FI-FOR-M-OB), a lei sempre fixa quem pratica, para que fim e de que forma. A liberdade do administrador está em avaliar o motivo e escolher o objeto (conteúdo), e é aí que mora o mérito. A banca troca os elementos do mérito por finalidade ou forma."
+  },
+  {
+   "t": "4 - Atos administrativos",
+   "d": "2026-12-07",
+   "x": "Aula 04",
+   "q": "Um juiz anula a remoção de um servidor por achar que ela não era conveniente para o serviço, sem apontar nenhuma ilegalidade. Pode?",
+   "a": "Não. O Judiciário controla a legalidade do ato discricionário, mas não revê a conveniência e a oportunidade (o mérito).",
+   "w": "O juiz pode anular ato discricionário por ilegalidade, inclusive por motivo falso (teoria dos motivos determinantes) ou por falta de razoabilidade, mas não pode pôr a sua avaliação no lugar da do administrador. Desfazer o ato por conveniência é revogação, e só a própria Administração revoga."
   }
  ],
  "INFO": [
@@ -433,6 +481,14 @@
    "x": "Aula 13, p. 30",
    "chave": "c44dd6b3",
    "w": "O cuidado ao guardar na nuvem é usar criptografia e os recursos de segurança do serviço. Backup e controle de compartilhamento são recursos comuns."
+  },
+  {
+   "t": "2 - Tecnologias da internet, navegadores e nuvem",
+   "d": "2026-12-07",
+   "x": "Aula 13",
+   "q": "Na nuvem, os servidores do provedor atendem vários clientes ao mesmo tempo, e o cliente não sabe exatamente onde estão seus dados. Que característica essencial é essa?",
+   "a": "Agrupamento de recursos (resource pooling), com multilocação.",
+   "w": "O NIST lista cinco características: autoatendimento sob demanda, amplo acesso à rede, agrupamento de recursos, elasticidade rápida e serviço medido. Agrupamento é o mesmo hardware compartilhado dinamicamente entre vários clientes, com independência de localização. A troca comum é com elasticidade, que é aumentar ou reduzir recursos conforme a demanda."
   }
  ]
 }
