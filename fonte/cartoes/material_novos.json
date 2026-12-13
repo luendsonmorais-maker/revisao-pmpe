@@ -1229,5 +1229,69 @@
     "s": "Aula 01, questão COPS UEL/CM Londrina/2026"
    }
   ]
+ },
+ {
+  "disc": "PT",
+  "t": "12 - Pontuação",
+  "d": "2026-12-12",
+  "id": 57,
+  "ref": "Aula 05, págs. 3–25 (princípios da pontuação e uso da vírgula), com questões AOCP no TEC",
+  "p": [
+   "Na ordem direta não se separa por vírgula sujeito e verbo, verbo e complemento ou predicativo, nome e seu complemento. Termo intercalado entre eles vai isolado por um par de vírgulas, parênteses ou travessões.",
+   "Adjunto ou oração adverbial: anteposta pede vírgula (oração, ou adjunto de 3+ palavras); adjunto curto (até 2 palavras) deslocado, facultativa; no fim da frase, facultativa. Intercalada: par de vírgulas.",
+   "Porém, todavia, portanto, logo podem se deslocar e aí ficam entre vírgulas. O \"mas\" não se desloca: abre a oração e a vírgula vem antes dele (obrigatória na adversativa).",
+   "Vírgula antes do \"e\": obrigatória no polissíndeto e para desfazer ambiguidade; facultativa (recomendada) com sujeitos diferentes ou valor de \"mas\"; desaconselhável com o mesmo sujeito.",
+   "Entre vírgulas: oração adjetiva explicativa, aposto explicativo, vocativo, expressões como isto é, por exemplo, aliás, inclusive, e orações interferentes. Restritiva e aposto especificativo ficam sem vírgula. Vírgula vicária marca verbo omitido (zeugma)."
+  ],
+  "c": [
+   {
+    "q": "Certo ou errado? Em \"Os candidatos aprovados na primeira fase do concurso, deverão apresentar os documentos\", a vírgula está correta porque o sujeito é longo.",
+    "a": "Errado. Não se separa o sujeito do seu verbo por vírgula, por maior que o sujeito seja.",
+    "w": "A vírgula marca função sintática, não pausa para respirar. Na ordem direta (sujeito, verbo, complemento) nenhum desses termos se separa; só um termo intercalado entre eles vem isolado, e sempre por um par de sinais. A banca esconde a vírgula indevida em período longo, entre sujeito e verbo ou entre verbo e complemento oracional (\"Acho, que não podia ser mais claro\" está errado).",
+    "s": "Aula 05"
+   },
+   {
+    "q": "Em qual frase a vírgula é obrigatória: \"Hoje(,) eu vou sair\" ou \"Embora fosse impossível(,) ela realizou a façanha\"?",
+    "a": "Na segunda. Oração adverbial anteposta exige vírgula; adjunto adverbial curto deslocado (\"Hoje\") tem vírgula facultativa.",
+    "w": "A circunstância adverbial fica, na ordem direta, no fim da frase, e lá a vírgula é facultativa. Deslocada para o início, a oração adverbial e o adjunto longo (3 ou mais palavras, para a prova) pedem vírgula; o adjunto de até duas palavras admite vírgula ou não. A banca troca \"facultativa\" por \"obrigatória\" justamente no adjunto curto.",
+    "s": "Aula 05"
+   },
+   {
+    "q": "Certo ou errado? Em \"concluiu que, para não pensar, deveria se manter ocupada\", pode-se suprimir apenas a vírgula depois de \"pensar\" sem prejuízo da correção.",
+    "a": "Errado. \"Para não pensar\" é oração adverbial intercalada: as duas vírgulas formam um par e não se tira só uma.",
+    "w": "Termo intercalado é isolado por duas vírgulas; sem uma delas, a outra fica solta e passa a separar termos da ordem direta. É a pegadinha mais comum: a banca propõe tirar uma vírgula só. O mesmo vale para a oração explicativa \"Situações de desequilíbrio ambiental, causadas por desmatamento, aumentam...\": tirar só a primeira vírgula deixa uma vírgula entre sujeito e verbo, e isso é erro gramatical, não só mudança de sentido.",
+    "s": "Aula 05, questões TJ-PA/2020 e IBAMA/2022"
+   },
+   {
+    "q": "Em \"Tinha qualidades; tinha, porém, muitos defeitos\", dá para trocar \"porém\" por \"mas\" mantendo a posição e as vírgulas?",
+    "a": "Não. O \"mas\" não pode ser deslocado: inicia a oração adversativa, com a vírgula antes dele (\"tinha qualidades, mas tinha defeitos\").",
+    "w": "Porém, todavia, contudo, portanto e logo podem ir para o meio da oração, e aí ficam isolados por vírgulas para marcar o deslocamento. O \"mas\" só aparece no início da oração que introduz. Na adversativa com \"mas\", a vírgula antes dele é obrigatória: a banca costuma dizer que é facultativa (\"Desprezo o que dizes, mas defenderei...\" — é obrigatória).",
+    "s": "Aula 05, questão MP-CE/2020"
+   },
+   {
+    "q": "Certo ou errado? Em \"Eu trabalhava, e meu filho gastava o dinheiro\", a vírgula antes do \"e\" é obrigatória.",
+    "a": "Errado. Com sujeitos diferentes, a vírgula antes do \"e\" é facultativa (recomendável).",
+    "w": "Antes do \"e\" a vírgula só é obrigatória no polissíndeto (\"reclama, e reclama, e reclama\") e para desfazer ambiguidade (\"Ela comprou o gato, e o cachorro ficou com ciúme\"). Com sujeitos diferentes ou com \"e\" de valor adversativo (\"Chovia muito, e foi nadar\"), é facultativa. Com o mesmo sujeito, é desaconselhável, porque separaria o sujeito do segundo verbo.",
+    "s": "Aula 05"
+   },
+   {
+    "q": "\"Os servidores que fizeram greve levaram falta\" x \"Os servidores, que fizeram greve, levaram falta\". Em qual delas todos os servidores levaram falta?",
+    "a": "Na segunda. Com vírgulas, a oração é explicativa (vale para todos); sem vírgulas, é restritiva (só os que fizeram greve).",
+    "w": "A restritiva limita o grupo e não leva vírgula; a explicativa acrescenta um comentário sobre o grupo inteiro e vem entre vírgulas. Quando o nome é único (\"O Canadá, que é um país frio\", \"Minha mãe, que tem medo de avião\"), as vírgulas são obrigatórias, porque não há como restringir algo que só existe um. A banca pergunta se tirar as vírgulas \"mantém o sentido\": não mantém.",
+    "s": "Aula 05"
+   },
+   {
+    "q": "\"João, o Auditor multou a empresa\" x \"João, o Auditor, multou a empresa\". Quem multou a empresa em cada frase?",
+    "a": "Na primeira, o Auditor (João é vocativo). Na segunda, João (\"o Auditor\" é aposto explicativo).",
+    "w": "O vocativo é um chamamento e fica fora da oração, separado por vírgula. O aposto explicativo esclarece o termo anterior e vai entre um par de vírgulas; tirando-o, a frase continua certa (\"João multou a empresa\"). A banca troca \"vocativo\" por \"aposto\": em \"Jean Twenge, professora de psicologia, alertou...\", as vírgulas isolam aposto, não vocativo.",
+    "s": "Aula 05, questão Pref. Cariacica/2020"
+   },
+   {
+    "q": "Em \"Ela gosta de Instagram; eu, de estudar\", por que há vírgula depois de \"eu\"?",
+    "a": "Ela marca a omissão do verbo \"gosto\", já dito antes (zeugma). É a vírgula vicária.",
+    "w": "Zeugma é a omissão de um termo que já apareceu no texto; elipse é a omissão de termo não mencionado, mas fácil de deduzir. Nos dois casos a vírgula pode ocupar o lugar do verbo que sumiu (\"O teatro, sim\" = o teatro foi sua primeira opção). Quando a banca diz que a vírgula \"marca a omissão do verbo\", o item está certo.",
+    "s": "Aula 05, questão Pref. Curitiba/2019"
+   }
+  ]
  }
 ]
