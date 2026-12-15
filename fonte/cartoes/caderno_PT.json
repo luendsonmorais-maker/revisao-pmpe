@@ -18,25 +18,32 @@
    "t": "9 - Sintaxe da oração",
    "d": "2026-12-14",
    "q": "Certo ou errado, pela norma-padrão? “Já tinha-se decidido o caso antes da audiência.”",
-   "a": "Errado. Advérbio atrativo (“já”, “sempre”, “muito”) exige próclise, mesmo em locução verbal: “Já se tinha decidido o caso”.",
-   "w": "O advérbio “puxa” o pronome para antes do verbo; na locução, o pronome passa para antes do auxiliar. A atração acaba quando há vírgula depois do advérbio (“Ontem, encontrei-o”), porque a pausa separa os dois. A banca coloca o advérbio longe do verbo ou no meio de uma locução para o aluno esquecer da atração."
+   "a": "Errado. Advérbio atrativo (“já”) exige próclise: com particípio, o pronome vai antes do auxiliar, “Já se tinha decidido o caso”.",
+   "w": "O advérbio “puxa” o pronome para antes do verbo. Na locução com particípio, o pronome nunca fica depois do particípio e vai antes do auxiliar. Com infinitivo ou gerúndio também vale pôr o pronome depois do verbo principal (“Já vou fazê-lo”), e a banca usa isso para pegar quem decorou “sempre próclise”. A atração some se houver vírgula depois do advérbio (“Ontem, encontrei-o”)."
   },
   {
-   "t": "- Funções do “que” e do “se”",
+   "t": "9 - Sintaxe da oração",
+   "d": "2026-12-14",
+   "q": "Certo ou errado, pela norma-padrão? “Já vou fazê-lo amanhã.”",
+   "a": "Certo. Com advérbio atrativo e locução com infinitivo, o pronome pode ir antes do auxiliar (“Já o vou fazer”) ou depois do infinitivo (“Já vou fazê-lo”).",
+   "w": "A próclise obrigatória do advérbio atrativo é cobrada com verbo simples ou com particípio (“Já se tinha decidido”). Com infinitivo ou gerúndio, a ênclise ao verbo principal também é aceita, porque o pronome fica longe do advérbio, ligado ao verbo que o rege. Item que diz “o advérbio impede a ênclise em qualquer locução” está errado."
+  },
+  {
+   "t": "10 - Funções do “que” e do “se”",
    "d": "2026-12-14",
    "q": "Certo ou errado? Em “os objetos que nos cercam”, o “que” é conjunção integrante que introduz oração substantiva.",
    "a": "Errado. É pronome relativo: retoma “objetos” e é o sujeito da oração adjetiva “que nos cercam”.",
    "w": "Pronome relativo tem antecedente e aceita a troca por “o qual/os quais” (“os objetos os quais nos cercam”). Conjunção integrante não retoma nada, e a oração inteira pode ser trocada por “isso” (“Sei que ele veio” → “Sei isso”). Essa troca entre relativo e integrante é a mais cobrada nas funções do “que”."
   },
   {
-   "t": "- Funções do “que” e do “se”",
+   "t": "10 - Funções do “que” e do “se”",
    "d": "2026-12-14",
    "q": "Em “Os processos de produção dos objetos que nos cercam movimentam relações”, qual é o sujeito de “cercam”? E de “movimentam”?",
    "a": "De “cercam”: o pronome relativo “que” (antecedente: “objetos”). De “movimentam”: “Os processos de produção dos objetos”.",
    "w": "O período tem duas orações: a adjetiva “que nos cercam” fica encaixada dentro do sujeito da principal. O termo longo “Os processos de produção dos objetos” não faz parte da adjetiva, por isso não pode ser sujeito de “cercam”. A banca (PRF/2019) afirmou que era, e o item estava errado."
   },
   {
-   "t": "- Funções do “que” e do “se”",
+   "t": "10 - Funções do “que” e do “se”",
    "d": "2026-12-14",
    "q": "Como descobrir a função do “que” relativo em “os objetos que nos cercam”? E em “os objetos que nós cercamos”?",
    "a": "Troque o “que” pelo antecedente: “os objetos nos cercam” (sujeito) e “nós cercamos os objetos” (objeto direto).",
