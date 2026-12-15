@@ -86,12 +86,12 @@ def ler_cadernos(pasta, datas_sem_data=None):
                 continue
             if atual is None:
                 continue
-            m = re.match(r"(\d{1,2})/(\d{1,2})\s*[–-]\s*(.*)", t, re.S)
-            if m:
+            m = re.match(r"(\d{1,2})/(\d{1,2})(?:/(\d{2}|\d{4}))?\s*[–-]\s*(.*)", t, re.S)
+            if m:  # "03/12 – …" ou "03/12/2026- …"
                 dia, mes = int(m.group(1)), int(m.group(2))
-                ano = ANO if mes >= 6 else ANO + 1
+                ano = (int(m.group(3)) % 100 + 2000) if m.group(3) else (ANO if mes >= 6 else ANO + 1)
                 data = f"{ano}-{mes:02d}-{dia:02d}"
-                corpo = m.group(3)
+                corpo = m.group(4)
             else:  # linha sem data: usa a data definida em config.json para o item, senão SEM_DATA
                 data, corpo = (datas_sem_data or {}).get(f"{cod}-{num(atual)}", SEM_DATA), t
             linhas.append((atual, data, corpo, t))

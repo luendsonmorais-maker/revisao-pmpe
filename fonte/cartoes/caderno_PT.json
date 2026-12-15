@@ -1,0 +1,46 @@
+{
+ "PT": [
+  {
+   "t": "9 - Sintaxe da oração",
+   "d": "2026-12-14",
+   "q": "Certo ou errado? Em “Há muitos candidatos aprovados na primeira fase”, o termo “muitos candidatos aprovados” é o sujeito de “há”.",
+   "a": "Errado. “Haver” no sentido de existir é impessoal: não tem sujeito, e o termo seguinte é objeto direto.",
+   "w": "Por não ter sujeito, “haver” = existir fica sempre na 3ª pessoa do singular (“Havia muitos candidatos”, nunca “haviam”), e o auxiliar da locução também (“Deve haver problemas”). A banca troca “haver” por “existir” ou “ocorrer” e mantém a análise: com esses verbos a análise muda."
+  },
+  {
+   "t": "9 - Sintaxe da oração",
+   "d": "2026-12-14",
+   "q": "“Houve dois acidentes na rodovia” x “Ocorreram dois acidentes na rodovia”. Qual a função de “dois acidentes” em cada frase?",
+   "a": "Com “houve” (= existir), é objeto direto e o verbo fica no singular. Com “ocorreram”, é sujeito posposto, e o verbo concorda com ele.",
+   "w": "“Existir”, “ocorrer” e “acontecer” são pessoais: têm sujeito, que costuma vir depois do verbo, e por isso a concordância no plural é obrigatória (“Existem problemas”). Só “haver” no sentido de existir ou acontecer é impessoal. A pegadinha é a ordem inversa: o termo depois do verbo parece complemento, mas com “ocorrer” ele é o sujeito."
+  },
+  {
+   "t": "9 - Sintaxe da oração",
+   "d": "2026-12-14",
+   "q": "Certo ou errado, pela norma-padrão? “Já tinha-se decidido o caso antes da audiência.”",
+   "a": "Errado. Advérbio atrativo (“já”, “sempre”, “muito”) exige próclise, mesmo em locução verbal: “Já se tinha decidido o caso”.",
+   "w": "O advérbio “puxa” o pronome para antes do verbo; na locução, o pronome passa para antes do auxiliar. A atração acaba quando há vírgula depois do advérbio (“Ontem, encontrei-o”), porque a pausa separa os dois. A banca coloca o advérbio longe do verbo ou no meio de uma locução para o aluno esquecer da atração."
+  },
+  {
+   "t": "- Funções do “que” e do “se”",
+   "d": "2026-12-14",
+   "q": "Certo ou errado? Em “os objetos que nos cercam”, o “que” é conjunção integrante que introduz oração substantiva.",
+   "a": "Errado. É pronome relativo: retoma “objetos” e é o sujeito da oração adjetiva “que nos cercam”.",
+   "w": "Pronome relativo tem antecedente e aceita a troca por “o qual/os quais” (“os objetos os quais nos cercam”). Conjunção integrante não retoma nada, e a oração inteira pode ser trocada por “isso” (“Sei que ele veio” → “Sei isso”). Essa troca entre relativo e integrante é a mais cobrada nas funções do “que”."
+  },
+  {
+   "t": "- Funções do “que” e do “se”",
+   "d": "2026-12-14",
+   "q": "Em “Os processos de produção dos objetos que nos cercam movimentam relações”, qual é o sujeito de “cercam”? E de “movimentam”?",
+   "a": "De “cercam”: o pronome relativo “que” (antecedente: “objetos”). De “movimentam”: “Os processos de produção dos objetos”.",
+   "w": "O período tem duas orações: a adjetiva “que nos cercam” fica encaixada dentro do sujeito da principal. O termo longo “Os processos de produção dos objetos” não faz parte da adjetiva, por isso não pode ser sujeito de “cercam”. A banca (PRF/2019) afirmou que era, e o item estava errado."
+  },
+  {
+   "t": "- Funções do “que” e do “se”",
+   "d": "2026-12-14",
+   "q": "Como descobrir a função do “que” relativo em “os objetos que nos cercam”? E em “os objetos que nós cercamos”?",
+   "a": "Troque o “que” pelo antecedente: “os objetos nos cercam” (sujeito) e “nós cercamos os objetos” (objeto direto).",
+   "w": "O relativo assume, dentro da oração adjetiva, a função que o antecedente teria ali. Se o antecedente vira sujeito na troca, o “que” é sujeito; se vira complemento, o “que” é complemento. Quem não faz a troca acaba dando ao “que” a função que o antecedente tem na oração principal, e é aí que a banca pega."
+  }
+ ]
+}

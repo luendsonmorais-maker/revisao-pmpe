@@ -1293,5 +1293,133 @@
     "s": "Aula 05, questão Pref. Curitiba/2019"
    }
   ]
+ },
+ {
+  "disc": "PT",
+  "t": "9 - Sintaxe da oração",
+  "d": "2026-12-14",
+  "id": 59,
+  "ref": "Aula 04, págs. 48–52 (paralelismo sintático e semântico), com questões AOCP no TEC",
+  "p": [
+   "Paralelismo sintático: termos coordenados com a mesma função devem ter a mesma forma (palavra com palavra, oração com oração, reduzida com reduzida, termo preposicionado com termo preposicionado).",
+   "Adjetivo e locução adjetiva, advérbio e locução adverbial são equivalentes: podem ser coordenados sem quebrar o paralelismo (\"rude e sem paciência\").",
+   "Conectivos aditivos (e, nem), correlações (não só… mas também, tanto… quanto, ou… ou, seja… seja, quer… quer) e expressões como isto é, ou seja pedem membros com a mesma estrutura.",
+   "Complemento comum a dois verbos tem de servir à regência dos dois: \"o contrato que assinei e com que concordei\", e não \"que assinei e concordei\".",
+   "Paralelismo semântico é coerência de sentido entre os itens (\"carro a diesel e carro nacional\" quebra). Paralelismo é diretriz de estilo: a banca pergunta se há ou pede a reescrita que o mantenha, não trata a quebra como erro gramatical."
+  ],
+  "c": [
+   {
+    "q": "Certo ou errado? “Tenho um primo inteligente e que tem muito dinheiro” respeita o paralelismo sintático.",
+    "a": "Errado. Coordena um adjetivo (“inteligente”) com uma oração adjetiva (“que tem muito dinheiro”). O paralelo seria “inteligente e rico” ou “que é inteligente e que é rico”.",
+    "w": "Os dois termos têm a mesma função (caracterizam “primo”), mas formas diferentes. Paralelismo exige forma igual na coordenação, além de função igual. A frase “soa bem”, e é por isso que a banca a usa: confira a forma de cada item coordenado.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "“Estudo por estar desempregado e porque aspiro a uma vida melhor.” Há paralelismo? Como corrigir?",
+    "a": "Não: une uma oração reduzida (“por estar”) a uma desenvolvida (“porque aspiro”). Corrige-se com duas reduzidas (“por estar… e por aspirar…”) ou duas desenvolvidas (“porque estou… e porque aspiro…”).",
+    "w": "As duas orações têm a mesma função (causa), então devem ter a mesma forma. Reduzida é a que tem verbo no infinitivo, gerúndio ou particípio, sem conectivo; desenvolvida tem conjunção e verbo conjugado. Na reescrita, a banca costuma corrigir só um dos lados e manter a assimetria.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Certo ou errado? “João é rude e sem paciência” fere o paralelismo, porque coordena um adjetivo com uma locução adjetiva.",
+    "a": "Errado. Adjetivo e locução adjetiva são estruturas equivalentes e podem ser coordenados; o mesmo vale para advérbio e locução adverbial.",
+    "w": "É a exceção que o material destaca: “Anda sempre rapidamente e com pressa” também está correto. Quebra de verdade é palavra com oração, ou oração reduzida com oração desenvolvida. A banca usa a exceção para pegar quem aplica o paralelismo de forma mecânica.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "“Esse é o contrato que assinei e concordei.” Qual é o problema da frase?",
+    "a": "Os dois verbos dividem um só complemento, mas têm regências diferentes: “assinar” pede objeto direto e “concordar” pede “com”. Fica “o contrato que assinei e com que concordei”.",
+    "w": "Complemento comum a dois verbos só serve se atender à regência dos dois. Pelo mesmo motivo, “Gosto e respeito meu professor” está errado (gostar de, respeitar algo): “Gosto do meu professor e o respeito”. Aqui a quebra do paralelismo também é erro de regência.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "“Os empregados planejam nova manifestação pública e interditar o viaduto principal.” Há paralelismo?",
+    "a": "Não. Os dois complementos de “planejam” têm formas diferentes: um é substantivo (“nova manifestação”), o outro é oração (“interditar o viaduto”).",
+    "w": "O ajuste é deixar os dois como nome (“nova manifestação e a interdição do viaduto”) ou os dois como oração (“fazer nova manifestação e interditar o viaduto”). O mesmo vale depois de “isto é” ou “ou seja”: “enriqueceu com investimentos arriscados, isto é, negociando ações” junta nome e oração.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "“Não gosto de chuva nem de que faça sol.” Há paralelismo?",
+    "a": "Não. O primeiro objeto indireto é substantivo (“de chuva”) e o segundo é oração (“de que faça sol”). Paralelo: “Não gosto de chuva nem de sol”.",
+    "w": "Os aditivos (e, nem) e as correlações (não só… mas também, tanto… quanto, ou… ou, seja… seja) pedem membros com a mesma forma. Olhe o que vem logo depois de cada parte da correlação: preposição + substantivo de um lado pede preposição + substantivo do outro. Na CGM/2018, a resposta certa foi “por posição política, por raça ou por religião”.",
+    "s": "Aula 04, questão CGM/2018"
+   },
+   {
+    "q": "“Heber tem um carro a diesel e um carro nacional.” O defeito é de paralelismo sintático ou semântico?",
+    "a": "Semântico. A estrutura é paralela, mas os itens não são do mesmo campo de sentido (combustível x origem).",
+    "w": "Paralelismo semântico é a coerência entre os itens coordenados: “nacional e importado” ou “a diesel e a álcool”. A quebra pode ser intencional, como recurso de estilo (“Marcela amou-me durante quinze dias e onze contos de réis”, Machado de Assis). Estrutura igual não garante paralelismo semântico.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Certo ou errado? Para a banca, frase sem paralelismo é sempre gramaticalmente incorreta.",
+    "a": "Errado. Paralelismo é diretriz de estilo, não regra gramatical rígida; a banca pergunta se há paralelismo ou pede a reescrita que o preserve.",
+    "w": "Os próprios gramáticos dizem que o paralelismo “não é operação obrigatória”. Só há erro gramatical quando a quebra fere outra regra, como a regência (“o contrato que assinei e concordei”). Por isso, não marque uma alternativa como errada só porque falta paralelismo, se o enunciado pede correção gramatical.",
+    "s": "Aula 04"
+   }
+  ]
+ },
+ {
+  "disc": "PT",
+  "t": "10 - Funções do “que” e do “se”",
+  "d": "2026-12-14",
+  "id": 60,
+  "ref": "Aula 04, págs. 52–66 (funções do “que”, do “se” e do “como”), com 40 questões AOCP no TEC",
+  "p": [
+   "“Que” pronome relativo retoma um antecedente, inicia oração adjetiva e aceita “o qual”. Conjunção integrante não retoma nada: a oração substantiva pode ser trocada por “isto”.",
+   "Função do relativo: isole a adjetiva, troque o “que” pelo antecedente e analise (sujeito, objeto direto, objeto indireto “de que preciso”, complemento nominal, predicativo, agente da passiva, adjunto adverbial “em que”).",
+   "“Que” expletivo (é que, ser + que, quase que) pode ser retirado sem prejuízo; “tão/tanto… que” é consecutivo; “Estude, que o edital vai sair” é explicativo (= pois).",
+   "“Se” apassivador acompanha VTD e o verbo concorda com o sujeito (“Vendem-se casas”); índice de indeterminação acompanha VI, VTI ou VL e o verbo fica no singular (“Trata-se de”, “Precisa-se de”). Há ainda o reflexivo/recíproco (objeto direto), a parte integrante do verbo pronominal (sem função), e as conjunções integrante, condicional e causal (= já que).",
+   "“Como”: conformativo (= conforme), causal (anteposto: “Como choveu, …”), comparativo, aditivo (tanto… como), relativo (“a maneira como”), preposição (“como atacante”) e exemplificativo (“técnicas abusivas, como tornar pública a dívida”)."
+  ],
+  "c": [
+   {
+    "q": "Em “Este é o curso de que preciso”, qual é a função sintática do “que”?",
+    "a": "Objeto indireto: trocando pelo antecedente, “preciso do curso”.",
+    "w": "O relativo tem a função que o antecedente teria dentro da adjetiva. A preposição antes do “que” vem da regência do verbo da adjetiva (precisar de), não do verbo principal. Compare “o fone que você queria” (queria o fone = objeto direto) e “o dia em que chegaram” (chegaram no dia = adjunto adverbial).",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Em “É preciso que estudemos”, o “que” é pronome relativo?",
+    "a": "Não. É conjunção integrante: a oração pode ser trocada por “isto” (“É preciso isto”) e funciona como sujeito.",
+    "w": "Pronome relativo retoma um antecedente; conjunção integrante só liga a oração substantiva. A troca por “isto” mostra a função: “Quero isto” (objeto direto), “Discordo disto” (objeto indireto), “A certeza disto me alivia” (complemento nominal). Na IPE PREV/2022, o único “que” que retomava um termo anterior era o de “uma imagem que nos mostra”.",
+    "s": "Aula 04, questão IPE PREV/2022"
+   },
+   {
+    "q": "Certo ou errado? Em “Esta cólica é que é o diabo”, o “que” é conjunção integrante.",
+    "a": "Errado. “É que” é expressão expletiva (de realce): pode ser retirada sem prejuízo (“Esta cólica é o diabo”).",
+    "w": "O teste da partícula expletiva é retirá-la: se a frase continua correta e com o mesmo sentido, o termo só dava ênfase e não tem função sintática. Vale para “Fui eu que te sustentei”, “Quase que caí”, “Naturalmente que disse sim”. A banca apresenta o “que” expletivo como se tivesse função.",
+    "s": "Aula 04, questão Pref. São José do Rio Preto/2021"
+   },
+   {
+    "q": "“A confissão é uma prova tão forte que não há necessidade de acrescentar outras.” Que relação o “que” introduz?",
+    "a": "Consequência: “tão… que” forma a correlação consecutiva.",
+    "w": "O intensificador na principal (tão, tanto, tal, tamanho) anuncia o “que” consecutivo. Não confunda com o comparativo (“Estudo mais (do) que você”), que compara graus, nem com o explicativo (“Estude, que o edital vai sair” = pois). A banca troca “consequência” por “causa”: a causa é a força da prova; a consequência é dispensar outras.",
+    "s": "Aula 04, questão MPE-PI/2018"
+   },
+   {
+    "q": "“Vendem-se casas” e “Precisa-se de funcionários”: por que um verbo vai ao plural e o outro não?",
+    "a": "Em “vendem-se”, o “se” é apassivador (verbo transitivo direto) e “casas” é o sujeito. Em “precisa-se de”, o “se” indetermina o sujeito (verbo transitivo indireto), e o verbo fica no singular.",
+    "w": "Teste da passiva analítica: “casas são vendidas” funciona, logo há sujeito e o verbo concorda. Com verbo intransitivo, transitivo indireto ou de ligação (“Trata-se de exceções”, “Vive-se bem”), não há objeto direto para virar sujeito, e o singular é obrigatório. A banca dá como certos “Tratam-se de” e “Vende-se casas”.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Certo ou errado? Em “Eles se julgam com o direito de impor seu amor” e “como é que se castigam as moças”, o “se” tem a mesma classificação.",
+    "a": "Errado. Em “se julgam”, é reflexivo (julgam a si mesmos). Em “se castigam as moças”, é apassivador (as moças são castigadas).",
+    "w": "Reflexivo pede alguém que pratica a ação em si mesmo, e o “se” é objeto direto. Na passiva, um agente de fora pratica a ação e o sujeito a sofre (“Consertam-se relógios”: o relógio não conserta a si mesmo). A banca compara “se” de trechos parecidos do mesmo texto e afirma que são iguais.",
+    "s": "Aula 04, questão STM/2018"
+   },
+   {
+    "q": "Em “A criança caiu do bote e se afogou”, o “se” é reflexivo, apassivador ou parte integrante do verbo?",
+    "a": "Parte integrante do verbo pronominal: a ação é espontânea; ninguém afogou a criança e ela não afogou a si mesma.",
+    "w": "Verbos pronominais (queixar-se, arrepender-se, atrever-se, afogar-se) não se usam sem o pronome, quase sempre são intransitivos ou transitivos indiretos, e o “se” não tem função sintática. Se não há agente externo (passiva) nem ação deliberada sobre si mesmo (reflexivo), é parte integrante. A banca costuma pedir só a comparação com a voz passiva.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Certo ou errado? Em “Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria…”, o “como” estabelece uma comparação.",
+    "a": "Errado. É conjunção conformativa: equivale a “conforme/segundo atestam os clássicos”.",
+    "w": "Use a troca: conformativo aceita “conforme”; comparativo aproxima dois termos (“Ele canta como um anjo”); causal vem antes da principal e aceita “já que” (“Como choveu, a rua está molhada”). Em “técnicas abusivas, como tornar pública a dívida”, o “como” introduz exemplo. A banca quase nunca pede o nome, e sim o sentido.",
+    "s": "Aula 04, questões PC-SE/2018 e PGE-AM/2022"
+   }
+  ]
  }
 ]
