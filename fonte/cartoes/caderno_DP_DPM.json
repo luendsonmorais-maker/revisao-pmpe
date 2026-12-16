@@ -429,6 +429,246 @@
    "x": "Aula 03",
    "chave": "df19009f",
    "w": "A pena mais dura do cabeça já vem no próprio tipo. Somar a agravante seria punir duas vezes pela mesma liderança."
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Certo ou errado? Ter cometido o crime em país estrangeiro agrava a pena de qualquer agente de crime militar, seja militar ou civil.",
+   "a": "Errado. As agravantes das letras c (salvo embriaguez preordenada), l, m e o só agravam a pena do militar (art. 70, p.ú.).",
+   "w": "Essas quatro agravantes se ligam ao dever militar: embriaguez, estar de serviço, usar arma ou material de serviço, agir em país estrangeiro. A embriaguez preordenada fica fora da restrição e agrava para qualquer pessoa. A banca troca 'só o militar' por 'qualquer agente'.",
+   "x": "Aula 04, Aplicação da pena, Q4"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Um civil comete crime militar no auditório da Justiça Militar. A agravante desse lugar se aplica a ele?",
+   "a": "Sim. A letra n (auditório da Justiça Militar) não está entre as que só valem para militar; vale para qualquer pessoa (art. 70, p.ú.).",
+   "w": "A lista restrita ao militar é só c, l, m e o. A letra n protege o prestígio da Justiça Militar contra qualquer agente. O PDF da aula erra esse ponto (pág. 17); na prova vale a lei.",
+   "x": "Aula 04, Aplicação da pena, Q4"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Certo ou errado? Todas as agravantes que só se aplicam ao militar são de natureza subjetiva.",
+   "a": "Errado. A letra m (emprego de arma ou material de serviço) trata do meio de execução: é objetiva (art. 70, II, m).",
+   "w": "Ser restrita ao militar não torna a agravante subjetiva. Subjetiva é a que se liga ao agente (motivo, condição pessoal); objetiva é a que se liga ao fato (meio, modo, lugar). A alternativa tinha a conclusão certa com o 'porque' errado: leia até o fim.",
+   "x": "Aula 04, Aplicação da pena, Q4"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Num crime militar, o juiz reconhece a agravante de quem promove ou organiza a cooperação dos demais agentes. Em que fase ela entra e quanto aumenta?",
+   "a": "Na 2ª fase da dosimetria, com aumento de 1/5 a 1/3, porque a lei não fixa o quantum (arts. 53, §2º, e 73).",
+   "w": "As agravantes do concurso de agentes são agravantes, não causas de aumento, por isso entram na 2ª fase. No CPM, quando a lei manda agravar sem dizer quanto, o juiz usa de 1/5 a 1/3. A banca coloca essas agravantes na 3ª fase ou cita outra fração.",
+   "x": "Aula 04, Aplicação da pena, Q4"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Em tempo de paz, militar é condenado a 1 ano por deserção. Cabe sursis?",
+   "a": "Não. Em tempo de paz, não há sursis para deserção, insubordinação, desrespeito a superior e violência contra superior ou sentinela, entre outros (art. 88, II).",
+   "w": "O CPM fecha o sursis para crimes que ferem diretamente a hierarquia e a disciplina, mesmo com pena baixa. A banca põe um desses crimes com pena de 1 ano para você aplicar só o requisito dos 2 anos. Em tempo de guerra, nenhum crime admite sursis (art. 88, I).",
+   "x": "Aula 04, Sursis, Q1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Crime militar com pena em abstrato de 2 a 8 anos; o juiz aplica 2 anos. Pelo critério da pena, cabe sursis?",
+   "a": "Sim. O sursis olha a pena aplicada, não superior a 2 anos, e não a pena em abstrato (art. 84).",
+   "w": "O que conta é a pena concreta da sentença. A troca típica é dizer que a pena máxima do crime passa de 2 anos, o que não impede o benefício. As vedações por tipo de crime (art. 88) continuam valendo.",
+   "x": "Aula 04, Sursis, Q1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-15",
+   "q": "Certo ou errado? No CPM, o livramento condicional exige pena privativa de liberdade superior a 2 anos.",
+   "a": "Errado. Basta pena igual ou superior a 2 anos (art. 89).",
+   "w": "Sursis: pena até 2 anos ('não superior'). Livramento: 2 anos ou mais ('igual ou superior'). A banca troca 'igual ou superior' por 'superior' e deixa de fora a pena de exatamente 2 anos.",
+   "x": "Aula 04, Sursis, Q1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Militar primário, 30 anos, condenado a 6 anos por crime militar. Depois de quanto tempo pode obter livramento condicional?",
+   "a": "Depois de cumprir metade da pena, isto é, 3 anos (art. 89, I).",
+   "w": "No CPM: primário cumpre metade, reincidente cumpre 2/3. O 1/3 que vem à cabeça é do CP comum, e é a troca que a banca faz. Macete: P → ½, R → ⅔.",
+   "x": "Aula 05, Livramento q. 2, 8, 9 e 10"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? No CPM, o condenado reincidente pode obter livramento condicional depois de cumprir metade da pena.",
+   "a": "Errado. O reincidente cumpre 2/3; metade é para o primário (art. 89, I).",
+   "w": "A banca inverte as frações entre primário e reincidente. Reincidente merece mais rigor, por isso cumpre mais (2/3).",
+   "x": "Aula 05, Livramento q. 2, 8, 9 e 10"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Condenado primário de 19 anos por crime militar. O tempo para o livramento pode ser menor que metade da pena?",
+   "a": "Sim. Para o primário menor de 21 ou maior de 70 anos, o tempo pode ser reduzido a 1/3 (art. 89, §2º).",
+   "w": "É a única hipótese de 1/3 no CPM e exige as duas coisas: ser primário e ter a idade. Reincidente jovem não ganha a redução. A banca fala só em 'menor de 21 anos', sem a primariedade, ou estende o 1/3 a todo primário.",
+   "x": "Aula 05, Livramento q. 2, 8, 9 e 10"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Militar condenado por dois crimes em concurso, a 1 ano e 6 meses cada. Pelo critério da pena, pode obter livramento condicional?",
+   "a": "Sim. No concurso conta a pena unificada (3 anos), que alcança o mínimo de 2 anos (art. 89, §1º).",
+   "w": "O requisito dos 2 anos olha a soma das penas no concurso, não cada uma isolada. Também não existe teto de 4 anos para o livramento: esse número aparece como pegadinha.",
+   "x": "Aula 05, Livramento q. 1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? A reparação do dano não é requisito do livramento condicional no CPM.",
+   "a": "Errado. Reparar o dano é requisito, salvo impossibilidade de fazê-lo (art. 89, II).",
+   "w": "A ressalva protege quem não tem como pagar: a impossibilidade comprovada não impede o benefício. A banca tira a ressalva ('deve sempre reparar') ou tira o requisito.",
+   "x": "Aula 05, Livramento q. 1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Em tempo de paz, militar primário é condenado a 6 anos por violência contra superior. Quando cabe o livramento?",
+   "a": "Só depois de cumprir 2/3 da pena, mesmo sendo primário (art. 97).",
+   "w": "Para motim, revolta, aliciação, violência contra superior ou militar de serviço e crimes contra a segurança externa, o CPM exige sempre 2/3. Aqui a primariedade não reduz para metade.",
+   "x": "Aula 05, Livramento q. 1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Crime militar cometido em tempo de guerra admite livramento condicional?",
+   "a": "Não. O livramento não se aplica a crime cometido em tempo de guerra (art. 96).",
+   "w": "Mesma lógica do sursis, também vedado em tempo de guerra. Não confunda: em tempo de paz, os crimes graves contra a disciplina admitem livramento, mas só com 2/3.",
+   "x": "Aula 05, Livramento q. 1"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "O liberado condicional deixa de cumprir uma obrigação imposta na sentença. A revogação do livramento é obrigatória?",
+   "a": "Não. É facultativa: o juiz pode revogar (art. 93, §1º).",
+   "w": "Descumprir condição da sentença dá revogação facultativa. Obrigatória é só a condenação irrecorrível a pena privativa de liberdade (art. 93, I e II). A banca troca 'pode' por 'deve'.",
+   "x": "Aula 05, Livramento q. 7, CESPE 2015"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? O liberado é condenado por sentença irrecorrível a pena privativa de liberdade por crime cometido durante o livramento. A revogação é facultativa.",
+   "a": "Errado. Nesse caso a revogação é obrigatória (art. 93, I).",
+   "w": "Nova condenação irrecorrível a pena privativa de liberdade mostra que o benefício falhou, por isso a revogação é obrigatória. Facultativa fica para o descumprimento de condição. A banca inverte os dois casos.",
+   "x": "Aula 05, Livramento q. 7, CESPE 2015"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Praça da PM é condenada pela Justiça Militar a 2 anos e 6 meses de reclusão. Qual a consequência na carreira?",
+   "a": "Exclusão obrigatória, porque a pena passa de 2 anos (art. 102). O STF (Tema 1.200) aplica a regra à praça da PM e do BM.",
+   "w": "O art. 102 diz que a condenação 'importa' exclusão: o verbo indica efeito obrigatório. Pena de exatamente 2 anos não basta, precisa ser superior. A banca troca 'superior' por 'igual ou superior' ou diz que a regra não alcança as polícias militares.",
+   "x": "Aula 05, Acessórias q. 1, CESPE 2007"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? Como a exclusão da praça condenada a mais de 2 anos é obrigatória, ela dispensa menção na sentença.",
+   "a": "Errado. Obrigatória não é automática: a pena acessória precisa constar da sentença (art. 107).",
+   "w": "O art. 107 só dispensa a menção nos casos dos arts. 99, 103, II, e 106; a exclusão da praça não está entre eles. A banca mistura 'obrigatória' com 'automática'.",
+   "x": "Aula 05, Acessórias q. 1, CESPE 2007"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? A reforma administrativa e a transferência compulsória estão entre as penas acessórias do CPM.",
+   "a": "Errado. Nenhuma das duas é pena acessória; o rol do art. 98 é taxativo (8 incisos).",
+   "w": "As acessórias são: perda de posto e patente, indignidade e incompatibilidade com o oficialato, exclusão das Forças Armadas, perda da função pública, inabilitação para função pública, suspensão do pátrio poder, tutela ou curatela, e suspensão dos direitos políticos. Medida administrativa com nome parecido não entra.",
+   "x": "Aula 05, Acessórias q. 5, Fumarc 2011"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? A multa é pena acessória no CPM.",
+   "a": "Errado. A multa não está no rol taxativo das acessórias (art. 98), e o CPM não prevê pena de multa.",
+   "w": "No CP comum a multa é pena principal; no CPM ela não existe nem como principal nem como acessória. A banca coloca multa, exação ou reforma no meio da lista para testar se você conhece o rol.",
+   "x": "Aula 05, Acessórias q. 5, Fumarc 2011"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? Depois da Lei 14.688/2023, a reforma e a suspensão do exercício do posto continuam sendo penas principais do CPM.",
+   "a": "Errado. Foram revogadas. Hoje as principais são morte, reclusão, detenção, prisão e impedimento (art. 55).",
+   "w": "Questões antigas e materiais desatualizados ainda listam 7 penas principais; depois de 2023 são 5. Cuidado com gabarito antigo: a lista que vale é a nova.",
+   "x": "Flashcards, Aulas 04 a 06"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "A perda do posto e da patente é pena principal ou acessória no CPM?",
+   "a": "Acessória (art. 98, I).",
+   "w": "Ela acompanha uma condenação principal, não é aplicada sozinha. A banca a coloca entre as principais, ao lado de reclusão e detenção. Principais: morte, reclusão, detenção, prisão e impedimento.",
+   "x": "Flashcards, Aulas 04 a 06"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Como é executada a pena de morte no CPM?",
+   "a": "Por fuzilamento (art. 56).",
+   "w": "A banca troca por outra forma de execução, como enforcamento. A pena de morte só existe para crimes em tempo de guerra declarada, como admite a Constituição.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Transitou em julgado uma condenação à morte. Pode ser executada no dia seguinte?",
+   "a": "Em regra, não. A sentença é comunicada ao Presidente da República e só se executa 7 dias depois (art. 57).",
+   "w": "O prazo dá oportunidade de clemência. A exceção é a zona de operações de guerra, quando a ordem e a disciplina exigirem: aí pode ser imediata (art. 57, p.ú.). A banca troca o número de dias ou tira a exceção.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? No CPM, a pena de detenção vai de 30 dias a 15 anos.",
+   "a": "Errado. Detenção: 30 dias a 10 anos; reclusão: 1 a 30 anos (art. 58).",
+   "w": "15 anos é o teto da pena unificada de detenção no concurso de crimes (art. 81), não o limite da espécie. Macete: 10 = espécie, 15 = unificada.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Militar condenado por vários crimes punidos com detenção; a soma passa de 20 anos. Qual o limite da pena unificada?",
+   "a": "15 anos para detenção (30 para reclusão) (art. 81).",
+   "w": "Na reclusão o número é o mesmo (30) para a espécie e para a unificada. Na detenção, a espécie vai até 10 e a unificada até 15. A banca usa um no lugar do outro.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Com uma só ação, sem desígnios autônomos, o militar comete dois crimes militares. Como fica a pena?",
+   "a": "Aplica-se a mais grave (ou uma delas, se iguais), aumentada de 1/6 até a metade (art. 79-A).",
+   "w": "É o concurso formal próprio. Se houver desígnios autônomos (o agente quis cada resultado), as penas se somam (§1º). Macete: Formal = Metade.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Certo ou errado? No crime continuado do CPM, a pena é aumentada de 1/6 até a metade.",
+   "a": "Errado. No continuado o aumento é de 1/6 a 2/3 (art. 80); até a metade é do concurso formal.",
+   "w": "A banca troca as frações dos dois institutos. Com violência contra vítimas diferentes, o continuado pode chegar até o triplo (art. 80, p.ú.).",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Sursis concedido em condenação a pena de reclusão. Qual é o período de prova?",
+   "a": "De 3 a 5 anos; na detenção, de 2 a 4 anos (art. 84, com a Lei 14.688/2023).",
+   "w": "O antigo '2 a 6 anos' foi alterado em 2023 e virou pegadinha em questão desatualizada. A reclusão, mais grave, tem prova mais longa.",
+   "x": "Flashcards"
+  },
+  {
+   "t": "5 - Das penas",
+   "d": "2026-12-16",
+   "q": "Militar condenado a exatamente 2 anos. Cabe sursis? E livramento condicional?",
+   "a": "Em tese, os dois: sursis exige pena não superior a 2 anos (art. 84); livramento, igual ou superior a 2 anos (art. 89).",
+   "w": "2 anos é o único ponto em que as duas faixas se encontram. A banca troca 'não superior' por 'inferior' no sursis, ou 'igual ou superior' por 'superior' no livramento.",
+   "x": "Flashcards"
   }
  ]
 }
