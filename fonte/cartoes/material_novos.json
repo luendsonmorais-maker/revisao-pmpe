@@ -1421,5 +1421,307 @@
     "s": "Aula 04, questões PC-SE/2018 e PGE-AM/2022"
    }
   ]
+ },
+ {
+  "disc": "DPM",
+  "t": "5 - Das penas",
+  "d": "2026-12-15",
+  "id": 62,
+  "ref": "Aula 04, págs. 3–30 (penas principais, aplicação da pena e sursis) e lista de questões (págs. 40–46)",
+  "p": [
+   "Penas principais (art. 55): morte, reclusão, detenção, prisão e impedimento. Não há multa nem restritivas de direitos; reforma e suspensão do exercício do posto foram revogadas em 2023.",
+   "Reclusão: 1 a 30 anos, regimes fechado, semiaberto e aberto. Detenção: 30 dias a 10 anos, começa no semiaberto ou no aberto (art. 58).",
+   "Prisão (art. 59): militar condenado a reclusão ou detenção até 2 anos, sem direito a sursis; oficial em recinto militar, praça em estabelecimento penal militar, separada. Impedimento (art. 63): pena da insubmissão, cumprida na unidade.",
+   "Dosimetria em 3 fases (art. 77): pena-base (art. 69); agravantes e atenuantes (1/5 a 1/3 quando a lei não fixa), sem sair da faixa do tipo; causas de aumento e diminuição, que podem sair da faixa, mas respeitam os limites da espécie (art. 76).",
+   "Sursis (art. 84): pena aplicada até 2 anos; prova de 3 a 5 anos (reclusão) ou 2 a 4 (detenção); etário ou humanitário: pena até 4 anos, prova de 4 a 6. Revogação obrigatória: crime doloso com sentença irrecorrível ou dano não reparado sem motivo; facultativa: descumprir condição ou transgressão grave (art. 86)."
+  ],
+  "c": [
+   {
+    "q": "Civil condenado pela Justiça Militar a 1 ano e 6 meses de detenção, sem direito a sursis. A pena se converte em prisão?",
+    "a": "Não. A pena de prisão é só para militar (art. 59); o civil cumpre em estabelecimento prisional civil, sob a lei penal comum (art. 62).",
+    "w": "A prisão do art. 59 é a forma de cumprimento do militar condenado a até 2 anos que não tem sursis: oficial em recinto militar, praça em estabelecimento penal militar, separada dos demais. Para o civil não há conversão. A banca escreve 'prisão para o civil' ou esquece a condição de não caber sursis.",
+    "s": "Aula 04 (arts. 59 e 62)"
+   },
+   {
+    "q": "Certo ou errado? A pena de impedimento do CPM é a sanção do crime de deserção.",
+    "a": "Errado. Impedimento é a pena da insubmissão: o condenado fica no recinto da unidade, sem prejuízo da instrução militar (art. 63).",
+    "w": "Insubmisso é o convocado que não se apresenta; a pena o mantém dentro do quartel, aprendendo, com caráter educativo. Deserção é de quem já é militar e se ausenta, e é punida com detenção. A banca troca os dois crimes.",
+    "s": "Aula 04 (art. 63)"
+   },
+   {
+    "q": "Militar condenado a 3 anos de detenção por crime militar. O juiz pode fixar o regime inicial fechado?",
+    "a": "Não. A detenção começa no semiaberto ou no aberto; o regime inicial fechado é só da reclusão (CPM com o art. 33 do CP).",
+    "w": "O CPM não regula os regimes e toma emprestado o CP. Reclusão vai de 1 a 30 anos e pode começar no fechado; detenção vai de 30 dias a 10 anos e só chega ao fechado por regressão. A banca troca os limites ('detenção de 15 dias a 5 anos') ou admite fechado inicial na detenção.",
+    "s": "Aula 04 (art. 58)"
+   },
+   {
+    "q": "Militar condenado pela Justiça Militar a 1 ano de detenção pede a substituição por pena restritiva de direitos do Código Penal. Cabe?",
+    "a": "Em regra, não. O CPM não prevê restritivas de direitos nem multa, e o STF não aplica a crime militar a Lei 9.714/1998.",
+    "w": "O CPM só busca no CP e na LEP o que falta para executar a pena privativa de liberdade, sem criar penas novas. Exceção do STF (HC 91.709): quem cumpre pena em estabelecimento comum, com pena até 2 anos, pode em tese ter conversão pela LEP (art. 180). A banca escreve 'o CPM prevê multa' ou 'aplica-se o art. 44 do CP'.",
+    "s": "Aula 04"
+   },
+   {
+    "q": "Na 2ª fase da dosimetria de um crime militar, as atenuantes levariam a pena abaixo do mínimo do tipo. Pode?",
+    "a": "Não. Agravantes e atenuantes não ultrapassam os limites da pena em abstrato; só as causas de aumento e diminuição podem (art. 77, parágrafo único).",
+    "w": "Desde 2023 o CPM adota expressamente o sistema trifásico. Na 3ª fase o juiz pode sair da faixa do tipo, mas não dos limites da espécie de pena (art. 76 com o art. 58: reclusão até 30 anos, detenção até 10). A banca deixa a atenuante furar o mínimo ou a majorante passar do teto da espécie.",
+    "s": "Aula 04 (arts. 76 e 77)"
+   },
+   {
+    "q": "Militar de 72 anos é condenado a 3 anos e 6 meses de reclusão. Em tese, cabe sursis?",
+    "a": "Sim, o sursis etário: pena até 4 anos para maior de 70 anos (ou por razões de saúde), com período de prova de 4 a 6 anos (art. 84, §2º).",
+    "w": "Até 2023 o sursis etário e o humanitário só existiam no CP; a Lei 14.688/2023 os trouxe para o CPM. O sursis comum continua limitado a pena de até 2 anos. A banca aplica ao idoso o limite de 2 anos ou o prazo do sursis comum (3 a 5 anos).",
+    "s": "Aula 04 (art. 84, §2º)"
+   },
+   {
+    "q": "Durante o sursis, o militar é punido por transgressão disciplinar grave. A revogação é obrigatória?",
+    "a": "Não. Desde 2023 é revogação facultativa (art. 86, §1º); obrigatória é a condenação irrecorrível por crime doloso ou não reparar o dano sem motivo justificado.",
+    "w": "A Lei 14.688/2023 tirou a transgressão grave da lista obrigatória e a juntou ao descumprimento das condições, na facultativa. Quando a revogação é facultativa, o juiz pode prorrogar o período de prova até o máximo em vez de revogar (art. 86, §2º). A banca cobra a redação antiga.",
+    "s": "Aula 04 (art. 86)"
+   },
+   {
+    "q": "Certo ou errado? Condenado a pena privativa com sursis e a uma pena acessória, o militar também tem a pena acessória suspensa.",
+    "a": "Errado. A suspensão não se estende à pena acessória nem impede medida de segurança não detentiva (art. 84, §1º).",
+    "w": "O sursis suspende só a execução da pena privativa de liberdade. A pena acessória e as medidas de segurança não detentivas continuam valendo. A banca estende o benefício a 'todas as penas'.",
+    "s": "Aula 04 (art. 84, §1º)"
+   }
+  ]
+ },
+ {
+  "disc": "DPM",
+  "t": "5 - Das penas",
+  "d": "2026-12-15",
+  "id": 64,
+  "ref": "Aula 05, págs. 3–15 (livramento condicional, penas acessórias e efeitos da condenação)",
+  "p": [
+   "Livramento (art. 89): pena igual ou superior a 2 anos; cumprir ½ (primário) ou ⅔ (reincidente); ⅓ só para primário menor de 21 ou maior de 70; reparar o dano, salvo impossibilidade; bom comportamento.",
+   "⅔ também nos crimes contra a segurança externa, revolta, motim, aliciação e incitamento e violência contra superior ou militar de serviço (art. 97); crime em tempo de guerra não admite livramento (art. 96).",
+   "Penas acessórias (art. 98, rol taxativo): perda de posto e patente, indignidade e incompatibilidade com o oficialato, exclusão das Forças Armadas, perda da função pública, inabilitação, incapacidade para o poder familiar, tutela ou curatela, suspensão dos direitos políticos.",
+   "Perda do posto e da patente do oficial depende de julgamento pelo tribunal competente (CF, art. 142, §3º, VI e VII; art. 125, §4º, para as PMs). A exclusão (art. 102) é da praça condenada a mais de 2 anos.",
+   "Efeitos da condenação (art. 109): tornar certa a obrigação de reparar o dano e perder para a Fazenda os instrumentos ilícitos e o produto do crime."
+  ],
+  "c": [
+   {
+    "q": "Oficial da PM é condenado pelo Conselho Especial a 3 anos de reclusão. A sentença já decreta a perda do posto e da patente?",
+    "a": "Não. A perda depende de processo próprio no tribunal competente (TJM ou TJ), que julga a indignidade ou a incompatibilidade (CF, art. 142, §3º, VI e VII; art. 125, §4º).",
+    "w": "O art. 99 do CPM liga a perda à pena superior a 2 anos, mas a Constituição exige julgamento ético pelo tribunal, por representação do Ministério Público. Para a praça, a perda da graduação pode ser efeito da sentença (art. 102; STF, Tema 1.200). A banca diz que o oficial perde o posto 'automaticamente'.",
+    "s": "Aula 05 (art. 99)"
+   },
+   {
+    "q": "Certo ou errado? A exclusão das Forças Armadas prevista no CPM se aplica ao oficial condenado a mais de 2 anos.",
+    "a": "Errado. A exclusão é pena acessória só da praça; o oficial perde posto e patente pelo julgamento do tribunal (arts. 99 e 102).",
+    "w": "O oficial tem posto e patente garantidos pela Constituição, que só se perdem por decisão de tribunal. A praça tem graduação, e a condenação a mais de 2 anos importa a exclusão. A banca troca praça por oficial ou reduz para 'igual a 2 anos'.",
+    "s": "Aula 05 (art. 102)"
+   },
+   {
+    "q": "Militar condenado a 3 anos de reclusão por crime praticado com abuso de poder. Cabe a inabilitação para o exercício de função pública?",
+    "a": "Não. A inabilitação (2 a 20 anos) exige reclusão por mais de 4 anos e crime com abuso de poder ou violação de dever (art. 104).",
+    "w": "Os requisitos são cumulativos: o tipo de crime e a pena acima de 4 anos de reclusão. O prazo só começa quando termina a execução da pena ou da medida de segurança, contando o tempo de sursis ou livramento não revogados (art. 108). A banca troca 4 por 2 anos ou dispensa o abuso de poder.",
+    "s": "Aula 05 (arts. 104 e 108)"
+   },
+   {
+    "q": "A perda da função pública como pena acessória do CPM atinge o militar da ativa ou o civil?",
+    "a": "O civil (e o militar da reserva ou reformado em função pública): por crime com abuso de poder, ou por outro crime com pena acima de 2 anos (art. 103).",
+    "w": "Para o militar da ativa, as consequências na carreira vêm por outras acessórias (perda do posto ou exclusão). Diferença entre os incisos: com abuso de poder ou violação de dever, basta qualquer pena privativa; nos demais crimes, só acima de 2 anos.",
+    "s": "Aula 05 (art. 103)"
+   },
+   {
+    "q": "Na declaração de indignidade para o oficialato, importa o tamanho da pena?",
+    "a": "Não. Ela decorre da natureza do crime (traição, espionagem, covardia, furto, roubo, peculato, estelionato, falsidade, entre outros), qualquer que seja a pena (art. 100).",
+    "w": "Indignidade se liga a crimes que mancham a honra (art. 100); incompatibilidade, aos crimes dos arts. 141 e 142, contra a soberania (art. 101). As duas são caminho para a perda do posto, que exige julgamento do tribunal. A banca exige 'pena superior a 2 anos' para a indignidade.",
+    "s": "Aula 05 (arts. 100 e 101)"
+   },
+   {
+    "q": "Certo ou errado? A perda dos instrumentos e do produto do crime em favor da Fazenda é pena acessória no CPM.",
+    "a": "Errado. É efeito da condenação (art. 109, II), ressalvado o direito do lesado ou do terceiro de boa-fé; o outro efeito é tornar certa a obrigação de reparar o dano.",
+    "w": "Penas acessórias são as do rol taxativo do art. 98; efeitos da condenação estão à parte, no art. 109. Os instrumentos só se perdem se o fabrico, a alienação, o uso, o porte ou a detenção forem ilícitos. A banca mistura esses efeitos com as acessórias.",
+    "s": "Aula 05 (art. 109)"
+   }
+  ]
+ },
+ {
+  "disc": "DPM",
+  "t": "6 - Das medidas de segurança",
+  "d": "2026-12-15",
+  "id": 65,
+  "ref": "Aula 06, págs. 3–7",
+  "p": [
+   "Pessoais detentivas: internação em estabelecimento de custódia e tratamento. Pessoais não detentivas: tratamento ambulatorial, interdição de licença para dirigir, exílio local e proibição de frequentar lugares. Patrimoniais: interdição de estabelecimento ou sede e confisco (art. 110).",
+   "Podem receber (art. 111): civis; militares condenados a mais de 2 anos ou que perderam função, posto ou patente ou foram excluídos; militares inimputáveis (art. 48) e no caso do art. 115.",
+   "Internação exige periculosidade; prazo mínimo de 1 a 3 anos, perícia ao fim desse prazo e depois de ano em ano; o máximo é a pena máxima em abstrato (STJ).",
+   "Desinternação é sempre condicional: se, antes de 1 ano, o agente revelar periculosidade, volta à internação (art. 112, §3º).",
+   "Sistema vicariante (STM): o semi-imputável recebe pena reduzida OU medida de segurança, nunca as duas (art. 113)."
+  ],
+  "c": [
+   {
+    "q": "Certo ou errado? No CPM, medida de segurança não pode ser aplicada a civil.",
+    "a": "Errado. Os civis estão entre os que podem receber medida de segurança (art. 111, I).",
+    "w": "Para o militar, o CPM é que é restritivo: só com pena acima de 2 anos, se perdeu posto ou função, se foi excluído, se é inimputável (art. 48) ou no caso do art. 115. O civil não tem essas condições. A banca inverte a regra.",
+    "s": "Aula 06 (art. 111)"
+   },
+   {
+    "q": "A interdição de licença para dirigir veículos é medida de segurança patrimonial?",
+    "a": "Não. É pessoal não detentiva; patrimoniais são só a interdição de estabelecimento ou sede e o confisco (art. 110).",
+    "w": "A pessoal recai sobre a pessoa (internar, tratar, afastar de lugares, impedir de dirigir); a patrimonial recai sobre bens ou estabelecimentos. A banca põe a interdição de licença ou o exílio local entre as patrimoniais por causa da palavra 'interdição'.",
+    "s": "Aula 06 (art. 110)"
+   },
+   {
+    "q": "Réu inimputável é absolvido, mas não há prova de que seja perigoso. O juiz deve aplicar medida de segurança?",
+    "a": "Não. A medida de segurança exige periculosidade; sem ela, não se impõe (art. 112; STM).",
+    "w": "A medida de segurança é preventiva: mira o risco de o agente voltar a delinquir, não a culpa. A inimputabilidade sozinha não basta. A banca trata a internação como consequência automática da absolvição imprópria.",
+    "s": "Aula 06 (art. 112)"
+   },
+   {
+    "q": "Militar inimputável é internado por crime com pena máxima de 4 anos. A internação pode durar 10 anos se a periculosidade continuar?",
+    "a": "Não. O máximo é a pena máxima em abstrato do crime (STJ); o mínimo fixado é de 1 a 3 anos, com perícia ao fim dele e depois de ano em ano (art. 112).",
+    "w": "A internação já foi vista como 'perpétua', enquanto durasse a periculosidade, mas a jurisprudência fixou o teto na pena máxima cominada. Se for semi-imputável com a pena substituída, o teto é a pena da condenação. A banca fala em internação por prazo indeterminado.",
+    "s": "Aula 06 (art. 112)"
+   },
+   {
+    "q": "Seis meses depois da desinternação, o agente pratica fato que revela periculosidade. O que acontece?",
+    "a": "Volta a ser internado: a desinternação é condicional, e a situação anterior se restabelece se, antes de 1 ano, ele revelar periculosidade (art. 112, §3º).",
+    "w": "Funciona como uma liberdade em prova, com acompanhamento durante um ano. A banca troca o prazo ou diz que a desinternação é definitiva desde o início.",
+    "s": "Aula 06 (art. 112, §3º)"
+   },
+   {
+    "q": "Militar semi-imputável é condenado. O juiz pode reduzir a pena e, além disso, aplicar medida de segurança?",
+    "a": "Não. O CPM adota o sistema vicariante (STM): pena reduzida OU internação em substituição (art. 113), nunca as duas.",
+    "w": "No antigo duplo binário, o agente cumpria a pena e depois a medida de segurança. Parte da doutrina (Nucci) vê duplo binário no CPM, mas Neves e o STM entendem que é vicariante. A banca diz que o semi-imputável cumpre pena e medida 'sucessivamente'.",
+    "s": "Aula 06 (art. 113)"
+   },
+   {
+    "q": "Certo ou errado? O exílio local proíbe o condenado de permanecer na localidade do crime por no máximo 6 meses.",
+    "a": "Errado. O exílio local dura pelo menos 1 ano e alcança a localidade, o município ou a comarca do crime (art. 116).",
+    "w": "É medida pessoal não detentiva, como a proibição de frequentar lugares, que também dura pelo menos 1 ano. Parte da doutrina a considera inconstitucional, mas ela continua no texto. A banca troca 'pelo menos' por 'no máximo'.",
+    "s": "Aula 06 (art. 116)"
+   }
+  ]
+ },
+ {
+  "disc": "DGF",
+  "t": "9 - Convenção Interamericana contra a Tortura",
+  "d": "2026-12-16",
+  "id": 67,
+  "ref": "Dec. 98.386/1989 (texto da Convenção; não está no curso), com o seu resumo da linha 9 e questões no TEC",
+  "p": [
+   "Tratado da OEA (Cartagena, 1985), promulgado pelo Dec. 98.386/1989, antes da Convenção da ONU (Dec. 40/1991).",
+   "Tortura (art. 2º): sofrimento físico ou mental intencional, sem exigir que seja agudo, com qualquer fim; também métodos que anulem a personalidade ou diminuam a capacidade, mesmo sem dor. Não é tortura a consequência só de medidas legais.",
+   "Respondem (art. 3º): o funcionário que ordena, instiga, induz, comete ou, podendo impedir, não impede; e o particular instigado por ele. Ordem superior não exime (art. 4º); nenhuma emergência, periculosidade do preso ou insegurança do presídio justifica (art. 5º).",
+   "Deveres: punir tortura e tentativa (art. 6º), treinar policiais (art. 7º), investigar de ofício e imediatamente (art. 8º), compensar a vítima (art. 9º); prova obtida sob tortura só vale contra quem a obteve (art. 10).",
+   "Não há comitê próprio: os Estados informam a Comissão Interamericana, que analisa no relatório anual (art. 17). Não se extradita se houver risco de tortura ou de julgamento por tribunal de exceção (art. 13)."
+  ],
+  "c": [
+   {
+    "q": "Certo ou errado? Pela Convenção Interamericana, só há tortura se o sofrimento infligido for agudo.",
+    "a": "Errado. A Interamericana não exige sofrimento agudo; a exigência é da Convenção da ONU (art. 2º do Dec. 98.386/1989).",
+    "w": "A Interamericana protege mais: dispensa a intensidade, deixa a finalidade aberta ('qualquer outro fim') e alcança até métodos sem dor. Se o item fala em 'agudos', é a ONU; se fala em 'qualquer outro fim' ou 'anular a personalidade', é a Interamericana.",
+    "s": "Dec. 98.386/1989, art. 2º"
+   },
+   {
+    "q": "Agentes aplicam a um preso técnica que anula sua personalidade, sem causar dor física nem angústia. Há tortura pela Convenção Interamericana?",
+    "a": "Sim. Métodos que anulem a personalidade ou diminuam a capacidade física ou mental são tortura, mesmo sem dor ou angústia (art. 2º).",
+    "w": "Essa segunda forma de tortura não existe na Convenção da ONU, que exige dor ou sofrimento agudo. A banca afirma que 'sem dor não há tortura'.",
+    "s": "Dec. 98.386/1989, art. 2º"
+   },
+   {
+    "q": "O tenente manda o soldado 'arrancar a confissão' do preso, e o soldado o espanca. Pela Convenção Interamericana, quem responde?",
+    "a": "Os dois: o tenente porque ordenou (art. 3º, a) e o soldado porque executou, já que a ordem superior não exime da responsabilidade penal (art. 4º).",
+    "w": "A ordem superior não é desculpa para a tortura em nenhuma das duas convenções. A banca diz que o subordinado que cumpriu ordem fica isento e só o superior responde (tema cobrado pela AOCP em 2024).",
+    "s": "Dec. 98.386/1989, arts. 3º e 4º"
+   },
+   {
+    "q": "Um policial vê o colega torturar um preso; podia impedir e não impede. Ele responde pela Convenção Interamericana?",
+    "a": "Sim. Responde o funcionário que, podendo impedir a tortura, não a impede (art. 3º, a).",
+    "w": "A Interamericana alcança também a omissão de quem podia evitar, além de quem ordena, instiga, induz ou executa. O particular responde quando age por instigação do funcionário (art. 3º, b). A banca diz que quem só se omitiu não responde.",
+    "s": "Dec. 98.386/1989, art. 3º"
+   },
+   {
+    "q": "O diretor do presídio alega rebelião e alta periculosidade do preso para justificar a tortura. A Convenção Interamericana admite?",
+    "a": "Não. Nem guerra, estado de sítio, suspensão de garantias, periculosidade do detido ou insegurança do presídio justificam a tortura (art. 5º).",
+    "w": "A proibição é absoluta. A Interamericana cita expressamente a periculosidade do preso e a insegurança do estabelecimento, que a ONU não menciona. A banca apresenta a situação extrema como exceção.",
+    "s": "Dec. 98.386/1989, art. 5º"
+   },
+   {
+    "q": "Certo ou errado? Pela Convenção Interamericana, a investigação de tortura depende de representação da vítima.",
+    "a": "Errado. Havendo denúncia ou razão fundada, as autoridades agem de ofício e imediatamente (art. 8º).",
+    "w": "A vítima tem direito a exame imparcial do caso e, esgotados os recursos internos, pode ir a instâncias internacionais aceitas pelo Estado. A banca condiciona a investigação a queixa ou representação.",
+    "s": "Dec. 98.386/1989, art. 8º"
+   },
+   {
+    "q": "Qual órgão acompanha o cumprimento da Convenção Interamericana contra a Tortura?",
+    "a": "A Comissão Interamericana de Direitos Humanos, que analisa as informações dos Estados no relatório anual (art. 17). Não há comitê próprio.",
+    "w": "A ONU tem o Comitê contra a Tortura (10 peritos) e o Subcomitê do Protocolo; a Interamericana não criou órgão próprio. A banca inventa um 'Comitê Interamericano contra a Tortura'.",
+    "s": "Dec. 98.386/1989, arts. 16 e 17"
+   },
+   {
+    "q": "Um Estado-parte recebe pedido de extradição de acusado de tortura que será julgado por tribunal de exceção no país que o pede. Deve extraditar?",
+    "a": "Não. Com suspeita fundada de tribunal de exceção, perigo de vida ou tortura, não se extradita (art. 13); o Estado julga o caso como se fosse crime seu (art. 14).",
+    "w": "A tortura entra em todo tratado de extradição, e, sem tratado, a própria Convenção serve de base. A recusa não gera impunidade, porque o Estado julga. A banca diz que se extradita sempre.",
+    "s": "Dec. 98.386/1989, arts. 13 e 14"
+   }
+  ]
+ },
+ {
+  "disc": "DGF",
+  "t": "7 - Pacto de San José da Costa Rica",
+  "d": "2026-12-16",
+  "id": 68,
+  "ref": "Aula 04 do curso de Direitos Humanos da Polícia Penal do RN (Pacto de San José), questões 1 a 15 da lista (pág. 90 em diante)",
+  "p": [
+   "Vida protegida, em geral, desde a concepção; pena de morte não se aplica a quem tinha menos de 18 ou mais de 70 anos no crime, nem à grávida, e não se restabelece onde foi abolida (art. 4º).",
+   "Prisão civil por dívida só a do devedor de alimentos (art. 7º, 7); o detido é informado das razões da detenção e notificado sem demora da acusação (art. 7º, 4).",
+   "Suspensão (art. 27): não alcança vida, integridade, religião, família, nome, criança, nacionalidade, direitos políticos e as garantias judiciais indispensáveis a eles.",
+   "Comissão: 7 membros, 4 anos, uma reeleição, título pessoal, função principal de promover e defender os direitos humanos. Corte: 7 juízes, 6 anos, uma reeleição, nunca dois da mesma nacionalidade; julga e emite pareceres consultivos.",
+   "Educação é direito social (Protocolo de San Salvador), não direito civil do Pacto."
+  ],
+  "c": [
+   {
+    "q": "Certo ou errado? O Pacto de San José proíbe a prisão civil por dívida, sem exceção.",
+    "a": "Errado. O Pacto admite a prisão do devedor de alimentos (art. 7º, 7).",
+    "w": "Por isso o STF considerou ilícita a prisão do depositário infiel (Súmula Vinculante 25): a CF a previa, mas o Pacto não. A banca diz que o Pacto veda toda prisão civil ou que autoriza a do depositário infiel.",
+    "s": "Aula 04 PP-RN (art. 7º, 7)"
+   },
+   {
+    "q": "Pelo Pacto de San José, a pena de morte pode ser aplicada a quem tinha 17 anos no crime e hoje tem 20?",
+    "a": "Não. Não se aplica a quem tinha menos de 18 anos ou mais de 70 no momento do crime, nem à mulher grávida (art. 4º, 5).",
+    "w": "Conta a idade na data do crime, não a do julgamento. O Pacto também proíbe restabelecer a pena de morte onde ela foi abolida (art. 4º, 3). A banca troca as idades (16 e 60; 21 e 70).",
+    "s": "Aula 04 PP-RN (art. 4º)"
+   },
+   {
+    "q": "Certo ou errado? O Pacto de San José protege a vida, em geral, desde o nascimento.",
+    "a": "Errado. A proteção é, em geral, desde o momento da concepção (art. 4º, 1).",
+    "w": "O 'em geral' deixa margem para exceções, mas o marco do Pacto é a concepção. A banca troca concepção por nascimento.",
+    "s": "Aula 04 PP-RN (art. 4º, 1)"
+   },
+   {
+    "q": "Certo ou errado? Pelo Pacto, a pessoa detida deve ser informada das razões da detenção e notificada, quando conveniente, da acusação.",
+    "a": "Errado. A notificação da acusação é sem demora, não 'quando conveniente' (art. 7º, 4).",
+    "w": "As garantias da liberdade pessoal são imediatas: informar as razões, notificar sem demora e levar o preso sem demora a um juiz (art. 7º, 5), base da audiência de custódia. A banca troca 'sem demora' por 'quando conveniente' ou 'no prazo da lei'.",
+    "s": "Aula 04 PP-RN (art. 7º)"
+   },
+   {
+    "q": "Certo ou errado? Pelo Pacto, as penas restritivas de direitos têm por finalidade essencial a reforma e a readaptação social dos condenados.",
+    "a": "Errado. O Pacto fala das penas privativas de liberdade (art. 5º, 6).",
+    "w": "O texto liga a finalidade de reforma e readaptação social à prisão, que é onde o risco de violar a integridade é maior. A banca troca 'privativas de liberdade' por 'restritivas de direitos'.",
+    "s": "Aula 04 PP-RN (art. 5º, 6)"
+   },
+   {
+    "q": "Certo ou errado? Pelo Pacto, os pais têm direito a que os filhos recebam a educação religiosa e moral determinada pelo Estado.",
+    "a": "Errado. Os pais (e os tutores) têm direito a que os filhos recebam educação religiosa e moral de acordo com as próprias convicções (art. 12, 4).",
+    "w": "A liberdade de religião protege a família contra a imposição estatal. A banca troca 'próprias convicções' por 'determinada pelo Estado'.",
+    "s": "Aula 04 PP-RN (art. 12)"
+   },
+   {
+    "q": "Certo ou errado? A Corte Interamericana tem sete juízes, com mandato de seis anos sem reeleição, podendo haver dois da mesma nacionalidade.",
+    "a": "Errado. São 7 juízes e 6 anos, mas cabe uma reeleição e não pode haver dois juízes da mesma nacionalidade (arts. 52 e 54).",
+    "w": "Compare com a Comissão: 7 membros, 4 anos, uma reeleição. Nos dois órgãos, no máximo um nacional de cada Estado. A banca mistura os mandatos (4 e 6 anos) ou tira a reeleição.",
+    "s": "Aula 04 PP-RN (arts. 52 a 54)"
+   },
+   {
+    "q": "O direito à educação está entre os direitos civis do Pacto de San José?",
+    "a": "Não. Educação é direito social, previsto no Protocolo de San Salvador; o Pacto traz direitos civis e políticos, como vida, integridade e liberdade pessoal.",
+    "w": "O Pacto só menciona o desenvolvimento progressivo dos direitos sociais (art. 26); o rol detalhado veio no Protocolo Adicional. Em questão de 'exceto', a educação costuma ser a intrusa.",
+    "s": "Aula 04 PP-RN"
+   }
+  ]
  }
 ]
