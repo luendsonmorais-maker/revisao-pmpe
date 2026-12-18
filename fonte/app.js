@@ -59,7 +59,13 @@
     if (!Object.keys(s.e).length) for (const [k, v] of Object.entries(s.c)) if (v.ok || v.er) s.e[k] = { ok: v.ok || 0, er: v.er || 0, u: v.u };
     return s;
   }
-  function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch (_) {} }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(st)); }
+    catch (_) {
+      try { localStorage.removeItem(CHAVE+"-antes-v2"); localStorage.setItem(CHAVE, JSON.stringify(st)); }
+      catch (_) { $("sem-espaco").hidden=false; }
+    }
+  }
 
   // Progresso da versão anterior (por bloco) vira progresso por cartão
   function migrar() {
@@ -83,6 +89,51 @@
     salvar();
   }
 
+  // O build pode incorporar o caderno ao material do mesmo item e dia.
+  // Resolve chaves antigas tanto no aparelho quanto na leitura da nuvem.
+  const aliases = new Map();
+  const chaveAtual = k => aliases.get(k) || k;
+  function prepararBaralho() {
+    aliases.clear();
+    const grupos = new Map();
+    for (const b of D.blocos) for (const c of b.cards) {
+      const id = JSON.stringify([temaChave(b), c.q.trim().replace(/\s+/g, " ")]);
+      if (!grupos.has(id)) grupos.set(id, []);
+      grupos.get(id).push({ b, c, k: b.id + "|" + c.k });
+    }
+    const ocultos = new Set();
+    for (const grupo of grupos.values()) {
+      // Preserva o cartão do caderno e a escada de erro. A fonte permanece intacta.
+      const principal = grupo.find(y => y.c.o === "c") || grupo.find(y => y.c.e) || grupo[0];
+      for (const y of grupo) {
+        if (y !== principal) { aliases.set(y.k, principal.k); ocultos.add(y.c); }
+        if (y.c.o === "c" && y.b.origem === "material") {
+          const item = temaChave(y.b).split("|")[1];
+          const antigo = `c-${y.b.disc}-${item}-${y.b.data}|${y.c.k}`;
+          if (!achar(antigo)) aliases.set(antigo, principal.k);
+        }
+      }
+    }
+    for (const b of D.blocos) b.cards = b.cards.filter(c => !ocultos.has(c));
+  }
+  function vincularHistorico() {
+    for (const [antes, atual] of aliases) {
+      for (const nome of ["c", "e", "cad", "rec", "rep"]) {
+        const mapa = st[nome], antigo = mapa[antes], novo = mapa[atual];
+        if (!antigo) continue;
+        const data = r => r.u || r.d || "";
+        // Guarda os dois originais em caso de conflito, sem somar contagens duplicadas.
+        if (novo) {
+          st.legado ||= {};
+          st.legado[nome + ":" + antes] ||= { antigo, novo };
+        }
+        if (!novo || data(antigo) > data(novo)) mapa[atual] = antigo;
+        delete mapa[antes];
+      }
+    }
+    for (const it of st.fila || []) if (it.l.chave) it.l.chave = chaveAtual(it.l.chave);
+  }
+
   // Estado de um cartão: base (data de partida), x (etapa atual em INT)
   // Atrasos zerados em D.zerado: etapas que venciam antes dessa data e não foram feitas são puladas
   function pular(s, L) {
@@ -103,21 +154,25 @@
   // Revisão por diagnóstico: passada a escada, o cartão se aposenta. Erro nunca acertado no app ainda precisa de uma checagem.
   function vence(s) {
     const L = s.L || INT;
-    if (s.x < L.length) return mais(s.b, L[s.x]);
+    if (s.x < L.length) {
+      const previsto = mais(s.b, L[s.x]);
+      if (!s.x || !s.u) return previsto;
+      // Uma resposta tardia não vale por várias recuperações espaçadas.
+      const minimo = mais(s.u, L[s.x] - L[s.x - 1]);
+      return minimo > previsto ? minimo : previsto;
+    }
     if (L === IE && !(s.ok > 0)) return mais(s.b, L[L.length - 1]);
     if (HOJE() >= RETA && !(s.u && s.u >= RETA)) return RETA;
     return APOS;
   }
-  function etapaHoje(s, t) { // maior etapa já alcançada hoje, para o rótulo D+n
+  function etapaHoje(s) {
     const L = s.L || INT;
-    let j = Math.min(s.x, L.length - 1);
-    while (j + 1 < L.length && mais(s.b, L[j + 1]) <= t) j++;
-    return L[j];
+    return L[Math.min(s.x, L.length - 1)];
   }
   function lembrei(b, c, t) {
     const s = est(b, c), L = s.L;
-    let x = s.x + 1;
-    while (x < L.length && mais(s.b, L[x]) <= t) x++;
+    if (vence(s) > t) return;
+    const x = Math.min(s.x + 1, L.length);
     st.c[`${b.id}|${c.k}`] = { b: s.b, x, u: t, ok: (s.ok || 0) + 1, er: s.er || 0 };
     nuvemEstado(`${b.id}|${c.k}`);
   }
@@ -144,7 +199,7 @@
   }
 
   // Parte 1 do dia: o que foi estudado no último dia de estudo e o que foi errado ontem no app.
-  // A lista é fixada no primeiro acesso do dia, e cresce se a atualização das 11h trouxer cartões novos.
+  // A lista é fixada no primeiro acesso do dia, e cresce se a atualização das 9h30 trouxer cartões novos.
   function montarDia() {
     const t = HOJE();
     if (!st.dia || st.dia.data !== t) st.dia = { data: t, ids: [], feitos: [], esp: 0, v: 2 };
@@ -172,7 +227,8 @@
   }
 
   function loteIniciar() {
-    const t = HOJE(), f = fila(t).slice(0, LOTE);
+    const t = HOJE(), todos = fila(t);
+    const f = todos.filter(y => temaChave(y.b) === temaChave(todos[0].b)).slice(0, LOTE);
     if (!f.length) return lista();
     // Etapa de cada assunto no início do lote, para a linha da planilha quando o assunto ficar em dia.
     const etapas = {};
@@ -210,6 +266,7 @@
     document.body.dataset.aba = nome;
     document.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-current", b.dataset.aba === nome ? "page" : "false"));
     if (!semRolar) window.scrollTo({ top: 0 });
+    if (D && !document.body.dataset.modo && st.dia?.data !== HOJE()) lista();
   }
 
   function lista() {
@@ -217,38 +274,9 @@
     if (!runs["tr-body"] && !runs["fc-body"]) foco(null);
     paineis();
     const t = HOJE();
-    const u = montarDia();
-    const feitos = new Set(st.dia.feitos), ids = st.dia.ids;
-    const pend = ids.filter(id => !feitos.has(id));
-    const nOntem = pend.reduce((s, id) => s + devidos(B[id], t).length, 0);
-    const f = fila(t), feitosEsp = st.dia.esp || 0, metaOk = feitosEsp >= META_ESP;
-    const nomes = [...new Set(pend.map(id => B[id].discNome))];
-    const cartas = nomes.length > 2 ? `${nomes.slice(0, 2).join(", ")} e mais ${nomes.length - 2}` : nomes.join(" e ");
-    const tot = ids.length, feitosN = tot - pend.length;
-    const frac = tot ? feitosN / tot : 1, C = 2 * Math.PI * 48;
-    const anel = `<svg class="anel" width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="${feitosN} de ${tot} assuntos revisados"><circle cx="56" cy="56" r="48" fill="none" stroke="var(--line-2)" stroke-width="10"/><circle cx="56" cy="56" r="48" fill="none" stroke="var(--gold)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" opacity="${frac > 0 ? 1 : 0}" transform="rotate(-90 56 56)"/><text x="56" y="58" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="30" fill="var(--ink)">${tot ? feitosN : "✓"}</text>${tot ? `<text x="56" y="77" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--muted)">de ${tot}</text>` : ""}</svg>`;
-    let h = `<div class="hero"><div class="hero-top">${anel}<div class="hero-txt"><span class="eyebrow">Revisão de hoje</span>`;
-    if (!tot) h += `<b>Nada do último estudo para revisar agora</b><span>Se você estudou ontem, os cartões entram na atualização das 11h.</span></div></div>`;
-    else if (pend.length) h += `<b>${esc(cartas)}</b><span>${u ? `estudo de ${sem(u)} ${br(u)} · ` : ""}${plural(nOntem, "cartão", "cartões")} · uns ${Math.max(1, Math.round(nOntem * 25 / 60))} min</span></div></div><button class="cta" id="rv-go" type="button">${feitosN ? "Continuar revisão" : "Começar revisão"} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
-    else h += `<b>Missão do dia cumprida</b><span>A revisão do que você estudou está feita.</span></div></div>`;
-    if (tot) {
-      h += `<details class="assuntos"><summary>${pend.length ? "Ver os assuntos" : "Refazer um assunto"} (${tot})</summary><ul class="lista">`;
-      for (const id of ids) {
-        const b = B[id], ok = feitos.has(id), n = devidos(b, t).length;
-        h += `<li class="item ${b.bloco}${ok ? " ok" : ""}"><span class="barc"></span><div><b>${esc(b.discNome)} · ${esc(curto(b.topico))} ${ok ? '<span class="tag done">feito</span>' : rotulo(b, t)}</b><span class="m">${ok ? plural(b.cards.length, "cartão", "cartões") : plural(n, "cartão", "cartões")}</span></div>` +
-          (ok ? `<button class="btn" data-ref="${id}" type="button">Refazer</button>` : `<button class="btn" data-id="${id}" type="button">Revisar</button>`) + `</li>`;
-      }
-      h += `</ul></details>`;
-    }
-    h += `</div>`;
-    $("rv-body").innerHTML = h;
-    const go = $("rv-go"); if (go) go.onclick = () => iniciar("rv-body", "rev", B[pend[0]], devidos(B[pend[0]], t));
-    $("rv-body").querySelectorAll("[data-id]").forEach(el => el.onclick = () => iniciar("rv-body", "rev", B[el.dataset.id], devidos(B[el.dataset.id], t)));
-    $("rv-body").querySelectorAll("[data-ref]").forEach(el => el.onclick = () => iniciar("rv-body", "treino", B[el.dataset.ref], B[el.dataset.ref].cards));
-    // Revisões espaçadas: uma linha discreta, sem total acumulado.
-    $("esp-l").innerHTML = f.length ? `<div class="esp-l"><span>Revisões espaçadas · ${metaOk ? "meta cumprida" : `${Math.min(feitosEsp, META_ESP)} de ${META_ESP} hoje`}</span><button class="link" id="rv-lote" type="button">${metaOk ? "Adiantar 10" : "Lote de " + Math.min(LOTE, f.length)}</button></div><div class="prox">${proximos()}</div>` : `<div class="prox">${proximos()}</div>`;
-    const lt = $("rv-lote"); if (lt) lt.onclick = loteIniciar;
-    $("rv-sum").textContent = pend.length ? `${feitosN} de ${tot}` : "dia cumprido";
+    montarDia();
+    const nOntem=restantesHoje();
+    painel();
     resumo(nOntem);
     editalRender();
   }
@@ -280,9 +308,9 @@
     let d7 = "";
     for (let k = 6; k >= 0; k--) { const dd = mais(t, -k); const w = new Date(dd + "T12:00:00").getDay(); d7 += `<div class="dia${st.h[dd] ? " on" : ""}${k === 0 ? " hoje" : ""}"><i></i>${letras[w]}</div>`; }
     $("dias7").innerHTML = d7;
-    const agora = new Date(), hr = agora.getHours();
-    $("ola-data").textContent = agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).replace(/^./, c => c.toUpperCase());
-    $("ola-n").textContent = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
+    const hr = new Date().getHours();
+    $("ola-data").textContent = "2º Tenente PMPE · Instituto AOCP";
+    $("ola-n").textContent = st.leve ? "Bom retorno!" : hr < 12 ? "Bom dia!" : hr < 18 ? "Boa tarde!" : "Boa noite!";
     const dd = dias(t, PROVA); $("countdown").textContent = dd > 0 ? dd : dd === 0 ? "Hoje" : "–";
   }
 
@@ -360,7 +388,7 @@
 
   // Atalhos no computador: Espaço vira, 1/2/3 avaliam, Enter avança, Esc sai, R reporta.
   document.addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input, textarea")) return;
+    if (modal.open || (e.target.closest && e.target.closest("input, textarea, select"))) return;
     const modo = document.body.dataset.modo; if (!modo) return;
     const alvo = modo === "rev" ? "rv-body" : modo === "foco" ? "fc-body" : "tr-body";
     const r = runs[alvo]; if (!r) return;
@@ -379,8 +407,13 @@
     if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : alvo === "fc-body" ? focoSair() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "fcvolta") { delete runs[alvo]; focoSair(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "lista") { lista(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
-    if (a === "denovo") { treinoComecar(); return; }
+    if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)&&devidos(B[i],t).length); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
+    if (a === "denovo") {
+      const x=temas()[treinoAtual?.k];
+      const cards=x?.cards.filter(y=>treinoAtual.ids.includes(idCard(y))&&!suspenso(y.b,y.c));
+      if(cards?.length)treinarTema(x,cards);else treinoInicio();
+      return;
+    }
     if (a === "cp") { copiar(r.reg, alvo); return; }
     if (a === "cpl") { copiar(r.linha, alvo); return; }
     if (a === "lote") { loteIniciar(); return; }
@@ -426,7 +459,7 @@
         const ant = st.cad[key];
         r.linha = ant && !ant.feito ? ant.linha : `${br(t)} – (${c.s}) ${c.q} → ${c.a}`;
         st.cad[key] = ant && !ant.feito ? { ...ant, n: ant.n + 1 } : { d: t, linha: r.linha, n: 1, feito: false, de_novo: !!(ant && ant.feito) };
-        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta no fim desta sessão e amanhã. A linha ficou guardada em Mais › Para o caderno (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
+        r.nota = `<div class="cad"><div class="s" style="margin:0">Volta no fim desta sessão e amanhã. A linha ficou guardada em Configurações › Para o caderno (${esc(b.discNome)} · ${esc(curto(b.topico))}):</div><p style="margin:6px 0 8px">${esc(r.linha)}</p><button class="btn" data-a="cpl" type="button">Copiar linha</button></div>`;
       } else {
         const ant = st.rec[key];
         st.rec[key] = { d: t, n: (ant && !ant.feito ? ant.n : 0) + 1, feito: false };
@@ -482,7 +515,8 @@
     if (diaOk) { const n = sequencia(); h += `<div class="caixa"><div class="eyebrow">Sequência</div><b>${plural(n, "dia seguido", "dias seguidos")}</b> de estudo. Amanhã tem mais.</div>`; }
     if (r.b && tent >= 3 && (r.du + r.er) / tent >= 0.4) h += `<div class="caixa alerta"><div class="eyebrow">Assunto fraco hoje</div>O cartão não basta: resolva de 10 a 20 questões da AOCP sobre ${esc(curto(r.b.topico))} e leve os erros ao caderno.</div>`;
     if (r.modo === "foco") {
-      if (r.saiu) h += `<div class="caixa"><div class="eyebrow" style="color:var(--ok)">Saiu do foco</div>Duas sessões seguidas acima de 80%: ele sai do foco e abre vaga para o próximo.</div>`;
+      if (r.extra) h += `<p class="note">Treino extra. Aguarde o intervalo entre os reforços válidos.</p>`;
+      if (r.saiu) h += `<div class="caixa"><div class="eyebrow" style="color:var(--ok)">Saiu do foco</div>Você atingiu pelo menos 80% em dois reforços consecutivos com intervalo de pelo menos dois dias.</div>`;
       h += `<div class="caixa"><div class="eyebrow">Agora a parte que mais conta</div>Resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã.</div>`;
       return h + `<div class="fim-acoes"><button class="cta" data-a="fcvolta" type="button">Voltar ao foco</button></div></div>`;
     }
@@ -505,7 +539,7 @@
     if (r.alvo === "rv-body") {
       const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
       h += tem ? `<button class="cta" data-a="prox" type="button">Próximo assunto</button><button class="cta sec" data-a="lista" type="button">Voltar ao início</button>` : `<button class="cta" data-a="lista" type="button">Voltar ao início</button>`;
-    } else h += `<button class="cta" data-a="denovo" type="button">Mais 10 cartões</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
+    } else h += `<button class="cta" data-a="denovo" type="button">Treinar este assunto</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
     return h + `</div></div>`;
   }
 
@@ -553,7 +587,7 @@
     const el = $("edital"); if (!el) return;
     const t = HOJE();
     if (!st.prog) {
-      el.innerHTML = `<div class="ed-h"><b>Seu edital</b></div><p class="note">Entre na conta (Mais › Conta e nuvem) para ver quanto de cada matéria você já viu e quando fecha cada uma.</p>`;
+      el.innerHTML = `<div class="ed-h"><b>Seu edital</b></div><p class="note">Entre na conta (Configurações › Conta e nuvem) para ver quanto de cada matéria você já viu e quando fecha cada uma.</p>`;
       return;
     }
     const F = st.prog.feitas, ate = st.prog.ate || t;
@@ -586,40 +620,19 @@
   }
 
   // ---------- Treino rápido ----------
-  let filtro = "todas";
-  function treinoInicio() {
+  function treinoInicio(){
     delete runs["tr-body"];
     if (!runs["rv-body"] && !runs["fc-body"]) foco(null);
     paineis();
-    const discs = [...new Map(D.blocos.map(b => [b.disc, b.discNome])).entries()];
-    let h = `<div class="head"><h2 class="title">Escolha o que treinar</h2></div><div class="chips" role="group" aria-label="Disciplina">`;
-    h += `<button class="chip" data-f="todas" aria-pressed="${filtro === "todas"}" type="button">Todas</button>`;
-    h += `<button class="chip" data-f="erros" aria-pressed="${filtro === "erros"}" type="button">Só os que errei</button>`;
-    for (const [k, n] of discs) h += `<button class="chip" data-f="${k}" aria-pressed="${filtro === k}" type="button">${esc(n)}</button>`;
-    h += `</div><div class="pad"><p class="erro" id="tr-erro"></p><button class="cta" id="tr-go" type="button">Começar treino</button></div>`;
-    $("tr-body").innerHTML = h;
-    $("tr-body").querySelectorAll("[data-f]").forEach(el => el.onclick = () => { filtro = el.dataset.f; treinoInicio(); });
-    $("tr-go").onclick = treinoComecar;
+    $("tr-body").innerHTML=`<div class="chips"><button class="chip" data-f="todos" aria-pressed="true">Flashcards</button><button class="chip" data-f="objetivas">Questões</button><button class="chip" data-f="erros">Erros e dúvidas</button></div><p class="note" id="tr-descricao"></p><div id="opcoes-temas"></div>`;
+    const filtro=tipo=>{
+      $("tr-body").querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.f===tipo)));
+      $("tr-descricao").textContent=tipo==="objetivas"?"Questões com gabarito. Testes pausados continuam de onde pararam.":"Até 10 cartões do assunto escolhido. Erros e dúvidas voltam amanhã.";
+      seletor($("opcoes-temas"),tipo);
+    };
+    $("tr-body").querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>filtro(b.dataset.f));
+    filtro("todos");
   }
-  function treinoComecar() {
-    const pool = [];
-    for (const b of D.blocos) {
-      if (filtro !== "todas" && filtro !== "erros" && b.disc !== filtro) continue;
-      for (const c of b.cards) {
-        if (suspenso(b, c)) continue;
-        const s = est(b, c);
-        const e = st.e[`${b.id}|${c.k}`] || {};
-        if (filtro === "erros" && !(e.er > 0)) continue;
-        const peso = 1 + 2 * (e.er || 0) + (s.x <= 1 ? 1 : 0);
-        pool.push({ c: { ...c, _b: b.id }, w: Math.random() ** (1 / peso) });
-      }
-    }
-    if (!pool.length) { $("tr-erro").textContent = filtro === "erros" ? "Você ainda não errou nenhum cartão." : "Não há cartões nesse filtro."; return; }
-    const escolha = pool.sort((x, y) => y.w - x.w).slice(0, 10).map(x => x.c);
-    const nome = filtro === "todas" ? "Treino rápido · todas" : filtro === "erros" ? "Treino rápido · só erros" : "Treino rápido · " + (D.blocos.find(b => b.disc === filtro) || {}).discNome;
-    iniciar("tr-body", "treino", null, escolha, nome);
-  }
-
 
   // Erros feitos antes desta versão também entram na lista (uma vez só)
   function recuperarErros() {
@@ -744,7 +757,9 @@
     h += `</ul><div class="btns"><button class="btn primary" id="rp-cp" type="button">Copiar para o Claude</button></div>`;
     $("rp-body").innerHTML = h;
     $("rp-cp").onclick = () => copiar(texto, null, $("rp-cp"));
-    $("rp-body").querySelectorAll("[data-des]").forEach(el => el.onclick = () => { delete st.rep[el.dataset.des]; salvar(); reportadosRender(); });
+    $("rp-body").querySelectorAll("[data-des]").forEach(el => el.onclick = () => { const k=el.dataset.des;
+      if(st.rep[k]?.em) (st.desfeitos ||= {})[k]=st.rep[k].em;
+      delete st.rep[k]; salvar(); reportadosRender(); painel(); });
     salvar(); badge();
   }
 
@@ -766,24 +781,35 @@
       }
     }
     const dg = (st.diag && st.diag.t) || {};
+    for (const [k, q] of Object.entries(dg)) {
+      if (!T[k] && q.nome) T[k] = { k, nome: q.nome, disc: q.sigla, discNome: q.disciplina,
+        blocos: [], cards: [], ok: 0, er: 0, cad: 0, rep: 0 };
+    }
     for (const x of Object.values(T)) {
-      x.n = x.ok + x.er; x.pct = x.n ? Math.round(100 * x.ok / x.n) : null;
-      const q = dg[x.k]; if (q) { x.qn = q.n; x.qpct = q.pct; }
+      x.n = x.ok + x.er; x.pct = x.n ? 100 * x.ok / x.n : null;
+      const q = dg[x.k];
+      if (q) { x.qn = q.n; x.qpct = q.n && q.ac != null ? 100 * q.ac / q.n : q.pct; }
+      x.disponivel = x.cards.some(y => !suspenso(y.b, y.c));
     }
     return T;
   }
   // Crítico: abaixo de 70% com pelo menos 5 respostas, ou 2 ou mais erros do caderno repetidos no app.
   // Com login, entram também as questões da planilha (diagnóstico do banco): 10 ou mais questões abaixo de 70%.
+  const percentual = v => {
+    // Evita exibir 70% ou 85% se o valor real estiver abaixo do corte.
+    const arredondado = Math.round(v * 10) / 10;
+    return ([70, 85].some(c => v < c && arredondado >= c) ? arredondado - 0.1 : arredondado).toLocaleString("pt-BR");
+  };
   const critico = x => (x.n >= 5 && x.pct < 70) || x.rep >= 2 || (x.qn >= 10 && x.qpct < 70);
   function focoAtualizar(T) {
     const t = HOJE();
-    st.foco = (st.foco || []).filter(f => T[f.k]);
+    st.foco = (st.foco || []).filter(f => T[f.k]?.disponivel);
     st.focoFeito = st.focoFeito || {};
-    const cand = Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k) && !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14))
-      .sort((a, b) => Math.min(a.pct ?? 100, a.qn >= 10 ? a.qpct : 100) - Math.min(b.pct ?? 100, b.qn >= 10 ? b.qpct : 100) || b.rep - a.rep);
+    const cand = Object.values(T).filter(x => critico(x) && x.disponivel && !st.foco.some(f => f.k === x.k) && !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14))
+      .sort((a, b) => (notaTema(a) ?? 100) - (notaTema(b) ?? 100) || b.rep - a.rep);
     while (st.foco.length < FOCO_MAX && cand.length) st.foco.push({ k: cand.shift().k, desde: t, s: [] });
     salvar();
-    return Object.values(T).filter(x => critico(x) && !st.foco.some(f => f.k === x.k)).length;
+    return Object.values(T).filter(x => critico(x) && x.disponivel && !st.foco.some(f => f.k === x.k)).length;
   }
   let focoPrep = false;
   function focoSair() { focoPrep = false; if (!runs["rv-body"] && !runs["tr-body"]) foco(null); focoRender(); }
@@ -791,32 +817,38 @@
   function notaTema(x) { const v = []; if (x.n >= 5) v.push(x.pct); if (x.qn >= 10) v.push(x.qpct); return v.length ? Math.min(...v) : null; }
   function focoRender() {
     const T = temas(), espera = focoAtualizar(T), t = HOJE();
-    $("fc-sum").textContent = st.foco.length ? `${plural(st.foco.length, "assunto", "assuntos")}` : "nenhum crítico";
+    $("fc-sum").textContent = st.foco.length ? `${plural(st.foco.length, "assunto", "assuntos")}` : "sem reforço ativo";
     const todos = Object.values(T);
     const nCr = todos.filter(critico).length;
     const comNota = todos.map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && !critico(z.x));
     const nAt = comNota.filter(z => z.v < 85).length, nDo = comNota.filter(z => z.v >= 85).length;
     let h = `<div class="resumo3"><div class="r-cr"><b>${nCr}</b><span>${nCr === 1 ? "crítico" : "críticos"}</span></div><div class="r-at"><b>${nAt}</b><span>em atenção</span></div><div class="r-do"><b>${nDo}</b><span>${nDo === 1 ? "dominado" : "dominados"}</span></div></div>`;
-    if (!st.foco.length) h += `<div class="caixa">Nenhum assunto crítico agora. Continue avançando no edital: seus erros em questões e nos cartões vão apontar o próximo foco.</div>`;
+    if (!nCr && !st.foco.length) h += `<div class="caixa">Nenhum assunto crítico agora. Continue avançando no edital: seus erros em questões e nos cartões vão apontar o próximo foco.</div>`;
+    const pouca = todos.filter(x => !critico(x) && notaTema(x) === null && (x.n || x.qn));
+    const semDados = todos.filter(x => !x.n && !x.qn);
+    if (pouca.length) h += `<details class="pontos"><summary>Dados insuficientes (${pouca.length})</summary><p class="note">Mínimo de 5 respostas em cartões ou 10 questões.</p><ul>${pouca.map(x => `<li>${esc(x.disc)} · ${esc(x.nome)} (${x.n} cartões, ${x.qn || 0} questões)</li>`).join("")}</ul></details>`;
+    if (semDados.length) h += `<p class="note">Sem respostas ou questões registradas em ${semDados.length} assuntos.</p>`;
+    const externos = todos.filter(x => !x.disponivel && x.qn >= 10 && x.qpct < 85).sort((a,b) => a.qpct - b.qpct);
+    if (externos.length) h += `<div class="card pad"><b>Revisar com questões</b><p class="note">Sem cartões disponíveis. Resolva questões novas e registre o resultado na planilha.</p><ul>${externos.map(x => `<li>${esc(x.disc)} · ${esc(x.nome)} — ${percentual(x.qpct)}% em ${x.qn} questões</li>`).join("")}</ul></div>`;
     for (const f of st.foco) {
       const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
       const v = notaTema(x);
       const fonte = x.qn >= 10 && (x.n < 5 || x.qpct <= x.pct) ? `em ${x.qn} questões` : x.n ? `em ${x.n} respostas nos cartões` : "";
       const nCards = reforcoCartoes(x).length;
       h += `<div class="foco-card"><div class="fh"><b>EM FOCO</b><span>${f.s.length ? `reforço ${f.s.length + 1}` : `desde ${br(f.desde)}`}</span></div><h3>${esc(x.discNome)} · ${esc(x.nome)}</h3>`;
-      if (v !== null) h += `<div class="metr"><div class="l"><span>Acerto ${esc(fonte)}</span><b>${v}%</b></div><div class="barra"><i style="width:${v}%;--c:var(--no)"></i><span class="alvo" title="meta 80%"></span></div></div>`;
+      if (v !== null) h += `<div class="metr"><div class="l"><span>Acerto ${esc(fonte)}</span><b>${percentual(v)}%</b></div><div class="barra"><i style="width:${v}%;--c:var(--no)"></i><span class="alvo" title="meta 80%"></span></div></div>`;
       else if (x.rep) h += `<p class="note">${plural(x.rep, "erro do caderno que você ainda repete", "erros do caderno que você ainda repete")} no app.</p>`;
       if (f.s.length) h += `<p class="note">Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}</p>`;
       h += `<div class="passos"><div><b>1</b>Reler erros</div><div><b>2</b>${nCards} cartões</div><div><b>3</b>Questões</div></div>`;
       h += `<button class="cta${cedo ? " sec" : ""}" data-fc="${esc(f.k)}" type="button">${cedo ? `Reforçar de novo (o ideal é ${br(mais(ult, 7))})` : "Começar reforço"}</button></div>`;
     }
-    const filaF = todos.filter(x => !st.foco.some(f => f.k === x.k)).map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && z.v < 85).sort((a, b) => a.v - b.v).slice(0, 6);
+    const filaF = todos.filter(x => x.disponivel && !st.foco.some(f => f.k === x.k)).map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && z.v < 85).sort((a, b) => a.v - b.v).slice(0, 6);
     if (filaF.length) {
       h += `<div class="card pad" style="padding-top:16px"><div class="seq-h" style="margin-bottom:10px"><b>Na fila do foco</b><span class="sum">${espera ? plural(espera, "crítico esperando", "críticos esperando") : "em atenção"}</span></div><div class="filafoco">`;
-      for (const { x, v } of filaF) h += `<div class="ff"><span>${esc(x.nome)}</span><div class="barra"><i style="width:${v}%;--c:${critico(x) ? "var(--no)" : "var(--gold)"}"></i></div><span>${v}%</span></div>`;
+      for (const { x, v } of filaF) h += `<div class="ff"><span>${esc(x.nome)}</span><div class="barra"><i style="width:${v}%;--c:${critico(x) ? "var(--no)" : "var(--gold)"}"></i></div><span>${percentual(v)}%</span></div>`;
       h += `</div></div>`;
     }
-    h += `<p class="note">No máximo ${FOCO_MAX} assuntos por vez, um reforço por semana em cada. O assunto sai do foco com duas sessões seguidas acima de 80%.</p>`;
+    h += `<p class="note">No máximo ${FOCO_MAX} assuntos por vez, um reforço por semana em cada. Para sair do foco, alcance pelo menos 80% em dois reforços consecutivos com intervalo mínimo de dois dias. Só a primeira sessão do dia conta.</p>`;
     $("fc-body").innerHTML = h;
     $("fc-body").querySelectorAll("[data-fc]").forEach(el => el.onclick = () => reforcoPrep(el.dataset.fc));
     focoTeaser(T);
@@ -826,7 +858,7 @@
     const el = $("fc-teaser"); if (!el) return;
     const f = st.foco[0]; if (!f || !T[f.k]) { el.innerHTML = ""; return; }
     const x = T[f.k], v = notaTema(x);
-    el.innerHTML = `<button class="linha-acao" id="fc-atalho" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--no)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="tx"><small>FOCO DA SEMANA${st.foco.length > 1 ? ` · ${st.foco.length}` : ""}</small><b>${esc(x.nome)}</b><span>${v !== null ? `${v}% de acerto · ` : ""}reforço de uns 20 min</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    el.innerHTML = `<button class="linha-acao" id="fc-atalho" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--no)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="tx"><small>FOCO DA SEMANA${st.foco.length > 1 ? ` · ${st.foco.length}` : ""}</small><b>${esc(x.nome)}</b><span>${v !== null ? `${percentual(v)}% de acerto · ` : ""}reforço de uns 20 min</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
     $("fc-atalho").onclick = () => aba("foco");
   }
   // Primeiro relê os erros e os pontos-chave (reaprender), depois faz os cartões do tema.
@@ -859,9 +891,16 @@
     const tent = r.ok + r.du + r.er;
     r.pct = tent ? Math.round(100 * r.ok / tent) : 0;
     const f = st.foco.find(z => z.k === r.tema.k); if (!f) return;
+    if (!tent) return;
+    const anterior = f.s[f.s.length - 1];
+    if (anterior && (anterior.d === HOJE() ||
+        (anterior.pct >= 80 && r.pct >= 80 && dias(anterior.d, HOJE()) < 2))) {
+      r.extra = true;
+      return;
+    }
     f.s.push({ d: HOJE(), pct: r.pct });
     const ult = f.s.slice(-2);
-    if (ult.length === 2 && ult.every(z => z.pct >= 80)) { st.foco = st.foco.filter(z => z !== f); st.focoFeito[f.k] = HOJE(); r.saiu = true; }
+    if (ult.length === 2 && dias(ult[0].d, ult[1].d) >= 2 && ult.every(z => z.pct >= 80)) { st.foco = st.foco.filter(z => z !== f); st.focoFeito[f.k] = HOJE(); r.saiu = true; }
     salvar();
   }
 
@@ -920,8 +959,12 @@
       for (const [t, linhas] of Object.entries(por)) {
         const upsert = t === "estado_cartao";
         await rest(t + (upsert ? "?on_conflict=user_id,chave" : ""), { method: "POST", body: linhas, headers: { Prefer: (upsert ? "resolution=merge-duplicates," : "") + "return=minimal" } });
+        // Retira apenas os eventos já confirmados, preservando o que chegou durante o envio.
+        const confirmados=new Set(lote.filter(it=>it.t===t));
+        st.fila=st.fila.filter(it=>!confirmados.has(it));
+        salvar();
       }
-      st.fila = st.fila.slice(lote.length); st.sync = new Date().toISOString(); salvar();
+      st.sync = new Date().toISOString(); salvar();
       if (st.fila.length) setTimeout(enviar, 500);
     } catch (_) { /* sem internet ou sessão vencida: tenta de novo depois */ }
     enviando = false; nuvemStatus();
@@ -945,24 +988,44 @@
       st.semeado = auth.uid; salvar();
     }
     try {
-      const remoto = await rest("estado_cartao?select=chave,base,etapa,ultima,ok,er");
+      const [remoto,pendentes] = await Promise.all([
+        rest("estado_cartao?select=chave,base,etapa,ultima,ok,er"),
+        rest("reportes?select=chave,pergunta,motivo,em&resolvido_em=is.null").catch(()=>[])
+      ]);
       let novos = 0;
-      for (const x of remoto || []) {
-        const l = st.c[x.chave];
-        if (!l || (x.ultima && (!l.u || x.ultima > l.u))) { st.c[x.chave] = { b: x.base, x: x.etapa, u: x.ultima, ok: x.ok, er: x.er }; novos++; }
+      for(const rep of pendentes||[]){
+        const k=chaveAtual(rep.chave), y=achar(k);
+        if(!y || st.rep[k] || y.c.q!==rep.pergunta || st.desfeitos?.[k]===rep.em)continue;
+        st.rep[k]={q:y.c.q,a:y.c.a,d:rep.em.slice(0,10),m:rep.motivo,disc:y.b.discNome,tema:curto(y.b.topico),em:rep.em};
+        novos++;
       }
-      if (novos) { salvar(); if (!Object.keys(runs).length) lista(); }
+      const recentes = new Map();
+      for (const x of remoto || []) {
+        const k = chaveAtual(x.chave), anterior = recentes.get(k);
+        // Para a mesma data prefere a chave atual, independente da ordem da API.
+        if (!anterior || (x.ultima || "") > (anterior.ultima || "") ||
+            (x.ultima === anterior.ultima && x.chave === k)) recentes.set(k, x);
+      }
+      for (const [k, x] of recentes) {
+        const local = st.c[k];
+        if (!local || (x.ultima && (!local.u || x.ultima > local.u))) {
+          st.c[k] = { b: x.base, x: x.etapa, u: x.ultima, ok: x.ok, er: x.er };
+          if (!st.e[k]) st.e[k] = { ok: x.ok, er: x.er, u: x.ultima };
+          novos++;
+        }
+      }
+      if (novos) { salvar(); if (!Object.keys(runs).length && !focoPrep && !modal.open) { lista(); treinoInicio(); } }
     } catch (_) {}
     enviar(); diagnostico(); progressoNuvem();
   }
   // Diagnóstico por tópico calculado no banco (questões da planilha + cartões + caderno).
   async function diagnostico() {
     try {
-      const linhas = await rest("diagnostico_topico?select=sigla,numero,q_acertos,q_erros,q_pct");
+      const linhas = await rest("diagnostico_topico?select=sigla,numero,disciplina,topico,q_acertos,q_erros");
       const t = {};
-      for (const l of linhas || []) if (l.numero) { const n = (l.q_acertos || 0) + (l.q_erros || 0); if (n) t[`${l.sigla}|${l.numero}`] = { n, pct: l.q_pct }; }
+      for (const l of linhas || []) if (l.numero) { const n = (l.q_acertos || 0) + (l.q_erros || 0); t[`${l.sigla}|${l.numero}`] = { n, ac: l.q_acertos || 0, nome: l.topico, sigla: l.sigla, disciplina: l.disciplina }; }
       st.diag = { em: new Date().toISOString(), t }; salvar();
-      if (!runs["fc-body"] && !focoPrep) focoRender();
+      if (!runs["fc-body"] && !focoPrep) { focoRender(); painel(); }
     } catch (_) {}
   }
   function nuvemStatus() {
@@ -1007,6 +1070,253 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) enviar(); });
 
   // ---------- Backup ----------
+  // Reconquista. Todas as associações usam chaves reais do baralho deste concurso.
+  const ic = n => `<svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#${n}"/></svg>`;
+  const ico = (n,cor="info") => `<span class="vbox" style="color:var(--${cor})">${ic(n)}</span>`;
+  const modal = $("teste");
+  const idCard = y => y.b.id+"|"+y.c.k;
+  // Alternativas produzidas para cartões específicos. Não há distratores automáticos.
+  // A pergunta e a resposta precisam continuar compatíveis após uma reescrita.
+  const alternativas = {
+    "m1|f5d6a5e6":[2,["porque / por que / por quê / porquê","por quê / porque / por que / porquê","por que / por quê / porque / porquê","porquê / por quê / porque / por que","por que / porque / porquê / por quê"]],
+    "m1|1f7aae68":[1,["Ambos são oxítonos.","São paroxítonos. A terminação -n recebe acento, mas -ens não.","O plural passa a ser proparoxítono.","Hifens perdeu o acento por conter ditongo aberto.","O singular é um monossílabo tônico."]],
+    "m1|8c066e03":[3,["Porque são paroxítonas.","Toda oxítona recebe acento gráfico.","As quatro são proparoxítonas.","São oxítonas terminadas em -a e -em. A terminação -u não segue essa regra.","A regra depende do número de sílabas."]],
+    "m1|d3881151":[0,["Não. As formas são leem e voo.","Sim. Ambas mantêm o acento.","Apenas lêem está correta.","Apenas vôo está correta.","As grafias são facultativas."]],
+    "m1|c40a4339":[4,["Só verbos perdem o acento.","Todo ditongo aberto recebe acento.","A regra depende de haver plural.","Ideia tem hiato tônico.","O ditongo aberto é tônico em oxítonas nos dois primeiros casos. Nas paroxítonas dos dois últimos, perdeu o acento."]],
+    "m17|b33f945c":[2,["Só a primeira.","Só a segunda.","Só a terceira.","A primeira e a segunda.","Todas."]],
+    "m17|71442dd1":[3,["Sim, porque há um sinal de igualdade.","Sim, é sempre verdadeira.","Sim, é sempre falsa.","Não. O valor lógico depende da variável livre.","Não. É uma ordem."]],
+    "m30|4dac6540":[1,["Só o subentendido.","O pressuposto.","Nenhum dos dois.","Ambos dependem unicamente do contexto externo.","Apenas o tema do texto."]],
+    "m36|f92e8649":[0,["Upload.","Download.","Ambos, obrigatoriamente.","Nenhum, pois o acesso ocorre no navegador.","Download, se o arquivo for um PDF."]],
+    "m37|46820fff":[2,["SaaS.","PaaS.","IaaS.","Os três dão o mesmo controle.","Depende apenas da largura de banda."]]
+  };
+  function opcoes(y) {
+    if (Array.isArray(y.c.opcoes) && y.c.opcoes.length===5 && Number.isInteger(y.c.correta)
+        && y.c.correta>=0 && y.c.correta<5) return [y.c.correta,y.c.opcoes];
+    const a=alternativas[idCard(y)];
+    if (a && assinaturas[idCard(y)] === y.c.q+"\n"+y.c.a) return a;
+    const m=/^(certo|errado)\b/i.exec(y.c.a.trim());
+    return m ? [m[1].toLowerCase()==="certo"?0:1,["Certo","Errado"]] : null;
+  }
+  const assinaturas = {"m1|f5d6a5e6": "Complete: \"Não sei ___ ele faltou.\" / \"Ele faltou ___?\" / \"Faltou ___ estava doente.\" / \"Ninguém sabe o ___.\"\npor que / por quê / porque / porquê.", "m1|1f7aae68": "Por que \"hífen\" tem acento, mas \"hifens\" não?\n\"Hífen\" é paroxítona terminada em -n, que se acentua. \"Hifens\" termina em -ens, e paroxítona em -ens não leva acento.", "m1|8c066e03": "Por que \"sofá\" e \"também\" levam acento, mas \"caju\" e \"tatu\" não?\nOxítonas só levam acento quando terminam em a(s), e(s), o(s), em e ens.", "m1|d3881151": "\"Eles lêem\" e \"o vôo\": a grafia está correta pelo Acordo Ortográfico?\nNão. O certo é \"leem\" e \"voo\": os hiatos eem e oo não se acentuam.", "m1|c40a4339": "Por que \"herói\" e \"papéis\" têm acento, mas \"heroico\" e \"ideia\" não?\nO ditongo aberto éi e ói só leva acento em oxítonas e monossílabos. Em paroxítonas, não.", "m17|b33f945c": "\"Feche a porta!\", \"Que horas são?\" e \"Brasília é a capital do Brasil.\": qual delas é proposição?\nSó \"Brasília é a capital do Brasil\".", "m17|71442dd1": "\"x + 9 = 10\" é uma proposição?\nNão. É uma sentença aberta: o valor depende da variável x.", "m30|4dac6540": "Pressuposto ou subentendido: qual está marcado nas palavras do texto?\nO pressuposto. O subentendido é uma insinuação que não está nas palavras e depende do contexto.", "m36|f92e8649": "Você anexa um arquivo do seu PC a um e-mail no Gmail. Isso é download ou upload?\nUpload: os dados saem do seu computador para a internet.", "m37|46820fff": "Qual modelo de nuvem dá mais autonomia ao cliente: IaaS, PaaS ou SaaS?\nIaaS. O cliente gerencia o sistema operacional, os dados e as aplicações."};
+  const memo=()=>st.memoria ||= {resultados:[], pausas:{}};
+  function catalogo(){
+    const t=HOJE(), itens=Object.values(temas()).filter(x=>x.disponivel);
+    for(const x of itens){
+      x.pool=x.cards.filter(y=>!suspenso(y.b,y.c));
+      const data=x.pool.flatMap(y=>[y.b.data,st.e[idCard(y)]?.u,st.c[idCard(y)]?.u]).filter(Boolean).sort().pop();
+      x.ultimo=data; x.passou=dias(data,t);
+      x.r=memo().resultados.find(r=>r.k===x.k);
+      x.p=memo().pausas[x.k];
+      x.status=!x.r?0:x.r.prox<=t?2:x.r.falhas===0 && x.r.auto>=3?3:x.r.falhas*2>=x.r.a.length?1:2;
+      x.faixa=x.p?0:x.r?.prox<=t?1:!x.r?2:3;
+    }
+    return itens.sort((a,b)=>a.faixa-b.faixa||(a.faixa===3?a.r.prox.localeCompare(b.r.prox):0)||b.passou-a.passou||(notaTema(a)??100)-(notaTema(b)??100));
+  }
+  const estados=["A avaliar","Retomar","Reforçar","Bom resultado"], tintas=["muted","no","gold","ok"];
+  function grafico(xs){
+    const n=xs.length,totais=estados.map((_,i)=>xs.filter(x=>x.status===i).length);
+    let p=0;
+    const arcos=totais.map((v,i)=>{
+      if(!v)return "";
+      const f=v*100/n,off=p; p+=f;
+      return `<circle cx="64" cy="64" r="52" pathLength="100" stroke="var(--${tintas[i]})" stroke-opacity="${i?1:0.4}" stroke-width="10" fill="none" stroke-dasharray="${f-.45} 100" stroke-dashoffset="-${off}" transform="rotate(-90 64 64)"/>`;
+    }).join("");
+    return `<div class="chart"><div class="ring"><svg viewBox="0 0 128 128">${arcos}</svg><div><b>${n-totais[0]}/${n}</b><small>avaliados</small></div></div><div class="legenda">${[3,2,1,0].map(i=>`<div><i style="background:var(--${tintas[i]})"></i>${estados[i]}<b>${totais[i]}</b></div>`).join("")}</div></div>`;
+  }
+  function painel(){
+    if(!D || !st.dia || runs["rv-body"])return;
+    const xs=catalogo(),x=xs[0],t=HOJE(),hoje=st.dia;
+    const ult=[...Object.keys(st.h),...Object.values(st.c).map(s=>s.u).filter(Boolean)].sort().pop();
+    if(!st.visita||st.visita!==t){
+      st.leve=!!(st.visita||ult)&&dias(st.visita||ult,t)>=3;
+      st.visita=t;salvar();
+    }
+    const ids=hoje.ids.filter(id=>B[id]?.cards.some(c=>!suspenso(B[id],c)));
+    const pend=ids.filter(id=>devidos(B[id],t).length);
+    const xsDia=st.leve?pend.slice(0,1):[...pend,...ids.filter(id=>!pend.includes(id))];
+    const filas=fila(t),primeiro=filas[0]?.b;
+    let h="";
+    if(x){
+      const n=x.p?.ids.length||Math.min(5,x.pool.length);
+      const esperar=x.faixa===3;
+      h=`<section class="costa"><div class="lado">${ic("history")}${x.p?"Teste em andamento":esperar?"Próxima revisão":x.faixa===1?"Revisão programada":"Reconquista"}</div>
+        <h2>${esc(curto(x.nome).split(/;|\. \d+\./)[0])}</h2>
+        <p>${esc(x.discNome)} · ${x.p?x.p.a.length+" de ":""}${plural(n,"atividade","atividades")}</p>
+        <p>${esperar?"Próximo teste em "+br(x.r.prox):st.leve?"Volte no seu ritmo, um assunto por vez.":"Teste o que você lembra antes de rever a teoria."}</p>
+        <div class="controles"><button class="vbtn" data-teste="${esc(x.k)}">${ic("play")}${x.p?"Continuar teste":esperar?"Testar de novo":"Testar memória"}</button><button class="vlink" id="escolher">Trocar assunto</button></div></section>`;
+    }
+    const linhas=xsDia.map((id,i)=>{
+      const b=B[id],n=devidos(b,t).length;
+      return `<button class="vrow" ${i===0&&n?'id="rv-go"':""} data-bloco="${esc(id)}">${ico(n?"book-open":"check",n?b.bloco:"ok")}<span>${esc(curto(b.topico).split(";")[0])}<small>${esc(b.discNome)} · ${br(b.data)}</small></span><strong>${n?plural(n,"cartão","cartões"):"Refazer"}</strong></button>`;
+    }).join("");
+    $("rv-body").innerHTML=h+`<div class="grade"><section><div class="vlinha"><h2>Blocos de hoje</h2><span class="vmeta">${st.leve?"Retomada leve":ids.length-pend.length+" de "+ids.length}</span></div>
+      <div class="vpanel">${linhas||'<p class="note">Último estudo em dia. A atualização está prevista para as 9h30.</p>'}
+      ${st.leve?'<button class="vlink" id="mais-blocos">Mostrar todos os blocos</button>':""}</div>
+      <h2>Revisões espaçadas</h2><div class="vpanel">${primeiro?`<button class="vrow" id="rv-lote">${ico("layers-3","info")}<span>${esc(curto(primeiro.topico).split(";")[0])}<small>${esc(primeiro.discNome)} · ${hoje.esp||0}/${META_ESP} hoje</small></span><strong>${hoje.esp>=META_ESP?"Extra":"Revisar"}</strong></button>`:'<p class="note">Nenhuma revisão espaçada pendente hoje.</p>'}</div></section>
+      <section><h2>Mapa de memória</h2><div class="vpanel mapa">${grafico(xs)}<button class="vlink" id="abrir-mapa">${ic("target")} Ver diagnóstico</button></div>
+      <div class="vpanel"><button class="vrow" id="erros-tema">${ico("rotate-ccw","gold")}<span>Erros e dúvidas<small>Praticar por assunto</small></span></button></div></section></div>`;
+    $("escolher")?.addEventListener("click",()=>abrirTemas());
+    $("mais-blocos")?.addEventListener("click",()=>{st.leve=false;salvar();painel()});
+    $("rv-lote")?.addEventListener("click",loteIniciar);
+    $("abrir-mapa").onclick=()=>aba("foco");
+    $("erros-tema").onclick=()=>abrirTemas("erros");
+    $("rv-body").querySelectorAll("[data-bloco]").forEach(el=>el.onclick=()=>{
+      const b=B[el.dataset.bloco],cards=devidos(b,HOJE());
+      iniciar("rv-body",cards.length?"rev":"treino",b,cards.length?cards:b.cards.filter(c=>!suspenso(b,c)));
+    });
+    $("mem-foco").innerHTML=`<div class="vpanel mapa">${grafico(xs)}<button class="vlink" id="todos-testes">Ver assuntos e correções</button></div>
+      <p class="note">O mapa considera apenas os testes da Reconquista. Um resultado bom exige pelo menos três respostas corrigidas automaticamente e nenhuma falha. No vencimento, o assunto volta para reforço.</p>`;
+    $("todos-testes").onclick=()=>abrirTemas();
+    $("evol-testes").innerHTML=`<h2 class="vtitle">Testes de memória</h2><div class="vpanel">${memo().resultados.slice(0,12).map((r,i)=>`<button class="vrow" data-hist="${i}"><span>${esc(r.nome)}<small>${esc(r.disc)} · ${br(r.d)}</small></span><strong>${r.auto?r.ok+"/"+r.auto+" objetivas":"Autoavaliação"}</strong></button>`).join("")||'<p class="note">Complete um teste de memória para acompanhar seus resultados.</p>'}</div>`;
+    $("evol-testes").querySelectorAll("[data-hist]").forEach(b=>b.onclick=()=>resultado(memo().resultados[+b.dataset.hist]));
+    $("versao-dados").textContent="Baralho de "+D.gerado+" · "+D.blocos.reduce((n,b)=>n+b.cards.length,0)+" cartões distintos";
+  }
+  function abrirJanela(titulo,conteudo){
+    modal.innerHTML=`<div class="vlinha"><b>${esc(titulo)}</b><button class="vlink" id="fechar-teste">Fechar</button></div>`+conteudo;
+    $("fechar-teste").onclick=()=>modal.close();
+    if(!modal.open)modal.showModal();
+    modal.scrollTop=0;
+  }
+  function elegiveis(x,tipo){
+    return x.pool.filter(y=>tipo==="erros"?(st.e[idCard(y)]?.er||0)>0:tipo==="objetivas"?opcoes(y):true);
+  }
+  function seletor(alvo,tipo){
+    const xs=catalogo().filter(x=>elegiveis(x,tipo).length);
+    if(!xs.length){alvo.innerHTML='<p class="note">Nenhum cartão disponível neste filtro.</p>';return}
+    const discos=[...new Map(xs.map(x=>[x.disc,x.discNome])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
+    alvo.innerHTML=`<select aria-label="Filtrar por disciplina"><option value="">Todas as disciplinas</option>${discos.map(([d,n])=>`<option value="${esc(d)}">${esc(n)}</option>`).join("")}</select><div class="resultados"></div>`;
+    const sel=alvo.querySelector("select"),res=alvo.querySelector(".resultados");
+    sel.onchange=()=>{
+      res.innerHTML=xs.filter(x=>!sel.value||x.disc===sel.value).map(x=>{
+        const r=x.r,n=elegiveis(x,tipo).length;
+        return `<div class="vpanel"><button class="vrow" data-${tipo==="teste"?"teste":"treinar"}="${esc(x.k)}">
+          <span>${esc(x.nome)}<small>${esc(x.discNome)} · ${plural(n,"cartão","cartões")}</small>
+          ${tipo==="teste"?`<small>${estados[x.status]}${r?" · Revisão em "+br(r.prox):" · Último contato em "+br(x.ultimo)}</small>`:""}</span>
+          <strong>${tipo==="teste"?x.p?"Continuar":"Testar":"Praticar"}</strong></button>
+          ${r&&tipo==="teste"?`<button class="vlink" data-ver="${esc(x.k)}">Ver correção</button>`:""}</div>`;
+      }).join("");
+      res.querySelectorAll("[data-treinar]").forEach(el=>el.onclick=()=>{
+        const x=xs.find(x=>x.k===el.dataset.treinar);
+        const cards=elegiveis(x,tipo);
+        if(modal.open)modal.close();
+        if(tipo==="objetivas"){comecar(x.k,true);return}
+        treinarTema(x,cards);
+      });
+      res.querySelectorAll("[data-ver]").forEach(el=>el.onclick=()=>resultado(xs.find(x=>x.k===el.dataset.ver).r));
+    };
+    sel.onchange();
+  }
+  let treinoAtual=null;
+  function treinarTema(x,cards){
+    if(!cards.length)return;
+    treinoAtual={k:x.k,ids:cards.map(idCard)};
+    const ordem=cards.slice();
+    for(let i=ordem.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [ordem[i],ordem[j]]=[ordem[j],ordem[i]];
+    }
+    ordem.sort((a,b)=>(st.e[idCard(b)]?.er||0)-(st.e[idCard(a)]?.er||0));
+    iniciar("tr-body","treino",null,ordem.slice(0,10).map(y=>({...y.c,_b:y.b.id})),x.nome);
+  }
+  function abrirTemas(tipo="teste"){
+    abrirJanela(tipo==="erros"?"Erros e dúvidas":"Escolha um assunto",'<div id="escolha-temas"></div>');
+    seletor($("escolha-temas"),tipo);
+  }
+  document.addEventListener("click",ev=>{
+    const el=ev.target.closest("[data-teste]");
+    if(el&&D)comecar(el.dataset.teste);
+  });
+  function comecar(k,soObjetivas=false){
+    const x=catalogo().find(v=>v.k===k);if(!x)return;
+    let p=x.p;
+    if(p){
+      p.ids=p.ids.map(chaveAtual);
+      if(!p.ids.every((id,i)=>x.pool.some(y=>idCard(y)===id&&y.c.q===p.q[i]&&(!p.g||p.g[i]===y.c.a)))) {
+        delete memo().pausas[k];p=null;salvar();
+      }
+    }
+    if(!p){
+      const candidatos=elegiveis(x,soObjetivas?"objetivas":"todos");
+      const recentes=new Set(x.r?.a.map(r=>chaveAtual(r.id))||[]);
+      const rank=y=>Number(recentes.has(idCard(y)))*10+(opcoes(y)?0:3)-(st.e[idCard(y)]?.er?1:0);
+      candidatos.sort((a,b)=>rank(a)-rank(b)||((st.e[idCard(a)]?.u||"").localeCompare(st.e[idCard(b)]?.u||"")));
+      const lote=candidatos.slice(0,5);
+      if(!lote.length)return;
+      p=memo().pausas[k]={ids:lote.map(idCard),q:lote.map(y=>y.c.q),g:lote.map(y=>y.c.a),a:[]};salvar();
+    }
+    pergunta(x,p);
+  }
+  function pergunta(x,p,aberta=false){
+    const i=p.a.length,id=p.ids[i],y=achar(id),obj=opcoes(y),c=y.c;
+    const tipo=obj?(obj[1].length===2?"Certo ou errado":"Múltipla escolha"):"Recuperação ativa";
+    const h=`<div class="tprog"><i style="width:${100*i/p.ids.length}%"></i></div>
+      <div class="eyebrow">${esc(y.b.discNome)} · ${tipo}</div><p class="note">${esc(x.nome)}</p><p class="tq">${esc(c.q)}</p>`;
+    const escolha=obj?obj[1].map((s,j)=>`<button class="opcao" aria-pressed="false" data-opt="${j}"><b>${"ABCDE"[j]}</b>${esc(s)}</button>`).join("")+
+      '<button id="confirmar" class="vbtn" disabled>Confirmar resposta</button><button class="vlink" id="incerto">Não sei</button><p class="note">Correção das questões no fim do bloco.</p>':
+      aberta?`<div class="vpanel">${esc(c.a)}<p class="note">${esc(c.w||"")}</p></div><div class="chips"><button class="chip" data-resp="no">Errei</button><button class="chip" data-resp="du">Dúvida</button><button class="chip" data-resp="ok">Lembrei</button></div>`:
+      '<p class="note">Responda antes de conferir. A autoavaliação fica separada das questões.</p><button class="vbtn" id="revelar">Mostrar resposta</button>';
+    abrirJanela("Reconquista · "+(i+1)+" de "+p.ids.length,h+escolha);
+    const marcar=(a,v=null)=>{
+      if(p.a.length!==i)return;
+      p.a.push({id,a,v,auto:!!obj});
+      if(p.a.length<p.ids.length){salvar();painel();pergunta(x,p);return}
+      const auto=p.a.filter(r=>r.auto),ok=auto.filter(r=>r.a==="ok").length;
+      const falhas=p.a.filter(r=>r.a!=="ok").length,d=HOJE();
+      const intervalo=falhas*2>=p.ids.length?1:falhas||auto.length<3?3:x.r?.prox<=d&&!x.r.falhas?15:7;
+      const r={k:x.k,nome:x.nome,disc:x.discNome,d,prox:mais(d,intervalo),auto:auto.length,ok,falhas,a:p.a};
+      memo().resultados.unshift(r);delete memo().pausas[x.k];
+      st.leve=false;
+      // Uma resposta por atividade concluída. Reusar o contexto treino mantém a escada dos acertos.
+      for(const resp of p.a){
+        const item=achar(resp.id);if(!item)continue;
+        const certo=resp.a==="ok";
+        marcarHist(certo);contar(item.b,item.c,certo);
+        nuvemResposta({modo:"treino"},item,resp.a);
+        if (!certo) {
+          const k=idCard(item), {b,c}=item;
+          if(c.o==="c"){
+            const anterior=st.rec[k];
+            st.rec[k]={d, n:(anterior?.n||0)+1, feito:false};
+          } else if(resp.a==="no"){
+            const anterior=st.cad[k];
+            st.cad[k]={d,linha:anterior?.linha || (br(d)+" – ("+c.s+") "+c.q+" → "+c.a),n:(anterior?.n||0)+1,feito:false};
+          }
+        }
+        if(!certo)errei(item.b,item.c,d);
+      }
+      salvar();lista();treinoInicio();resultado(r);
+    };
+    if(obj){
+      let v=null;
+      modal.querySelectorAll(".opcao").forEach(el=>el.onclick=()=>{
+        v=+el.dataset.opt;
+        modal.querySelectorAll(".opcao").forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
+        $("confirmar").disabled=false;
+      });
+      $("confirmar").onclick=()=>marcar(v===obj[0]?"ok":"no",v);
+      $("incerto").onclick=()=>marcar("du",-1);
+    }else if(!aberta)$("revelar").onclick=()=>pergunta(x,p,true);
+    else modal.querySelectorAll("[data-resp]").forEach(el=>el.onclick=()=>marcar(el.dataset.resp));
+  }
+  function resultado(r){
+    const self=r.a.filter(v=>!v.auto),x=catalogo().find(x=>x.k===r.k);
+    const erros=r.a.filter(z=>z.a!=="ok").map(z=>achar(chaveAtual(z.id))).filter(z=>z&&!suspenso(z.b,z.c));
+    const html=r.a.map((z,i)=>{
+      const y=achar(chaveAtual(z.id));if(!y)return '<p class="note">Cartão fora da versão atual.</p>';
+      const op=opcoes(y),c=y.c;
+      return `<details ${z.a!=="ok"?"open":""}><summary style="color:var(--${z.a==="ok"?"ok":"no"})">${i+1}. ${z.a==="ok"?(z.auto?"Acerto":"Lembrei"):z.a==="du"?"Dúvida":"Erro"}</summary><b>${esc(c.q)}</b>
+      ${op&&z.auto?`<p>Sua resposta · ${esc(op[1][z.v]||"Não sei")}</p>`:""}<p>${esc(c.a)}</p><p class="note">${esc(c.w||"")}</p><small>${esc(c.s||"")}</small></details>`;
+    }).join("");
+    abrirJanela("Correção · "+br(r.d),`<h2 class="vtitle">${esc(r.nome)}</h2><div class="vpanel">
+      ${r.auto?`<b>Questões · ${r.ok} de ${r.auto} acertos</b>`:""}
+      ${self.length?`<p>Autoavaliação · lembrei de ${self.filter(r=>r.a==="ok").length} de ${self.length}</p>`:""}
+      <p class="note">${r.falhas*2>=r.a.length?"Retome a teoria e refaça os erros.":r.falhas?"Revise os pontos de dúvida.":"Teste novamente em outro dia."} Próximo teste em ${br(r.prox)}.</p></div>
+      ${erros.length&&x?'<button class="vbtn" id="fixar">Praticar erros deste assunto</button>':""}
+      ${html}<button class="vbtn" id="fim-teste">Concluir</button>`);
+    $("fim-teste").onclick=()=>modal.close();
+    if($("fixar"))$("fixar").onclick=()=>{modal.close();treinarTema(x,erros)};
+  }
+
   const enc = o => "PMPE1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   const dec = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^PMPE1:/, "")))));
   function backup(msg) {
@@ -1016,7 +1326,7 @@
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, v: 4 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, legado: st.legado, memoria: st.memoria, v: 5 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -1026,7 +1336,7 @@
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }
@@ -1038,12 +1348,23 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, alt); else alt();
   }
 
+  $("configuracoes").onclick=()=>aba("mais");
+  $("marca").onclick=()=>aba("hoje");
+  document.addEventListener("visibilitychange",()=>{
+    if (!document.hidden && D && st.dia?.data!==HOJE() && !modal.open && !document.body.dataset.modo)lista();
+  });
+  modal.addEventListener("close",()=>{if(D && !document.body.dataset.modo){lista();treinoInicio();}});
   document.querySelectorAll(".aba").forEach(b => b.onclick = () => aba(b.dataset.aba));
   if (matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", aplicarPref);
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
-    migrar(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); aparenciaRender(); if (auth) semearNuvem();
+    // Ponto de retorno local anterior à primeira abertura desta versão.
+    try {
+      const anterior=localStorage.getItem(CHAVE);
+      if(anterior && !localStorage.getItem(CHAVE+"-antes-v2"))localStorage.setItem(CHAVE+"-antes-v2",anterior);
+    } catch (_) {}
+    migrar(); prepararBaralho(); vincularHistorico(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); aparenciaRender(); if (auth) semearNuvem();
   }).catch(() => {
     $("rv-body").innerHTML = `<p class="vazio">Não consegui carregar os cartões. Abra o app com internet uma vez para baixá-los.</p>`;
     $("rv-sum").textContent = "";
@@ -1053,7 +1374,7 @@
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     const tinha = !!navigator.serviceWorker.controller;
     let recarregou = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha && !recarregou) { recarregou = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (tinha && !recarregou && !modal.open && !document.body.dataset.modo) { recarregou = true; location.reload(); } });
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
       reg.update().catch(() => {});
       document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });

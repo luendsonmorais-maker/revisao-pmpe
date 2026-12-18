@@ -1,12 +1,12 @@
-const CACHE = "revisao-pmpe-6480eb29";
-const BASE = ["./", "index.html", "data.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const CACHE = "revisao-pmpe-76c0a9e3";
+const BASE = ["icons/icons.svg", "icons/recife.svg", "icons/font.woff2", "./", "index.html", "data.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("revisao-pmpe-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", e => {
@@ -19,6 +19,7 @@ self.addEventListener("fetch", e => {
   if (vivo) {
     // rede primeiro, para receber os cartões novos; sem internet, usa a cópia salva
     e.respondWith(fetch(req, { cache: "no-cache" }).then(r => {
+      if (!r.ok) throw new Error("Sem atualização");
       const copia = r.clone();
       caches.open(CACHE).then(c => c.put(req.mode === "navigate" ? "index.html" : req, copia));
       return r;

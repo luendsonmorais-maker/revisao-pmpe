@@ -12,9 +12,6 @@
 <meta name="apple-mobile-web-app-title" content="PMPE">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root {
   --bg: #0B1220; --surface: #121B2E; --surface-2: #0E1628; --line: #24314D; --line-2: #1C2740;
@@ -284,32 +281,76 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
 .aba[aria-current="page"] { color: var(--gold); font-weight: 600; }
 .aba .badge { position: absolute; top: -2px; left: calc(50% + 6px); }
 @media (min-width: 700px) { .abas { max-width: 640px; margin: 0 auto; border: 1px solid var(--line-2); border-bottom: 0; border-radius: 18px 18px 0 0; } }
+@font-face{font-family:Manrope;src:url(icons/font.woff2);font-display:swap}
+:root{--font-body:Manrope,system-ui,sans-serif;--font-display:var(--font-body);--font-mono:ui-monospace,monospace;--bg:#090f1b;--surface:#111c2c;--line:#27374f;--gold:#ffca68;--muted:#aabbd3}
+body{font-size:16px;font-weight:550;overflow-wrap:anywhere}
+button{cursor:pointer}button:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+.wrap{max-width:1080px}.tela:not([data-tela=hoje]),body[data-modo] .tela{max-width:740px;margin:auto}
+body[data-aba=evolucao] .tela[data-tela=evolucao]{display:flex}
+#rv:not(body[data-modo] #rv),#tr:not(body[data-modo] #tr){background:none;border:none}
+#esp-l:empty{display:none}
+.topo,.vlinha,.marca,.controles,.vlink,.vbtn,.vrow,.vbox,.lado{display:flex;align-items:center;gap:10px}
+.topo,.vlinha{justify-content:space-between}.topo{margin-bottom:26px;padding:0 0 15px;border-bottom:1px solid var(--line)}
+.vicon{width:21px;height:21px;stroke:currentColor;stroke-width:1.85;fill:none;flex:none;stroke-linecap:round;stroke-linejoin:round}
+.vlink,.marca,.vbtn,.vrow{background:none;border:0;color:inherit;font:750 15px var(--font-body);padding:0;text-align:left}
+.vlink{color:var(--gold);min-height:42px;justify-content:center;font-size:14px}.marca{font-size:20px;font-weight:850;letter-spacing:-.6px;gap:5px}.marca b,.marca svg{color:var(--gold)}.marca svg{margin-right:4px}
+.topo .vlink{color:var(--soft);position:relative;width:39px}.topo .badge{position:absolute;right:2px;top:4px}
+.ola{margin-bottom:5px}.ola .n{font-size:clamp(22px,3vw,32px);letter-spacing:-.7px;font-weight:800}.ola .d{font-size:14px;margin-top:4px}
+.count{display:flex;align-items:center;gap:5px;white-space:nowrap}.count .big,.count .l{font-size:14px}.count .l{color:var(--soft)}
+.count .big,.count .vicon{color:var(--gold)}.count .vicon{width:17px}
+.costa{isolation:isolate;position:relative;overflow:hidden;color:#f8fbff;border:1px solid #344664;background:#11243c url(icons/recife.svg) no-repeat right center;background-size:auto 100%;padding:30px 36px;border-radius:21px}
+.costa:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#11243c 2%,#11243caa 33%,transparent 70%)}
+.costa .lado{color:#ffca68;font-size:13px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+.costa h2{font-size:clamp(28px,3.1vw,38px);letter-spacing:-.8px;line-height:1.15;max-width:53%;margin:12px 0 9px;text-wrap:balance}
+.costa p{max-width:51%;margin:7px 0;color:#e1ecfd;font-size:15px}
+.costa .controles{margin-top:21px;gap:20px}.costa .vlink{color:white}.costa .vbtn{background:#ffca68;color:#101724}.vbtn,.cta{justify-content:center;min-height:48px;border-radius:12px;background:var(--gold);color:var(--on-gold);padding:10px 20px;font-size:16px;font-weight:800}
+.vbtn .vicon{width:17px;fill:currentColor}.vbtn:disabled{opacity:.5}.vbtn:hover,.vrow:hover{filter:brightness(1.1)}
+.grade{display:grid;grid-template-columns:1.32fr 1fr;gap:24px;margin-top:24px}.grade h2,.vtitle{font-size:20px;letter-spacing:-.4px;margin:0}.grade section{min-width:0}.vpanel{padding:0 19px;margin:13px 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:17px}
+.vrow{width:100%;padding:16px 0;gap:13px;font-size:16px;line-height:1.4}.vrow+.vrow{border-top:1px solid var(--line-2)}.vrow small,.vmeta{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-top:4px}.vrow strong{margin-left:auto;font-size:13px;color:var(--soft);background:var(--surface-2);border-radius:8px;padding:6px 9px;flex-shrink:0}.vrow:hover{color:var(--gold)}
+.vbox{width:43px;height:43px;justify-content:center;flex:none;border-radius:12px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.chart{display:flex;align-items:center;justify-content:space-around;gap:6%;padding:19px 0}.ring{position:relative;width:41%;max-width:155px;display:grid;place-items:center}.ring svg{width:100%}.ring div{position:absolute;text-align:center}.ring b{display:block;font-size:26px}.ring small{color:var(--muted)}
+.legenda{flex:1}.legenda div{display:flex;gap:8px;align-items:center;line-height:2.3;font-size:14px}.legenda i{width:9px;height:9px;border-radius:3px}.legenda b{margin-left:auto}
+.mapa .vlink{width:100%;border-top:1px solid var(--line);min-height:51px}
+#teste{color:var(--ink);background:var(--bg);border:1px solid var(--line);width:min(100%,690px);max-width:100%;max-height:94dvh;border-radius:20px;padding:22px;overscroll-behavior:contain}
+#teste::backdrop{background:#030918bf;backdrop-filter:blur(5px)}
+body:has(#teste[open]){overflow:hidden}.tq{font-size:calc(20px * var(--fs));font-weight:700;margin:18px 0;line-height:1.45;white-space:pre-wrap}
+.tprog{height:6px;border-radius:8px;margin:12px 0 25px;background:var(--line)}.tprog i{display:block;height:100%;border-radius:8px;background:var(--gold)}
+#teste .vbtn{display:flex;width:100%;margin:15px 0}#teste .vlink{min-height:45px}#teste .vrow{min-height:58px}.opcao{display:flex;align-items:center;gap:12px;border:1px solid var(--line);width:100%;background:var(--surface);color:inherit;border-radius:12px;padding:12px 14px;text-align:left;font:600 calc(16px * var(--fs)) var(--font-body);margin:9px 0}.opcao b{color:var(--info)}.opcao[aria-pressed=true]{background:var(--info-bg);border-color:var(--info)}
+#teste details{margin-top:15px;line-height:1.55;font-size:calc(16px * var(--fs))}#teste summary{padding:12px 0;cursor:pointer;font-weight:750}#teste select,#por-tema{border-radius:12px;padding:13px 12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);font:650 16px var(--font-body);width:100%;margin:12px 0}
+#teste .vpanel{padding:16px}.aba{font-size:12px;font-weight:650}.abas{background:var(--surface)}
+h1.tit{font-size:30px}.card{border-radius:17px}.title{font-size:18px}.note{font-size:14px}.flash{border-radius:18px}
+@media(min-width:880px){.abas{position:absolute;top:12px;bottom:auto;max-width:535px;display:flex;justify-content:space-evenly;border:none;background:transparent}.aba{flex-direction:row;gap:8px;font-size:15px;padding:8px}.aba svg{width:21px;height:21px}.aba[aria-current=page]{box-shadow:0 2px var(--gold)}.topo{padding-bottom:18px}.wrap{padding-inline:10px}}
+@media(max-width:879px){.grade{display:block}.grade h2{font-size:19px}.costa{background-position:right -50px center}.costa:before{background:linear-gradient(90deg,#11243c 7%,#11243ce6 29%,transparent 84%)}.costa h2{max-width:62%}.costa p{max-width:64%}}
+@media(max-width:600px){
+body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inset-top))}.topo{padding-bottom:8px;margin-bottom:16px}.marca{font-size:17px}.marca svg{width:27px}.ola{align-items:flex-start;gap:4px;margin:0}.ola .n{font-size:21px}.ola .d{font-size:12px}.count{gap:3px;margin-top:6px}.count .big,.count .l{font-size:12px}.count .vicon{width:14px}
+.costa{background-size:426px auto;background-position:right -30px top;padding:18px 16px 16px;border-radius:17px}
+.costa:before{background:linear-gradient(90deg,#11243c 0%,#11243cdf 30%,transparent 72%),linear-gradient(0deg,#11243c calc(100% - 157px),transparent calc(100% - 85px))}
+.costa h2{font-size:23px;max-width:60%;min-height:54px;display:flex;align-items:center;margin:9px 0;text-shadow:0 1px 6px #10233b}.costa p{font-size:14px;max-width:100%;margin-top:7px}.costa .vbtn{padding:0 12px;font-size:15px;flex:1}.costa .vlink{font-size:13px}.costa .controles{gap:12px;margin-top:15px}.costa .lado{font-size:12px}.grade{margin-top:19px}.vpanel{padding:0 14px}.vrow{gap:10px;padding:14px 0;font-size:15px}.vbox{width:36px;height:38px}.vrow strong{font-size:12px;padding:5px 7px}.vrow small{font-size:12.5px}.vrow .vicon{width:20px}.vmeta{font-size:13px}.legenda div{font-size:13px}.ring b{font-size:22px}.ring small{font-size:12px}.aba{font-size:12px}.abas{padding-inline:2px}#teste{max-height:100dvh;height:100dvh;border-radius:0;border:0;margin:0;padding:max(14px,env(safe-area-inset-top)) 17px max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){.count .vicon,.costa .vbtn .vicon{display:none}.ola .n{font-size:18px}.costa h2{font-size:20px}.costa .controles{gap:9px}.costa .vbtn{font-size:14px;padding-inline:8px}.costa .vlink{font-size:12px}.aba{font-size:11px}.vbox{width:32px}.vrow{gap:7px}}
+
 </style>
 </head>
 <body data-aba="hoje">
-<div class="wrap">
+<dialog id="teste" aria-label="Reconquista"></dialog>
+<div class="wrap"><p role="alert" id="sem-espaco" hidden>Não foi possível salvar neste aparelho. Faça um backup antes de fechar.</p>
+ <div class="topo fora-run"><button class="marca" id="marca"><svg width="33" height="37" viewBox="0 0 36 40" fill="none"><path d="M18 2L33 8V21Q32 30 18 38Q4 30 3 21V8Z" stroke="currentColor" stroke-width="2.6"/><path d="M18 8l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="currentColor"/></svg>Revisão <b>PMPE</b></button><button class="vlink" id="configuracoes" aria-label="Configurações, caderno e conta"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#settings"/></svg><span class="badge" id="badge-mais" hidden></span></button></div>
   <section class="tela" data-tela="hoje" aria-label="Hoje">
     <header class="ola fora-run">
-      <div><div class="d" id="ola-data"></div><div class="n" id="ola-n">Bons estudos</div></div>
-      <div class="count"><div class="big" id="countdown">–</div><div class="l">dias para a prova</div></div>
+      <div><div class="n" id="ola-n">Bons estudos</div><div class="d" id="ola-data"></div></div>
+      <div class="count"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#calendar-days"/></svg><div class="big" id="countdown">–</div><div class="l">dias para a prova</div></div>
     </header>
     <section class="card com-run" id="rv" aria-live="polite">
       <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
       <span id="rv-sum" hidden></span><span id="st-hoje" hidden></span>
     </section>
-    <section class="card seq" id="seq">
-      <div class="seq-h"><b>Sequência de estudo</b><span id="st-seq">0 dias seguidos</span></div>
-      <div class="dias7" id="dias7"></div>
-      <div class="seq-m"><span>Acerto nos últimos 7 dias</span><b id="st-acerto">–</b></div>
-    </section>
     <div id="fc-teaser"></div>
-    <section class="card edital" id="edital"></section>
     <div id="esp-l"></div>
   </section>
 
   <section class="tela" data-tela="foco" aria-label="Foco">
-    <div class="fora-run"><h1 class="tit">Pontos fracos</h1><p class="sub">Seu desempenho decide o que você revisa.</p></div>
-    <section class="com-run" id="fc"><span id="fc-sum" hidden></span><div id="fc-body"></div></section>
+    <div class="fora-run"><h1 class="tit">Diagnóstico</h1><p class="sub">Seu desempenho decide o que você revisa.</p></div>
+    <div id="mem-foco"></div><section class="com-run" id="fc"><span id="fc-sum" hidden></span><div id="fc-body"></div></section>
     <details class="card" id="dp">
       <summary class="head"><h2 class="title">Desempenho por assunto</h2><div class="sum" id="dp-sum"></div></summary>
       <div class="pad" id="dp-body"></div>
@@ -317,12 +358,21 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
   </section>
 
   <section class="tela" data-tela="treino" aria-label="Treino">
-    <div class="fora-run"><h1 class="tit">Treino</h1><p class="sub">10 cartões misturados para fixar. Acertar aqui não mexe no calendário; errar traz o cartão de volta amanhã.</p></div>
+    <div class="fora-run"><h1 class="tit">Praticar</h1><p class="sub">Escolha uma disciplina e pratique um assunto por vez.</p></div>
     <section class="card com-run" id="tr"><div id="tr-body"></div></section>
   </section>
 
+  <section class="tela" data-tela="evolucao"><h1 class="tit">Evolução</h1>
+    <section class="card seq" id="seq">
+      <div class="seq-h"><b>Sequência de estudo</b><span id="st-seq">0 dias seguidos</span></div>
+      <div class="dias7" id="dias7"></div>
+      <div class="seq-m"><span>Acerto nos últimos 7 dias</span><b id="st-acerto">–</b></div>
+    </section>
+
+    <section class="card edital" id="edital"></section>
+<div id="evol-testes"></div><p class="note">O mapa, as pausas e o histórico de testes ficam neste aparelho e no backup. Ao concluir um teste, as respostas seguem para a nuvem como treino quando a conta estiver conectada.</p></section>
   <section class="tela" data-tela="mais" aria-label="Mais">
-    <h1 class="tit">Mais</h1>
+    <h1 class="tit">Configurações</h1><p class="note" id="versao-dados"></p>
     <details class="card" id="cd">
       <summary class="head"><h2 class="title">Para o caderno de erros</h2><div class="sum" id="cd-sum"></div></summary>
       <div class="pad" id="cd-body"></div>
@@ -348,10 +398,10 @@ details.dp-disc > summary::-webkit-details-marker { display: none; }
 </div>
 
 <nav class="abas" aria-label="Seções">
-  <button class="aba" data-aba="hoje" type="button" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoje</button>
-  <button class="aba" data-aba="foco" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Foco</button>
-  <button class="aba" data-aba="treino" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg>Treino</button>
-  <button class="aba" data-aba="mais" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Mais<span class="badge" id="badge-mais" hidden></span></button>
+<button class="aba" data-aba="hoje"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#house"/></svg>Hoje</button>
+<button class="aba" data-aba="foco"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#target"/></svg>Diagnóstico</button>
+<button class="aba" data-aba="treino"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#dumbbell"/></svg>Praticar</button>
+<button class="aba" data-aba="evolucao"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#chart-column"/></svg>Evolução</button>
 </nav>
 <script>
 __APP_JS__

@@ -23,6 +23,9 @@ Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diári
 - Uma ideia por cartão. Linha do caderno com várias regras vira vários cartões, com a mesma "t", "d" e "x".
 - Lista só quando a própria prova cobra a lista; mesmo assim, prefira um item "certo ou errado?" com a troca típica.
 - Ao reescrever um cartão que já existe, guarde em "chave" a chave antiga (h(q antiga)[:8]) para não perder o progresso.
+- Para questões com cinco alternativas, "opcoes" é uma lista de cinco textos distintos e "correta"
+  é o índice inteiro de 0 (A) a 4 (E). Esses campos são opcionais, sempre juntos. Preserve q, a, w e
+  fonte. Só inclua alternativas conferidas. Para itens binários inicie a resposta com Certo ou Errado.
 O resumo final avisa as respostas longas, para serem divididas.
 A caixa REVISA da planilha é ignorada: todo registro de ESTUDO entra na revisão, mesmo que só
 FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_caderno".
@@ -50,10 +53,22 @@ CADERNO_ARQ = {
 }
 
 
+def alternativas(c):
+    if "opcoes" not in c and "correta" not in c:
+        return {}
+    op, g = c.get("opcoes"), c.get("correta")
+    if not (isinstance(op, list) and len(op) == 5
+            and all(isinstance(v, str) and v.strip() for v in op)
+            and len({v.strip().casefold() for v in op}) == 5
+            and type(g) is int and 0 <= g < 5):
+        raise ValueError("Alternativas ou gabarito inválidos: " + c.get("q", "")[:80])
+    return {"opcoes": op, "correta": g}
+
+
 def cartao_material(c):
     """Cartão de bloco de material: lista [q, a, fonte, erro?] ou objeto {"q", "a", "s", "w", "e", "chave"}."""
     if isinstance(c, dict):
-        return {k: c[k] for k in ("q", "a", "s", "w", "e", "chave") if c.get(k)}
+        return {**{k: c[k] for k in ("q", "a", "s", "w", "e", "chave") if c.get(k)}, **alternativas(c)}
     return {"q": c[0], "a": c[1], "s": c[2], **({"e": 1} if len(c) > 3 and c[3] else {})}
 
 
@@ -169,6 +184,7 @@ def main():
                                             "origem": "caderno", "ref": "seu caderno de erros", "pontos": [],
                                             "cards": [], "ids": [], "feitas": []})
                 card = {"q": c["q"], "a": c["a"], "s": c.get("x", "seu caderno"), "e": 1, "o": "c"}
+                card.update(alternativas(c))
                 if c.get("w"): card["w"] = c["w"]
                 if c.get("chave"): card["chave"] = c["chave"]
                 b["cards"].append(card)
