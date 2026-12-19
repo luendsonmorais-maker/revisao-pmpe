@@ -1987,5 +1987,93 @@
     "s": "Questão autoral · Aula 04 (art. 71 do CPPM)"
    }
   ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "7 - Da denúncia",
+  "d": "2026-12-18",
+  "id": 72,
+  "ref": "Aula 05, págs. 3–6 (arts. 77 a 81 do CPPM: denúncia)",
+  "p": [
+   "Requisitos (art. 77): além do fato com suas circunstâncias, da qualificação e da classificação, o CPPM exige as razões de convicção ou presunção da delinquência, que o CPP comum não menciona; o IPM não é requisito.",
+   "Rol de até seis testemunhas, dispensável se o MPM tiver prova documental suficiente (art. 77, h, e parágrafo único).",
+   "Rejeição (art. 78): falta de requisito (antes, autos ao MPM por 3 dias), fato que evidentemente não é crime militar, punibilidade extinta, incompetência manifesta (declara e remete) ou ilegitimidade do acusador (não impede a ação do legítimo).",
+   "Prazos (art. 79): preso 5 dias, prorrogáveis só ao dobro; solto 15, ao dobro ou, excepcionalmente, ao triplo; o juiz tem 15 dias, sem prorrogação. Omissão do MPM: o juiz aciona o procurador-geral.",
+   "Extinção da punibilidade (art. 81): em qualquer fase, de ofício ou a requerimento, ouvido o MP; pela morte, só com certidão de óbito."
+  ],
+  "c": [
+   {
+    "q": "Um candidato compara os requisitos da denúncia no CPPM com os do CPP comum. Qual requisito o CPPM exige e a lei processual penal comum não menciona?",
+    "a": "As razões de convicção ou presunção da delinquência (art. 77, f, do CPPM); o art. 41 do CPP não as menciona.",
+    "w": "Exposição do fato com suas circunstâncias, qualificação do acusado, classificação do crime e rol de testemunhas aparecem nos dois códigos, por isso as outras alternativas estão erradas. Só o processo penal militar obriga o MPM a expor por que se convenceu da delinquência, e essa diferença já foi cobrada em prova. A banca apresenta o requisito como se valesse também no CPP comum.",
+    "s": "Questão autoral · Aula 05 (art. 77 do CPPM)",
+    "opcoes": [
+     "As razões de convicção ou presunção da delinquência.",
+     "A classificação do crime.",
+     "A exposição do fato criminoso, com todas as suas circunstâncias.",
+     "A qualificação do acusado ou esclarecimentos pelos quais se possa identificá-lo.",
+     "O rol de testemunhas, quando necessário."
+    ],
+    "correta": 0
+   },
+   {
+    "q": "Certo ou errado? No CPPM, o rol de testemunhas é requisito obrigatório da denúncia e pode chegar a oito nomes.",
+    "a": "Errado. O rol tem no máximo seis testemunhas e pode ser dispensado se o MPM tiver prova documental suficiente (art. 77, h, e parágrafo único).",
+    "w": "Seis é o limite da denúncia no CPPM; oito é o número do procedimento ordinário do CPP comum, e a banca traz o número de lá. A dispensa do rol é economia processual: se os documentos bastam, não há por que arrolar ninguém. A banca também diz que o rol é 'sempre' obrigatório.",
+    "s": "Questão autoral · Aula 05 (art. 77, h, e parágrafo único, do CPPM)"
+   },
+   {
+    "q": "O MPM descreve com precisão um furto praticado por um soldado dentro do quartel, mas classifica a conduta como estelionato. O juiz deve rejeitar a denúncia por causa do erro na classificação?",
+    "a": "Não. A capitulação errada não basta para rejeitar a denúncia, porque o acusado se defende dos fatos narrados, e não do artigo indicado.",
+    "w": "A parte essencial da denúncia é a exposição do fato, com o verbo nuclear do tipo: é ela que limita o que o juiz pode decidir. A classificação é requisito (art. 77, g), mas o erro nela pode ser ajustado depois; do mesmo modo, o erro na designação do juiz não extingue o feito, e o juízo incompetente remete a peça ao competente. A banca diz que a capitulação errada torna a denúncia inepta.",
+    "s": "Questão autoral · Aula 05 (art. 77 do CPPM)"
+   },
+   {
+    "q": "A denúncia oferecida pelo MPM não indica o tempo e o lugar do crime. Diante da falta desse requisito, o juiz deve:",
+    "a": "Remeter os autos ao MPM, em despacho fundamentado, para que preencha os requisitos em 3 dias contados do recebimento dos autos, antes de rejeitar (art. 78, § 1º).",
+    "w": "A falta de requisito é causa de rejeição, mas o CPPM dá ao MPM a chance de suprir a falha antes; rejeitar de imediato pula essa etapa. O juiz não recebe a peça com defeito para emendar depois, e o prazo é de 3 dias, não de 5. Incompetência é outra hipótese: nela o juiz declara a incompetência e remete o processo ao juiz competente, não ao procurador-geral.",
+    "s": "Questão autoral · Aula 05 (art. 78, § 1º, do CPPM)",
+    "opcoes": [
+     "Rejeitar a denúncia de imediato, pois a falta de requisito é causa expressa de rejeição.",
+     "Receber a denúncia e mandar o MPM completá-la até o início da instrução.",
+     "Remeter os autos ao MPM, em despacho fundamentado, para suprir a falha em 5 dias contados da intimação.",
+     "Declarar-se incompetente e remeter os autos ao procurador-geral da Justiça Militar.",
+     "Remeter os autos ao MPM, em despacho fundamentado, para preencher os requisitos em 3 dias contados do recebimento dos autos."
+    ],
+    "correta": 4
+   },
+   {
+    "q": "Certo ou errado? Rejeitada a denúncia por ilegitimidade do acusador, a ação penal não poderá mais ser proposta sobre aquele fato.",
+    "a": "Errado. A rejeição por ilegitimidade não impede a ação penal promovida depois pelo acusador legítimo, a quem o juiz manda apresentar os autos (art. 78, § 2º).",
+    "w": "A ilegitimidade é defeito de quem acusa, não do fato: corrigido o polo ativo, a acusação pode seguir. Compare com a incompetência, em que o juiz não rejeita de verdade, só declara a incompetência em despacho fundamentado e remete o processo ao competente (§ 3º). A banca trata a rejeição por ilegitimidade como se encerrasse a ação.",
+    "s": "Questão autoral · Aula 05 (art. 78, §§ 2º e 3º, do CPPM)"
+   },
+   {
+    "q": "Num IPM complexo, com o indiciado solto, o promotor da Justiça Militar precisa de mais tempo para formar sua opinião. Sobre o prazo da denúncia, assinale a alternativa correta.",
+    "a": "Por despacho do juiz, o prazo de 15 dias pode ser prorrogado ao dobro e, em caso excepcional, ao triplo, chegando a 45 dias (art. 79, § 1º).",
+    "w": "Preso: 5 dias, prorrogáveis só ao dobro (10), porque a liberdade está em jogo. Solto: 15 dias, ao dobro (30) ou, excepcionalmente, ao triplo (45). O prazo de 15 dias do juiz para se manifestar não comporta prorrogação. As erradas negam a prorrogação ao solto, dão o triplo ao preso ou estendem a prorrogação ao juiz.",
+    "s": "Questão autoral · Aula 05 (art. 79 do CPPM)",
+    "opcoes": [
+     "O prazo de 15 dias é improrrogável, porque só se prorroga o prazo quando o acusado está preso.",
+     "O prazo pode ser prorrogado só ao dobro; o triplo fica reservado ao acusado preso.",
+     "Se o indiciado estivesse preso, o prazo de 5 dias também poderia chegar ao triplo em caso excepcional.",
+     "Por despacho do juiz, o prazo de 15 dias pode ser prorrogado ao dobro e, em caso excepcional, ao triplo, chegando a 45 dias.",
+     "Prorrogado o prazo do MPM, também se prorroga o prazo de 15 dias para o juiz se manifestar sobre a denúncia."
+    ],
+    "correta": 3
+   },
+   {
+    "q": "Certo ou errado? Esgotado o prazo máximo sem que o promotor ofereça a denúncia, o juiz da Justiça Militar designa outro membro do MPM para oferecê-la.",
+    "a": "Errado. O juiz se dirige ao procurador-geral para que o substituto legal ofereça a denúncia; na falta ou impedimento deste, o procurador-geral designa outro (art. 79, § 2º).",
+    "w": "O juiz não escolhe quem acusa, pois isso feriria a independência do MP e o sistema acusatório: ele só provoca a chefia. O promotor omisso fica sujeito a pena disciplinar, sem prejuízo da responsabilidade penal. A banca coloca o juiz designando o promotor ou oferecendo ele mesmo a denúncia.",
+    "s": "Questão autoral · Aula 05 (art. 79, § 2º, do CPPM)"
+   },
+   {
+    "q": "Durante o processo, a defesa junta o laudo de exame cadavérico do acusado e pede a extinção da punibilidade pela morte. O juiz pode declará-la com esse documento?",
+    "a": "Não. Sem a certidão de óbito do acusado, a extinção da punibilidade pela morte não é declarada (art. 81, parágrafo único).",
+    "w": "Nos demais casos, a extinção da punibilidade pode ser reconhecida em qualquer fase, de ofício ou a pedido de qualquer parte, ouvido o MP se o pedido não for dele. A morte é a exceção formal: exige o documento do registro civil, e laudo ou notícia não bastam. A banca diz que o exame cadavérico supre a certidão ou que a extinção só pode ser declarada na sentença.",
+    "s": "Questão autoral · Aula 05 (art. 81 do CPPM)"
+   }
+  ]
  }
 ]
