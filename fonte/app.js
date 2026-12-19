@@ -932,7 +932,7 @@
     const el = $("fc-teaser"); if (!el) return;
     const f = st.foco[0]; if (!f || !T[f.k]) { el.innerHTML = ""; return; }
     const x = T[f.k], v = notaTema(x);
-    el.innerHTML = `<button class="linha-acao" id="fc-atalho" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--no)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="tx"><small>FOCO DA SEMANA${st.foco.length > 1 ? ` · ${st.foco.length}` : ""}</small><b>${esc(x.nome)}</b><span>${v !== null ? `${percentual(v)}% de acerto · ` : ""}reforço de uns 20 min</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
+    el.innerHTML = `<button class="linha-acao" id="fc-atalho" type="button"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--no)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="tx"><small>FOCO DA SEMANA${st.foco.length > 1 ? ` · ${st.foco.length}` : ""}</small><b>${esc(x.nome)}</b><span>${v !== null ? `${percentual(v)}% de acerto · ` : ""}praticar agora</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`;
     $("fc-atalho").onclick = () => aba("foco");
   }
   // Primeiro relê os erros e os pontos-chave (reaprender), depois faz os cartões do tema.
@@ -1735,7 +1735,7 @@
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; if(o.missao?.dias && o.missao?.flags && Array.isArray(o.missao.metas)){st.missao=o.missao;delete st.missao.id;} vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; if(o.missao?.dias && o.missao?.flags){st.missao=o.missao;delete st.missao.id;} vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }
@@ -1748,7 +1748,7 @@
   }
 
   $("configuracoes").onclick=()=>aba("mais");
-  $("caderno").onclick=()=>{aba("caderno");$("cd").open=true;};
+
   $("cli-erros").onclick=()=>abrirTemas("erros");
   $("op-home").onclick=()=>aba("hoje");
   $("marca").onclick=()=>aba("hoje");

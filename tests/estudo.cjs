@@ -3,6 +3,10 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'), vm=require('node:vm'),crypto=require('node:crypto');
 const root=__dirname+'/../';
 const html=fs.readFileSync(root+'index.html','utf8');
+const markup=html.split('<script>')[0];
+for(const id of ['caderno','cli-erros','cd-body','cd-sum','op-home','m-evol','historico','configuracoes','mapa-diagnostico','marca','teste','rv-body']){
+  assert(markup.includes('id="'+id+'"'), 'Controle ausente no HTML: '+id);
+}
 const src=html.split('<script>')[1].split('</script>')[0]
  .replace('migrar(); prepararBaralho();','window.t={Estudo,opcoes,agenda,st,D,HOJE,plano,localDia,tempos,iniciarMissao,runs,acao,pausa,tick,marcarFraco,temaChave,idCard,est,vence,lembrei,errei,lista,temas,mapaDominio,sessaoAtual,sessoes,encerrar,sincronizarTempo,login:()=>{auth={uid:"aluno",access:"teste",exp:Date.now()+600000}}};migrar(); prepararBaralho();')
  .replace('const HOJE = () => isoD(new Date());','const HOJE = () => "2026-12-18";')
