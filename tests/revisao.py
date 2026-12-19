@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     page.locator('.opcao').first.click()
     page.click('#confirmar')
     page.reload()
-    page.click('.costa .vbtn')
+    page.click('.costa [data-teste]')
     assert '2 de 5' in page.inner_text('#teste')
     for _ in range(4):
         page.locator('.opcao').first.click()

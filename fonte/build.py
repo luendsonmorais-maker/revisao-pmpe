@@ -33,7 +33,7 @@ FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_c
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-INTERVALOS = [1, 7]  # material: dia seguinte e 7 dias; acertando, o cartão se aposenta (revisão por diagnóstico)
+INTERVALOS = [1, 7, 15, 30, 60]  # Dias desde o estudo. D+1 fica fora da meta cronometrada.
 INTERVALOS_ERRO = [1, 3, 7]  # erros: 3 acertos seguidos para se aposentar
 ANO = 2026
 SEM_DATA = "2026-12-02"  # linhas sem data (exceções por item em config.json → datas_linhas_sem_data)

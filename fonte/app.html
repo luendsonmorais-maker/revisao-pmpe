@@ -329,6 +329,39 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
 }
 @media(max-width:365px){.count .vicon,.costa .vbtn .vicon{display:none}.ola .n{font-size:18px}.costa h2{font-size:20px}.costa .controles{gap:9px}.costa .vbtn{font-size:14px;padding-inline:8px}.costa .vlink{font-size:12px}.aba{font-size:11px}.vbox{width:32px}.vrow{gap:7px}}
 
+.m-hero h2{min-height:0}
+.m-time ~ .run{min-height:calc(100dvh - 156px)}
+.m-tile{grid-template-columns:minmax(0,1fr)}
+.m-time #m-status{font-weight:750;color:var(--gold)}
+.m-time button{flex-shrink:0}
+.m-summary,.m-stats{display:grid;grid-template-columns:1fr 1.45fr 1fr;margin:18px 0 22px;gap:14px}
+.m-summary>div,.m-stats>div{display:grid;align-content:start;gap:3px}
+.m-summary>div+div,.m-stats>div+div{border-left:1px solid var(--line);padding-left:clamp(10px,3vw,32px)}
+.m-summary b,.m-stats b{font-size:clamp(20px,3vw,29px);font-weight:850;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.m-summary small,.m-stats small,.m-tile small{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:0}
+.m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0}
+.m-tile{min-width:0;display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);padding:18px;border-radius:17px;border:1px solid var(--line);background:var(--surface);transition:border-color .15s}
+.m-tile:hover:enabled,.m-tile:focus-visible{border-color:var(--tom)}
+.m-tile:disabled{cursor:default}
+.m-tile>.vlinha{color:var(--tom);margin-bottom:5px}
+.m-tile b{font-size:17px;letter-spacing:-.4px}
+.m-tile small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-tile strong{font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.m-bar{display:block;height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin:4px 0}
+.m-bar i{display:block;height:100%;background:var(--tom,var(--gold));border-radius:inherit}
+.m-time,.m-field,.m-rank{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.m-time{padding:0 12px;border-radius:12px;background:var(--surface-2);flex-wrap:wrap;gap:5px}
+.m-time b,.m-rank b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-flag{margin-left:auto;font-size:13px;color:var(--muted)}.m-flag[aria-pressed=true]{color:var(--gold)}
+.m-field,.m-rank{padding:10px 0;border-top:1px solid var(--line)}
+.m-field input,.m-busca{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font:inherit;padding:10px;border-radius:9px}
+.m-field input{width:76px;margin-left:auto}.m-busca{width:100%}
+#m-evol{padding:20px;margin:0}#m-evol summary{cursor:pointer;font-weight:750;padding:12px 0}
+.m-stats{grid-template-columns:repeat(3,1fr)}.m-days{display:flex;align-items:flex-end;height:70px;gap:4px}
+.m-days i{flex:1;background:linear-gradient(to top,var(--gold) var(--alt),var(--line) var(--alt));height:100%;border-radius:4px}
+#m-evol .vmeta{margin:8px 0 18px}
+@media(max-width:820px){.m-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.m-tile{padding:14px}.m-tile b{font-size:15px}}
+@media(max-width:550px){.m-summary{grid-template-columns:1fr 1fr;gap:10px}.m-summary>div:nth-child(2){order:3;grid-column:1/-1;border:0;padding:0}.m-summary>div:nth-child(3){text-align:right}.m-summary small,.m-stats small,.m-tile small{font-size:12px}.m-tile{padding:12px;gap:4px}.m-tile b{font-size:14px}.m-time,.m-time button,.m-tile strong{font-size:12px}.m-stats{gap:6px}.m-stats b{font-size:17px}.m-hero .controles{gap:12px}.m-hero .vbtn{padding:9px 12px}.m-hero .vlink .vicon{display:none}.m-grid .vbox{width:34px;height:34px}}
 </style>
 </head>
 <body data-aba="hoje">
@@ -340,7 +373,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       <div><div class="n" id="ola-n">Bons estudos</div><div class="d" id="ola-data"></div></div>
       <div class="count"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#calendar-days"/></svg><div class="big" id="countdown">–</div><div class="l">dias para a prova</div></div>
     </header>
-    <section class="card com-run" id="rv" aria-live="polite">
+    <section class="card com-run" id="rv" aria-live="off">
       <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
       <span id="rv-sum" hidden></span><span id="st-hoje" hidden></span>
     </section>
@@ -363,6 +396,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   </section>
 
   <section class="tela" data-tela="evolucao"><h1 class="tit">Evolução</h1>
+    <section class="vpanel" id="m-evol"></section>
     <section class="card seq" id="seq">
       <div class="seq-h"><b>Sequência de estudo</b><span id="st-seq">0 dias seguidos</span></div>
       <div class="dias7" id="dias7"></div>
