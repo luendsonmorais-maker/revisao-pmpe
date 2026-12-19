@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
 html = (root/'index.html').read_text(encoding='utf8')
-hook = 'window.m={agenda,st,HOJE,tempos,localDia,plano,marcarFraco,iniciarMissao,runs,acao,pausa,tick,temaChave,idCard,est,vence,lembrei,errei,lista};'
+hook = 'window.m={agenda,st,sessaoAtual,HOJE,tempos,localDia,plano,marcarFraco,iniciarMissao,runs,acao,pausa,tick,temaChave,idCard,est,vence,lembrei,errei,lista};'
 html = html.replace('migrar(); prepararBaralho();', hook+'migrar(); prepararBaralho();')
 deck = json.loads((root/'data.json').read_text(encoding='utf8'))
 assert deck['intervalos'][:2]==[1,7]
@@ -34,32 +34,35 @@ with sync_playwright() as pw:
     assert page.evaluate("""()=>{
       const a=m.agenda(), ids=a.filas.flat().map(m.idCard);
       return a.prox===0 && a.filas[0].every(y=>y.b.data==='2026-12-17') &&
-        new Set(ids).size===ids.length && a.alvo===1800000 && a.metas[1]===a.alvo;
+        new Set(ids).size===ids.length && !('alvo' in a) && !('metas' in a);
     }""")
     page.click('#m-start')
     page.clock.run_for(2500)
-    page.click('#m-pause')
+    page.keyboard.press('p')
     before=page.evaluate('m.tempos(m.HOJE()).total')
     assert before>=2000
     page.clock.run_for(5000)
     assert page.evaluate('m.tempos(m.HOJE()).total')==before
     page.click('#m-pause')
-    page.click('#m-flag')
+    page.keyboard.press('f')
     if page.locator('[data-a=escolha]').count():
-        page.locator('[data-a=escolha]').first.click()
+        page.keyboard.press('a')
+        assert page.locator('[data-a=escolha]').first.get_attribute('aria-pressed')=='true'
+        page.check('#op-incerto')
+        page.keyboard.press('Enter')
         assert 'Gabarito' in page.inner_text('#rv-body')
         page.click('[data-a=seg]')
     else:
         page.click('button[data-a=ver]')
         page.click('[data-a=ok]')
-    assert page.evaluate('m.tempos(m.HOJE()).ms[1]===0 && m.agenda().feito===0')
+    assert page.evaluate('m.tempos(m.HOJE()).ms[1]===0 && m.sessaoAtual().respostas.length===1')
     page.click('[data-a=sair]')
-    page.click('#m-settings')
-    page.locator('#m-form input').first.fill('9')
-    page.click('#m-form button')
+    page.click('#m-end')
+    assert 'Relatório da sessão' in page.inner_text('#teste')
+    page.click('#fechar-resumo')
     page.reload()
     page.wait_for_selector('#m-start')
-    assert page.evaluate('m.plano().metas[0]===9 && m.tempos(m.HOJE()).total>=2000 && Object.keys(m.plano().flags).length===1')
+    assert page.evaluate('m.tempos(m.HOJE()).total>=2000 && Object.keys(m.plano().flags).length===1')
     page.click('#m-map')
     page.fill('#m-search','ortografia')
     assert page.locator('[data-priorizar]').count()>0
@@ -74,4 +77,4 @@ with sync_playwright() as pw:
     page.click('[data-a=sair]')
     assert not errors, errors
     browser.close()
-    print('OK — missão diária, cronômetro, pausa, progresso, metas, prioridades e evolução.')
+    print('OK — missão diária, cronômetro, pausa, progresso, relatório, prioridades e evolução.')

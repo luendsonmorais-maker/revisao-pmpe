@@ -259,7 +259,8 @@ def main():
     # 5) index.html
     html = open(os.path.join(AQUI, "app.html"), encoding="utf-8").read()
     js = open(os.path.join(AQUI, "app.js"), encoding="utf-8").read()
-    html = html.replace("__APP_JS__", js)
+    nucleo = open(os.path.join(AQUI, "estudo.js"), encoding="utf-8").read()
+    html = html.replace("__ESTUDO_JS__", nucleo).replace("__APP_JS__", js)
     open(os.path.join(a.saida, "index.html"), "w", encoding="utf-8").write(html)
 
     # 6) PWA

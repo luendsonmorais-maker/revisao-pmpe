@@ -5,9 +5,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-html = (root/'fonte/app.html').read_text().replace('__APP_JS__', (root/'fonte/app.js').read_text())
-assert html == (root/'index.html').read_text()
-deck = json.loads((root/'data.json').read_text())
+html = (root/'fonte/app.html').read_text(encoding='utf8').replace('__ESTUDO_JS__', (root/'fonte/estudo.js').read_text(encoding='utf8')).replace('__APP_JS__', (root/'fonte/app.js').read_text(encoding='utf8'))
+assert html == (root/'index.html').read_text(encoding='utf8')
+deck = json.loads((root/'data.json').read_text(encoding='utf8'))
 # Expõe funções apenas na cópia em memória usada pelo teste.
 hooks = 'window.t = {st, B, D, est, vence, lembrei, errei, temas, critico, notaTema, reforcoRegistrar, aliases, focoRender, semearNuvem, runs, temaChave, comecar};'
 html = html.replace('migrar(); prepararBaralho();', hooks + 'migrar(); prepararBaralho();')
@@ -39,6 +39,7 @@ with sync_playwright() as pw:
     page.route('**/*',intercept)
     page.clock.set_fixed_time('2026-12-18T12:00:00Z')
     page.goto('http://localhost/')
+    page.click('#blocos summary')
     page.wait_for_selector('#rv-go',timeout=4000)
     assert 'blocos de hoje' in page.inner_text('body').lower()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
@@ -48,7 +49,7 @@ with sync_playwright() as pw:
     assert page.evaluate('Object.keys(t.st.c).length') == 1
     # Mesmo assunto durante cada lote, pausa e envio por treino sem chamar a rede real.
     page.click('[data-a=sair]')
-    page.click('#rv-lote')
+    page.click('[data-etapa="1"]')
     assert page.evaluate("new Set(t.runs['rv-body'].itens.map(y=>t.temaChave(y.b))).size===1")
     page.click('[data-a=sair]')
     page.evaluate("""() => { localStorage.clear();localStorage.setItem('revisao-pmpe-auth',
@@ -59,7 +60,7 @@ with sync_playwright() as pw:
     page.locator('.opcao').first.click()
     page.click('#confirmar')
     page.reload()
-    page.click('.costa [data-teste]')
+    page.click('#rv-body [data-teste]')
     assert '2 de 5' in page.inner_text('#teste')
     for _ in range(4):
         page.locator('.opcao').first.click()
