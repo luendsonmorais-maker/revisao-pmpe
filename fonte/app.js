@@ -1387,7 +1387,7 @@
     const n=filas[0].length,feitos=Object.values(hist.vistos).filter(i=>i===0).length;
     const pct=Math.min(100,Math.floor(100*feito/alvo));
     const encerrada=prox<0,temCartoes=filas.some(f=>f.length);
-    const titulo=encerrada?(feito>=alvo?"Missão concluída":"Tudo em dia"):n?"Comece pelo D+1":modos[prox];
+    const titulo=encerrada?(feito>=alvo?"Missão concluída":"Tudo em dia"):n?(feitos?"Continue o D+1":"Comece pelo D+1"):modos[prox];
     const descricao=n?plural(n,"cartão pendente","cartões pendentes")+" · sem limite de tempo":encerrada?"Você pode continuar no treino livre.":"Próximo assunto · "+esc(curto(filas[prox][0].b.topico).split(";")[0]);
     const h=st.h[HOJE()]||{ok:0,er:0};
     return `<section class="costa m-hero"><div class="lado">${ic("target")} Missão do dia</div>
@@ -1400,7 +1400,9 @@
       <div class="vlinha"><h2 class="vtitle">Etapas de hoje</h2><button class="vlink" id="m-free">Treino livre ${ic("arrow-right")}</button></div>
       <div class="m-grid">${filas.map((f,i)=>{
         const meta=i?metas[i]:n+feitos,valor=i?hist.ms[i]:feitos;
-        const label=i?rel(valor)+" / "+rel(meta):feitos+" / "+meta+" cartões";
+        const label=!i?feitos+" / "+meta+" cartões":!f.length?
+          (valor?rel(valor)+" estudados":feito<alvo&&temCartoes?"Tempo redistribuído":"Em dia"):
+          rel(valor)+" / "+rel(meta);
         const detalhe=f.length?esc(curto(f[0].b.topico).split(";")[0]):"Sem cartões pendentes";
         return `<button class="m-tile" data-etapa="${i}" style="--tom:var(--${cores[i]})" ${f.length?"":"disabled"}>
           <span class="vlinha">${ico(simbolos[i],cores[i])}${f.length?ic("chevron-right"):ic("check")}</span>
@@ -1473,6 +1475,7 @@
     $("versao-dados").textContent="Baralho de "+D.gerado+" · "+D.blocos.reduce((n,b)=>n+b.cards.length,0)+" cartões distintos";
   }
   function abrirJanela(titulo,conteudo){
+    modal.setAttribute("aria-label",titulo);
     modal.innerHTML=`<div class="vlinha"><b>${esc(titulo)}</b><button class="vlink" id="fechar-teste">Fechar</button></div>`+conteudo;
     $("fechar-teste").onclick=()=>modal.close();
     if(!modal.open)modal.showModal();
