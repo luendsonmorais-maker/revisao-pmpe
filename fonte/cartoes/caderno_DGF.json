@@ -153,6 +153,86 @@
    "q": "Um Estado denuncia a Convenção da ONU contra a Tortura. Quando a denúncia produz efeito, e o que acontece com os fatos anteriores?",
    "a": "Um ano após o Secretário-Geral da ONU receber a notificação; não apaga atos anteriores nem interrompe exame já iniciado pelo Comitê (art. 31).",
    "w": "Denúncia não é anistia: o Estado responde pelo que fez enquanto estava vinculado. A banca diz 'efeito imediato' ou que os casos em exame são arquivados."
+  },
+  {
+   "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+   "d": "2026-12-17",
+   "q": "Uma revista publica, sem autorização, fotos íntimas de um policial tiradas dentro da casa dele. Assinale a alternativa de acordo com o art. 5º, X, da CF.",
+   "opcoes": [
+    "Foi atingida apenas a honra, e só cabe indenização por dano moral.",
+    "Foram atingidos a intimidade e o trabalho, e a indenização depende de prova de prejuízo financeiro.",
+    "A imagem só é inviolável quando usada com fim comercial, e a indenização é apenas por dano material.",
+    "Foi atingida a vida privada, mas a indenização depende de prévia condenação criminal do jornalista.",
+    "Foram atingidas a intimidade e a imagem, e o policial pode pedir indenização por dano material ou moral."
+   ],
+   "correta": 4,
+   "a": "Foram atingidas a intimidade e a imagem, e cabe indenização por dano material ou moral (art. 5º, X).",
+   "w": "O inciso X protege quatro bens: intimidade, vida privada, honra e imagem, e garante indenização por dano material ou moral, cumuláveis. 'Trabalho' não está na lista; não se exige fim comercial, prova de prejuízo financeiro nem condenação criminal. As erradas restringem a indenização ou trocam os bens.",
+   "x": "OD 22 · Aula 02, Q4"
+  },
+  {
+   "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+   "d": "2026-12-17",
+   "q": "O Município quer desapropriar um terreno particular para construir uma escola. Assinale a alternativa correta.",
+   "opcoes": [
+    "Pode, por interesse coletivo, com indenização em títulos da dívida pública.",
+    "Pode, por utilidade pública, mediante justa e prévia indenização em dinheiro.",
+    "Pode, por necessidade social, com indenização paga depois da imissão na posse.",
+    "Não pode, porque a desapropriação por utilidade pública é exclusiva da União.",
+    "Pode, por interesse social, sem indenização, por se tratar de serviço essencial."
+   ],
+   "correta": 1,
+   "a": "Pode, por utilidade pública, mediante justa e prévia indenização em dinheiro (art. 5º, XXIV).",
+   "w": "Os fundamentos são necessidade pública, utilidade pública e interesse social; 'interesse coletivo' e 'necessidade social' não existem. A indenização comum é justa, prévia e em dinheiro; títulos só na desapropriação-sanção, e não há desapropriação sem indenização para obra pública. Todos os entes podem desapropriar por utilidade pública.",
+   "x": "OD 22 · Aula 02, Q5"
+  },
+  {
+   "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+   "d": "2026-12-17",
+   "q": "Servidores públicos civis queriam fazer greve, mas a lei específica não existia. Nos mandados de injunção 670, 708 e 712 (2007), o que o STF decidiu?",
+   "opcoes": [
+    "Apenas declarou a mora do Congresso Nacional, como faria numa ADO.",
+    "Negou os pedidos, porque o servidor público civil não tem direito de greve.",
+    "Fixou prazo para o Congresso legislar, sob pena de multa diária aos parlamentares.",
+    "Determinou a aplicação, no que coubesse, da lei de greve do setor privado, com efeito erga omnes.",
+    "Editou súmula vinculante regulamentando a greve no serviço público."
+   ],
+   "correta": 3,
+   "a": "Mandou aplicar, no que coubesse, a lei de greve do setor privado, com efeito para todos: posição concretista geral.",
+   "w": "Foi a virada do STF da posição não concretista (só declarar a mora, como na ADO) para a concretista. O servidor civil tem direito de greve, nos termos de lei específica (art. 37, VII); o militar, não. Multa a parlamentares e súmula vinculante sobre o tema não existiram.",
+   "x": "OD 22 · Aula 03, Q12"
+  },
+  {
+   "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+   "d": "2026-12-17",
+   "q": "Sobre o mandado de segurança, assinale a alternativa correta.",
+   "opcoes": [
+    "O prazo de 120 dias é decadencial, e o STF o considera constitucional.",
+    "O prazo de 120 dias é prescricional e pode ser interrompido por notificação.",
+    "Admite perícia para comprovar o direito líquido e certo.",
+    "Pode substituir ação de cobrança de valores atrasados.",
+    "Cabe contra ato do presidente de associação de bairro em assunto interno."
+   ],
+   "correta": 0,
+   "a": "O prazo de 120 dias é decadencial, e o STF o considera constitucional (Súmula 632).",
+   "w": "Decadencial: não se suspende nem se interrompe. O MS exige prova pré-constituída (sem perícia), não substitui ação de cobrança (Súmula 269) e só cabe contra ato de autoridade ou de quem exerce atribuição pública, não contra ato puramente particular.",
+   "x": "OD 22 · Aula 03, Q16"
+  },
+  {
+   "t": "14 - Constituição Federal, arts. 1º a 5º, 37, 42 e 144",
+   "d": "2026-12-17",
+   "q": "Um cidadão, uma associação com oito meses de funcionamento e uma pessoa que quer conhecer dados seus num banco público pretendem usar remédios constitucionais. Assinale a alternativa correta.",
+   "opcoes": [
+    "O habeas data serve somente para retificar dados, e não para conhecê-los.",
+    "A associação com oito meses de funcionamento pode impetrar mandado de segurança coletivo.",
+    "O cidadão pode propor ação popular para anular ato lesivo ao patrimônio público.",
+    "O mandado de segurança protege qualquer direito líquido e certo, inclusive o de locomoção.",
+    "A ação popular também pode ser proposta por pessoa jurídica."
+   ],
+   "correta": 2,
+   "a": "O cidadão pode propor ação popular para anular ato lesivo ao patrimônio público (art. 5º, LXXIII).",
+   "w": "O HD serve para conhecer e retificar dados (LXXII). A associação precisa de pelo menos um ano de funcionamento (LXX). O MS é residual: não cabe quando o direito é amparado por HC (locomoção) ou HD (LXIX). Pessoa jurídica não propõe ação popular (Súmula 365).",
+   "x": "OD 22 · Aula 03, Q20"
   }
  ]
 }

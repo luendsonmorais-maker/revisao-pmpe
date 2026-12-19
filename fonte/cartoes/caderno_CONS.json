@@ -1,0 +1,412 @@
+{
+ "CONS": [
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? Para Kelsen, a Constituição é a soma dos fatores reais de poder que regem a nação.",
+   "a": "Errado. 'Fatores reais de poder' é o sentido sociológico, de Lassalle. Para Kelsen (sentido jurídico), a Constituição é norma pura, apoiada na norma hipotética fundamental.",
+   "w": "São três autores e três sentidos: Lassalle = sociológico (manda o poder real; o texto escrito é 'folha de papel'); Schmitt = político (decisão política fundamental); Kelsen = jurídico (norma pura). A banca cola a expressão-chave de um no nome do outro: ligue primeiro a expressão ao sentido e só depois confira o autor.",
+   "x": "Aula 00, Q2/Q3"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Um país tem uma Constituição que pretende regular a vida política, mas a realidade não se ajusta a ela e o texto fica sem efetividade. Pela classificação ontológica (Loewenstein), ela é normativa, nominal ou semântica?",
+   "a": "Nominal: quer regular o poder, mas não consegue. Normativa é a que efetivamente regula; semântica é a que só serve para legitimar quem já está no poder.",
+   "w": "A pergunta é sobre a correspondência entre texto e realidade. Normativa: a roupa serve. Nominal: a roupa ainda não serve, mas a intenção é boa. Semântica: é um disfarce para quem domina. A banca troca a definição de nominal pela de semântica.",
+   "x": "Aula 00, Q10"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? Constituição semirrígida é aquela que pode ser alterada pelo mesmo processo das leis comuns.",
+   "a": "Errado. Essa é a flexível. A semirrígida (ou semiflexível) tem uma parte que exige processo especial e outra que se altera como lei comum, como a Constituição de 1824.",
+   "w": "Estabilidade mede a dificuldade de mudar o texto: imutável, rígida (processo mais difícil, como a CF/88), semirrígida (parte rígida, parte flexível) e flexível (processo de lei comum). A banca dá a definição de flexível para semirrígida, e troca outros pares: dogmática × histórica, dirigente × garantia.",
+   "x": "Aula 00, Q10"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? As Constituições brasileiras promulgadas foram as de 1891, 1934, 1937 e 1988.",
+   "a": "Errado. A de 1937 (Estado Novo) foi outorgada. As promulgadas são 1891, 1934, 1946 e 1988.",
+   "w": "Promulgada nasce de assembleia eleita pelo povo; outorgada é imposta por quem está no poder (1824, 1937 e a de 1967 com a EC 1/1969). Grave o grupo democrático como 1891, 1934, 1946 e 1988. A banca troca 1946 por 1937 porque são próximas.",
+   "x": "Aula 00, Q12"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Um ditador redige sozinho a Constituição e depois a submete a plebiscito, só para o povo ratificar. Ela é promulgada?",
+   "a": "Não. É cesarista (bonapartista): feita de forma unilateral e depois levada a plebiscito ou referendo apenas para ratificação.",
+   "w": "A consulta popular posterior não transforma o texto em promulgado, porque o povo não participou da elaboração, só disse sim ou não. Também caem: costumeira não tem texto único; sintética × analítica (sumária × prolixa) é critério de extensão, não de forma (forma = escrita ou não escrita).",
+   "x": "Aula 00, Q12"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? A CF/88 adota o conceito material de Constituição, pois só é constitucional a norma que trata de organização do Estado e de direitos fundamentais.",
+   "a": "Errado. A CF/88 é formal (e escrita, codificada): tudo que está no texto, aprovado pelo processo especial, é norma constitucional, qualquer que seja o assunto.",
+   "w": "No conceito formal, o que define a norma constitucional é o lugar e o processo de criação, não o conteúdo. Por isso a regra sobre o Colégio Pedro II tem a mesma hierarquia dos direitos fundamentais. O conceito material olha só o conteúdo e é usado para Constituições sem texto rígido.",
+   "x": "Aula 00, Q13"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "'A lei disporá sobre a criação e extinção de Ministérios' e 'o Estado promoverá, na forma da lei, a defesa do consumidor'. Qual é norma de eficácia limitada de princípio institutivo e qual é programática?",
+   "a": "A primeira é de princípio institutivo (manda a lei criar e estruturar órgão); a segunda é programática (fixa meta ou programa a ser cumprido pelo Estado).",
+   "w": "As duas são limitadas: precisam de lei para produzir todos os efeitos. A diferença é o objeto: institutiva organiza órgãos, entidades e institutos ('a lei criará', 'a lei disporá sobre a organização'); programática traça fins sociais ('o Estado promoverá', 'incentivará'). A banca dá o verbo de criação e chama de programática.",
+   "x": "Aula 00, Q16"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? O poder constituinte derivado decorrente é ilimitado, porque cria a Constituição do Estado-membro.",
+   "a": "Errado. Todo poder derivado é limitado e condicionado pela CF. Ilimitado é só o originário, que não está previsto na Constituição, é permanente e cria um novo Estado.",
+   "w": "O derivado existe porque a CF o previu, então obedece às regras dela. Suas espécies são reformador (emendas), decorrente (Constituições Estaduais) e revisor (revisão de 1993). A banca atribui ao derivado as marcas do originário: 'inicial', 'ilimitado', 'incondicionado'.",
+   "x": "Aula 00, Q20"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "Certo ou errado? A Lei Orgânica do Município é manifestação do poder constituinte derivado decorrente.",
+   "a": "Errado. O decorrente é o dos Estados ao elaborar suas Constituições. A Lei Orgânica do Município não é poder decorrente.",
+   "w": "A Lei Orgânica do Município se subordina a dois textos (CF e Constituição Estadual), por isso a doutrina majoritária nega que seja poder constituinte. Emenda à CF é poder reformador (3/5, dois turnos, art. 60). A banca chama a Lei Orgânica de 'constituição municipal' para induzir ao erro.",
+   "x": "Aula 00, Q24"
+  },
+  {
+   "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
+   "d": "2026-11-26",
+   "q": "A revisão constitucional de 1993, feita em sessão unicameral e por maioria absoluta, foi exercício de qual poder constituinte?",
+   "a": "Do poder derivado revisor, previsto no art. 3º do ADCT, cinco anos após a promulgação, e que já se esgotou.",
+   "w": "A revisão tinha rito mais fácil que a emenda (unicameral e maioria absoluta, contra 3/5 e dois turnos em cada Casa) e só podia acontecer uma vez. Não se confunde com o reformador, que é permanente. A banca diz que a revisão pode ser repetida ou a chama de poder reformador.",
+   "x": "Aula 00, Q24"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Uma lei municipal cria um crime. Qual é o vício de inconstitucionalidade: material ou formal? E de que espécie?",
+   "a": "Formal orgânico: o ente que legislou não tem competência, porque direito penal é privativo da União (art. 22, I). Não é vício material.",
+   "w": "O vício formal pode ser orgânico (ente ou órgão sem competência), propriamente dito (erro no processo legislativo) ou por falta de pressuposto objetivo (MP sem urgência). O material está no conteúdo, que contraria a CF. A banca diz 'material, porque trata de crime', mas o problema é quem fez a lei.",
+   "x": "Aula 17, P9"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Certo ou errado? Deputado apresenta projeto sobre matéria de iniciativa privativa do Presidente da República. O vício é formal objetivo e nomoestático.",
+   "a": "Errado. Vício de iniciativa é formal propriamente dito subjetivo, e todo vício formal é nomodinâmico.",
+   "w": "Subjetivo = erro na fase de iniciativa (quem pode apresentar o projeto); objetivo = erro nas demais fases (votação, quórum, sanção). Nomodinâmico = vício no processo de criação (formal); nomoestático = vício no conteúdo (material). A banca cruza os pares.",
+   "x": "Aula 17, P10"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Certo ou errado? A Constituição de 1891 já previa o controle concentrado de constitucionalidade.",
+   "a": "Errado. Em 1891 surgiu o controle difuso. O concentrado (representação genérica) veio com a EC 16/1965, na Constituição de 1946.",
+   "w": "Linha do tempo: 1824 sem controle; 1891 difuso; 1934 Senado, reserva de plenário e representação interventiva; EC 16/1965 concentrado; 1988 ADO e ADPF; EC 3/1993 ADC; EC 45/2004 súmula vinculante e repercussão geral. A banca antecipa ou atrasa um marco.",
+   "x": "Aula 17, P11"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Em que marco surgiram a ADC e a súmula vinculante, respectivamente?",
+   "a": "A ADC, na EC 3/1993; a súmula vinculante (com a repercussão geral), na EC 45/2004.",
+   "w": "A ADC nasceu depois da CF/88 para dar segurança a leis federais muito contestadas nos tribunais. A EC 45/2004 (Reforma do Judiciário) trouxe a súmula vinculante e a repercussão geral. ADO e ADPF já estavam no texto original de 1988; a banca costuma pôr a ADC entre elas.",
+   "x": "Aula 17, P11"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Certo ou errado? Após decisão definitiva do STF no controle difuso, o Senado é obrigado a suspender a lei e pode estender a suspensão a dispositivos conexos.",
+   "a": "Errado. A suspensão pelo Senado é facultativa e discricionária, e ele não pode ampliar nem restringir o que o STF decidiu (art. 52, X).",
+   "w": "O Senado age só no controle difuso e só depois de decisão definitiva do STF. Se agir, a resolução tem efeito erga omnes e ex nunc. No controle concentrado não há participação do Senado, porque a decisão do STF já vale para todos.",
+   "x": "Aula 17, P13"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Um governador quer ver confirmada a constitucionalidade de uma lei estadual muito contestada nos tribunais. Cabe ADC?",
+   "a": "Não. A ADC só tem por objeto lei ou ato normativo federal posterior a 1988. Lei estadual se discute em ADI; municipal ou anterior a 1988, em ADPF.",
+   "w": "A ADC existe para afastar a insegurança sobre normas federais. Para a lei estadual, a ADI julgada improcedente produz o mesmo resultado (declara a constitucionalidade). A banca põe 'lei estadual' ou 'lei anterior à CF' como objeto de ADC.",
+   "x": "Aula 17, P16"
+  },
+  {
+   "t": "5 - Controle de constitucionalidade",
+   "d": "2026-11-27",
+   "q": "Certo ou errado? Para ajuizar ADC, basta demonstrar relevante divergência doutrinária sobre a validade da lei federal.",
+   "a": "Errado. A ADC exige controvérsia judicial relevante, ou seja, decisões divergentes nos tribunais. Só divergência doutrinária não basta.",
+   "w": "A presunção de constitucionalidade só é abalada quando juízes deixam de aplicar a lei. Por isso a petição da ADC precisa mostrar a controvérsia judicial. A banca troca 'judicial' por 'doutrinária' ou 'política'.",
+   "x": "Aula 17, P16"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? São invioláveis a intimidade, a vida privada, o trabalho, a honra e a imagem das pessoas, assegurado o direito a indenização pelo dano material ou moral.",
+   "a": "Errado. 'Trabalho' não está na lista. São invioláveis a intimidade, a vida privada, a honra e a imagem (art. 5º, X).",
+   "w": "A lista tem quatro bens, todos ligados à personalidade. A indenização pode ser por dano material ou moral, e as duas podem ser cumuladas. A banca acrescenta um bem estranho (trabalho, domicílio, patrimônio) ou tira o dano material.",
+   "x": "OD 22 · Aula 02, Q4"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? A desapropriação pode ocorrer por necessidade pública, utilidade pública ou interesse coletivo, mediante justa e prévia indenização em dinheiro.",
+   "a": "Errado. O terceiro fundamento é interesse social, não 'interesse coletivo' (art. 5º, XXIV).",
+   "w": "São três fundamentos: necessidade pública, utilidade pública e interesse social. A indenização é justa, prévia e em dinheiro, salvo exceções da própria CF (desapropriação-sanção paga em títulos). A banca troca 'social' por 'coletivo' ou 'geral'.",
+   "x": "OD 22 · Aula 02, Q5"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Hoje, quando concede mandado de injunção, o STF apenas comunica a omissão ao Poder competente, como numa ADO?",
+   "a": "Não. Desde 2007 (MIs 670, 708 e 712, greve dos servidores), o STF adota a posição concretista e viabiliza o exercício do direito; no caso da greve, com efeito erga omnes.",
+   "w": "Antes o STF era não concretista e igualava o MI à ADO. Na greve dos servidores, mandou aplicar a lei de greve do setor privado a todos. A Lei 13.300/2016 fixou como regra o efeito entre as partes, mas admite efeito ultra partes ou erga omnes. A banca descreve a posição antiga como atual.",
+   "x": "OD 22 · Aula 03, Q12"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O prazo de 120 dias para impetrar mandado de segurança é prescricional e, por limitar o acesso à Justiça, é inconstitucional.",
+   "a": "Errado. O prazo é decadencial, e o STF o considera constitucional (Súmula 632).",
+   "w": "Por ser decadencial, o prazo não se suspende nem se interrompe. Perdido o prazo, perde-se só a via do MS: o direito ainda pode ser discutido em ação comum. A banca troca decadencial por prescricional.",
+   "x": "OD 22 · Aula 03, Q16"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Servidor pode usar mandado de segurança para cobrar valores atrasados, pedindo perícia para provar o montante.",
+   "a": "Errado. O MS não substitui ação de cobrança (Súmula 269) e não admite dilação probatória: a prova tem de vir pronta com a inicial.",
+   "w": "Direito líquido e certo é o que se prova de plano, por documentos. Se for preciso perícia ou testemunhas, o caminho é a ação comum. A banca oferece o MS como atalho para cobrança ou com fase de provas.",
+   "x": "OD 22 · Aula 03, Q16"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "O presidente de uma associação de moradores exclui um associado sem ouvi-lo. Cabe mandado de segurança contra esse ato?",
+   "a": "Não. O MS é contra ato de autoridade pública ou de quem exerce atribuição do poder público. Ato puramente particular não se ataca por MS.",
+   "w": "O associado deve usar a ação comum. O MS cabe contra particular só quando ele age por delegação do poder público (dirigente de faculdade particular ao expedir diploma, por exemplo). A banca dá um ato privado com aparência de autoridade.",
+   "x": "OD 22 · Aula 03, Q16"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Um cidadão quer conhecer e corrigir dados pessoais seus num banco de dados do governo. Cabe mandado de segurança?",
+   "a": "Não: é caso de habeas data, que serve para conhecer e retificar informações (art. 5º, LXXII). O MS é residual, só para direito líquido e certo não amparado por HC ou HD (LXIX).",
+   "w": "Primeiro veja se é locomoção (HC) ou informação pessoal (HD); só se não for nenhum dos dois cabe MS. O HD serve para conhecer e retificar, não 'somente' para retificar.",
+   "x": "OD 22 · Aula 03, Q20"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O mandado de segurança coletivo pode ser impetrado por associação legalmente constituída e em funcionamento há pelo menos seis meses.",
+   "a": "Errado. A associação precisa estar em funcionamento há pelo menos um ano (art. 5º, LXX, b).",
+   "w": "Também podem impetrar o MS coletivo o partido com representação no Congresso, a organização sindical e a entidade de classe. O requisito de um ano é só para a associação. A banca troca o prazo (seis meses, dois anos) ou o estende ao sindicato.",
+   "x": "OD 22 · Aula 03, Q20"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? A ação popular pode ser proposta por qualquer pessoa, inclusive pessoa jurídica.",
+   "a": "Errado. Só o cidadão pode propor ação popular (art. 5º, LXXIII). Pessoa jurídica não tem legitimidade (Súmula 365 do STF).",
+   "w": "Cidadão é o eleitor, quem tem direitos políticos. A ação popular anula ato lesivo ao patrimônio público, à moralidade administrativa, ao meio ambiente e ao patrimônio histórico e cultural, e o autor não paga custas, salvo má-fé. A banca troca 'cidadão' por 'qualquer pessoa'.",
+   "x": "OD 22 · Aula 03, Q20"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O trabalhador pode cobrar créditos trabalhistas dos últimos dois anos, até o limite de cinco anos após a extinção do contrato.",
+   "a": "Errado. É o inverso: prescrição de cinco anos, até o limite de dois anos após o fim do contrato (art. 7º, XXIX).",
+   "w": "Leia assim: depois que o contrato acaba, há dois anos para entrar com a ação, e nela se cobram os últimos cinco anos. A banca inverte os números.",
+   "x": "OD 22 · Aula 04, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? A participação dos empregados na gestão da empresa é direito garantido pela CF em qualquer caso.",
+   "a": "Errado. A participação na gestão é excepcional, conforme definido em lei (art. 7º, XI).",
+   "w": "O inciso XI separa duas coisas: participação nos lucros ou resultados, desvinculada da remuneração, e participação na gestão, só excepcionalmente. A banca tira o 'excepcionalmente' ou o põe na participação nos lucros.",
+   "x": "OD 22 · Aula 04, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Trabalhador pede demissão por vontade própria. Tem direito ao seguro-desemprego pela CF? E que espécie de lei protege contra a despedida arbitrária?",
+   "a": "Não: o seguro-desemprego é só para desemprego involuntário (art. 7º, II). A proteção contra despedida arbitrária depende de lei complementar (art. 7º, I).",
+   "w": "O seguro protege quem perdeu o emprego contra a vontade. A lei complementar do inciso I prevê indenização compensatória, entre outros direitos. A banca troca lei complementar por ordinária ou tira o 'involuntário'.",
+   "x": "OD 22 · Aula 04, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Brasileiro nato adquire voluntariamente a cidadania italiana, sem pedir para perder a brasileira. Perde a nacionalidade brasileira?",
+   "a": "Não. Depois da EC 131/2023, o nato só perde a nacionalidade por pedido expresso perante autoridade brasileira competente, salvo se isso gerar apatridia (art. 12, § 4º, II).",
+   "w": "Adquirir outra nacionalidade deixou de ser causa de perda: esse texto foi revogado. Hoje são duas hipóteses: cancelamento judicial da naturalização (só do naturalizado) e pedido expresso (nato ou naturalizado). Caiu na prova de 2024, e a banca usa a redação antiga.",
+   "x": "OD 22 · Aula 05, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Após a EC 131/2023, o naturalizado pode ter a naturalização cancelada por sentença judicial em razão de atividade nociva ao interesse nacional.",
+   "a": "Errado. 'Atividade nociva' é texto revogado. Hoje o cancelamento judicial se dá por fraude no processo de naturalização ou por atentado contra a ordem constitucional e o Estado Democrático (art. 12, § 4º, I).",
+   "w": "O cancelamento continua exigindo sentença judicial e só alcança o naturalizado. Mudou o motivo: saiu a expressão vaga 'atividade nociva' e entraram fraude e atentado à democracia. A banca usa a redação antiga.",
+   "x": "OD 22 · Aula 05, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Quem renunciou à nacionalidade brasileira originária jamais poderá readquiri-la.",
+   "a": "Errado. Quem perdeu a nacionalidade a pedido pode readquirir a nacionalidade brasileira originária, nos termos da lei (art. 12, § 5º, EC 131/2023).",
+   "w": "A EC 131/2023 tratou a perda a pedido como escolha reversível. Assim, o nato que renunciou pode voltar a ser nato, e não naturalizado. A banca diz que ele só pode se naturalizar ou que a perda é definitiva.",
+   "x": "OD 22 · Aula 05, Q1"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? São símbolos da República Federativa do Brasil a bandeira, o hino, as armas, o selo nacionais e a língua portuguesa.",
+   "a": "Errado. A língua portuguesa é o idioma oficial (art. 13, caput), não símbolo. Os símbolos são os quatro: bandeira, hino, armas e selo (art. 13, § 1º).",
+   "w": "O caput e o parágrafo tratam de coisas diferentes: idioma e símbolos. Estados, DF e Municípios podem ter símbolos próprios (§ 2º). A banca põe a língua na lista ou tira as armas ou o selo.",
+   "x": "OD 22 · Aula 05, Q7"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Um estrangeiro com visto vencido é retirado compulsoriamente do país; outro, condenado por crime grave, é retirado com impedimento de reingresso. Que medida é cada uma?",
+   "a": "A primeira é deportação (situação migratória irregular); a segunda é expulsão (retirada com impedimento de reingresso, Lei 13.445/2017).",
+   "w": "Extradição é diferente: é a entrega a outro Estado, a pedido dele, para processo ou cumprimento de pena. O nato nunca é extraditado; o naturalizado, só por crime comum anterior à naturalização ou por tráfico (art. 5º, LI). A banca troca os nomes das três medidas.",
+   "x": "OD 22 · Aula 05, Q4 (gabarito discutível, não conta como erro)"
+  },
+  {
+   "t": "6 - Direitos e garantias fundamentais",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O voto é facultativo apenas para os analfabetos e os maiores de setenta anos.",
+   "a": "Errado. Também é facultativo para os maiores de 16 e menores de 18 anos (art. 14, § 1º, II).",
+   "w": "A lista tem três grupos: analfabetos, maiores de 70 e jovens de 16 a 18. Item com 'apenas' e lista incompleta está errado; item incompleto sem 'apenas' pode estar certo. Desconfie sempre do 'apenas'.",
+   "x": "OD 22 · Aula 06, Q8"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "A Câmara aprova a Lei Orgânica do Município em dois turnos, com intervalo de 15 dias, por 2/3 dos membros, e o Prefeito a sanciona. Onde está o erro?",
+   "a": "Na sanção: a própria Câmara promulga a Lei Orgânica. Os 15 dias estão certos, porque o interstício é de no mínimo 10 dias (art. 29).",
+   "w": "A Lei Orgânica do Município (e a do DF) segue o modelo de constituição, não de lei: dois turnos, interstício mínimo de 10 dias, 2/3 dos membros e promulgação pela Câmara, sem sanção. A banca troca 2/3 por maioria absoluta ou 3/5, ou fala em turno único.",
+   "x": "OD 22-2 · Aula 08, Lista 1 Q3"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Estados podem incorporar-se entre si, subdividir-se ou desmembrar-se mediante aprovação apenas do Congresso Nacional, por lei complementar.",
+   "a": "Errado. Também é preciso plebiscito da população diretamente interessada, além da lei complementar do Congresso (art. 18, § 3º).",
+   "w": "São dois requisitos que se somam: o povo decide primeiro, em plebiscito, e o Congresso depois, por lei complementar. Se o plebiscito disser não, o processo para. A banca tira o plebiscito ('apenas o Congresso') ou o troca por referendo.",
+   "x": "OD 22-2 · Aula 08, Lista 1 Q6"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Um Estado tem 20 deputados federais. Quantos deputados estaduais ele terá?",
+   "a": "44. Até 36, os estaduais são o triplo dos federais; atingido esse número, somam-se tantos quantos forem os federais acima de 12 (art. 27). Atalho: 20 + 24.",
+   "w": "12 × 3 = 36; os 8 federais acima de 12 elevam o total para 44. Pernambuco tem 25 federais e, portanto, 49 estaduais. A banca fala em 'dobro' ou aplica o triplo sobre todos os federais (60).",
+   "x": "OD 22-2 · Aula 08, Lista 1 Q7"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Os Estados podem legislar livremente sobre trânsito e transporte, pois a matéria é de competência concorrente.",
+   "a": "Errado. Legislar sobre trânsito e transporte é privativo da União (art. 22, XI); lei complementar pode autorizar os Estados a legislar sobre questões específicas (parágrafo único).",
+   "w": "Competência privativa admite delegação aos Estados, por lei complementar e só em questões específicas. Concorrente é outra coisa (art. 24). Essa questão caiu na prova da PM-PE de 2024.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q1"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O subsídio do Governador é fixado pela Assembleia Legislativa de uma legislatura para a subsequente.",
+   "a": "Errado. O subsídio do Governador é fixado por lei de iniciativa da Assembleia (art. 28, § 2º). A regra 'de cada legislatura para a subsequente' é dos vereadores (art. 29, VI).",
+   "w": "Para o Governador, vale lei, com sanção, por iniciativa da Assembleia. Para os vereadores, a Câmara fixa o subsídio para a legislatura seguinte, para evitar que eles aumentem o próprio salário. A banca transporta a regra municipal para o Estado.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q1"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Um Município tem 250 mil habitantes. Qual o número máximo de vereadores?",
+   "a": "21, para Municípios de mais de 160 mil até 300 mil habitantes (art. 29, IV, g).",
+   "w": "A CF fixa limites máximos por faixa de população, de 9 a 55 vereadores. A banca muda a faixa ou trata o número como mínimo.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q3"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? A despesa com a remuneração dos vereadores não pode passar de 5% da receita da Câmara, e a folha de pagamento da Câmara, de 70% da receita do Município.",
+   "a": "Errado. É o inverso: remuneração dos vereadores até 5% da receita do Município (art. 29, VII); folha da Câmara até 70% da receita da Câmara (art. 29-A, § 1º).",
+   "w": "O percentual pequeno (5%) incide sobre a base grande (receita do Município); o grande (70%) incide sobre a base pequena (orçamento da Câmara). A banca troca as bases.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q3"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Compete aos Municípios manter programas de ensino médio, com a cooperação técnica e financeira da União e do Estado.",
+   "a": "Errado. O Município mantém programas de educação infantil e de ensino fundamental (art. 30, VI).",
+   "w": "O Município cuida da base da educação (creche, pré-escola e fundamental); o ensino médio fica prioritariamente com os Estados. A banca troca 'fundamental' por 'médio'.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q3"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Legislar sobre proteção à infância e à juventude é competência concorrente da União, dos Estados, do DF e dos Municípios.",
+   "a": "Errado. É concorrente (art. 24, XV), mas só entre União, Estados e DF. O Município apenas suplementa a legislação federal e estadual no que couber (art. 30, II).",
+   "w": "O art. 24 não lista os Municípios. A banca põe o Município na concorrente ou confunde com a competência comum (art. 23), que é administrativa e inclui todos os entes.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q5"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Legislar sobre seguridade social é competência concorrente, e sobre previdência social, privativa da União.",
+   "a": "Errado. É o inverso: seguridade social é privativa da União (art. 22, XXIII); previdência social, proteção e defesa da saúde são concorrentes (art. 24, XII).",
+   "w": "Seguridade é o gênero (saúde, previdência e assistência) e fica com a União; previdência é uma espécie e está na concorrente. Também caem na mesma questão: serviço postal é da União (art. 21, X) e o Governador é eleito no 1º e no último domingo de outubro (art. 28).",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q5"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Compete aos Municípios suplementar a legislação federal no que couber. (O item omite 'e a estadual'.)",
+   "a": "Certo. Item incompleto não é item errado: o Município suplementa a legislação federal e a estadual (art. 30, II). Só ficaria errado se restringisse ('apenas a federal') ou trocasse algo.",
+   "w": "Você errou isso duas vezes. Antes de marcar 'errado' num item incompleto, pergunte: ele nega ou restringe alguma coisa? Se não nega, está certo. Procure 'apenas', 'somente', 'exclusivamente' ou uma palavra trocada.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q10"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? O Município pode criar, organizar e suprimir distritos livremente, por lei municipal, sem observar a legislação estadual.",
+   "a": "Errado. O Município cria, organiza e suprime distritos observada a legislação estadual (art. 30, IV).",
+   "w": "Distrito é divisão interna do Município, mas os critérios gerais vêm do Estado. Também no art. 30: interesse local (I) e transporte coletivo, que tem caráter essencial (V). A banca tira a ressalva da lei estadual ou o 'essencial'.",
+   "x": "OD 22-2 · Aula 08, Lista 2 Q10"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Os atos de improbidade administrativa importarão a cassação dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário.",
+   "a": "Errado. É suspensão dos direitos políticos, não cassação, que a CF proíbe (art. 15). O resto está certo (art. 37, § 4º).",
+   "w": "Macete SU-PE-IN-RE: suspensão, perda da função, indisponibilidade e ressarcimento, na forma e gradação da lei. Destituição, exoneração, advertência e PAD são da lei do servidor, não deste parágrafo. Liga com o art. 15, V.",
+   "x": "TEC · Aula 09, improbidade"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Certo ou errado? Aplicadas as sanções de improbidade do art. 37, § 4º, fica afastada a ação penal pelo mesmo fato.",
+   "a": "Errado. As sanções de improbidade se aplicam sem prejuízo da ação penal cabível (art. 37, § 4º).",
+   "w": "Improbidade é responsabilidade civil e política, independente da penal e da administrativa. O mesmo fato pode gerar as três. A banca diz que uma esfera exclui a outra.",
+   "x": "TEC · Aula 09, improbidade"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "Servidor estável pode perder o cargo por avaliação periódica de desempenho prevista em regulamento interno do órgão?",
+   "a": "Não. A avaliação periódica precisa ser feita na forma de lei complementar, com ampla defesa (art. 41, § 1º, III). As outras hipóteses são sentença transitada em julgado e PAD com ampla defesa.",
+   "w": "São três portas de saída do estável, e só a avaliação periódica exige lei complementar. Regulamento ou lei ordinária não bastam. A banca troca a lei complementar por lei ordinária, decreto ou regulamento.",
+   "x": "TEC · Aula 09, estabilidade"
+  },
+  {
+   "t": "7 - Organização do Estado",
+   "d": "2026-12-17",
+   "q": "A demissão de um servidor estável é anulada pela Justiça. O que acontece com ele e com quem ocupava a vaga, também estável?",
+   "a": "O demitido é reintegrado; o ocupante estável é reconduzido ao cargo de origem, sem direito a indenização, ou aproveitado em outro cargo ou posto em disponibilidade (art. 41, § 2º).",
+   "w": "Reintegração é a volta de quem foi demitido ilegalmente; recondução é a volta do ocupante ao cargo anterior. A banca troca os termos ou dá indenização ao reconduzido.",
+   "x": "TEC · Aula 09, estabilidade"
+  }
+ ]
+}

@@ -1723,5 +1723,269 @@
     "s": "Aula 04 PP-RN"
    }
   ]
+ },
+ {
+  "disc": "CONS",
+  "t": "6 - Direitos e garantias fundamentais",
+  "d": "2026-12-17",
+  "id": 69,
+  "ref": "Aulas 02 a 06 (arts. 5º a 16 da CF/88) e listas de questões da Ordem do Dia nº 22",
+  "p": [
+   "Reunião (art. 5º, XVI): pacífica, sem armas, em local aberto, sem autorização; basta prévio aviso e não frustrar outra já convocada para o local.",
+   "Nato nascido no exterior: pai ou mãe a serviço do Brasil, registro em repartição competente ou residência no Brasil e opção a qualquer tempo após a maioridade. Cargos de nato: lista taxativa (art. 12, § 3º).",
+   "Português com residência permanente e reciprocidade: direitos de brasileiro, salvo os casos da CF (art. 12, § 1º).",
+   "Militar alistável é elegível: menos de 10 anos de serviço, afasta-se; mais de 10, é agregado e passa à inatividade na diplomação (art. 14, § 8º).",
+   "Inelegibilidade reflexa: cônjuge e parentes até o 2º grau do chefe do Executivo, no território dele (art. 14, § 7º). Cassação de direitos políticos é vedada; só perda ou suspensão (art. 15)."
+  ],
+  "c": [
+   {
+    "q": "Policiais da reserva querem fazer uma manifestação pacífica numa praça pública. Segundo a CF, o que se exige deles?",
+    "a": "Apenas prévio aviso à autoridade competente, desde que a reunião seja sem armas e não frustre outra anteriormente convocada para o mesmo local (art. 5º, XVI).",
+    "w": "A reunião em local aberto independe de autorização: o aviso serve só para a autoridade se organizar, não é pedido. As erradas exigem autorização (administrativa ou judicial), dispensam até o aviso ou criam taxa. A banca troca 'aviso' por 'autorização'.",
+    "s": "Questão autoral · Aula 02 (art. 5º, XVI)",
+    "opcoes": [
+     "Autorização prévia da autoridade competente, que pode negá-la por conveniência.",
+     "Nada: a reunião em local aberto dispensa autorização e qualquer comunicação.",
+     "Autorização judicial, porque a reunião envolve militares, ainda que inativos.",
+     "Apenas prévio aviso à autoridade competente, desde que a reunião seja sem armas e não frustre outra já convocada para o local.",
+     "Prévio aviso e pagamento de taxa de uso do espaço público ao Município."
+    ],
+    "correta": 3
+   },
+   {
+    "q": "Certo ou errado? Um cabo da PM com oito anos de serviço quer se candidatar a vereador. Ele será agregado pela autoridade superior e, se eleito, passará à inatividade no ato da diplomação.",
+    "a": "Errado. Com menos de 10 anos de serviço, o militar deve afastar-se da atividade; a agregação, com inatividade na diplomação, é para quem tem mais de 10 anos (art. 14, § 8º).",
+    "w": "O militar alistável é elegível (o conscrito não é alistável). Como o militar da ativa não pode se filiar a partido, o TSE aceita que a filiação seja suprida pelo registro da candidatura. A banca troca as regras dos dois grupos de tempo de serviço.",
+    "s": "Questão autoral · Aula 06 (art. 14, § 8º)"
+   },
+   {
+    "q": "O prefeito está no primeiro mandato. A esposa dele, que nunca teve mandato, pode se candidatar a vereadora no mesmo Município?",
+    "a": "Não. É a inelegibilidade reflexa: cônjuge e parentes até o 2º grau do chefe do Executivo são inelegíveis no território da jurisdição dele, salvo se já titulares de mandato e candidatos à reeleição (art. 14, § 7º).",
+    "w": "Só o chefe do Executivo contamina os parentes; o parlamentar não. Se o prefeito no primeiro mandato renunciar até seis meses antes da eleição, a esposa fica livre. A banca estende a regra a parentes de deputados ou ignora o limite territorial.",
+    "s": "Questão autoral · Aula 06 (art. 14, § 7º)"
+   },
+   {
+    "q": "Sobre a privação dos direitos políticos, assinale a alternativa correta.",
+    "a": "A condenação criminal transitada em julgado suspende os direitos políticos enquanto durarem seus efeitos (art. 15, III).",
+    "w": "A CF veda a cassação em qualquer caso: só há perda (definitiva) ou suspensão (temporária). O cancelamento da naturalização gera perda, não suspensão; a incapacidade que suspende é a absoluta, não a relativa; improbidade suspende, não cassa. A banca usa 'cassação' para tornar o item errado.",
+    "s": "Questão autoral · Aula 06 (art. 15)",
+    "opcoes": [
+     "A condenação criminal transitada em julgado suspende os direitos políticos enquanto durarem seus efeitos.",
+     "A cassação dos direitos políticos é admitida em caso de improbidade administrativa.",
+     "O cancelamento da naturalização por sentença transitada em julgado gera suspensão dos direitos políticos.",
+     "A incapacidade civil relativa gera a perda dos direitos políticos.",
+     "A recusa de cumprir obrigação a todos imposta, sem prestação alternativa, gera cassação dos direitos políticos."
+    ],
+    "correta": 0
+   },
+   {
+    "q": "Certo ou errado? Um brasileiro naturalizado não pode ser oficial da Polícia Militar de Pernambuco, porque o oficialato é cargo privativo de brasileiro nato.",
+    "a": "Errado. A lista de cargos privativos de nato é taxativa e fala em oficial das Forças Armadas, não das polícias militares (art. 12, § 3º, VI).",
+    "w": "Cargos de nato: Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro da Defesa. Deputado, senador, governador e ministro do STJ podem ser naturalizados, e a lei não pode criar outras distinções (art. 12, § 2º).",
+    "s": "Questão autoral · Aula 05 (art. 12, § 3º)"
+   },
+   {
+    "q": "Um português mora no Brasil com residência permanente, e Portugal garante reciprocidade aos brasileiros. Segundo a CF:",
+    "a": "Ele terá os direitos inerentes ao brasileiro, salvo os casos previstos na própria Constituição (art. 12, § 1º).",
+    "w": "É a quase-nacionalidade: ele continua português, sem naturalização automática, mas recebe os direitos de brasileiro, sem acesso aos cargos privativos de nato. Se quiser se naturalizar, a quem vem de país de língua portuguesa bastam um ano de residência ininterrupta e idoneidade moral (art. 12, II, a).",
+    "s": "Questão autoral · Aula 05 (art. 12, § 1º)",
+    "opcoes": [
+     "Ele passa a ser brasileiro naturalizado automaticamente, sem requerimento.",
+     "Ele terá os direitos de brasileiro nato, inclusive para ser Presidente da República.",
+     "Ele não terá nenhum direito político, por continuar estrangeiro.",
+     "Ele poderá ser Ministro do STF, porque a reciprocidade afasta as restrições a estrangeiros.",
+     "Ele terá os direitos inerentes ao brasileiro, salvo os casos previstos na própria Constituição."
+    ],
+    "correta": 4
+   },
+   {
+    "q": "Certo ou errado? Lei que altera o processo eleitoral, publicada em março do ano de uma eleição marcada para outubro, já se aplica a essa eleição, pois entra em vigor na data da publicação.",
+    "a": "Errado. Ela entra em vigor na publicação, mas não se aplica à eleição que ocorra até um ano da data de sua vigência (art. 16).",
+    "w": "É o princípio da anterioridade eleitoral: vigência imediata, aplicação adiada, para que as regras não mudem no meio do jogo. A banca troca por 'só entra em vigor um ano depois' ou diz que se aplica à eleição do mesmo ano.",
+    "s": "Questão autoral · Aula 06 (art. 16)"
+   },
+   {
+    "q": "Filho de pai brasileiro nasce na Alemanha e não é registrado no consulado. Aos 25 anos, vem morar no Brasil. Como ele pode ser brasileiro nato?",
+    "a": "Optando pela nacionalidade brasileira, a qualquer tempo, depois de atingida a maioridade, já que veio residir no Brasil (art. 12, I, c).",
+    "w": "Para quem nasce no exterior de pai ou mãe brasileiros há três caminhos: pai ou mãe a serviço do Brasil, registro em repartição brasileira competente, ou residência no Brasil mais opção após a maioridade. A opção não tem prazo e o resultado é nacionalidade nata, não naturalização. A banca põe prazo ou diz que ele será naturalizado.",
+    "s": "Questão autoral · Aula 05 (art. 12, I, c)"
+   }
+  ]
+ },
+ {
+  "disc": "CONS",
+  "t": "7 - Organização do Estado",
+  "d": "2026-12-17",
+  "id": 70,
+  "ref": "Aulas 08 e 09 (arts. 18 a 41 da CF/88), listas de questões da Aula 08 e TEC",
+  "p": [
+   "Novo Município: lei estadual, no período fixado por lei complementar federal, após Estudos de Viabilidade Municipal e plebiscito nos Municípios envolvidos (art. 18, § 4º).",
+   "Concorrente (art. 24): União faz normas gerais; lei federal superveniente suspende a eficácia da lei estadual contrária, não a revoga.",
+   "Normas gerais sobre organização, efetivos, garantias, inatividades e pensões das PMs e bombeiros: privativas da União (art. 22, XXI).",
+   "Estabilidade: três anos de efetivo exercício e avaliação especial por comissão (art. 41, § 4º). Concurso: até dois anos, prorrogável uma vez por igual período.",
+   "Responsabilidade objetiva do Estado e da prestadora privada de serviço público, com regresso contra o agente só por dolo ou culpa (art. 37, § 6º)."
+  ],
+  "c": [
+   {
+    "q": "Uma lei estadual cria um novo Município a partir de distritos de outro. Para ser válida, o que a CF exige?",
+    "a": "Lei estadual, no período fixado por lei complementar federal, após divulgação dos Estudos de Viabilidade Municipal e plebiscito com as populações dos Municípios envolvidos (art. 18, § 4º).",
+    "w": "Compare com os Estados (§ 3º): plebiscito da população interessada e lei complementar federal. No Município, a lei é estadual, mas o período depende de lei complementar federal, e o plebiscito ouve todos os Municípios envolvidos, não só o distrito. A banca troca plebiscito por referendo e estadual por federal.",
+    "s": "Questão autoral · Aula 08 (art. 18, § 4º)",
+    "opcoes": [
+     "Lei complementar estadual e referendo apenas com a população do distrito que será emancipado.",
+     "Lei estadual, no período fixado por lei complementar federal, após Estudos de Viabilidade Municipal e plebiscito com as populações dos Municípios envolvidos.",
+     "Lei complementar federal, plebiscito com a população diretamente interessada e aprovação do Congresso.",
+     "Apenas lei ordinária estadual, por se tratar de assunto de interesse do próprio Estado.",
+     "Lei do Município de origem, aprovada por 2/3 da Câmara, depois de consulta por referendo."
+    ],
+    "correta": 1
+   },
+   {
+    "q": "Certo ou errado? Na competência concorrente, se a União edita lei de normas gerais depois de uma lei estadual que tratava plenamente do assunto, a lei estadual fica revogada no que lhe for contrária.",
+    "a": "Errado. A lei estadual tem a eficácia suspensa no que for contrária, mas não é revogada (art. 24, § 4º).",
+    "w": "Sem lei federal, o Estado exerce competência plena (§ 3º). Quando a lei federal chega, a estadual contrária fica suspensa; se a federal for revogada depois, a estadual volta a produzir efeitos. A banca troca 'suspende a eficácia' por 'revoga'.",
+    "s": "Questão autoral · Aula 08 (art. 24, §§ 3º e 4º)"
+   },
+   {
+    "q": "Uma lei de Pernambuco fixa normas gerais sobre efetivos, inatividade e pensões das polícias militares. Ela é válida?",
+    "a": "Não. Normas gerais de organização, efetivos, material bélico, garantias, convocação, mobilização, inatividades e pensões das PMs e dos bombeiros militares são de competência privativa da União (art. 22, XXI).",
+    "w": "O Estado legisla sobre a sua corporação (efetivo, carreira, estatuto), mas dentro das normas gerais da União. A banca põe a matéria na competência concorrente ou entrega as normas gerais aos Estados porque a PM é estadual.",
+    "s": "Questão autoral · Aula 08 (art. 22, XXI)"
+   },
+   {
+    "q": "Uma servidora estadual quer acumular dois cargos públicos, com compatibilidade de horários. De acordo com a CF, na redação apresentada no material, assinale a alternativa correta.",
+    "a": "Pode acumular um cargo de professor com outro cargo de qualquer natureza, havendo compatibilidade de horários (art. 37, XVI, b, na redação da EC 138/2025).",
+    "w": "Exceções à proibição de acumular: dois cargos de professor; um de professor com outro (antes da EC 138/2025, só técnico ou científico; segundo o material, hoje de qualquer natureza); dois privativos de profissionais de saúde com profissão regulamentada. Fora disso não se acumula, e a proibição alcança também empregos em empresas públicas e sociedades de economia mista (XVII).",
+    "s": "Questão autoral · Aula 09 (art. 37, XVI e XVII)",
+    "opcoes": [
+     "Pode acumular dois cargos técnicos, desde que haja compatibilidade de horários.",
+     "Pode acumular três cargos privativos de profissional de saúde, se a jornada somada não passar de 60 horas.",
+     "Pode acumular livremente se um dos vínculos for em empresa pública, porque a proibição só alcança cargos.",
+     "Pode acumular um cargo de professor com outro cargo de qualquer natureza, havendo compatibilidade de horários.",
+     "Pode acumular dois cargos administrativos de nível médio, desde que um seja em comissão."
+    ],
+    "correta": 3
+   },
+   {
+    "q": "Certo ou errado? O servidor nomeado por concurso adquire estabilidade automaticamente após três anos de efetivo exercício, mesmo sem passar por avaliação.",
+    "a": "Errado. Além dos três anos de efetivo exercício, a avaliação especial de desempenho por comissão instituída para esse fim é condição obrigatória (art. 41, caput e § 4º).",
+    "w": "Não confunda as duas avaliações: a especial serve para adquirir a estabilidade; a periódica, na forma de lei complementar, pode levar à perda do cargo do estável (§ 1º, III). A banca fala em estabilidade 'automática' ou troca uma avaliação pela outra.",
+    "s": "Questão autoral · Aula 09 (art. 41)"
+   },
+   {
+    "q": "Uma viatura da PM, em perseguição, bate num carro particular estacionado. O dono quer ser indenizado. Assinale a alternativa correta.",
+    "a": "O Estado responde objetivamente e pode cobrar do policial, em ação de regresso, se ele agiu com dolo ou culpa (art. 37, § 6º).",
+    "w": "Vale a teoria do risco administrativo: a vítima não precisa provar culpa. Para o STF (tese da dupla garantia), a ação é proposta contra o Estado, e não diretamente contra o agente, que só responde em regresso e com culpa ou dolo. Segurança pública não é causa de exclusão da responsabilidade.",
+    "s": "Questão autoral · Aula 09 (art. 37, § 6º)",
+    "opcoes": [
+     "O Estado responde objetivamente e pode cobrar do policial, em regresso, se ele agiu com dolo ou culpa.",
+     "O dono deve processar diretamente o policial, que responde objetivamente pelo dano.",
+     "O Estado só responde se o dono provar que o policial agiu com culpa.",
+     "O dono pode escolher processar o Estado ou o policial, ambos com responsabilidade objetiva.",
+     "Por se tratar de atividade de segurança pública, o Estado não responde por danos causados em perseguição."
+    ],
+    "correta": 0
+   },
+   {
+    "q": "Certo ou errado? Servidor estadual eleito vereador, havendo compatibilidade de horários, recebe as vantagens do seu cargo sem prejuízo da remuneração do cargo eletivo.",
+    "a": "Certo. Com compatibilidade de horários, o vereador acumula; sem ela, afasta-se do cargo e pode optar pela remuneração (art. 38, III).",
+    "w": "Compare: mandato federal, estadual ou distrital, afasta-se do cargo (I); prefeito, afasta-se e pode optar pela remuneração (II); vereador, acumula se houver compatibilidade (III). A banca dá ao prefeito a regra do vereador ou tira a compatibilidade de horários.",
+    "s": "Questão autoral · Aula 09 (art. 38)"
+   },
+   {
+    "q": "O edital fixa validade de dois anos para o concurso. O órgão pode prorrogá-lo por mais três anos?",
+    "a": "Não. A validade é de até dois anos, prorrogável uma vez, por igual período (art. 37, III). Com validade de dois anos, a prorrogação é de mais dois.",
+    "w": "O edital escolhe o prazo (até dois anos), e a prorrogação, que é discricionária, repete exatamente esse prazo, uma única vez. Durante o prazo improrrogável, o aprovado tem prioridade sobre novos concursados (IV). A banca muda o número de prorrogações ou o prazo delas.",
+    "s": "Questão autoral · Aula 09 (art. 37, III e IV)"
+   }
+  ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+  "d": "2026-12-18",
+  "id": 71,
+  "ref": "Aula 04, págs. 3–21 (arts. 36 a 72 do CPPM: juiz, auxiliares e partes)",
+  "p": [
+   "Impedimento (art. 37): vínculo do juiz com o processo; parentes até o 3º grau; atos do juiz impedido são inexistentes.",
+   "Suspeição (art. 38): vínculo com as partes; parentes até o 2º grau; não se reconhece quando a parte injuria o juiz ou cria o motivo de propósito (art. 41).",
+   "Afinidade cessa com o fim do casamento, salvo se houver descendentes; mesmo sem eles, sogro, enteado e cunhado continuam barrando o juiz (art. 40).",
+   "Peritos e intérpretes: livre nomeação do juiz, de preferência oficiais da ativa; não podem ser menores de 21 anos nem quem já depôs ou opinou sobre o objeto (art. 52).",
+   "Assistente (arts. 60 a 65): admitido pelo juiz, ouvido o MPM, depois de instaurado o processo e até o trânsito em julgado; não arrola testemunhas nem recorre, salvo do indeferimento da assistência."
+  ],
+  "c": [
+   {
+    "q": "O juiz atua num processo penal militar em que o irmão dele funcionou como perito. Os atos que o juiz praticar são nulos, anuláveis ou inexistentes?",
+    "a": "Inexistentes. É caso de impedimento (parente até o 3º grau atuou como perito), e o CPPM considera inexistentes os atos do juiz impedido (art. 37, a, e parágrafo único).",
+    "w": "Impedimento é vínculo do juiz com o processo e tem rol taxativo; o juiz deve declará-lo de ofício e, se não o fizer, cabe exceção. Como o ato é inexistente, e não só anulável, precisa ser refeito. A banca troca 'inexistentes' por 'anuláveis' ou chama o caso de suspeição.",
+    "s": "Questão autoral · Aula 04 (art. 37 do CPPM)"
+   },
+   {
+    "q": "Certo ou errado? No CPPM, o parentesco que gera impedimento do juiz e o que gera sua suspeição alcançam, ambos, até o terceiro grau.",
+    "a": "Errado. No impedimento, até o 3º grau (art. 37); na suspeição do juiz, até o 2º grau (art. 38, c e d).",
+    "w": "Impedimento é vínculo com o processo e vai mais longe (3º grau); suspeição é vínculo com as partes (amizade, inimizade, dívida, conselho) e vai até o 2º grau. Atenção à exceção: na suspeição do membro do MP por demanda, o CPPM fala em até o 3º grau (art. 58, b). A banca iguala os graus.",
+    "s": "Questão autoral · Aula 04 (arts. 37 e 38 do CPPM)"
+   },
+   {
+    "q": "Ao saber que será citado, o réu vai à Auditoria e xinga o juiz. Depois alega que o juiz se tornou seu inimigo e pede o afastamento dele. Segundo o CPPM:",
+    "a": "A suspeição não pode ser declarada nem reconhecida, porque foi provocada pela própria parte (art. 41).",
+    "w": "É a suspeição provocada: a parte não pode fabricar o motivo para escolher o juiz. A regra vale também para membros do MP e servidores da Justiça Militar. As erradas tratam o caso como suspeição válida, como impedimento (atos inexistentes) ou entregam a decisão ao MPM, que não decide sobre suspeição do juiz.",
+    "s": "Questão autoral · Aula 04 (art. 41 do CPPM)",
+    "opcoes": [
+     "O juiz deve se declarar suspeito, porque a inimizade com a parte é causa de suspeição.",
+     "A suspeição não pode ser declarada nem reconhecida, porque foi provocada pela própria parte.",
+     "O juiz fica impedido, e os atos que praticar serão considerados inexistentes.",
+     "A suspeição só será reconhecida se o juiz representar criminalmente contra o réu.",
+     "Cabe ao MPM, como titular da ação penal, decidir se o juiz deve ser afastado."
+    ],
+    "correta": 1
+   },
+   {
+    "q": "Certo ou errado? O juiz divorciou-se e não teve filhos com a ex-esposa. Como a afinidade cessa com a dissolução do casamento, ele pode julgar o processo em que o ex-sogro é réu.",
+    "a": "Errado. Mesmo dissolvido o casamento sem descendentes, o juiz não funciona quando a parte for afim em 1º grau na linha reta (sogro, enteado) ou em 2º grau na colateral (cunhado) (art. 40).",
+    "w": "A regra geral é que a afinidade cessa com o fim do casamento; se houver descendentes, ela não cessa. Mas, mesmo sem filhos, os afins mais próximos continuam barrando o juiz. A banca para na regra geral e omite a ressalva.",
+    "s": "Questão autoral · Aula 04 (art. 40 do CPPM)"
+   },
+   {
+    "q": "O pai de um adolescente de 16 anos, vítima de lesão corporal grave praticada por militar, quer atuar no processo penal militar como assistente de acusação. Assinale a alternativa correta.",
+    "a": "Ele pode ser admitido enquanto não passar em julgado a sentença e recebe o processo no estado em que estiver (art. 62).",
+    "w": "O pai é representante legal do ofendido menor de 18 anos (art. 60). Não há assistente no IPM, só depois de instaurado o processo; quem admite é o juiz, ouvido o MPM, e da decisão que nega cabe recurso. O assistente não arrola testemunhas e, ao contrário do CPP comum, não apela da absolvição quando o MPM não recorre.",
+    "s": "Questão autoral · Aula 04 (arts. 60 a 65 do CPPM)",
+    "opcoes": [
+     "Ele pode ingressar já no inquérito policial militar, para acompanhar as diligências.",
+     "Como assistente, ele pode arrolar testemunhas próprias, além das indicadas pelo MPM.",
+     "Se o réu for absolvido e o MPM não apelar, o assistente pode interpor apelação supletiva.",
+     "A admissão depende do Ministério Público, que decide sem possibilidade de recurso.",
+     "Ele pode ser admitido até o trânsito em julgado da sentença e recebe o processo no estado em que estiver."
+    ],
+    "correta": 4
+   },
+   {
+    "q": "Certo ou errado? Um sargento de 20 anos, especialista em balística, pode ser nomeado perito no processo penal militar, desde que preste compromisso.",
+    "a": "Errado. Menores de 21 anos não podem ser peritos nem intérpretes (art. 52, d).",
+    "w": "Também não podem ser peritos quem está interditado para função pública, quem depôs no processo ou já opinou sobre o objeto e quem não tem habilitação ou idoneidade. A nomeação é livre pelo juiz, de preferência entre oficiais da ativa, e o compromisso é prestado a cada perícia. A banca troca 21 por 18 anos.",
+    "s": "Questão autoral · Aula 04 (art. 52 do CPPM)"
+   },
+   {
+    "q": "Um acusado é processado na Justiça Militar só pelo apelido, sem que se saiba o nome verdadeiro, mas sua identidade física é certa. Na execução da pena, descobre-se o nome. Segundo o CPPM:",
+    "a": "Faz-se a retificação por termo nos autos, a qualquer tempo, sem prejuízo da validade dos atos anteriores (art. 70).",
+    "w": "O que importa é a certeza sobre quem é a pessoa, não o nome. Por isso a falta de qualificação completa não retarda o processo nem anula atos. As erradas exigem identificação civil antes da denúncia, limitam a retificação à sentença ou condicionam a validade à concordância da defesa.",
+    "s": "Questão autoral · Aula 04 (art. 70 do CPPM)",
+    "opcoes": [
+     "O processo é nulo desde a denúncia, porque a qualificação completa é requisito essencial.",
+     "A ação penal não poderia ter sido proposta antes da identificação civil completa do acusado.",
+     "Faz-se a retificação por termo nos autos, a qualquer tempo, sem prejuízo da validade dos atos anteriores.",
+     "A retificação só é possível até a sentença; depois do trânsito em julgado, exige revisão criminal.",
+     "Os atos anteriores só permanecem válidos se a defesa concordar com a retificação."
+    ],
+    "correta": 2
+   },
+   {
+    "q": "O advogado constituído pelo réu abandona o processo sem justo motivo, às vésperas das alegações escritas. O juiz pode nomear logo um defensor dativo?",
+    "a": "Não. Primeiro intima o acusado para constituir novo defensor, se quiser; não sendo ele localizado, nomeia-se defensor público ou dativo (art. 71, § 8º).",
+    "w": "Nenhum acusado, ainda que ausente ou foragido, é processado sem defensor (art. 71), e ele tem o direito de escolher quem o defende. Para o STJ, nomear dativo sem intimar antes o réu gera nulidade absoluta. Desde a Lei 14.752/2023, o defensor só deixa o processo por justo motivo comunicado previamente ao juiz.",
+    "s": "Questão autoral · Aula 04 (art. 71 do CPPM)"
+   }
+  ]
  }
 ]
