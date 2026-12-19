@@ -329,6 +329,35 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
 }
 @media(max-width:365px){.count .vicon,.costa .vbtn .vicon{display:none}.ola .n{font-size:18px}.costa h2{font-size:20px}.costa .controles{gap:9px}.costa .vbtn{font-size:14px;padding-inline:8px}.costa .vlink{font-size:12px}.aba{font-size:11px}.vbox{width:32px}.vrow{gap:7px}}
 
+.m-hero h2{min-height:0}
+.m-summary,.m-stats{display:grid;grid-template-columns:1fr 1.45fr 1fr;margin:18px 0 22px;gap:14px}
+.m-summary>div,.m-stats>div{display:grid;align-content:start;gap:3px}
+.m-summary>div+div,.m-stats>div+div{border-left:1px solid var(--line);padding-left:clamp(10px,3vw,32px)}
+.m-summary b,.m-stats b{font-size:clamp(20px,3vw,29px);font-weight:850;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.m-summary small,.m-stats small,.m-tile small{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:0}
+.m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0}
+.m-tile{min-width:0;display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);padding:18px;border-radius:17px;border:1px solid var(--line);background:var(--surface);transition:border-color .15s}
+.m-tile:hover:enabled,.m-tile:focus-visible{border-color:var(--tom)}
+.m-tile:disabled{cursor:default}
+.m-tile>.vlinha{color:var(--tom);margin-bottom:5px}
+.m-tile b{font-size:17px;letter-spacing:-.4px}
+.m-tile small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-tile strong{font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}
+.m-bar{display:block;height:5px;border-radius:8px;background:var(--line);overflow:hidden;margin:4px 0}
+.m-bar i{display:block;height:100%;background:var(--tom,var(--gold));border-radius:inherit}
+.m-time,.m-field,.m-rank{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.m-time{padding:0 12px;border-radius:12px;background:var(--surface-2);flex-wrap:wrap;gap:5px}
+.m-time b,.m-rank b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.m-flag{margin-left:auto;font-size:13px;color:var(--muted)}.m-flag[aria-pressed=true]{color:var(--gold)}
+.m-field,.m-rank{padding:10px 0;border-top:1px solid var(--line)}
+.m-field input,.m-busca{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font:inherit;padding:10px;border-radius:9px}
+.m-field input{width:76px;margin-left:auto}.m-busca{width:100%}
+#m-evol{padding:20px;margin:0}#m-evol summary{cursor:pointer;font-weight:750;padding:12px 0}
+.m-stats{grid-template-columns:repeat(3,1fr)}.m-days{display:flex;align-items:flex-end;height:70px;gap:4px}
+.m-days i{flex:1;background:linear-gradient(to top,var(--gold) var(--alt),var(--line) var(--alt));height:100%;border-radius:4px}
+#m-evol .vmeta{margin:8px 0 18px}
+@media(max-width:820px){.m-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.m-tile{padding:14px}.m-tile b{font-size:15px}}
+@media(max-width:550px){.m-summary{grid-template-columns:1fr 1fr;gap:10px}.m-summary>div:nth-child(2){order:3;grid-column:1/-1;border:0;padding:0}.m-summary>div:nth-child(3){text-align:right}.m-summary small,.m-stats small,.m-tile small{font-size:12px}.m-tile{padding:12px;gap:4px}.m-tile b{font-size:14px}.m-time,.m-time button,.m-tile strong{font-size:12px}.m-stats{gap:6px}.m-stats b{font-size:17px}.m-hero .controles{gap:12px}.m-hero .vbtn{padding:9px 12px}.m-hero .vlink .vicon{display:none}.m-grid .vbox{width:34px;height:34px}}
 </style>
 </head>
 <body data-aba="hoje">
@@ -340,7 +369,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       <div><div class="n" id="ola-n">Bons estudos</div><div class="d" id="ola-data"></div></div>
       <div class="count"><svg class="vicon" aria-hidden="true"><use href="icons/icons.svg#calendar-days"/></svg><div class="big" id="countdown">–</div><div class="l">dias para a prova</div></div>
     </header>
-    <section class="card com-run" id="rv" aria-live="polite">
+    <section class="card com-run" id="rv" aria-live="off">
       <div id="rv-body"><p class="vazio">Carregando os cartões…</p></div>
       <span id="rv-sum" hidden></span><span id="st-hoje" hidden></span>
     </section>
@@ -363,6 +392,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   </section>
 
   <section class="tela" data-tela="evolucao"><h1 class="tit">Evolução</h1>
+    <section class="vpanel" id="m-evol"></section>
     <section class="card seq" id="seq">
       <div class="seq-h"><b>Sequência de estudo</b><span id="st-seq">0 dias seguidos</span></div>
       <div class="dias7" id="dias7"></div>
@@ -426,7 +456,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   const curto = t => t.replace(/^\d+(\.\d+)?\s*-\s*/, "").replace(/\s*\((junto|itens)[^)]*\)\s*$/, "");
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 
-  let D = null, B = {}, INT = [1, 7], IE = [1, 3, 7];
+  let D = null, B = {}, INT = [1, 7, 15, 30, 60], IE = [1, 3, 7];
   const escada = c => (c.e ? IE : INT); // cartões de erro revisam mais vezes
   let st = carregar();
   const runs = {};
@@ -550,8 +580,8 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
     return x === s.x ? s : { ...s, x };
   }
   function est(b, c) {
-    const L = escada(c);
     const s = st.c[`${b.id}|${c.k}`];
+    const L = s?.er && s.b!==b.data ? IE : escada(c);
     if (s) return pular({ ...s, L }, L);
     const f = new Set(b.feitas || []); let x = 0;
     while (x < L.length && f.has(L[x])) x++;
@@ -671,6 +701,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   function aba(nome, semRolar) {
     document.body.dataset.aba = nome;
     document.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-current", b.dataset.aba === nome ? "page" : "false"));
+    if(!semRolar&&D&&!document.body.dataset.modo&&st.dia?.data===HOJE()&&["hoje","evolucao"].includes(nome)){painel();resumo(restantesHoje());}
     if (!semRolar) window.scrollTo({ top: 0 });
     if (D && !document.body.dataset.modo && st.dia?.data !== HOJE()) lista();
   }
@@ -765,6 +796,8 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
     }
     h += `</div>`;
     box.innerHTML = h;
+    if(!r.fim)cronometro(box,r.missao??(r.esp?1:r.modo==="rev"?0:4),r.itens[r.k].b,r.limite);
+    else pararTempo();
     foco(alvo === "rv-body" ? "rev" : alvo === "fc-body" ? "foco" : "treino");
     box.querySelectorAll("[data-a]").forEach(el => el.onclick = ev => { ev.stopPropagation(); acao(alvo, el.dataset.a, el); });
     const cartao = $("cartao-" + alvo);
@@ -798,6 +831,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
     const modo = document.body.dataset.modo; if (!modo) return;
     const alvo = modo === "rev" ? "rv-body" : modo === "foco" ? "fc-body" : "tr-body";
     const r = runs[alvo]; if (!r) return;
+    if(clock?.pausa || e.target?.closest?.(".m-time,.m-flag"))return;
     const k = e.key;
     let a = null;
     if (k === "Escape") a = "sair";
@@ -810,10 +844,15 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
 
   function acao(alvo, a, el) {
     const r = runs[alvo], t = HOJE();
+    if(!r)return;
+    if(a==="sair"||a==="lista"||a==="fcvolta")pararTempo();
+    else if(clock?.pausa)return;
+    if(a==="continuar"){iniciarMissao(null,true);return;}
+    if(a==="extra"){iniciarMissao(r.missao);return;}
     if (a === "sair") { delete runs[alvo]; alvo === "rv-body" ? lista() : alvo === "fc-body" ? focoSair() : treinoInicio(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "fcvolta") { delete runs[alvo]; focoSair(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (a === "lista") { lista(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    if (a === "prox") { const id = st.dia.ids.find(i => !st.dia.feitos.includes(i)&&devidos(B[i],t).length); id ? iniciar("rv-body", "rev", B[id], devidos(B[id], t)) : lista(); return; }
+    if (a === "prox") { iniciarMissao(0); return; }
     if (a === "denovo") {
       const x=temas()[treinoAtual?.k];
       const cards=x?.cards.filter(y=>treinoAtual.ids.includes(idCard(y))&&!suspenso(y.b,y.c));
@@ -840,6 +879,10 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       return;
     }
     // Cartão que já voltou nesta sessão: só conta acertar; o calendário já foi ajustado no primeiro erro.
+    if(!item.rep && ["ok","du","no"].includes(a)){
+      localDia(t).vistos[idCard(item)]=r.missao??(r.esp?1:r.modo==="rev"?0:4);
+      pendente(t);
+    }
     if (r.esp && !item.rep && (a === "ok" || a === "du" || a === "no")) st.dia.esp = (st.dia.esp || 0) + 1;
     if (a === "ok" || a === "du" || a === "no") nuvemResposta(r, item, a);
     if (item.rep && (a === "ok" || a === "du" || a === "no")) {
@@ -886,7 +929,14 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   function avancar(alvo) {
     const r = runs[alvo];
     r.aberto = false; r.nota = null; r.k++;
+    tick();
+    if(r.missao!=null && r.limite && tempos(HOJE()).ms[r.missao]>=r.limite){
+      r.itens=r.itens.slice(0,r.k);
+    }
     if (r.k >= r.itens.length) {
+      if(r.auto && agenda().prox>=0){
+        pararTempo(); iniciarMissao(null,true);return;
+      }
       r.fim = true;
       if (r.modo === "foco") reforcoRegistrar(r);
       if (r.esp) {
@@ -909,11 +959,22 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   const ESTRELA = `<svg width="30" height="30" viewBox="0 0 24 24" fill="var(--on-gold)" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
   function fim(r) {
     const tent = r.ok + r.du + r.er, t = HOJE();
+    if(r.missao!=null){
+      const a=agenda(),h=st.h[t]||{ok:0,er:0},n=h.ok+h.er;
+      return `<div class="fim"><div class="fim-top"><div class="medalha">${ESTRELA}</div>
+        <h2>${a.prox<0?(a.feito>=a.alvo?"Missão concluída":"Tudo em dia"):"Etapa finalizada"}</h2>
+        <p>${n} respostas hoje · ${n?Math.round(100*h.ok/n):0}% de acertos</p></div>
+        <div class="placar"><div><b>${rel(a.hist.ms[0])}</b><span>D+1</span></div><div><b>${rel(a.feito)}</b><span>Complementar</span></div><div><b>${rel(a.hist.total)}</b><span>Total</span></div></div>
+        <p class="note">${h.er?"Erros e dúvidas voltam para recuperação.":"Seu progresso foi salvo."}</p>
+        <div class="fim-acoes">${a.prox>=0?'<button class="cta" data-a="continuar">Continuar missão</button>':""}
+        ${a.filas[r.missao].length?'<button class="cta sec" data-a="extra">Mais um lote desta etapa</button>':""}
+        <button class="cta sec" data-a="lista">Voltar ao início</button></div></div>`;
+    }
     const diaOk = r.alvo === "rv-body" && r.modo === "rev" && st.dia.ids.length && st.dia.ids.every(i => st.dia.feitos.includes(i));
     let tit, sub;
     if (r.modo === "foco") { tit = r.saiu ? "Assunto recuperado" : "Reforço feito"; sub = `${r.pct}% de acerto em ${esc(r.tema.nome)}`; }
     else if (r.esp) { const dia = st.dia.esp || 0; tit = dia >= META_ESP ? "Meta de hoje cumprida" : "Lote concluído"; sub = dia >= META_ESP ? `${dia} revisões espaçadas hoje` : `${Math.min(dia, META_ESP)} de ${META_ESP} revisões espaçadas hoje`; }
-    else if (diaOk) { tit = "Missão do dia cumprida"; sub = "Você revisou tudo o que estudou."; }
+    else if (diaOk) { tit = "Bloco concluído"; sub = "Confira as próximas etapas em Hoje."; }
     else if (r.alvo === "rv-body" && r.b) { tit = "Assunto revisado"; sub = esc(r.b.discNome + " · " + curto(r.b.topico)); }
     else { tit = "Treino concluído"; sub = plural(tent, "resposta", "respostas"); }
     let h = `<div class="fim"><div class="fim-top"><div class="medalha">${ESTRELA}</div><h2>${tit}</h2><p>${sub}</p></div>`;
@@ -1422,7 +1483,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       }
       if (novos) { salvar(); if (!Object.keys(runs).length && !focoPrep && !modal.open) { lista(); treinoInicio(); } }
     } catch (_) {}
-    enviar(); diagnostico(); progressoNuvem();
+    enviar(); diagnostico(); progressoNuvem(); sincronizarTempo(true);
   }
   // Diagnóstico por tópico calculado no banco (questões da planilha + cartões + caderno).
   async function diagnostico() {
@@ -1529,18 +1590,268 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
     }).join("");
     return `<div class="chart"><div class="ring"><svg viewBox="0 0 128 128">${arcos}</svg><div><b>${n-totais[0]}/${n}</b><small>avaliados</small></div></div><div class="legenda">${[3,2,1,0].map(i=>`<div><i style="background:var(--${tintas[i]})"></i>${estados[i]}<b>${totais[i]}</b></div>`).join("")}</div></div>`;
   }
+  // Missão do dia. O relógio mede estudo ativo, por dia, tema e aparelho.
+  const modos = ["D+1", "Revisão espaçada", "Recuperação", "Manutenção", "Treino livre"];
+  const cores = ["info", "gold", "no", "ok"];
+  const simbolos = ["book-open","layers-3","rotate-ccw","shield-check"];
+  const soma = ns => ns.reduce((a,b)=>a+b,0);
+  const rel = ms => {
+    const s=Math.floor(ms/1000);
+    return [Math.floor(s/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");
+  };
+  const plano = () => st.missao ||= {dias:{}, flags:{}, metas:[12,12,6],inicio:mais(HOJE(),-1)};
+  const fraco = k => !!plano().flags[k]?.valor;
+  const aparelho = () => plano().id ||= crypto.randomUUID();
+  const localDia = d => (plano().dias[d] ||= {})[aparelho()] ||= {ms:[0,0,0,0,0],temas:{},vistos:{},rev:0};
+  function tempos(d) {
+    const ms=[0,0,0,0,0], temas={}, vistos={};
+    for(const parte of Object.values(plano().dias[d]||{})){
+      parte.ms.forEach((v,i)=>ms[i]+=v);
+      for(const [k,v] of Object.entries(parte.temas))temas[k]=(temas[k]||0)+v;
+      Object.assign(vistos,parte.vistos);
+    }
+    return {ms,temas,vistos,total:soma(ms)};
+  }
+  function marcarFraco(k) {
+    plano().flags[k]={valor:!fraco(k),em:Date.now()};
+    pendente(); salvar();
+  }
+  // Cada dispositivo substitui apenas o próprio resumo. O histórico remoto nunca é somado duas vezes.
+  function pendente(d=HOJE()){
+    const p=localDia(d);
+    p.rev=Math.max(Date.now(),p.rev+1);
+    p.pendente=true;
+  }
+  let sincronizando=false, falhaTempo=false;
+  async function sincronizarTempo(ler=false){
+    if(!auth||sincronizando||!D||!navigator.onLine)return;
+    const uid=auth.uid,m=plano();
+    if(m.dono && m.dono!==uid)return;
+    m.dono=uid;
+    sincronizando=true;
+    try{
+      const linhas=[];
+      for(const [dia,partes] of Object.entries(m.dias)){
+        const p=partes[aparelho()];
+        if(!p?.pendente)continue;
+        const {ms,temas,vistos,rev}=p;
+        linhas.push({user_id:uid,dia,aparelho:aparelho(),dados:{ms,temas,vistos,rev,flags:m.flags,metas:m.metas,config:m.config||0,inicio:m.inicio}});
+      }
+      if(linhas.length){
+        await rest("missao_diaria?on_conflict=user_id,dia,aparelho",{method:"POST",body:linhas,headers:{Prefer:"resolution=merge-duplicates,return=minimal"}});
+        for(const l of linhas)if(localDia(l.dia).rev===l.dados.rev)localDia(l.dia).pendente=false;
+      }
+      if(ler){
+        const registros=await rest("missao_diaria?select=dia,aparelho,dados&order=dia.desc&limit=1000");
+        if(auth?.uid!==uid)return;
+        for(const {dia,aparelho:id,dados:p} of registros||[]){
+          if(!p||!Array.isArray(p.ms)||p.ms.length!==5||!p.ms.every(v=>Number.isFinite(v)&&v>=0)||!p.temas||!p.vistos)continue;
+          if(p.inicio && p.inicio<m.inicio)m.inicio=p.inicio;
+          const partes=m.dias[dia] ||= {};
+          if(!partes[id]||partes[id].rev<p.rev)partes[id]={ms:p.ms,temas:p.temas,vistos:p.vistos,rev:p.rev};
+          for(const [k,f] of Object.entries(p.flags||{}))if(f.em>(m.flags[k]?.em||0))m.flags[k]=f;
+          if(p.config>(m.config||0)&&p.metas?.length===3&&p.metas.every(v=>Number.isInteger(v)&&v>0&&v<=90)){
+            m.metas=p.metas;m.config=p.config;
+          }
+        }
+      }
+      falhaTempo=false;salvar();
+    }catch(_){falhaTempo=true;}
+    finally{sincronizando=false;}
+    if(ler&&!document.body.dataset.modo&&!modal.open)painel();
+  }
+  window.addEventListener("online",()=>sincronizarTempo(true));
+  // As filas são exclusivas. O primeiro contato pendente continua em D+1 mesmo após uma falta.
+  function agenda(t=HOJE()){
+    const filas=[[],[],[],[]], hist=tempos(t), T=temas(), ontem=mais(t,-1);
+    for(const b of D.blocos){
+      if(b.data>=t)continue;
+      const k=temaChave(b),x=T[k],nota=notaTema(x);
+      for(const c of b.cards){
+        const y={b,c},id=idCard(y),e=st.e[id],s=est(b,c),v=vence(s);
+        if(suspenso(b,c)||hist.vistos[id]!=null||s.u===t||e?.u===t)continue;
+        const idade=dias(e?.u||s.u||b.data,t);
+        const erro=s.b!==b.data&&s.er>0;
+        let i;
+        if(!s.u&&!s.x&&v<=t&&b.data>=(plano().inicio||ontem))i=0;
+        else if(erro&&s.x<s.L.length&&v>t)continue;
+        else if((erro&&v<=t)||fraco(k)||critico(x)||e?.er>e?.ok)i=2;
+        else if(v<=t)i=1;
+        else if(idade>=7&&(e?.ok||s.ok||s.x>=2))i=3;
+        else continue;
+        filas[i].push({...y,v,idade,ontem:b.data===ontem,nota:nota??100,prioridade:(erro&&v<=t?8:0)+(fraco(k)?4:0)+Math.min(3,e?.er||0)});
+      }
+    }
+    filas[0].sort((a,b)=>b.ontem-a.ontem||a.v.localeCompare(b.v));
+    filas[1].sort((a,b)=>a.v.localeCompare(b.v));
+    filas[2].sort((a,b)=>b.prioridade-a.prioridade||a.nota-b.nota||b.idade-a.idade);
+    filas[3].sort((a,b)=>b.idade-a.idade);
+    const metas=[0,...plano().metas.map(v=>v*60000)],alvo=soma(metas),feito=soma(hist.ms.slice(1,4));
+    // Redistribui apenas o saldo das filas vazias, sem deslocar metas já cumpridas.
+    const ativas=[1,2,3].filter(i=>filas[i].length);
+    const saldos=metas.map((n,i)=>Math.max(0,n-hist.ms[i]));
+    let extra=Math.max(0,alvo-feito-soma(ativas.map(i=>saldos[i])));
+    ativas.forEach((i,j)=>{const v=Math.ceil(extra/(ativas.length-j));metas[i]=Math.max(metas[i],hist.ms[i])+v;extra-=v;});
+    const prox=filas[0].length?0:feito>=alvo?-1:ativas.find(i=>hist.ms[i]<metas[i])??-1;
+    return {filas,hist,metas,alvo,feito,prox};
+  }
+  function iniciarMissao(i,auto=false){
+    const a=agenda();
+    if(i==null)i=a.prox;
+    const fila=a.filas[i];
+    if(!fila?.length)return lista();
+    const tema=temaChave(fila[0].b);
+    const itens=fila.filter(y=>temaChave(y.b)===tema).slice(0,LOTE);
+    const extra=i>0&&(a.feito>=a.alvo||a.hist.ms[i]>=a.metas[i]);
+    const limite=i&&!extra?Math.min(a.metas[i],a.hist.ms[i]+a.alvo-a.feito):0;
+    runs["rv-body"]={alvo:"rv-body",modo:"rev",missao:i,auto,limite,itens,k:0,ok:0,er:0,du:0,aberto:false,titulo:modos[i]};
+    passo("rv-body",true);
+  }
+  let clock=null;
+  function pararTempo(){
+    if(!clock)return;
+    tick();clock=null;salvar();sincronizarTempo();
+  }
+  function tick(){
+    if(!clock)return;
+    const z=clock,agora=performance.now(),delta=agora-z.ultimo;
+    z.ultimo=agora;
+    if(z.dia!==HOJE()){
+      clock=null;salvar();
+      if(modal.open)modal.close();
+      for(const k of Object.keys(runs))delete runs[k];
+      focoPrep=false;foco(null);aba("hoje");lista();return;
+    }
+    if(!z.pausa&&agora-z.ativo>=90000)z.pausa="Inatividade";
+    if(!z.pausa&&delta>0&&delta<4000){
+      const p=localDia(z.dia);
+      p.ms[z.i]+=delta;p.temas[z.k]=(p.temas[z.k]||0)+delta;pendente(z.dia);
+      if(agora-z.salvo>5000){salvar();z.salvo=agora;}
+    }
+    const el=$("m-clock");if(!el)return;
+    const n=tempos(z.dia).ms[z.i],fim=z.limite&&n>=z.limite;
+    el.textContent=rel(n)+(z.limite?" / "+rel(z.limite):"");
+    $("m-status").textContent=z.pausa|| (fim?"Meta atingida":modos[z.i]);
+    $("m-pause").textContent=z.pausa?"Retomar":"Pausar";
+    $("m-pause").setAttribute("aria-pressed",String(!!z.pausa));
+  }
+  function pausa(motivo){
+    if(!clock)return;
+    tick();if(!clock)return;
+    clock.pausa=motivo;clock.ativo=clock.ultimo=performance.now();tick();salvar();sincronizarTempo();
+  }
+  function cronometro(box,i,b,limite=0){
+    const k=temaChave(b),agora=performance.now(),anterior=clock?.pausa;
+    tick();
+    clock={i,k,dia:HOJE(),limite,ultimo:agora,ativo:agora,salvo:agora,pausa:anterior||null};
+    box.insertAdjacentHTML("afterbegin",`<div class="m-time"><span id="m-status"></span><b id="m-clock"></b><button id="m-pause" class="vlink">Pausar</button></div><button class="m-flag vlink" id="m-flag"></button>`);
+    $("m-pause").onclick=()=>pausa(clock?.pausa?null:"Em pausa");
+    const flag=()=>{$("m-flag").innerHTML=ic("flag")+(fraco(k)?"Assunto priorizado":"Priorizar assunto");$("m-flag").setAttribute("aria-pressed",String(fraco(k)));};
+    $("m-flag").onclick=()=>{marcarFraco(k);flag();};flag();tick();
+  }
+  setInterval(tick,500);
+  setInterval(()=>{if(clock&&!clock.pausa)sincronizarTempo();},30000);
+  for(const tipo of ["pointerdown","keydown","wheel","pointermove"])document.addEventListener(tipo,()=>{
+    if(clock)clock.ativo=performance.now();
+  },{passive:true,capture:true});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden&&clock&&!clock.pausa)pausa("Em pausa");
+    if(!document.hidden&&!clock&&auth&&D)sincronizarTempo(true);
+  });
+  window.addEventListener("pagehide",()=>{if(clock)pausa("Em pausa");});
+  function configurarMissao(){
+    abrirJanela("Metas diárias",`<p class="note">O D+1 é integral. As etapas sem cartões cedem seu tempo às demais.</p><form id="m-form">`+
+      plano().metas.map((v,j)=>`<label class="m-field">${modos[j+1]}<input required type="number" min="1" max="90" value="${v}"> min</label>`).join("")+
+      '<button class="vbtn">Salvar metas</button></form>');
+    $("m-form").onsubmit=e=>{
+      e.preventDefault();plano().metas=Array.from(e.target.querySelectorAll("input"),el=>el.valueAsNumber);
+      plano().config=Date.now();pendente();salvar();sincronizarTempo();modal.close();
+    };
+  }
+  function mapaDominio(){
+    const xs=Object.values(temas()).filter(x=>x.disponivel);
+    abrirJanela("Mapa de domínio",'<p class="note">Priorize um assunto para incluí-lo na Recuperação. A nota considera pelo menos 5 respostas no app ou 10 questões na planilha.</p><input class="m-busca" type="search" placeholder="Buscar assunto ou disciplina" aria-label="Buscar assunto" id="m-search"><div id="m-results"></div>');
+    const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    function desenhar(){
+      const q=norm($("m-search").value);
+      $("m-results").innerHTML=xs.filter(x=>norm(x.discNome+" "+x.nome).includes(q)).sort((a,b)=>Number(fraco(b.k))-Number(fraco(a.k))||(notaTema(a)??101)-(notaTema(b)??101)).map(x=>{
+        const n=notaTema(x);
+        const nivel=n==null?"Em diagnóstico":n<50?"Crítico":n<70?"Fraco":n<85?"Regular":"Bom";
+        return `<button class="vrow" data-priorizar="${esc(x.k)}" aria-pressed="${fraco(x.k)}">${ico("flag",fraco(x.k)?"gold":"muted")}<span>${esc(x.nome)}<small>${esc(x.discNome)} · ${nivel} · ${x.n} respostas no app</small><small>${fraco(x.k)?"Prioridade manual · remover":"Priorizar assunto"}</small></span><strong>${n==null?"—":percentual(n)+"%"}</strong></button>`;
+      }).join("")||'<p class="note">Nenhum assunto encontrado.</p>';
+      $("m-results").querySelectorAll("button").forEach(b=>b.onclick=()=>{marcarFraco(b.dataset.priorizar);desenhar();sincronizarTempo();});
+    }
+    $("m-search").oninput=desenhar;desenhar();
+  }
+  function evoluir(){
+    const t=HOJE(),dias30=Array.from({length:30},(_,j)=>mais(t,j-29)),totais=dias30.map(d=>tempos(d).total);
+    const max=Math.max(1,...totais),T=temas(),por={},disc={};
+    for(const d of dias30)for(const [k,v] of Object.entries(tempos(d).temas)){
+      por[k]=(por[k]||0)+v;
+      const nome=T[k]?.discNome||k.split("|")[0];disc[nome]=(disc[nome]||0)+v;
+    }
+    const ranking=(obj,nome)=>Object.keys(obj).sort((a,b)=>obj[b]-obj[a]).map(k=>`<div class="m-rank"><span>${esc(nome(k))}</span><b>${rel(obj[k])}</b></div>`).join("");
+    $("m-evol").innerHTML=`<div class="vlinha"><h2 class="vtitle">Tempo de estudo</h2><span class="vmeta">min : seg</span></div>
+      <div class="m-stats">${["Hoje","7 dias","30 dias"].map((s,j)=>`<div><small>${s}</small><b>${rel(soma(totais.slice(-[1,7,30][j])))}</b></div>`).join("")}</div>
+      <div class="m-days">${totais.map((n,j)=>`<i title="${br(dias30[j])} · ${rel(n)}" style="--alt:${100*n/max}%"></i>`).join("")}</div>
+      <div class="vlinha vmeta"><span>${br(dias30[0])}</span><span>${totais.filter(Boolean).length} dias ativos</span><span>Hoje</span></div>
+      <details><summary>Hoje por modalidade</summary>${ranking(tempos(t).ms,k=>modos[k])}</details>
+      <details><summary>Disciplinas · 30 dias</summary>${ranking(disc,k=>k)||"Sem sessões"}</details>
+      <details><summary>Assuntos · 30 dias</summary>${ranking(por,k=>T[k]?.nome||k)||"Sem sessões"}</details>
+      <p class="note">${falhaTempo?"Sincronização de tempo pendente.":!auth?"Tempo salvo neste aparelho. Entre na conta para sincronizar.":Object.values(plano().dias).some(partes=>Object.values(partes).some(p=>p.pendente))?"Tempo salvo no aparelho · envio pendente":"Tempo sincronizado"}</p>`;
+  }
+  function cabecalhoMissao(){
+    const a=agenda(),{filas,hist,feito,alvo,metas,prox}=a;
+    const n=filas[0].length,feitos=Object.values(hist.vistos).filter(i=>i===0).length;
+    const pct=Math.min(100,Math.floor(100*feito/alvo));
+    const encerrada=prox<0,temCartoes=filas.some(f=>f.length);
+    const titulo=encerrada?(feito>=alvo?"Missão concluída":"Tudo em dia"):n?"Comece pelo D+1":modos[prox];
+    const descricao=n?plural(n,"cartão pendente","cartões pendentes")+" · sem limite de tempo":encerrada?"Você pode continuar no treino livre.":"Próximo assunto · "+esc(curto(filas[prox][0].b.topico).split(";")[0]);
+    const h=st.h[HOJE()]||{ok:0,er:0};
+    return `<section class="costa m-hero"><div class="lado">${ic("target")} Missão do dia</div>
+      <h2>${titulo}</h2><p>${descricao}</p>
+      <div class="controles"><button class="vbtn" id="m-start">${ic("play")}${encerrada?"Treino livre":hist.total?"Continuar missão":"Iniciar missão"}</button>
+      <button class="vlink" id="m-settings">${ic("settings")} Metas</button></div></section>
+      <div class="m-summary"><div><small>Tempo total hoje</small><b>${rel(hist.total)}</b></div>
+      <div><small>Revisão complementar</small><b>${rel(feito)} <small>/ ${alvo/60000} min</small></b><div class="m-bar"><i style="width:${pct}%"></i></div></div>
+      <div><small>Acertos hoje</small><b>${h.ok} <small>/ ${h.ok+h.er}</small></b></div></div>
+      <div class="vlinha"><h2 class="vtitle">Etapas de hoje</h2><button class="vlink" id="m-free">Treino livre ${ic("arrow-right")}</button></div>
+      <div class="m-grid">${filas.map((f,i)=>{
+        const meta=i?metas[i]:n+feitos,valor=i?hist.ms[i]:feitos;
+        const label=i?rel(valor)+" / "+rel(meta):feitos+" / "+meta+" cartões";
+        const detalhe=f.length?esc(curto(f[0].b.topico).split(";")[0]):"Sem cartões pendentes";
+        return `<button class="m-tile" data-etapa="${i}" style="--tom:var(--${cores[i]})" ${f.length?"":"disabled"}>
+          <span class="vlinha">${ico(simbolos[i],cores[i])}${f.length?ic("chevron-right"):ic("check")}</span>
+          <b>${modos[i]}</b><small>${detalhe}</small>
+          <strong>${label}</strong><span class="m-bar"><i style="width:${meta?Math.min(100,100*valor/meta):0}%"></i></span>
+          <small>${i?plural(f.length,"disponível","disponíveis")+(valor>=meta?" · meta atingida":""):"Tempo · "+rel(hist.ms[0])}</small></button>`;
+      }).join("")}</div>
+      ${!temCartoes&&feito<alvo?'<p class="note">Todas as filas estão em dia. O tempo restante é opcional.</p>':""}
+      <div class="vlinha"><button class="vlink" id="m-map">${ic("flag")} Priorizar assuntos</button><button class="vlink" id="m-history">${ic("chart-column")} Meu tempo</button></div>`;
+  }
+  function ligarMissao(){
+    $("m-start").onclick=()=>agenda().prox<0?aba("treino"):iniciarMissao(null,true);
+    $("m-settings").onclick=configurarMissao;
+    $("m-free").onclick=()=>aba("treino");
+    $("m-map").onclick=mapaDominio;
+    $("m-history").onclick=()=>aba("evolucao");
+    document.querySelectorAll("[data-etapa]").forEach(el=>el.onclick=()=>iniciarMissao(+el.dataset.etapa));
+    evoluir();
+  }
+
   function painel(){
     if(!D || !st.dia || runs["rv-body"])return;
-    const xs=catalogo(),x=xs[0],t=HOJE(),hoje=st.dia;
+    const xs=catalogo(),x=xs[0],t=HOJE();
     const ult=[...Object.keys(st.h),...Object.values(st.c).map(s=>s.u).filter(Boolean)].sort().pop();
     if(!st.visita||st.visita!==t){
       st.leve=!!(st.visita||ult)&&dias(st.visita||ult,t)>=3;
       st.visita=t;salvar();
     }
-    const ids=hoje.ids.filter(id=>B[id]?.cards.some(c=>!suspenso(B[id],c)));
-    const pend=ids.filter(id=>devidos(B[id],t).length);
+    const ag=agenda();
+    const ids=[...new Set(ag.filas[0].map(y=>y.b.id))];
+    const pend=ids;
     const xsDia=st.leve?pend.slice(0,1):[...pend,...ids.filter(id=>!pend.includes(id))];
-    const filas=fila(t),primeiro=filas[0]?.b;
+    const filas=ag.filas[1],primeiro=filas[0]?.b;
     let h="";
     if(x){
       const n=x.p?.ids.length||Math.min(5,x.pool.length);
@@ -1552,23 +1863,25 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
         <div class="controles"><button class="vbtn" data-teste="${esc(x.k)}">${ic("play")}${x.p?"Continuar teste":esperar?"Testar de novo":"Testar memória"}</button><button class="vlink" id="escolher">Trocar assunto</button></div></section>`;
     }
     const linhas=xsDia.map((id,i)=>{
-      const b=B[id],n=devidos(b,t).length;
+      const b=B[id],n=ag.filas[0].filter(y=>y.b===b).length;
       return `<button class="vrow" ${i===0&&n?'id="rv-go"':""} data-bloco="${esc(id)}">${ico(n?"book-open":"check",n?b.bloco:"ok")}<span>${esc(curto(b.topico).split(";")[0])}<small>${esc(b.discNome)} · ${br(b.data)}</small></span><strong>${n?plural(n,"cartão","cartões"):"Refazer"}</strong></button>`;
     }).join("");
-    $("rv-body").innerHTML=h+`<div class="grade"><section><div class="vlinha"><h2>Blocos de hoje</h2><span class="vmeta">${st.leve?"Retomada leve":ids.length-pend.length+" de "+ids.length}</span></div>
-      <div class="vpanel">${linhas||'<p class="note">Último estudo em dia. A atualização está prevista para as 9h30.</p>'}
+    $("rv-body").innerHTML=cabecalhoMissao()+`<div class="grade"><section><div class="vlinha"><h2>Blocos de hoje</h2><span class="vmeta">${st.leve?"Retomada leve":plural(ids.length,"bloco pendente","blocos pendentes")}</span></div>
+      <div class="vpanel">${linhas||'<p class="note">D+1 em dia. Novos cartões aparecem após a atualização.</p>'}
       ${st.leve?'<button class="vlink" id="mais-blocos">Mostrar todos os blocos</button>':""}</div>
-      <h2>Revisões espaçadas</h2><div class="vpanel">${primeiro?`<button class="vrow" id="rv-lote">${ico("layers-3","info")}<span>${esc(curto(primeiro.topico).split(";")[0])}<small>${esc(primeiro.discNome)} · ${hoje.esp||0}/${META_ESP} hoje</small></span><strong>${hoje.esp>=META_ESP?"Extra":"Revisar"}</strong></button>`:'<p class="note">Nenhuma revisão espaçada pendente hoje.</p>'}</div></section>
+      <h2>Revisões espaçadas</h2><div class="vpanel">${primeiro?`<button class="vrow" id="rv-lote">${ico("layers-3","info")}<span>${esc(curto(primeiro.topico).split(";")[0])}<small>${esc(primeiro.discNome)} · próximo lote</small></span><strong>Revisar</strong></button>`:'<p class="note">Nenhuma revisão espaçada pendente hoje.</p>'}</div></section>
       <section><h2>Mapa de memória</h2><div class="vpanel mapa">${grafico(xs)}<button class="vlink" id="abrir-mapa">${ic("target")} Ver diagnóstico</button></div>
-      <div class="vpanel"><button class="vrow" id="erros-tema">${ico("rotate-ccw","gold")}<span>Erros e dúvidas<small>Praticar por assunto</small></span></button></div></section></div>`;
+      <div class="vpanel"><button class="vrow" id="erros-tema">${ico("rotate-ccw","gold")}<span>Erros e dúvidas<small>Praticar por assunto</small></span></button></div></section></div>`+h;
+    ligarMissao();
     $("escolher")?.addEventListener("click",()=>abrirTemas());
     $("mais-blocos")?.addEventListener("click",()=>{st.leve=false;salvar();painel()});
-    $("rv-lote")?.addEventListener("click",loteIniciar);
+    $("rv-lote")?.addEventListener("click",()=>iniciarMissao(1));
     $("abrir-mapa").onclick=()=>aba("foco");
     $("erros-tema").onclick=()=>abrirTemas("erros");
     $("rv-body").querySelectorAll("[data-bloco]").forEach(el=>el.onclick=()=>{
-      const b=B[el.dataset.bloco],cards=devidos(b,HOJE());
-      iniciar("rv-body",cards.length?"rev":"treino",b,cards.length?cards:b.cards.filter(c=>!suspenso(b,c)));
+      const b=B[el.dataset.bloco],cards=agenda().filas[0].filter(y=>y.b===b).map(y=>y.c);
+      if(!cards.length)return lista();
+      iniciar("rv-body","rev",b,cards);
     });
     $("mem-foco").innerHTML=`<div class="vpanel mapa">${grafico(xs)}<button class="vlink" id="todos-testes">Ver assuntos e correções</button></div>
       <p class="note">O mapa considera apenas os testes da Reconquista. Um resultado bom exige pelo menos três respostas corrigidas automaticamente e nenhuma falha. No vencimento, o assunto volta para reforço.</p>`;
@@ -1662,10 +1975,13 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       aberta?`<div class="vpanel">${esc(c.a)}<p class="note">${esc(c.w||"")}</p></div><div class="chips"><button class="chip" data-resp="no">Errei</button><button class="chip" data-resp="du">Dúvida</button><button class="chip" data-resp="ok">Lembrei</button></div>`:
       '<p class="note">Responda antes de conferir. A autoavaliação fica separada das questões.</p><button class="vbtn" id="revelar">Mostrar resposta</button>';
     abrirJanela("Reconquista · "+(i+1)+" de "+p.ids.length,h+escolha);
+    cronometro(modal,4,y.b);
     const marcar=(a,v=null)=>{
+      if(clock?.pausa)return;
       if(p.a.length!==i)return;
       p.a.push({id,a,v,auto:!!obj});
       if(p.a.length<p.ids.length){salvar();painel();pergunta(x,p);return}
+      pararTempo();
       const auto=p.a.filter(r=>r.auto),ok=auto.filter(r=>r.a==="ok").length;
       const falhas=p.a.filter(r=>r.a!=="ok").length,d=HOJE();
       const intervalo=falhas*2>=p.ids.length?1:falhas||auto.length<3?3:x.r?.prox<=d&&!x.r.falhas?15:7;
@@ -1732,7 +2048,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, legado: st.legado, memoria: st.memoria, v: 5 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, legado: st.legado, memoria: st.memoria, missao:st.missao, v: 6 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -1742,7 +2058,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; if(o.missao?.dias && o.missao?.flags && Array.isArray(o.missao.metas)){st.missao=o.missao;delete st.missao.id;} vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }
@@ -1759,16 +2075,16 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
   document.addEventListener("visibilitychange",()=>{
     if (!document.hidden && D && st.dia?.data!==HOJE() && !modal.open && !document.body.dataset.modo)lista();
   });
-  modal.addEventListener("close",()=>{if(D && !document.body.dataset.modo){lista();treinoInicio();}});
+  modal.addEventListener("close",()=>{if(!document.body.dataset.modo)pararTempo();if(D && !document.body.dataset.modo){lista();treinoInicio();}});
   document.querySelectorAll(".aba").forEach(b => b.onclick = () => aba(b.dataset.aba));
   if (matchMedia) matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", aplicarPref);
   resumo();
   fetch("data.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
-    D = d; INT = d.intervalos || INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
+    D = d; INT = d.intervalos?.length > 2 ? d.intervalos : INT; IE = d.intervalosErro || IE; B = Object.fromEntries(d.blocos.map(b => [b.id, b]));
     // Ponto de retorno local anterior à primeira abertura desta versão.
     try {
       const anterior=localStorage.getItem(CHAVE);
-      if(anterior && !localStorage.getItem(CHAVE+"-antes-v2"))localStorage.setItem(CHAVE+"-antes-v2",anterior);
+      if(anterior && !localStorage.getItem(CHAVE+"-antes-v3"))localStorage.setItem(CHAVE+"-antes-v3",anterior);
     } catch (_) {}
     migrar(); prepararBaralho(); vincularHistorico(); recuperarErros(); lista(); treinoInicio(); focoRender(); backup(); nuvemRender(); aparenciaRender(); if (auth) semearNuvem();
   }).catch(() => {

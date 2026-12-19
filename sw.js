@@ -1,4 +1,4 @@
-const CACHE = "revisao-pmpe-c920c1f0";
+const CACHE = "revisao-pmpe-07b44982";
 const BASE = ["icons/icons.svg", "icons/recife.svg", "icons/font.woff2", "./", "index.html", "data.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
