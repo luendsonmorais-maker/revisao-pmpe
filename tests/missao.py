@@ -61,6 +61,12 @@ with sync_playwright() as pw:
     page.click('#fechar-teste')
     page.click('#m-history')
     assert page.locator('#m-evol').is_visible()
+    page.click('.aba[data-aba=hoje]')
+    page.click('#m-start')
+    page.clock.run_for(92000)
+    assert 'Inatividade' in page.inner_text('#m-status')
+    page.click('#m-pause')
+    page.click('[data-a=sair]')
     assert not errors, errors
     browser.close()
     print('OK — missão diária, cronômetro, pausa, progresso, metas, prioridades e evolução.')

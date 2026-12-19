@@ -330,6 +330,10 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
 @media(max-width:365px){.count .vicon,.costa .vbtn .vicon{display:none}.ola .n{font-size:18px}.costa h2{font-size:20px}.costa .controles{gap:9px}.costa .vbtn{font-size:14px;padding-inline:8px}.costa .vlink{font-size:12px}.aba{font-size:11px}.vbox{width:32px}.vrow{gap:7px}}
 
 .m-hero h2{min-height:0}
+.m-time ~ .run{min-height:calc(100dvh - 156px)}
+.m-tile{grid-template-columns:minmax(0,1fr)}
+.m-time #m-status{font-weight:750;color:var(--gold)}
+.m-time button{flex-shrink:0}
 .m-summary,.m-stats{display:grid;grid-template-columns:1fr 1.45fr 1fr;margin:18px 0 22px;gap:14px}
 .m-summary>div,.m-stats>div{display:grid;align-content:start;gap:3px}
 .m-summary>div+div,.m-stats>div+div{border-left:1px solid var(--line);padding-left:clamp(10px,3vw,32px)}
@@ -1004,7 +1008,7 @@ body{padding-left:14px;padding-right:14px;padding-top:max(9px,env(safe-area-inse
     } else h += `<div class="caixa"><div class="eyebrow">O que volta amanhã</div>${volta}${amanha ? ` Amanhã: ${plural(amanha, "cartão", "cartões")} na revisão.` : ""}</div>`;
     h += `<div class="fim-acoes">`;
     if (r.alvo === "rv-body") {
-      const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
+      const tem = agenda().filas[0].length>0;
       h += tem ? `<button class="cta" data-a="prox" type="button">Próximo assunto</button><button class="cta sec" data-a="lista" type="button">Voltar ao início</button>` : `<button class="cta" data-a="lista" type="button">Voltar ao início</button>`;
     } else h += `<button class="cta" data-a="denovo" type="button">Treinar este assunto</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
     return h + `</div></div>`;

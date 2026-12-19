@@ -568,7 +568,7 @@
     } else h += `<div class="caixa"><div class="eyebrow">O que volta amanhã</div>${volta}${amanha ? ` Amanhã: ${plural(amanha, "cartão", "cartões")} na revisão.` : ""}</div>`;
     h += `<div class="fim-acoes">`;
     if (r.alvo === "rv-body") {
-      const tem = st.dia.ids.some(i => !st.dia.feitos.includes(i));
+      const tem = agenda().filas[0].length>0;
       h += tem ? `<button class="cta" data-a="prox" type="button">Próximo assunto</button><button class="cta sec" data-a="lista" type="button">Voltar ao início</button>` : `<button class="cta" data-a="lista" type="button">Voltar ao início</button>`;
     } else h += `<button class="cta" data-a="denovo" type="button">Treinar este assunto</button><button class="cta sec" data-a="sair" type="button">Sair do treino</button>`;
     return h + `</div></div>`;
