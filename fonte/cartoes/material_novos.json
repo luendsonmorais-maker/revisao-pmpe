@@ -2075,5 +2075,93 @@
     "s": "Questão autoral · Aula 05 (art. 81 do CPPM)"
    }
   ]
+ },
+ {
+  "disc": "DPPM",
+  "t": "8 - Do foro militar (junto com o 9, competência)",
+  "d": "2026-12-20",
+  "id": 73,
+  "ref": "Aula 06, págs. 3–19 (arts. 82 a 113 do CPPM: foro militar e competência)",
+  "p": [
+   "Foro militar: JMU julga militares e civis; JME só policiais e bombeiros militares, mas também as ações contra atos disciplinares.",
+   "Critérios (art. 85): de modo geral, lugar da infração, residência ou domicílio e prevenção; de modo especial, sede do lugar de serviço.",
+   "Aeronave: Auditoria do lugar do pouso após o crime (art. 90); crime no exterior: Auditoria da Capital da União (art. 91).",
+   "Separação obrigatória (art. 102): jurisdição militar x comum e militar x Juízo de Menores; facultativa (art. 106): tempo e lugar diferentes, excesso de acusados, outro motivo relevante.",
+   "Conflito de competência: STF se o STM for parte; STJ entre juízo militar de 1ª instância e juízo de outro tribunal; STM entre autoridades a ele subordinadas."
+  ],
+  "c": [
+   {
+    "q": "Um policial militar de Pernambuco e um civil, em conluio, praticam crimes conexos: o PM comete crime militar e o civil o auxilia. Onde cada um será julgado?",
+    "a": "O PM, na Justiça Militar estadual; o civil, na Justiça comum. A conexão não reúne os processos nesse caso (art. 102, a, CPPM).",
+    "w": "A Justiça Militar estadual não julga civil (CF, art. 125, § 4º), então há separação obrigatória entre a jurisdição militar e a comum. Na JMU seria diferente: o civil que comete crime militar conexo com militar federal pode ser julgado junto. A banca diz que a conexão atrai o civil para a JME.",
+    "s": "Questão autoral · Aula 06 (art. 102 do CPPM)"
+   },
+   {
+    "q": "Certo ou errado? O PM que, no mesmo contexto, comete um crime militar e um crime comum será julgado pelos dois na Justiça Militar estadual, por força da conexão.",
+    "a": "Errado. Pela Súmula 90 do STJ, a JME julga o crime militar e a Justiça comum julga o crime comum simultâneo.",
+    "w": "Ser militar não basta para atrair a Justiça Militar: o crime comum continua na Justiça comum, mesmo praticado junto com o militar. O STF já admitiu ações simultâneas na Justiça Federal e na JMU pelos mesmos fatos (caso do acidente aéreo da Gol), cada uma pelo seu crime. A banca usa a conexão para levar tudo ao foro militar.",
+    "s": "Questão autoral · Aula 06 (Súmula 90 do STJ)"
+   },
+   {
+    "q": "Um militar desvia material da unidade, de forma continuada, ao longo de meses, em território de duas circunscrições judiciárias militares. Como se fixa a competência?",
+    "opcoes": [
+     "Pelo lugar onde foi praticado o último ato de execução.",
+     "Pelo domicílio do acusado, já que o lugar da infração é incerto.",
+     "Por prevenção: é competente o juízo que primeiro praticar algum ato do processo ou medida a ele relativa, ainda que antes da denúncia.",
+     "Por designação do STM, que escolhe a Auditoria mais próxima da unidade.",
+     "Pelo juízo que primeiro receber a denúncia, sem levar em conta atos praticados durante o IPM."
+    ],
+    "correta": 2,
+    "a": "Por prevenção: o juízo que primeiro praticar algum ato do processo ou medida a ele relativa, ainda que anterior à denúncia (arts. 94 e 95, c, CPPM).",
+    "w": "Infração continuada ou permanente em duas ou mais jurisdições é hipótese expressa de prevenção. O ato que previne pode ser anterior à denúncia (uma medida no IPM, por exemplo), por isso a alternativa que despreza esses atos está errada. O último ato de execução é regra da tentativa, e o domicílio só entra quando o lugar é desconhecido.",
+    "s": "Questão autoral · Aula 06 (arts. 94 e 95 do CPPM)"
+   },
+   {
+    "q": "Certo ou errado? Aeronave militar decola de Recife rumo a Porto Alegre; após um crime a bordo, o comandante pousa em São Paulo. A competência é da Auditoria da circunscrição de Recife, de onde a aeronave partiu.",
+    "a": "Errado. É da Auditoria da circunscrição onde ocorreu o pouso após o crime, São Paulo (art. 90, CPPM).",
+    "w": "O ponto de partida só seria usado se o pouso ocorresse em lugar remoto ou distante que dificultasse as diligências, hipótese que a doutrina considera em desuso. A regra principal é o pouso depois do crime. A banca troca pouso por partida ou destino.",
+    "s": "Questão autoral · Aula 06 (art. 90 do CPPM)"
+   },
+   {
+    "q": "O comandante entende que o processo de um militar deve ser desaforado para garantir a segurança pessoal do acusado. A quem o pedido é dirigido, e o que acontece se for negado?",
+    "a": "Ao STM, que, se deferir, designa a Auditoria. Negado, o pedido pode ser renovado se surgir motivo superveniente.",
+    "w": "O desaforamento cabe no interesse da ordem pública, da Justiça ou da disciplina, pela segurança do acusado ou pela dificuldade de compor o Conselho (art. 109). Podem pedir os comandantes, o Conselho ou o juiz, o MPM e o acusado, e o STM ouve o procurador-geral se o pedido não for dele. A banca diz que o juiz da causa decide ou que a negativa é definitiva.",
+    "s": "Questão autoral · Aula 06 (art. 109 do CPPM)"
+   },
+   {
+    "q": "Um militar brasileiro, integrando força de paz no exterior, comete crime militar contra um colega de tropa. Em regra, onde será processado?",
+    "opcoes": [
+     "Em Auditoria da Capital da União.",
+     "Na Auditoria do domicílio do acusado no Brasil.",
+     "Na Auditoria da circunscrição da unidade de origem do acusado.",
+     "Na Justiça do país onde o crime ocorreu, por se tratar de crime fora do território nacional.",
+     "Originariamente no STM, por ter sido cometido em missão internacional."
+    ],
+    "correta": 0,
+    "a": "Em Auditoria da Capital da União, em Brasília (art. 91, CPPM).",
+    "w": "A lei penal militar tem extraterritorialidade incondicionada, então a Justiça brasileira julga o crime, e o CPPM concentra esses casos em Brasília. Domicílio e unidade de origem não são o critério, e o STM só julga originariamente por prerrogativa (oficial-general). Se o crime fosse só em parte no exterior, valeria o art. 92 (resultado ou último ato no Brasil).",
+    "s": "Questão autoral · Aula 06 (arts. 91 e 92 do CPPM)"
+   },
+   {
+    "q": "Certo ou errado? Reunidos por conexão os processos de 40 acusados presos, o juiz é obrigado a mantê-los num processo único, porque a conexão impõe a unidade do processo.",
+    "a": "Errado. O juiz pode separar os processos quando for excessivo o número de acusados, para não lhes prolongar a prisão (art. 106, b, CPPM).",
+    "w": "A separação facultativa (art. 106) cabe também por tempo e lugar diferentes ou por outro motivo relevante. A obrigatória (art. 102) só ocorre entre jurisdição militar e comum ou militar e Juízo de Menores. A banca troca “poderá” por “deverá” ou nega a faculdade do juiz.",
+    "s": "Questão autoral · Aula 06 (arts. 102 e 106 do CPPM)"
+   },
+   {
+    "q": "Uma Auditoria da Justiça Militar da União e uma vara da Justiça Federal se declaram, ao mesmo tempo, competentes para o mesmo fato. Quem decide o conflito?",
+    "opcoes": [
+     "O STM, por envolver juízo militar.",
+     "O STF, por envolver a Justiça Militar da União.",
+     "O TRF ao qual a vara federal está vinculada.",
+     "O juízo que primeiro praticou ato no processo, por prevenção.",
+     "O STJ, por ser conflito entre juízos vinculados a tribunais diferentes."
+    ],
+    "correta": 4,
+    "a": "O STJ, por ser conflito entre juízo militar de primeira instância e juízo vinculado a outro tribunal (CF, art. 105, I, d).",
+    "w": "O STM só decide conflitos entre autoridades a ele subordinadas, e o STF só entra quando o próprio STM é suscitante ou suscitado (CF, art. 102, I, o). O TRF não tem autoridade sobre a Auditoria, e a prevenção não resolve conflito positivo. É conflito positivo porque os dois se julgam competentes.",
+    "s": "Questão autoral · Aula 06 (art. 112 do CPPM e CF)"
+   }
+  ]
  }
 ]

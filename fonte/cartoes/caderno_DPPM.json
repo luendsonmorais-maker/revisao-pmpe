@@ -84,6 +84,166 @@
    "q": "PM do estado entra com ação para anular uma punição disciplinar. Item: \"A competência é do Conselho de Justiça da Justiça Militar da União.\" Certo ou errado?",
    "a": "Errado. É da Justiça Militar estadual, julgada pelo juiz de direito sozinho (CF, art. 125, §§ 4º e 5º). A JMU só julga crimes militares (CF, art. 124).",
    "w": "Só a Justiça Militar estadual tem competência cível, para ações contra atos disciplinares; quem julga é o juiz de direito singular, não o Conselho. A JMU não julga militar estadual nem matéria disciplinar. A banca troca estadual por União ou juiz por Conselho."
+  },
+  {
+   "t": "17 - Das nulidades e recursos em geral",
+   "d": "2026-12-18",
+   "x": "Aula 05, pág. 11",
+   "q": "Qual destas medidas NÃO é ação autônoma de impugnação no processo penal militar, ou seja, não abre um processo novo?",
+   "opcoes": [
+    "Habeas corpus.",
+    "Revisão criminal.",
+    "Mandado de segurança.",
+    "Correição parcial.",
+    "Habeas data."
+   ],
+   "correta": 3,
+   "a": "Correição parcial: é sucedâneo recursal, não ação autônoma. Abrem processo novo o HC, a revisão criminal, o MS, o habeas data, a ação rescisória e a representação para perda de graduação.",
+   "w": "Ação autônoma de impugnação inaugura uma relação processual nova; recurso e sucedâneo recursal correm dentro do mesmo processo. Por isso ficam de fora a correição parcial (sucedâneo), os embargos (recurso) e o conflito de competência (incidente). A banca mistura a correição parcial no rol das ações autônomas."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "Certo ou errado? O juiz cuja esposa depôs como testemunha no processo penal militar está impedido de atuar nele.",
+   "a": "Errado. Só impede se ELE PRÓPRIO depôs (art. 37, b, CPPM). Cônjuge ou parente até o 3º grau só impede se atuou como advogado, MP, autoridade policial, auxiliar da justiça ou perito (art. 37, a).",
+   "w": "O art. 37 separa duas situações: a do próprio juiz (que impede se ele foi testemunha ou exerceu qualquer daquelas funções) e a do cônjuge ou parente (que só impede nas funções listadas, sem incluir a de testemunha). A banca estende a hipótese da testemunha ao cônjuge."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "O juiz da Auditoria, antes de assumir o cargo, como comandante, deu a parte oficial do crime que agora vai julgar. Essa situação é caso de:",
+   "opcoes": [
+    "Impedimento, porque ele atuou no fato antes da ação penal.",
+    "Suspeição, por ter dado parte oficial do crime.",
+    "Nenhum afastamento, porque a parte oficial é mero ato administrativo.",
+    "Impedimento, e os atos que praticar serão inexistentes.",
+    "Incompatibilidade, que só o MPM pode arguir."
+   ],
+   "correta": 1,
+   "a": "Suspeição (art. 38, e, CPPM), não impedimento.",
+   "w": "Impedimento é vínculo com o processo, com o rol do art. 37 e a frase “não poderá exercer jurisdição”; suspeição é vínculo com as partes (art. 38), e a parte oficial do crime está nesse rol. Por isso as alternativas de impedimento (inclusive a dos atos inexistentes) estão erradas, e a parte oficial não é irrelevante. A banca joga a hipótese no art. 37."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "Certo ou errado? No CPPM, o acusado só pode indicar defensor sem procuração no ato da citação.",
+   "a": "Errado. Basta indicá-lo no interrogatório ou em qualquer outra fase, por termo nos autos (art. 71, § 1º, CPPM). O defensor nomeado pode ser trocado a todo tempo (§ 2º).",
+   "w": "A regra protege o direito de escolher o próprio defensor: a indicação é simples, por termo, e pode vir em qualquer momento. O interrogatório é a ocasião típica porque o acusado está diante do juiz. A banca troca “interrogatório” por “citação” e diz que o dativo não pode ser substituído."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "O advogado constituído quer deixar a defesa no meio do processo penal militar. Pela redação atual do CPPM, o que ele precisa fazer?",
+   "a": "Ter justo motivo e comunicá-lo antes ao juiz; sem isso, responde por infração disciplinar (art. 71, § 6º, CPPM, Lei 14.752/2023).",
+   "w": "A Lei 14.752/2023 trocou o texto antigo (“motivo imperioso, a critério do juiz”) e revogou os §§ 5º e 7º. Hoje o critério é o justo motivo comunicado previamente, e a sanção é disciplinar. A banca pode reproduzir a redação antiga como se ainda valesse."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "Certo ou errado? O ofendido que também responde como acusado no mesmo processo pode habilitar-se como assistente de acusação, desde que o MPM concorde.",
+   "a": "Errado. Só pode ser assistente se for absolvido por sentença transitada em julgado, e daí em diante (art. 64, CPPM).",
+   "w": "Enquanto for réu, ele tem interesse em se defender, o que é incompatível com ajudar a acusação. Por isso a lei exige a absolvição definitiva, e só a partir dela ele atua como assistente. A concordância do MPM não supre essa condição; a banca troca o trânsito em julgado por simples absolvição ou pela anuência do MP."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "Admitido o assistente de acusação, verifica-se que a presença dele torna impedido o escrivão do processo. O que o juiz faz?",
+   "a": "Cassa a admissão do assistente (art. 68, CPPM).",
+   "w": "Entre manter o assistente e preservar a imparcialidade do juiz, do MP ou do escrivão, o CPPM fica com a imparcialidade: sai o assistente, não o servidor. A pegadinha é dizer que se substitui o escrivão ou que o processo é anulado."
+  },
+  {
+   "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
+   "d": "2026-12-18",
+   "q": "Uma alternativa de CPPM afirma que algo ocorre “em nenhum caso” ou “sempre”. O que você faz antes de marcá-la?",
+   "a": "Procura a exceção no artigo: palavra absoluta na alternativa costuma esconder um “salvo”.",
+   "w": "A lei processual militar é cheia de ressalvas (salvo, exceto, ressalvado), e a banca as apaga para criar a alternativa errada. Lembrar de uma única exceção já derruba o “nunca” ou o “sempre”."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Policial militar da ativa comete crime militar e não se sabe em que lugar. Qual é o foro competente?",
+   "opcoes": [
+    "O da unidade onde ele serve.",
+    "O do domicílio do acusado.",
+    "O do juízo que primeiro tomou conhecimento do fato, por prevenção.",
+    "O do lugar onde o crime foi descoberto.",
+    "O da residência da vítima."
+   ],
+   "correta": 0,
+   "a": "O da unidade onde ele serve (art. 96, CPPM), não o domicílio, porque o art. 93 ressalva o art. 96.",
+   "w": "Lugar conhecido define a competência (art. 88). Desconhecido, o militar da ativa vai para a sede do lugar de serviço; o domicílio só vale para o inativo (e, na JMU, para o civil), e a prevenção não se aplica ao militar da ativa, salvo entre auditorias da mesma sede. A banca oferece o domicílio por ser a regra geral do art. 93."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Certo ou errado? Na tentativa de crime militar, como não houve consumação, a competência é fixada pelo domicílio do acusado.",
+   "a": "Errado. Na tentativa, vale o lugar do último ato de execução (art. 88, CPPM), nunca o domicílio.",
+   "w": "A tentativa tem lugar certo: onde a execução parou. O domicílio é critério subsidiário, só usado quando não se conhece o lugar da infração. A banca usa a falta de resultado para empurrar o candidato para o domicílio."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Certo ou errado? Dois soldados são acusados, em coautoria, do mesmo furto no alojamento do quartel: é caso de conexão.",
+   "a": "Errado. É continência: duas ou mais pessoas acusadas da MESMA infração (art. 100, a, CPPM). Conexão exige duas ou mais infrações (art. 99).",
+   "w": "O critério é contar as infrações: uma só, com vários autores (ou uma conduta com vários resultados), é continência; duas ou mais, ligadas entre si, é conexão. Nas duas pode haver vários agentes, e é isso que a banca usa para confundir."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "PM, em serviço, comete lesão corporal (crime militar) contra um civil. Quem julga na Justiça Militar estadual?",
+   "a": "O juiz de direito, sozinho (CF, art. 125, § 5º). Os demais crimes militares vão para o Conselho de Justiça.",
+   "w": "A vítima civil desloca o julgamento do colegiado de oficiais para o juiz togado; se fosse crime doloso contra a vida de civil, iria ao júri. A banca coloca o Conselho de Justiça julgando crime militar contra civil."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Um sargento da PM é denunciado por crime militar contra a administração militar, sem vítima civil. Quem o julga na Justiça Militar estadual?",
+   "opcoes": [
+    "O Conselho Especial de Justiça.",
+    "O juiz de direito, sozinho.",
+    "O Tribunal do Júri.",
+    "O Tribunal de Justiça Militar, originariamente.",
+    "O Conselho Permanente de Justiça."
+   ],
+   "correta": 4,
+   "a": "O Conselho Permanente de Justiça: graduado é praça. O Conselho Especial julga oficiais (CF, art. 125, § 5º).",
+   "w": "Sem vítima civil, o crime militar é do Conselho de Justiça, e não do juiz singular. Praça (inclusive o graduado, como o sargento) vai ao Conselho Permanente; oficial, ao Especial. A banca troca os conselhos por achar que “sargento” é posto de comando."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "x": "Aula 06, q. 11",
+   "q": "Certo ou errado? O PM processado por crime militar que é excluído da corporação durante o processo passa a ser julgado pela Justiça comum.",
+   "a": "Errado. A exclusão no curso do processo não tira o caso da Justiça Militar.",
+   "w": "O que importa é a condição de militar no momento do crime: era militar da ativa quando o praticou, e o crime continua militar. A banca usa a perda da condição de militar para deslocar a competência."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Certo ou errado? Concedido o desaforamento, cessado o motivo que o justificou, o processo retorna automaticamente ao foro de origem.",
+   "a": "Errado. Em regra o processo não volta; o reaforamento só se admite em caso excepcional (art. 109, CPPM; Aula 06, pág. 17).",
+   "w": "O desaforamento é medida grave, e a volta não é automática: além de cessar o motivo, é preciso haver óbice ao andamento no foro atual. A banca diz que o fim do motivo devolve o processo por si só."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Certo ou errado? Havendo crimes conexos em lugares diferentes, com penas diferentes, prevalece o juízo que primeiro conheceu de um deles, por prevenção.",
+   "a": "Errado. Prevalece o lugar do crime de pena mais grave (art. 101, II, a, CPPM); a prevenção só vale nos demais casos.",
+   "w": "A ordem é: pena mais grave; se iguais, o lugar com maior número de infrações (alínea b); só então a prevenção (alínea c). A banca põe a prevenção em primeiro lugar."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Os processos foram reunidos por conexão no juízo do crime mais grave, e o juiz absolve o réu justamente desse crime. Ele deve remeter os demais ao juízo de origem?",
+   "a": "Não. Continua competente para os demais (art. 104, CPPM).",
+   "w": "Reunidos os processos, a absolvição ou a desclassificação do crime que atraiu a competência não a desfaz: é a perpetuação, que evita idas e vindas. A banca diz que, absolvido do crime prevalente, o processo deve ser devolvido."
+  },
+  {
+   "t": "8 - Do foro militar (junto com o 9, competência)",
+   "d": "2026-12-20",
+   "q": "Numa lista longa de questões, você percebe que respondeu de forma diferente a duas questões iguais. O que fazer nas próximas listas?",
+   "a": "Fazer uma pausa no meio da lista: as q. 21 e 25 eram iguais e você respondeu diferente.",
+   "w": "Respostas diferentes para a mesma questão indicam cansaço, não falta de conteúdo. Uma pausa curta no meio da lista mantém a atenção na leitura do enunciado."
   }
  ]
 }
