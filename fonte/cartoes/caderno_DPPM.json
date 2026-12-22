@@ -244,6 +244,57 @@
    "q": "Numa lista longa de questões, você percebe que respondeu de forma diferente a duas questões iguais. O que fazer nas próximas listas?",
    "a": "Fazer uma pausa no meio da lista: as q. 21 e 25 eram iguais e você respondeu diferente.",
    "w": "Respostas diferentes para a mesma questão indicam cansaço, não falta de conteúdo. Uma pausa curta no meio da lista mantém a atenção na leitura do enunciado."
+  },
+  {
+   "t": "2 - Da polícia judiciária militar",
+   "d": "2026-12-07",
+   "q": "Certo ou errado? Durante o IPM, a polícia judiciária militar só pode recorrer a órgãos militares; para exames da polícia civil, depende de ordem do juiz.",
+   "a": "Errado. Requisitar à polícia civil e às repartições técnicas civis as pesquisas e exames necessários ao IPM é atribuição da própria polícia judiciária militar (art. 8º, “g”, CPPM).",
+   "w": "A PJM pode requisitar diretamente, sem passar pelo juiz, porque a apuração precisa de perícias que a caserna nem sempre tem. A banca põe um “só” ou uma autorização judicial que a lei não exige."
+  },
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-07",
+   "q": "O IPM sobre um furto no quartel foi arquivado. Meses depois surgem provas novas de que um terceiro, não investigado, participou do fato. O que é correto afirmar?",
+   "a": "Pode ser instaurado novo inquérito, pois o arquivamento não impede outro IPM diante de novas provas sobre o fato, o indiciado ou terceira pessoa (art. 25, CPPM).",
+   "opcoes": [
+    "Nada pode ser feito, porque o arquivamento do IPM faz coisa julgada material.",
+    "Só o mesmo encarregado pode reabrir o inquérito arquivado, por despacho nos autos.",
+    "Pode ser instaurado novo inquérito, pois o arquivamento não impede outro IPM diante de novas provas sobre o fato, o indiciado ou terceira pessoa.",
+    "O novo IPM só pode alcançar o antigo indiciado, nunca terceira pessoa.",
+    "O novo inquérito depende de a punibilidade já estar extinta pela prescrição."
+   ],
+   "correta": 2,
+   "w": "O arquivamento do IPM é provisório: provas novas autorizam outro inquérito, inclusive sobre terceiro. Só não cabe se houver caso julgado ou extinção da punibilidade, que são justamente as exceções; por isso a alternativa da prescrição inverte a regra. A banca diz que o arquivamento “impede” nova investigação ou a limita ao antigo indiciado."
+  },
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-07",
+   "q": "Num IPM em que o indiciado é um capitão PM, quem pode ser designado escrivão?",
+   "a": "Um segundo-tenente: com indiciado oficial, o escrivão é 2º ou 1º tenente (art. 11, CPPM).",
+   "opcoes": [
+    "Um capitão, do mesmo posto do indiciado.",
+    "Um primeiro-sargento.",
+    "Um subtenente.",
+    "Um segundo-tenente.",
+    "Um suboficial."
+   ],
+   "correta": 3,
+   "w": "Com indiciado oficial, o escrivão é 2º ou 1º tenente; sargento, subtenente ou suboficial só servem quando o indiciado não é oficial. Capitão é o posto preferido para encarregado, não para escrivão: a banca mistura as duas funções."
+  },
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-07",
+   "q": "Certo ou errado? A autoridade que delegou a instauração do IPM, se discordar da solução do encarregado, só pode remeter os autos ao MPM, sem dar ela mesma outra solução.",
+   "a": "Errado. Ela pode avocar o IPM e dar solução diferente (art. 22, § 2º, CPPM). O que não pode é arquivá-lo (art. 24).",
+   "w": "A delegação não tira o poder de quem delegou: discordando, ela avoca e decide de outro modo. O limite é outro: nenhuma autoridade militar arquiva IPM, nem se concluir que não houve crime. A banca troca “avocar” por “arquivar” ou nega o poder de avocar."
+  },
+  {
+   "t": "3 - Do inquérito policial militar",
+   "d": "2026-12-07",
+   "q": "Um PM investigado em IPM por uso de força letal em serviço é citado e não constitui defensor no prazo. O que acontece?",
+   "a": "A instituição a que ele pertencia na época do fato é intimada e tem 48 horas para indicar um defensor (art. 16-A, § 2º, CPPM; no CPP, art. 14-A).",
+   "w": "São dois prazos de 48 horas: o primeiro é do investigado, contado da citação; esgotado, a instituição da época do fato é intimada e ganha mais 48 horas. A banca troca a instituição da época do fato pela atual ou manda nomear defensor dativo de imediato."
   }
  ]
 }

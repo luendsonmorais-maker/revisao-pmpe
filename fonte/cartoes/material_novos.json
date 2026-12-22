@@ -2163,5 +2163,93 @@
     "s": "Questão autoral · Aula 06 (art. 112 do CPPM e CF)"
    }
   ]
+ },
+ {
+  "disc": "RL",
+  "t": "2 - Lógica de argumentação",
+  "d": "2026-12-21",
+  "id": 74,
+  "ref": "Aula 02, págs. 4–34 (equivalências e negações lógicas)",
+  "p": [
+   "Contrapositiva: p → q ≡ ~q → ~p (inverte e nega os dois). p → q NÃO equivale a ~p → ~q nem a q → p.",
+   "Condicional em disjunção: p → q ≡ ~p ∨ q; e disjunção em condicional: p ∨ q ≡ ~p → q (nega o 1º, mantém o 2º).",
+   "A condicional só tem duas equivalentes: outra condicional (~q → ~p) ou um “ou” (~p ∨ q); nunca um “e”.",
+   "De Morgan: ~(p ∧ q) ≡ ~p ∨ ~q; ~(p ∨ q) ≡ ~p ∧ ~q (nega as duas e troca o conectivo).",
+   "Negação da condicional: ~(p → q) ≡ p ∧ ~q (mantém o 1º, troca por “e”, nega o 2º). Não confundir com a equivalente."
+  ],
+  "c": [
+   {
+    "q": "Um colega afirma que “Se o PM está de serviço, então está fardado” equivale a “Se o PM não está de serviço, então não está fardado”. Ele está certo? Qual é a equivalente correta na forma de condicional?",
+    "a": "Não. A equivalente é a contrapositiva: “Se o PM não está fardado, então não está de serviço” (~q → ~p).",
+    "w": "Na contrapositiva se invertem as posições e se negam os dois termos. Só negar sem inverter (~p → ~q) não garante nada: o PM de folga pode estar fardado. É o erro mais explorado pelas bancas.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Certo ou errado? “Se o laudo saiu, então o IPM foi concluído” pode ser escrita, sem mudar o sentido lógico, como “O laudo não saiu e o IPM foi concluído”.",
+    "a": "Errado. A forma com conectivo equivalente é “O laudo não saiu OU o IPM foi concluído” (p → q ≡ ~p ∨ q).",
+    "w": "A condicional só tem duas equivalentes: a contrapositiva (outra condicional) e o “ou” com o primeiro termo negado. Uma conjunção (“e”) nunca é equivalente a uma condicional. A banca mantém a negação certa e troca só o conectivo.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Qual alternativa é logicamente equivalente a “Se a denúncia foi recebida, então o réu foi citado”?",
+    "a": "“A denúncia não foi recebida ou o réu foi citado.” (p → q ≡ ~p ∨ q)",
+    "opcoes": [
+     "A denúncia foi recebida e o réu foi citado.",
+     "Se a denúncia não foi recebida, então o réu não foi citado.",
+     "Se o réu foi citado, então a denúncia foi recebida.",
+     "A denúncia não foi recebida ou o réu foi citado.",
+     "A denúncia foi recebida ou o réu não foi citado."
+    ],
+    "correta": 3,
+    "w": "Nega-se o primeiro termo, troca-se o “se…então” pelo “ou” e mantém-se o segundo. A alternativa B só nega sem inverter (~p → ~q); a C só inverte (q → p, a recíproca); a E equivale justamente à recíproca (q → p). Nenhuma delas tem a mesma tabela-verdade da original.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Certo ou errado? “A viatura está abastecida ou a patrulha não sai” equivale a “Se a viatura não está abastecida, então a patrulha não sai”.",
+    "a": "Certo. p ∨ q ≡ ~p → q: nega-se o primeiro termo, troca-se o “ou” pelo “se…então” e mantém-se o segundo (aqui, “a patrulha não sai”).",
+    "w": "É a volta da transformação da condicional em disjunção. O segundo termo já vem negado e continua como está; só o primeiro é negado. A banca costuma negar também o segundo termo (“então a patrulha sai”), o que torna o item errado.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Qual é a negação de “O policial usa o colete ou não sai para a ronda”?",
+    "a": "“O policial não usa o colete e sai para a ronda.” (~(p ∨ ~q) ≡ ~p ∧ q)",
+    "opcoes": [
+     "O policial não usa o colete e sai para a ronda.",
+     "O policial não usa o colete ou sai para a ronda.",
+     "O policial usa o colete e não sai para a ronda.",
+     "Se o policial não usa o colete, então não sai para a ronda.",
+     "O policial não usa o colete e não sai para a ronda."
+    ],
+    "correta": 0,
+    "w": "Para negar o “ou”, negam-se as duas partes e troca-se o “ou” pelo “e”; a dupla negação de “não sai” vira “sai”. A B nega as partes mas mantém o “ou”; a E esquece a dupla negação; a D é uma EQUIVALENTE da frase original, não a negação.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Certo ou errado? A negação de “O sargento chegou e o tenente saiu” é “O sargento não chegou e o tenente não saiu”.",
+    "a": "Errado. A negação é “O sargento não chegou OU o tenente não saiu” (~(p ∧ q) ≡ ~p ∨ ~q).",
+    "w": "Pela lei de De Morgan, negar o “e” exige negar as duas partes E trocar o conectivo por “ou”. Basta uma das partes ser falsa para a conjunção cair; por isso a negação é um “ou”. A banca nega as duas partes e mantém o “e”.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Sabe-se que não é verdade que “o preso fugiu e o portão estava aberto”. Com base nisso, é correto afirmar:",
+    "a": "“Se o preso fugiu, então o portão não estava aberto.” (~(f ∧ a) ≡ ~f ∨ ~a ≡ f → ~a)",
+    "opcoes": [
+     "O preso não fugiu e o portão não estava aberto.",
+     "O preso fugiu ou o portão estava aberto.",
+     "Se o preso não fugiu, então o portão estava aberto.",
+     "O preso fugiu e o portão não estava aberto.",
+     "Se o preso fugiu, então o portão não estava aberto."
+    ],
+    "correta": 4,
+    "w": "Negando a conjunção por De Morgan, obtém-se “não fugiu ou o portão não estava aberto” (~f ∨ ~a); transformando o “ou” em condicional (nega o primeiro, mantém o segundo), chega-se a f → ~a. A A troca o “ou” por “e”; a D é só um dos cenários possíveis, não uma consequência; a C equivale a “fugiu ou estava aberto”, que nada tem a ver com a frase.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Certo ou errado? A negação de “Se o soldado faltou, então foi punido” é “Se o soldado faltou, então não foi punido”.",
+    "a": "Errado. A negação é “O soldado faltou e não foi punido” (~(p → q) ≡ p ∧ ~q).",
+    "w": "A condicional só é falsa quando o antecedente é verdadeiro e o consequente falso; a negação descreve exatamente esse caso, com “e”. Negar a condicional nunca resulta em outra condicional. A banca mantém o “se…então” e só nega o segundo termo.",
+    "s": "Questão autoral · Aula 02"
+   }
+  ]
  }
 ]
