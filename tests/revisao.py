@@ -104,6 +104,8 @@ with sync_playwright() as pw:
       sessao(); sessao(); check(st.foco[0].s.length===1,'mesmo dia');
       st.foco[0].s[0].d='2026-12-17'; sessao(); check(st.foco.length===1,'dia seguinte');
       st.foco[0].s=[{d:'2026-12-16',pct:80}]; sessao();
+      check(st.foco.length===1 && st.foco[0].pq,'fraco em questões não sai só com cartões');
+      st.foco[0].pq=false; st.foco[0].s=[{d:'2026-12-16',pct:80}]; sessao();
       check(st.foco.length===0,'dois dias');
     }""")
     page.evaluate("""k => {localStorage.clear();localStorage.setItem('revisao-pmpe-v2',

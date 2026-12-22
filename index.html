@@ -831,6 +831,8 @@ const Estudo = (() => {
   const CHAVE = perfil.chave+"-v2", ANTIGA = perfil.chave+"-v1";
   const LOTE=perfil.lote, PROVA=perfil.prova, RETA=perfil.reta;
   const APOS = "9999-12-31";    // cartão aposentado: só volta por diagnóstico (erro, foco) ou na reta final
+  const RETA_MAX = 60;          // teto diário de cartões que voltam na reta final
+  const FOCO_Q = { n: 10, pct: 80 }; // questões novas para sair do foco quando a fraqueza veio das questões
   const FOCO_MAX = 3;           // assuntos em foco ao mesmo tempo
   const MOTIVOS = ["Pede decoreba de artigo ou lei", "Resposta errada", "Pergunta confusa", "Não cai na prova", "Outro problema"];
   const $ = id => document.getElementById(id);
@@ -972,10 +974,10 @@ const Estudo = (() => {
   function est(b, c) {
     const s = st.c[`${b.id}|${c.k}`];
     const L = s?.er && s.b!==b.data ? IE : escada(c);
-    if (s) return pular({ ...s, L }, L);
+    if (s) return pular({ ...s, L, k: `${b.id}|${c.k}` }, L);
     const f = new Set(b.feitas || []); let x = 0;
     while (x < L.length && f.has(L[x])) x++;
-    return pular({ b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L }, L);
+    return pular({ b: b.data, x, u: null, ok: 0, er: 0, novo: 1, L, k: `${b.id}|${c.k}` }, L);
   }
   // Revisão por diagnóstico: passada a escada, o cartão se aposenta. Erro nunca acertado no app ainda precisa de uma checagem.
   function vence(s) {
@@ -988,8 +990,32 @@ const Estudo = (() => {
       return minimo > previsto ? minimo : previsto;
     }
     if (L === IE && !(s.ok > 0)) return mais(s.b, L[L.length - 1]);
-    if (HOJE() >= RETA && !(s.u && s.u >= RETA)) return RETA;
+    if (HOJE() >= RETA && !(s.u && s.u >= RETA)) return retaFinal()[s.k] || APOS;
     return APOS;
+  }
+  // Reta final: em vez de voltar tudo no mesmo dia, os aposentados são repartidos até três dias antes da prova.
+  // Ordem: assunto fraco em questões, cartão que você erra, outros críticos, em atenção e, por fim, o resto.
+  // O plano é refeito a cada dia só com o que falta; se atrasar, a cota sobe até RETA_MAX e o menos urgente fica de fora.
+  function retaFinal() {
+    const t = HOJE();
+    if (st.reta && st.reta.d === t) return st.reta.t;
+    const plano = { d: t, t: {} }, ultimo = mais(PROVA, -3);
+    st.reta = plano; // evita recalcular dentro do próprio cálculo
+    if (t > ultimo) return plano.t;
+    const lista_ = [];
+    for (const x of Object.values(temas())) {
+      const nota = notaTema(x) ?? 85, base = porQuestoes(x) ? 0 : critico(x) ? 2 : nota < 85 ? 3 : 4;
+      for (const { b, c } of x.cards) {
+        const s = est(b, c), e = st.e[s.k];
+        if (suspenso(b, c) || s.x < s.L.length || (s.L === IE && !(s.ok > 0))) continue; // ainda na escada
+        if ((s.u && s.u >= RETA) || (e && e.u >= RETA)) continue; // já visto na reta final
+        lista_.push({ k: s.k, p: e && e.er > e.ok ? Math.min(base, 1) : base, nota });
+      }
+    }
+    lista_.sort((a, b) => a.p - b.p || a.nota - b.nota || (a.k < b.k ? -1 : 1));
+    const faltam = dias(t, ultimo) + 1, cota = Math.min(RETA_MAX, Math.ceil(lista_.length / faltam));
+    lista_.forEach((y, i) => { const n = Math.floor(i / cota); if (n < faltam) plano.t[y.k] = mais(t, n); });
+    return plano.t;
   }
   function etapaHoje(s) {
     const L = s.L || INT;
@@ -1441,7 +1467,7 @@ const Estudo = (() => {
     if (r.modo === "foco") {
       if (r.extra) h += `<p class="note">Treino extra. Aguarde o intervalo entre os reforços válidos.</p>`;
       if (r.saiu) h += `<div class="caixa"><div class="eyebrow" style="color:var(--ok)">Saiu do foco</div>Você atingiu pelo menos 80% em dois reforços consecutivos com intervalo de pelo menos dois dias.</div>`;
-      h += `<div class="caixa"><div class="eyebrow">Agora a parte que mais conta</div>Resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã.</div>`;
+      h += `<div class="caixa"><div class="eyebrow">Agora a parte que mais conta</div>Resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã.${r.pq ? ` Este assunto sai do foco com ${FOCO_Q.n} questões novas e ${FOCO_Q.pct}% de acerto.` : ""}</div>`;
       return h + `<div class="fim-acoes"><button class="cta" data-a="fcvolta" type="button">Voltar ao foco</button></div></div>`;
     }
     const amanha = D.blocos.reduce((s, b) => s + devidos(b, mais(t, 1)).length, 0);
@@ -1712,7 +1738,10 @@ const Estudo = (() => {
     for (const x of Object.values(T)) {
       x.n = x.ok + x.er; x.pct = x.n ? 100 * x.ok / x.n : null;
       const q = dg[x.k];
-      if (q) { x.qn = q.n; x.qpct = q.n && q.ac != null ? 100 * q.ac / q.n : q.pct; }
+      if (q) {
+        x.qn = q.n; x.qpct = q.n && q.ac != null ? 100 * q.ac / q.n : q.pct;
+        if (q.ac != null) { x.qt = q.n; x.qac = q.ac; aplicarBase(x, (st.focoBase || {})[x.k]); }
+      }
       x.disponivel = x.cards.some(y => !suspenso(y.b, y.c));
     }
     return T;
@@ -1724,16 +1753,53 @@ const Estudo = (() => {
     const arredondado = Math.round(v * 10) / 10;
     return ([70, 85].some(c => v < c && arredondado >= c) ? arredondado - 0.1 : arredondado).toLocaleString("pt-BR");
   };
+  // Assunto recuperado: daí em diante a nota usa só as questões que provaram a recuperação e as seguintes.
+  function aplicarBase(x, z) { if (z && x.qt > z.n) { x.qn = x.qt - z.n; x.qpct = 100 * (x.qac - z.ac) / x.qn; } }
+  const porQuestoes = x => x.qn >= 10 && x.qpct < 70;
   const critico = x => (x.n >= 5 && x.pct < 70) || x.rep >= 2 || (x.qn >= 10 && x.qpct < 70);
   function focoAtualizar(T) {
     const t = HOJE();
     st.foco = (st.foco || []).filter(f => T[f.k]?.disponivel);
     st.focoFeito = st.focoFeito || {};
-    const cand = Object.values(T).filter(x => critico(x) && x.disponivel && !st.foco.some(f => f.k === x.k) && !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14))
-      .sort((a, b) => (notaTema(a) ?? 100) - (notaTema(b) ?? 100) || b.rep - a.rep);
-    while (st.foco.length < FOCO_MAX && cand.length) st.foco.push({ k: cand.shift().k, desde: t, s: [] });
+    st.focoBase = st.focoBase || {};
+    // Fraqueza que veio das questões só se resolve com questões novas; acertar cartões não basta.
+    for (const f of [...st.foco]) {
+      const x = T[f.k];
+      if (porQuestoes(x)) f.pq = true;
+      if (!f.pq || x.qt == null) continue;
+      const nv = questoesNovas(f, x);
+      if (!nv.fecha) continue;
+      st.foco = st.foco.filter(z => z !== f);
+      st.focoBase[f.k] = { n: nv.base.n, ac: nv.base.ac, d: t, r: `${nv.ac} de ${nv.n}` };
+      st.focoFeito[f.k] = t;
+      aplicarBase(x, st.focoBase[f.k]);
+    }
+    const cand = Object.values(T).filter(x => critico(x) && x.disponivel && !st.foco.some(f => f.k === x.k) && (porQuestoes(x) || !(st.focoFeito[x.k] && dias(st.focoFeito[x.k], t) < 14)))
+      .sort((a, b) => porQuestoes(b) - porQuestoes(a) || (notaTema(a) ?? 100) - (notaTema(b) ?? 100) || b.rep - a.rep);
+    for (const x of cand) {
+      if (st.foco.length >= FOCO_MAX) {
+        // Fraco em questões passa à frente de um foco de cartões que ainda não começou.
+        const i = porQuestoes(x) ? st.foco.map(f => !f.pq && !f.s.length).lastIndexOf(true) : -1;
+        if (i < 0) break;
+        st.foco.splice(i, 1);
+      }
+      const f = { k: x.k, desde: t, s: [] };
+      if (porQuestoes(x)) { f.pq = true; if (x.qt != null) questoesNovas(f, x); }
+      st.foco.push(f);
+    }
+    st.foco.sort((a, b) => !!b.pq - !!a.pq);
     salvar();
     return Object.values(T).filter(x => critico(x) && x.disponivel && !st.foco.some(f => f.k === x.k)).length;
+  }
+  // Guarda o total de questões a cada mudança e avalia o trecho mais recente com pelo menos 10 questões.
+  function questoesNovas(f, x) {
+    if (!f.q || x.qt < f.q[f.q.length - 1].n) f.q = [{ d: HOJE(), n: x.qt, ac: x.qac }];
+    const u = f.q[f.q.length - 1];
+    if (u.n !== x.qt || u.ac !== x.qac) f.q.push({ d: HOJE(), n: x.qt, ac: x.qac });
+    let z = f.q[0];
+    for (let i = f.q.length - 1; i >= 0; i--) if (x.qt - f.q[i].n >= FOCO_Q.n) { z = f.q[i]; break; }
+    const n = x.qt - z.n, ac = x.qac - z.ac, pct = n ? 100 * ac / n : null;
+    return { n, ac, pct, base: z, fecha: n >= FOCO_Q.n && pct >= FOCO_Q.pct };
   }
   let focoPrep = false;
   function focoSair() { focoPrep = false; if (!runs["rv-body"] && !runs["tr-body"]) foco(null); focoRender(); }
@@ -1754,6 +1820,7 @@ const Estudo = (() => {
     if (semDados.length) h += `<p class="note">Sem respostas ou questões registradas em ${semDados.length} assuntos.</p>`;
     const externos = todos.filter(x => !x.disponivel && x.qn >= 10 && x.qpct < 85).sort((a,b) => a.qpct - b.qpct);
     if (externos.length) h += `<div class="card pad"><b>Revisar com questões</b><p class="note">Sem cartões disponíveis. Resolva questões novas e registre o resultado na planilha.</p><ul>${externos.map(x => `<li>${esc(x.disc)} · ${esc(x.nome)} — ${percentual(x.qpct)}% em ${x.qn} questões</li>`).join("")}</ul></div>`;
+    for (const [k, z] of Object.entries(st.focoBase)) if (z.d === t && T[k]) h += `<div class="caixa"><div class="eyebrow" style="color:var(--ok)">Recuperado nas questões</div>${esc(T[k].nome)}: ${z.r} questões novas certas. Saiu do foco.</div>`;
     for (const f of st.foco) {
       const x = T[f.k], ult = f.s.length ? f.s[f.s.length - 1].d : null, cedo = ult && dias(ult, t) < 7;
       const v = notaTema(x);
@@ -1762,8 +1829,12 @@ const Estudo = (() => {
       h += `<div class="foco-card"><div class="fh"><b>EM FOCO</b><span>${f.s.length ? `reforço ${f.s.length + 1}` : `desde ${br(f.desde)}`}</span></div><h3>${esc(x.discNome)} · ${esc(x.nome)}</h3>`;
       if (v !== null) h += `<div class="metr"><div class="l"><span>Acerto ${esc(fonte)}</span><b>${percentual(v)}%</b></div><div class="barra"><i style="width:${v}%;--c:var(--no)"></i><span class="alvo" title="meta 80%"></span></div></div>`;
       else if (x.rep) h += `<p class="note">${plural(x.rep, "erro do caderno que você ainda repete", "erros do caderno que você ainda repete")} no app.</p>`;
+      if (f.pq && x.qt != null) {
+        const nv = questoesNovas(f, x);
+        h += `<p class="note"><b>Para sair do foco:</b> ${FOCO_Q.n} questões novas com ${FOCO_Q.pct}% de acerto. ${nv.n ? `Até agora: ${nv.ac} de ${nv.n} (${percentual(nv.pct)}%).` : "Nenhuma registrada ainda."}</p>`;
+      }
       if (f.s.length) h += `<p class="note">Reforços: ${f.s.map(r => `${r.pct}% (${br(r.d)})`).join(" · ")}</p>`;
-      h += `<div class="passos"><div><b>1</b>Reler erros</div><div><b>2</b>${nCards} cartões</div><div><b>3</b>Questões</div></div>`;
+      h += `<div class="passos"><div><b>1</b>Reler erros</div><div><b>2</b>${nCards} cartões</div><div><b>3</b>${f.pq ? `${FOCO_Q.n}+ questões` : "Questões"}</div></div>`;
       h += `<button class="cta${cedo ? " sec" : ""}" data-fc="${esc(f.k)}" type="button">${cedo ? `Reforçar de novo (o ideal é ${br(mais(ult, 7))})` : "Começar reforço"}</button></div>`;
     }
     const filaF = todos.filter(x => x.disponivel && !st.foco.some(f => f.k === x.k)).map(x => ({ x, v: notaTema(x) })).filter(z => z.v !== null && z.v < 85).sort((a, b) => a.v - b.v).slice(0, 6);
@@ -1772,7 +1843,7 @@ const Estudo = (() => {
       for (const { x, v } of filaF) h += `<div class="ff"><span>${esc(x.nome)}</span><div class="barra"><i style="width:${v}%;--c:${critico(x) ? "var(--no)" : "var(--gold)"}"></i></div><span>${percentual(v)}%</span></div>`;
       h += `</div></div>`;
     }
-    h += `<p class="note">No máximo ${FOCO_MAX} assuntos por vez, um reforço por semana em cada. Para sair do foco, alcance pelo menos 80% em dois reforços consecutivos com intervalo mínimo de dois dias. Só a primeira sessão do dia conta.</p>`;
+    h += `<p class="note">No máximo ${FOCO_MAX} assuntos por vez, um reforço por semana em cada. Assunto fraco em questões só sai com questões novas registradas na planilha, que chegam na atualização diária. Assunto fraco só nos cartões sai com pelo menos 80% em dois reforços consecutivos, com intervalo mínimo de dois dias; só a primeira sessão do dia conta.</p>`;
     $("fc-body").innerHTML = h;
     $("fc-body").querySelectorAll("[data-fc]").forEach(el => el.onclick = () => reforcoPrep(el.dataset.fc));
     focoTeaser(T);
@@ -1824,7 +1895,8 @@ const Estudo = (() => {
     }
     f.s.push({ d: HOJE(), pct: r.pct });
     const ult = f.s.slice(-2);
-    if (ult.length === 2 && dias(ult[0].d, ult[1].d) >= 2 && ult.every(z => z.pct >= 80)) { st.foco = st.foco.filter(z => z !== f); st.focoFeito[f.k] = HOJE(); r.saiu = true; }
+    if (f.pq) r.pq = true;
+    else if (ult.length === 2 && dias(ult[0].d, ult[1].d) >= 2 && ult.every(z => z.pct >= 80)) { st.foco = st.foco.filter(z => z !== f); st.focoFeito[f.k] = HOJE(); r.saiu = true; }
     salvar();
   }
 
@@ -2575,7 +2647,7 @@ const Estudo = (() => {
       <div class="btns"><button class="btn primary" id="bk-copiar" type="button">Copiar backup</button>${navigator.share ? '<button class="btn" id="bk-share" type="button">Compartilhar</button>' : ""}</div>
       <p class="note" style="margin-top:14px">Restaurar a partir de um backup:</p><textarea id="bk-txt" placeholder="PMPE1:…" aria-label="Texto do backup"></textarea>
       <p class="erro" id="bk-erro">${msg || ""}</p><div class="btns"><button class="btn" id="bk-rest" type="button">Restaurar</button></div>`;
-    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, rep: st.rep, legado: st.legado, memoria: st.memoria, missao:st.missao, v: 7 }); };
+    const texto = () => { st.bk = HOJE(); salvar(); return enc({ c: st.c, h: st.h, e: st.e, cad: st.cad, rec: st.rec, foco: st.foco, focoFeito: st.focoFeito, focoBase: st.focoBase, rep: st.rep, legado: st.legado, memoria: st.memoria, missao:st.missao, v: 7 }); };
     $("bk-copiar").onclick = () => { copiar(texto(), null, $("bk-copiar")); backupSum(); };
     if ($("bk-share")) $("bk-share").onclick = () => { navigator.share({ title: "Backup Revisão PMPE", text: texto() }).catch(() => {}); backupSum(); };
     $("bk-txt").oninput = () => { $("bk-erro").textContent = ""; };
@@ -2585,7 +2657,7 @@ const Estudo = (() => {
       let o; try { o = dec(v); } catch (_) { o = null; }
       if (!o || !o.c) { $("bk-erro").textContent = "Esse texto não é um backup válido."; return; }
       if ($("bk-rest").dataset.conf !== "1") { $("bk-rest").dataset.conf = "1"; $("bk-rest").textContent = "Confirmar: substituir meu progresso"; return; }
-      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; if(o.missao?.dias && o.missao?.flags){st.missao=o.missao;delete st.missao.id;} vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
+      st.c = o.c; st.h = o.h || {}; st.e = o.e || {}; st.cad = o.cad || {}; st.rec = o.rec || {}; st.foco = o.foco || []; st.focoFeito = o.focoFeito || {}; st.focoBase = o.focoBase || {}; st.reta = null; st.rep = o.rep || {}; st.legado = o.legado || {}; st.memoria = o.memoria; if(o.missao?.dias && o.missao?.flags){st.missao=o.missao;delete st.missao.id;} vincularHistorico(); semear(st); st.dia = null; salvar(); lista(); backup("Progresso restaurado.");
       $("bk-erro").style.color = "var(--ok)";
     };
   }
