@@ -150,8 +150,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Notícia, crônica e receita são tipos textuais.\" Certo?",
-    "a": "Errado. São gêneros textuais. Os tipos são poucos: narrar, descrever, dissertar, instruir (injuntivo).",
+    "q": "Item de prova: \"Notícia, crônica e receita são gêneros textuais, e não tipos textuais.\" Certo?",
+    "a": "Certo. Os tipos são poucos: narrar, descrever, dissertar, instruir (injuntivo).",
     "w": "O tipo se define pela finalidade e pela estrutura. O gênero é a forma concreta em que o texto circula. Um mesmo gênero pode misturar tipos.",
     "s": "Aula 10",
     "chave": "ba3d2af6"
@@ -215,9 +215,9 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Para Lassalle, a Constituição é a decisão política fundamental do povo.\" Certo?",
-    "a": "Errado. Essa é a visão de Schmitt (sentido político). Para Lassalle, a Constituição é a soma dos fatores reais de poder (sentido sociológico).",
-    "w": "Lassalle: a Constituição escrita que não reflete o poder real é só uma \"folha de papel\". Kelsen: sentido jurídico, norma pura que fundamenta o ordenamento. A banca troca os autores.",
+    "q": "Item de prova: \"Para Lassalle, a Constituição escrita que não corresponde aos fatores reais de poder não passa de uma folha de papel.\" Certo?",
+    "a": "Certo. É o sentido sociológico: a Constituição é a soma dos fatores reais de poder.",
+    "w": "Lassalle é o sentido sociológico; Schmitt, o político (decisão política fundamental); Kelsen, o jurídico (norma pura). A banca troca os autores.",
     "s": "Aula 00",
     "chave": "04a4682b"
    },
@@ -559,9 +559,9 @@
     "chave": "ad8986fe"
    },
    {
-    "q": "Item de prova: \"No IPM é obrigatório assegurar contraditório e ampla defesa.\" Certo?",
-    "a": "Errado. O IPM é procedimento investigativo, sem contraditório e ampla defesa.",
-    "w": "Como o inquérito comum, ele só reúne elementos para a denúncia. Para a prova objetiva, o sistema processual adotado é o acusatório.",
+    "q": "Item de prova: \"Por ser procedimento investigativo, o IPM dispensa contraditório e ampla defesa.\" Certo?",
+    "a": "Certo. O IPM só reúne elementos para a denúncia.",
+    "w": "Como o inquérito comum, ele não acusa nem julga; a defesa plena vem na ação penal. A banca erra o item quando torna o contraditório obrigatório no IPM.",
     "s": "Aula 00",
     "chave": "9da73aaa"
    },
@@ -682,8 +682,8 @@
     "chave": "492a657b"
    },
    {
-    "q": "Item de prova: \"Pelo princípio do terceiro excluído, uma proposição não pode ser verdadeira e falsa ao mesmo tempo.\" Certo?",
-    "a": "Errado. Isso é o princípio da não contradição. O terceiro excluído diz que ela é V ou F, sem terceira opção.",
+    "q": "Item de prova: \"Pelo princípio da não contradição, uma proposição não pode ser verdadeira e falsa ao mesmo tempo.\" Certo?",
+    "a": "Certo. Já o terceiro excluído diz que ela é V ou F, sem terceira opção.",
     "w": "Os três princípios: identidade, não contradição e terceiro excluído. A banca troca as definições entre eles.",
     "s": "Aula 00",
     "chave": "6a6f9097"

@@ -60,16 +60,19 @@
   {
    "t": "4 - Da ação penal militar",
    "d": "2026-12-08",
-   "q": "Questão de ação penal militar pede a alternativa INCORRETA. O que você faz antes de ler as alternativas?",
-   "a": "Marca o comando (INCORRETA) antes de ler. Você errou de novo por não fazer isso (já tinha acontecido em 07/12).",
-   "w": "Quem sabe a matéria marca a primeira alternativa certa e erra a questão. Sublinhar o comando muda a pergunta que você faz a cada item: \"isto está errado?\". Com dois erros iguais seguidos, é hábito a corrigir, não falta de estudo."
+   "q": "Certo ou errado? Um civil que presenciou um crime militar pode levar ao Ministério Público informações sobre o fato e a autoria, para provocar a ação penal.",
+   "a": "Certo. Qualquer pessoa pode fazer isso, no exercício do direito de representação (art. 33, CPPM).",
+   "w": "A ação penal militar continua pública e quem denuncia é só o Ministério Público. O particular apenas provoca, indicando o fato, a autoria e os elementos de convicção. A banca confunde essa comunicação com queixa ou limita o direito à vítima ou ao militar.",
+   "chave": "e4b40a4b",
+   "x": "CPPM"
   },
   {
    "t": "7 - Da denúncia",
    "d": "2026-12-08",
-   "q": "Item de prova: \"No CPPM, o prazo para oferecer denúncia é de 10 dias com o acusado preso e de 30 dias com ele solto.\" Certo ou errado?",
-   "a": "Errado. São 5 dias com o acusado preso e 15 dias com ele solto, contados do recebimento dos autos (art. 79, CPPM); são os mesmos números do CPP.",
-   "w": "Aqui o CPPM não dobra nada: denúncia é 5/15 nos dois códigos. Quem dobra é o prazo do inquérito (10/30 no CPP, 20/40 no IPM). A banca mistura os prazos do inquérito com os da denúncia."
+   "q": "Item de prova: \"No CPPM, o prazo para oferecer denúncia é de 5 dias com o acusado preso e de 15 dias com ele solto, os mesmos do CPP.\" Certo ou errado?",
+   "a": "Certo. O prazo conta do recebimento dos autos (art. 79, CPPM).",
+   "w": "Aqui o CPPM não dobra nada: denúncia é 5/15 nos dois códigos. Quem dobra é o prazo do inquérito (10/30 no CPP, 20/40 no IPM). A banca mistura os prazos do inquérito com os da denúncia.",
+   "chave": "ac08b94b"
   },
   {
    "t": "7 - Da denúncia",
@@ -140,9 +143,10 @@
   {
    "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
    "d": "2026-12-18",
-   "q": "Certo ou errado? O ofendido que também responde como acusado no mesmo processo pode habilitar-se como assistente de acusação, desde que o MPM concorde.",
-   "a": "Errado. Só pode ser assistente se for absolvido por sentença transitada em julgado, e daí em diante (art. 64, CPPM).",
-   "w": "Enquanto for réu, ele tem interesse em se defender, o que é incompatível com ajudar a acusação. Por isso a lei exige a absolvição definitiva, e só a partir dela ele atua como assistente. A concordância do MPM não supre essa condição; a banca troca o trânsito em julgado por simples absolvição ou pela anuência do MP."
+   "q": "Certo ou errado? O ofendido que também é acusado no mesmo processo só pode ser assistente depois de absolvido por sentença transitada em julgado.",
+   "a": "Certo. E só atua daí em diante (art. 64, CPPM).",
+   "w": "Enquanto for réu, ele tem interesse em se defender, o que é incompatível com ajudar a acusação. Por isso a lei exige a absolvição definitiva, e só a partir dela ele atua como assistente. A concordância do MPM não supre essa condição; a banca troca o trânsito em julgado por simples absolvição ou pela anuência do MP.",
+   "chave": "fce59618"
   },
   {
    "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
@@ -154,9 +158,11 @@
   {
    "t": "5 - Do processo penal militar em geral (junto com o 6, juiz, auxiliares e partes)",
    "d": "2026-12-18",
-   "q": "Uma alternativa de CPPM afirma que algo ocorre “em nenhum caso” ou “sempre”. O que você faz antes de marcá-la?",
-   "a": "Procura a exceção no artigo: palavra absoluta na alternativa costuma esconder um “salvo”.",
-   "w": "A lei processual militar é cheia de ressalvas (salvo, exceto, ressalvado), e a banca as apaga para criar a alternativa errada. Lembrar de uma única exceção já derruba o “nunca” ou o “sempre”."
+   "q": "Certo ou errado? Ao julgar, o oficial que integra o Conselho de Justiça deve seguir a orientação do seu comandante, por força da hierarquia.",
+   "a": "Errado. No exercício dessa função, o juiz só deve obediência, nos termos legais, à autoridade judiciária que lhe é superior (art. 36, § 2º, CPPM).",
+   "w": "O oficial no Conselho atua como juiz, e a hierarquia militar não alcança a decisão. O CPPM garante essa independência em relação a qualquer superior que não seja autoridade judiciária. A banca estende a disciplina da caserna ao julgamento.",
+   "chave": "be9db1a5",
+   "x": "CPPM"
   },
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
@@ -183,9 +189,10 @@
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
    "d": "2026-12-20",
-   "q": "Certo ou errado? Dois soldados são acusados, em coautoria, do mesmo furto no alojamento do quartel: é caso de conexão.",
-   "a": "Errado. É continência: duas ou mais pessoas acusadas da MESMA infração (art. 100, a, CPPM). Conexão exige duas ou mais infrações (art. 99).",
-   "w": "O critério é contar as infrações: uma só, com vários autores (ou uma conduta com vários resultados), é continência; duas ou mais, ligadas entre si, é conexão. Nas duas pode haver vários agentes, e é isso que a banca usa para confundir."
+   "q": "Certo ou errado? Dois soldados são acusados, em coautoria, do mesmo furto no alojamento do quartel: é caso de continência.",
+   "a": "Certo. São duas pessoas acusadas da MESMA infração (art. 100, a, CPPM). Conexão exige duas ou mais infrações (art. 99).",
+   "w": "O critério é contar as infrações: uma só, com vários autores (ou uma conduta com vários resultados), é continência; duas ou mais, ligadas entre si, é conexão. Nas duas pode haver vários agentes, e é isso que a banca usa para confundir.",
+   "chave": "b744e4a4"
   },
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
@@ -213,9 +220,10 @@
    "t": "8 - Do foro militar (junto com o 9, competência)",
    "d": "2026-12-20",
    "x": "Aula 06, q. 11",
-   "q": "Certo ou errado? O PM processado por crime militar que é excluído da corporação durante o processo passa a ser julgado pela Justiça comum.",
-   "a": "Errado. A exclusão no curso do processo não tira o caso da Justiça Militar.",
-   "w": "O que importa é a condição de militar no momento do crime: era militar da ativa quando o praticou, e o crime continua militar. A banca usa a perda da condição de militar para deslocar a competência."
+   "q": "Certo ou errado? O PM processado por crime militar que é excluído da corporação durante o processo continua a ser julgado pela Justiça Militar.",
+   "a": "Certo. Vale a condição de militar no momento do crime.",
+   "w": "O que importa é a condição de militar no momento do crime: era militar da ativa quando o praticou, e o crime continua militar. A banca usa a perda da condição de militar para deslocar a competência.",
+   "chave": "685bb4cb"
   },
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
@@ -227,9 +235,10 @@
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
    "d": "2026-12-20",
-   "q": "Certo ou errado? Havendo crimes conexos em lugares diferentes, com penas diferentes, prevalece o juízo que primeiro conheceu de um deles, por prevenção.",
-   "a": "Errado. Prevalece o lugar do crime de pena mais grave (art. 101, II, a, CPPM); a prevenção só vale nos demais casos.",
-   "w": "A ordem é: pena mais grave; se iguais, o lugar com maior número de infrações (alínea b); só então a prevenção (alínea c). A banca põe a prevenção em primeiro lugar."
+   "q": "Certo ou errado? Havendo crimes conexos em lugares diferentes, com penas diferentes, prevalece o juízo do lugar do crime de pena mais grave.",
+   "a": "Certo. A prevenção só vale nos demais casos (art. 101, II, CPPM).",
+   "w": "A ordem é: pena mais grave; se iguais, o lugar com maior número de infrações (alínea b); só então a prevenção (alínea c). A banca põe a prevenção em primeiro lugar.",
+   "chave": "ff9af978"
   },
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
@@ -241,16 +250,19 @@
   {
    "t": "8 - Do foro militar (junto com o 9, competência)",
    "d": "2026-12-20",
-   "q": "Numa lista longa de questões, você percebe que respondeu de forma diferente a duas questões iguais. O que fazer nas próximas listas?",
-   "a": "Fazer uma pausa no meio da lista: as q. 21 e 25 eram iguais e você respondeu diferente.",
-   "w": "Respostas diferentes para a mesma questão indicam cansaço, não falta de conteúdo. Uma pausa curta no meio da lista mantém a atenção na leitura do enunciado."
+   "q": "Um militar da ativa cometeu um crime militar, mas não é possível determinar o lugar da infração. Que lugar define a competência?",
+   "a": "O da unidade, navio, força ou órgão onde ele estiver servindo (art. 96, CPPM).",
+   "w": "A regra geral é o lugar da infração. Quando ele é desconhecido, usa-se a residência ou o domicílio do acusado; mas, para o militar da ativa, vale o lugar em que serve. A banca aplica o domicílio também ao militar da ativa.",
+   "chave": "4d0dd7b6",
+   "x": "CPPM"
   },
   {
    "t": "2 - Da polícia judiciária militar",
    "d": "2026-12-07",
-   "q": "Certo ou errado? Durante o IPM, a polícia judiciária militar só pode recorrer a órgãos militares; para exames da polícia civil, depende de ordem do juiz.",
-   "a": "Errado. Requisitar à polícia civil e às repartições técnicas civis as pesquisas e exames necessários ao IPM é atribuição da própria polícia judiciária militar (art. 8º, “g”, CPPM).",
-   "w": "A PJM pode requisitar diretamente, sem passar pelo juiz, porque a apuração precisa de perícias que a caserna nem sempre tem. A banca põe um “só” ou uma autorização judicial que a lei não exige."
+   "q": "Certo ou errado? Durante o IPM, a polícia judiciária militar pode requisitar exames diretamente à polícia civil, sem ordem do juiz.",
+   "a": "Certo. É atribuição dela (art. 8º, “g”, CPPM).",
+   "w": "A PJM pode requisitar diretamente, sem passar pelo juiz, porque a apuração precisa de perícias que a caserna nem sempre tem. A banca põe um “só” ou uma autorização judicial que a lei não exige.",
+   "chave": "c6058add"
   },
   {
    "t": "3 - Do inquérito policial militar",

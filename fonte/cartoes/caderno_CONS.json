@@ -19,18 +19,20 @@
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
    "d": "2026-11-26",
-   "q": "Certo ou errado? Constituição semirrígida é aquela que pode ser alterada pelo mesmo processo das leis comuns.",
-   "a": "Errado. Essa é a flexível. A semirrígida (ou semiflexível) tem uma parte que exige processo especial e outra que se altera como lei comum, como a Constituição de 1824.",
+   "q": "Certo ou errado? Constituição semirrígida é a que tem uma parte alterável por processo especial e outra alterável como lei comum.",
+   "a": "Certo. O exemplo brasileiro é a Constituição de 1824.",
    "w": "Estabilidade mede a dificuldade de mudar o texto: imutável, rígida (processo mais difícil, como a CF/88), semirrígida (parte rígida, parte flexível) e flexível (processo de lei comum). A banca dá a definição de flexível para semirrígida, e troca outros pares: dogmática × histórica, dirigente × garantia.",
-   "x": "Aula 00, Q10"
+   "x": "Aula 00, Q10",
+   "chave": "a7134dc7"
   },
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
    "d": "2026-11-26",
-   "q": "Certo ou errado? As Constituições brasileiras promulgadas foram as de 1891, 1934, 1937 e 1988.",
-   "a": "Errado. A de 1937 (Estado Novo) foi outorgada. As promulgadas são 1891, 1934, 1946 e 1988.",
+   "q": "Certo ou errado? As Constituições brasileiras promulgadas foram as de 1891, 1934, 1946 e 1988.",
+   "a": "Certo. A de 1937 (Estado Novo) foi outorgada.",
    "w": "Promulgada nasce de assembleia eleita pelo povo; outorgada é imposta por quem está no poder (1824, 1937 e a de 1967 com a EC 1/1969). Grave o grupo democrático como 1891, 1934, 1946 e 1988. A banca troca 1946 por 1937 porque são próximas.",
-   "x": "Aula 00, Q12"
+   "x": "Aula 00, Q12",
+   "chave": "e1f3e6f6"
   },
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
@@ -59,18 +61,20 @@
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
    "d": "2026-11-26",
-   "q": "Certo ou errado? O poder constituinte derivado decorrente é ilimitado, porque cria a Constituição do Estado-membro.",
-   "a": "Errado. Todo poder derivado é limitado e condicionado pela CF. Ilimitado é só o originário, que não está previsto na Constituição, é permanente e cria um novo Estado.",
+   "q": "Certo ou errado? O poder constituinte derivado decorrente é limitado e condicionado, embora crie a Constituição do Estado-membro.",
+   "a": "Certo. Todo poder derivado obedece à CF; ilimitado é só o originário.",
    "w": "O derivado existe porque a CF o previu, então obedece às regras dela. Suas espécies são reformador (emendas), decorrente (Constituições Estaduais) e revisor (revisão de 1993). A banca atribui ao derivado as marcas do originário: 'inicial', 'ilimitado', 'incondicionado'.",
-   "x": "Aula 00, Q20"
+   "x": "Aula 00, Q20",
+   "chave": "e77638fa"
   },
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
    "d": "2026-11-26",
-   "q": "Certo ou errado? A Lei Orgânica do Município é manifestação do poder constituinte derivado decorrente.",
-   "a": "Errado. O decorrente é o dos Estados ao elaborar suas Constituições. A Lei Orgânica do Município não é poder decorrente.",
+   "q": "Certo ou errado? Para a doutrina majoritária, a Lei Orgânica do Município não é manifestação do poder constituinte derivado decorrente.",
+   "a": "Certo. O decorrente é o dos Estados ao elaborar suas Constituições.",
    "w": "A Lei Orgânica do Município se subordina a dois textos (CF e Constituição Estadual), por isso a doutrina majoritária nega que seja poder constituinte. Emenda à CF é poder reformador (3/5, dois turnos, art. 60). A banca chama a Lei Orgânica de 'constituição municipal' para induzir ao erro.",
-   "x": "Aula 00, Q24"
+   "x": "Aula 00, Q24",
+   "chave": "ddb2d06c"
   },
   {
    "t": "1 - Constituição: conceito, estrutura, poder constituinte e eficácia das normas (itens 1 a 4)",
@@ -115,10 +119,11 @@
   {
    "t": "5 - Controle de constitucionalidade",
    "d": "2026-11-27",
-   "q": "Certo ou errado? Após decisão definitiva do STF no controle difuso, o Senado é obrigado a suspender a lei e pode estender a suspensão a dispositivos conexos.",
-   "a": "Errado. A suspensão pelo Senado é facultativa e discricionária, e ele não pode ampliar nem restringir o que o STF decidiu (art. 52, X).",
+   "q": "Certo ou errado? Após decisão definitiva do STF no controle difuso, o Senado pode deixar de suspender a lei; se a suspender, não pode ir além do que o STF decidiu.",
+   "a": "Certo. A suspensão é facultativa, e o Senado não amplia nem restringe a decisão (art. 52, X).",
    "w": "O Senado age só no controle difuso e só depois de decisão definitiva do STF. Se agir, a resolução tem efeito erga omnes e ex nunc. No controle concentrado não há participação do Senado, porque a decisão do STF já vale para todos.",
-   "x": "Aula 17, P13"
+   "x": "Aula 17, P13",
+   "chave": "001b2230"
   },
   {
    "t": "5 - Controle de constitucionalidade",
@@ -171,10 +176,11 @@
   {
    "t": "6 - Direitos e garantias fundamentais",
    "d": "2026-12-17",
-   "q": "Certo ou errado? Servidor pode usar mandado de segurança para cobrar valores atrasados, pedindo perícia para provar o montante.",
-   "a": "Errado. O MS não substitui ação de cobrança (Súmula 269) e não admite dilação probatória: a prova tem de vir pronta com a inicial.",
+   "q": "Certo ou errado? Servidor que precisa de perícia para provar o valor de verbas atrasadas não pode usar o mandado de segurança.",
+   "a": "Certo. O MS não admite dilação probatória nem substitui ação de cobrança (Súmula 269).",
    "w": "Direito líquido e certo é o que se prova de plano, por documentos. Se for preciso perícia ou testemunhas, o caminho é a ação comum. A banca oferece o MS como atalho para cobrança ou com fase de provas.",
-   "x": "OD 22 · Aula 03, Q16"
+   "x": "OD 22 · Aula 03, Q16",
+   "chave": "2d635c5f"
   },
   {
    "t": "6 - Direitos e garantias fundamentais",
@@ -211,10 +217,11 @@
   {
    "t": "6 - Direitos e garantias fundamentais",
    "d": "2026-12-17",
-   "q": "Certo ou errado? O trabalhador pode cobrar créditos trabalhistas dos últimos dois anos, até o limite de cinco anos após a extinção do contrato.",
-   "a": "Errado. É o inverso: prescrição de cinco anos, até o limite de dois anos após o fim do contrato (art. 7º, XXIX).",
+   "q": "Certo ou errado? Demitido há um ano, o trabalhador ainda pode ajuizar ação e cobrar créditos trabalhistas dos últimos cinco anos.",
+   "a": "Certo. São cinco anos de créditos, com até dois anos após o fim do contrato para entrar com a ação (art. 7º, XXIX).",
    "w": "Leia assim: depois que o contrato acaba, há dois anos para entrar com a ação, e nela se cobram os últimos cinco anos. A banca inverte os números.",
-   "x": "OD 22 · Aula 04, Q1"
+   "x": "OD 22 · Aula 04, Q1",
+   "chave": "c3bc56c1"
   },
   {
    "t": "6 - Direitos e garantias fundamentais",
@@ -259,10 +266,11 @@
   {
    "t": "6 - Direitos e garantias fundamentais",
    "d": "2026-12-17",
-   "q": "Certo ou errado? São símbolos da República Federativa do Brasil a bandeira, o hino, as armas, o selo nacionais e a língua portuguesa.",
-   "a": "Errado. A língua portuguesa é o idioma oficial (art. 13, caput), não símbolo. Os símbolos são os quatro: bandeira, hino, armas e selo (art. 13, § 1º).",
+   "q": "Certo ou errado? A língua portuguesa é o idioma oficial do Brasil, mas não está entre os símbolos da República.",
+   "a": "Certo. Os símbolos são quatro: bandeira, hino, armas e selo nacionais (art. 13, § 1º).",
    "w": "O caput e o parágrafo tratam de coisas diferentes: idioma e símbolos. Estados, DF e Municípios podem ter símbolos próprios (§ 2º). A banca põe a língua na lista ou tira as armas ou o selo.",
-   "x": "OD 22 · Aula 05, Q7"
+   "x": "OD 22 · Aula 05, Q7",
+   "chave": "2be7675e"
   },
   {
    "t": "6 - Direitos e garantias fundamentais",
@@ -291,10 +299,11 @@
   {
    "t": "7 - Organização do Estado",
    "d": "2026-12-17",
-   "q": "Certo ou errado? Estados podem incorporar-se entre si, subdividir-se ou desmembrar-se mediante aprovação apenas do Congresso Nacional, por lei complementar.",
-   "a": "Errado. Também é preciso plebiscito da população diretamente interessada, além da lei complementar do Congresso (art. 18, § 3º).",
+   "q": "Certo ou errado? O desmembramento de um Estado exige plebiscito da população diretamente interessada e lei complementar do Congresso Nacional.",
+   "a": "Certo. Os dois requisitos se somam (art. 18, § 3º).",
    "w": "São dois requisitos que se somam: o povo decide primeiro, em plebiscito, e o Congresso depois, por lei complementar. Se o plebiscito disser não, o processo para. A banca tira o plebiscito ('apenas o Congresso') ou o troca por referendo.",
-   "x": "OD 22-2 · Aula 08, Lista 1 Q6"
+   "x": "OD 22-2 · Aula 08, Lista 1 Q6",
+   "chave": "cc6e014d"
   },
   {
    "t": "7 - Organização do Estado",
@@ -331,18 +340,20 @@
   {
    "t": "7 - Organização do Estado",
    "d": "2026-12-17",
-   "q": "Certo ou errado? A despesa com a remuneração dos vereadores não pode passar de 5% da receita da Câmara, e a folha de pagamento da Câmara, de 70% da receita do Município.",
-   "a": "Errado. É o inverso: remuneração dos vereadores até 5% da receita do Município (art. 29, VII); folha da Câmara até 70% da receita da Câmara (art. 29-A, § 1º).",
+   "q": "Certo ou errado? A despesa com a remuneração dos vereadores não pode passar de 5% da receita do Município, e a folha de pagamento da Câmara, de 70% da receita da própria Câmara.",
+   "a": "Certo. Arts. 29, VII, e 29-A, § 1º.",
    "w": "O percentual pequeno (5%) incide sobre a base grande (receita do Município); o grande (70%) incide sobre a base pequena (orçamento da Câmara). A banca troca as bases.",
-   "x": "OD 22-2 · Aula 08, Lista 2 Q3"
+   "x": "OD 22-2 · Aula 08, Lista 2 Q3",
+   "chave": "732dad21"
   },
   {
    "t": "7 - Organização do Estado",
    "d": "2026-12-17",
-   "q": "Certo ou errado? Compete aos Municípios manter programas de ensino médio, com a cooperação técnica e financeira da União e do Estado.",
-   "a": "Errado. O Município mantém programas de educação infantil e de ensino fundamental (art. 30, VI).",
+   "q": "Certo ou errado? Compete aos Municípios manter programas de educação infantil e de ensino fundamental, com a cooperação técnica e financeira da União e do Estado.",
+   "a": "Certo. É o texto do art. 30, VI.",
    "w": "O Município cuida da base da educação (creche, pré-escola e fundamental); o ensino médio fica prioritariamente com os Estados. A banca troca 'fundamental' por 'médio'.",
-   "x": "OD 22-2 · Aula 08, Lista 2 Q3"
+   "x": "OD 22-2 · Aula 08, Lista 2 Q3",
+   "chave": "5edd2837"
   },
   {
    "t": "7 - Organização do Estado",

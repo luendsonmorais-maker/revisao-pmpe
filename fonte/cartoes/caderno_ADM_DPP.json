@@ -176,9 +176,10 @@
    "t": "1 - Noções introdutórias",
    "d": "2026-12-08",
    "x": "Aula 00, p. 50",
-   "q": "Item de prova: \"Desde a redação original de 1941, o CPP adota expressamente o sistema acusatório puro.\" Certo ou errado?",
-   "a": "Errado. O CPP de 1941 não adotou o acusatório puro. A opção expressa veio com o art. 3º-A (Lei 13.964/2019).",
-   "w": "O art. 3º-A proíbe a iniciativa do juiz na fase de investigação e a substituição da atuação probatória da acusação. Antes dele, o acusatório vinha só da Constituição, e o CPP tinha traços inquisitivos. A troca típica é dizer que a opção é \"desde 1941\" ou \"implícita\"."
+   "q": "Item de prova: \"A opção expressa do CPP pelo sistema acusatório só veio com o Pacote Anticrime.\" Certo ou errado?",
+   "a": "Certo. Está no art. 3º-A, incluído pela Lei 13.964/2019.",
+   "w": "O art. 3º-A proíbe a iniciativa do juiz na fase de investigação e a substituição da atuação probatória da acusação. Antes dele, o acusatório vinha só da Constituição, e o CPP tinha traços inquisitivos. A troca típica é dizer que a opção é \"desde 1941\" ou \"implícita\".",
+   "chave": "5bb48919"
   },
   {
    "t": "1 - Noções introdutórias",
@@ -200,17 +201,19 @@
    "t": "1 - Noções introdutórias",
    "d": "2026-12-08",
    "x": "Aula 00, p. 53-54",
-   "q": "Item de prova: \"Condenado em 1º grau, o réu deve ser recolhido à prisão para poder apelar.\" Certo ou errado?",
-   "a": "Errado. Não existe prisão automática por sentença de 1º grau. A preventiva é a última opção: só cabe quando as cautelares do art. 319 não bastam (art. 282, § 6º, do CPP).",
-   "w": "Prisão antes do trânsito só como cautelar, com fundamento concreto, e depois de descartadas as medidas diversas. Recolher-se para apelar era regra antiga, revogada. A banca troca \"pode, se fundamentada\" por \"deve\"."
+   "q": "Item de prova: \"Condenado em 1º grau, o réu pode apelar em liberdade, pois a sentença não gera prisão automática.\" Certo ou errado?",
+   "a": "Certo. A preventiva exige fundamento próprio e só cabe quando as cautelares do art. 319 não bastam (art. 282, § 6º, do CPP).",
+   "w": "Prisão antes do trânsito só como cautelar, com fundamento concreto, e depois de descartadas as medidas diversas. Recolher-se para apelar era regra antiga, revogada. A banca troca \"pode, se fundamentada\" por \"deve\".",
+   "chave": "18073b5b"
   },
   {
    "t": "1 - Noções introdutórias",
    "d": "2026-12-08",
    "x": "Aula 00, p. 78 e 82-89",
-   "q": "Item de prova: \"A lei processual penal admite interpretação extensiva, mas não admite aplicação analógica contra o réu.\" Certo ou errado?",
-   "a": "Errado. O art. 3º do CPP admite os três: interpretação extensiva, aplicação analógica e princípios gerais de direito. A analogia vale mesmo contra o réu, ao contrário do Direito Penal.",
-   "w": "Norma processual não cria crime nem pena; por isso a analogia, que é proibida contra o réu no Direito Penal, é aceita no processo. Só a parte material de norma mista segue a regra penal. Desconfie de \"apenas\", \"mas não\" e \"salvo para beneficiar o réu\"."
+   "q": "Item de prova: \"A lei processual penal admite aplicação analógica, mesmo contra o réu.\" Certo ou errado?",
+   "a": "Certo. O art. 3º do CPP admite interpretação extensiva, aplicação analógica e princípios gerais de direito.",
+   "w": "Norma processual não cria crime nem pena; por isso a analogia, proibida contra o réu no Direito Penal, é aceita no processo. Só a parte material de norma mista segue a regra penal. A banca aplica ao processo o limite do Direito Penal.",
+   "chave": "41055ff4"
   },
   {
    "t": "1 - Noções introdutórias",
@@ -256,9 +259,10 @@
    "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
    "d": "2026-12-09",
    "x": "Aula 01, p. 14 e 43",
-   "q": "O IP sobre um desvio de verbas de um Município foi arquivado. Quem, além da vítima, pode provocar a revisão do arquivamento?",
-   "a": "A chefia do órgão que faz a representação judicial do ente, no caso a Procuradoria do Município (art. 28, § 2º).",
-   "w": "Quando a vítima é a União, um Estado ou um Município, quem fala por ela em juízo é a advocacia pública, por isso é a chefia desse órgão que pede a revisão. A banca costuma trocar por \"o prefeito\", \"o chefe do Executivo\" ou \"o juiz\"."
+   "q": "Um Município foi vítima de desvio de verbas, e o inquérito foi arquivado. Quem pode pedir, em nome do Município, a revisão do arquivamento?",
+   "a": "A chefia do órgão que o representa em juízo, ou seja, da Procuradoria do Município (art. 28, § 2º, do CPP).",
+   "w": "Quando a vítima é a União, um Estado ou um Município, quem fala por ela em juízo é a advocacia pública, por isso é a chefia desse órgão que pede a revisão. A banca costuma trocar por \"o prefeito\", \"o chefe do Executivo\" ou \"o juiz\".",
+   "chave": "a6e26196"
   },
   {
    "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
@@ -280,9 +284,10 @@
    "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
    "d": "2026-12-09",
    "x": "Aula 01, p. 7 e 31",
-   "q": "Item: \"A autoridade policial deverá apreender os objetos que tiverem relação com o fato após liberados pelos investigadores de polícia.\" Certo ou errado?",
-   "a": "Errado. Os objetos são apreendidos depois de liberados pelos PERITOS criminais (art. 6º, II).",
-   "w": "Primeiro o perito examina o local e os vestígios; só depois os objetos podem ser recolhidos, para não contaminar a prova. Por isso o inciso I manda preservar o local \"até a chegada dos peritos\". A troca por \"investigadores\" ou \"agentes\" é a pegadinha."
+   "q": "Item: \"A autoridade policial deverá apreender os objetos que tiverem relação com o fato, após liberados pelos peritos criminais.\" Certo ou errado?",
+   "a": "Certo. É o texto do art. 6º, II.",
+   "w": "Primeiro o perito examina o local e os vestígios; só depois os objetos podem ser recolhidos, para não contaminar a prova. Por isso o inciso I manda preservar o local \"até a chegada dos peritos\". A troca por \"investigadores\" ou \"agentes\" é a pegadinha.",
+   "chave": "6782af8d"
   },
   {
    "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
@@ -392,9 +397,10 @@
    "t": "2 - Investigação preliminar (junto com 2.1 a 2.5)",
    "d": "2026-12-09",
    "x": "Aula 02, p. 63",
-   "q": "Fato de 2018, denúncia recebida em 2019, processo ainda sem trânsito em julgado e réu que nunca confessou. Cabe ANPP?",
-   "a": "Sim. Para fato anterior ao Pacote Anticrime, cabe mesmo após o recebimento da denúncia e sem confissão prévia, se pedido antes do trânsito em julgado (STJ, Tema 1098).",
-   "w": "O ANPP tem natureza mista: além de processual, leva à extinção da punibilidade, então retroage como norma penal benéfica. O limite é o trânsito em julgado: na execução não cabe. A banca diz que só cabe até o recebimento da denúncia ou, no outro extremo, até na execução."
+   "q": "O crime é anterior ao Pacote Anticrime. A denúncia já foi recebida, mas ainda não há trânsito em julgado. Ainda pode caber ANPP?",
+   "a": "Sim, mesmo que o réu não tenha confessado antes, desde que o pedido venha antes do trânsito em julgado (STJ, Tema 1098).",
+   "w": "O ANPP tem natureza mista: além de processual, leva à extinção da punibilidade, então retroage como norma penal benéfica. O limite é o trânsito em julgado: na execução não cabe. A banca diz que só cabe até o recebimento da denúncia ou, no outro extremo, até na execução.",
+   "chave": "052c9327"
   },
   {
    "t": "3 - Ação penal e ação civil ex delicto",

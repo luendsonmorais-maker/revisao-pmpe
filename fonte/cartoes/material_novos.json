@@ -93,8 +93,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"São requisitos do concurso de pessoas: pluralidade de agentes, relevância causal, identidade de infração e acordo prévio entre os agentes.\" Certo?",
-    "a": "Errado. Não se exige acordo prévio: basta o liame subjetivo, que pode surgir durante a execução.",
+    "q": "Item de prova: \"Há concurso de pessoas mesmo sem acordo prévio, se um agente adere à conduta do outro durante a execução.\" Certo?",
+    "a": "Certo. Basta o liame subjetivo, que pode surgir durante a execução.",
     "w": "Requisitos (P-R-I-E-L): Pluralidade de condutas e agentes; Relevância causal; Identidade da infração; Existência de fato punível; Liame subjetivo. \"Acordo prévio\" é a pegadinha clássica.",
     "s": "Aula 03",
     "chave": "9a794056"
@@ -121,8 +121,8 @@
     "chave": "a201f74e"
    },
    {
-    "q": "Item de prova: \"No CPM, a pena é agravada para quem executa o crime mediante paga, mas não para quem coage outro à execução.\" Certo?",
-    "a": "Errado. As duas situações agravam a pena (art. 53, §2º).",
+    "q": "Item de prova: \"No concurso de agentes do CPM, a pena é agravada tanto para quem coage outro à execução quanto para quem executa o crime mediante paga.\" Certo?",
+    "a": "Certo. As duas situações agravam a pena (art. 53, §2º).",
     "w": "Agrava-se para quem: I) promove, organiza ou dirige; II) coage outrem à execução; III) instiga ou determina alguém sujeito à sua autoridade ou não punível; IV) executa ou participa mediante paga ou promessa.",
     "s": "CPM, art. 53, §2º",
     "chave": "120f7869"
@@ -230,9 +230,9 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"São atributos do poder de polícia, segundo Hely Lopes Meirelles, a discricionariedade, a autoexecutoriedade e a imperatividade.\" Certo?",
-    "a": "Errado. O terceiro é a coercibilidade: discricionariedade, autoexecutoriedade e coercibilidade.",
-    "w": "Imperatividade é atributo do ato administrativo em geral. A banca mistura as duas listas.",
+    "q": "Item de prova: \"São atributos do poder de polícia, segundo Hely Lopes Meirelles, a discricionariedade, a autoexecutoriedade e a coercibilidade.\" Certo?",
+    "a": "Certo. São exatamente esses três.",
+    "w": "Coercibilidade é a força para impor a medida. A banca costuma trocá-la por imperatividade, que é atributo do ato administrativo em geral, e mistura as duas listas.",
     "s": "Aula 03",
     "chave": "b7159748"
    },
@@ -309,8 +309,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"A intranet usa protocolos próprios, diferentes dos da internet, para garantir a privacidade.\" Certo?",
-    "a": "Errado. A intranet usa o mesmo TCP/IP e os mesmos serviços (HTTP, HTTPS, e-mail), só que de forma privada.",
+    "q": "Item de prova: \"A intranet usa os mesmos protocolos da internet, embora o acesso seja restrito à organização.\" Certo?",
+    "a": "Certo. Usa TCP/IP e serviços como HTTP, HTTPS e e-mail, de forma privada.",
     "w": "A diferença está em quem acessa (só a organização), não na tecnologia. É por isso que a intranet funciona com navegador comum.",
     "s": "Aula 01",
     "chave": "f9195c12"
@@ -366,8 +366,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Na nuvem, o cliente precisa comprar a infraestrutura e paga um valor fixo.\" Certo?",
-    "a": "Errado. O cliente paga conforme o uso (serviço mensurável), sem comprar nem manter a infraestrutura.",
+    "q": "Item de prova: \"Na nuvem, o consumo é medido, o que permite ao cliente pagar conforme o uso.\" Certo?",
+    "a": "Certo. É o serviço mensurável: não é preciso comprar nem manter a infraestrutura.",
     "w": "A medição do uso é uma das cinco características essenciais da nuvem e é o que permite cobrar por consumo.",
     "s": "Aula 13",
     "chave": "1b8e20e7"
@@ -403,8 +403,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Integram a Administração indireta as autarquias, as fundações públicas, as empresas públicas, as sociedades de economia mista e os ministérios.\" Certo?",
-    "a": "Errado. Ministérios são órgãos da Administração direta.",
+    "q": "Item de prova: \"Os ministérios não integram a Administração indireta, embora as empresas públicas a integrem.\" Certo?",
+    "a": "Certo. Ministérios são órgãos da Administração direta; empresa pública é entidade da indireta.",
     "w": "Direta: União, Estados, DF e Municípios, com seus órgãos. Indireta: autarquias, fundações públicas, empresas públicas e sociedades de economia mista. A banca mistura órgão com entidade.",
     "s": "Aula 01",
     "chave": "2db9c23e"
@@ -431,9 +431,9 @@
     "chave": "44394e2e"
    },
    {
-    "q": "Item de prova: \"A fundação pública é sempre de direito público.\" Certo?",
-    "a": "Errado. Pode ser de direito público, criada por lei específica (fundação autárquica), ou de direito privado, criada pelo registro após autorização legal.",
-    "w": "A forma depende da escolha do legislador. A de direito público funciona como uma autarquia.",
+    "q": "Item de prova: \"A fundação pública pode ter personalidade de direito público ou de direito privado, conforme a escolha do legislador.\" Certo?",
+    "a": "Certo. De direito público, é criada por lei específica (fundação autárquica); de direito privado, pelo registro, após autorização legal.",
+    "w": "A forma depende da escolha do legislador, e a de direito público funciona como uma autarquia. A banca erra o item quando escreve \"sempre de direito público\" ou \"sempre de direito privado\".",
     "s": "Aula 01",
     "chave": "3a821761"
    },
@@ -468,8 +468,8 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"São elementos do ato administrativo: competência, finalidade, forma, motivo e imperatividade.\" Certo?",
-    "a": "Errado. O quinto elemento é o objeto: competência, finalidade, forma, motivo e objeto.",
+    "q": "Item de prova: \"O objeto é elemento do ato administrativo; a imperatividade, não.\" Certo?",
+    "a": "Certo. Os elementos são competência, finalidade, forma, motivo e objeto; imperatividade é atributo.",
     "w": "Imperatividade é atributo, não elemento. Elementos são requisitos de validade; atributos são características que dão força ao ato. A banca mistura as duas listas.",
     "s": "Aula 04",
     "chave": "436b338a"
@@ -482,8 +482,8 @@
     "chave": "004a75c6"
    },
    {
-    "q": "Item de prova: \"Todos os atos administrativos têm imperatividade e autoexecutoriedade.\" Certo?",
-    "a": "Errado. Presunção de legitimidade e tipicidade estão em todos; imperatividade e autoexecutoriedade, só em alguns.",
+    "q": "Item de prova: \"A presunção de legitimidade está presente em todos os atos administrativos, o que não ocorre com a imperatividade.\" Certo?",
+    "a": "Certo. Presunção de legitimidade e tipicidade estão em todos; imperatividade e autoexecutoriedade, só em alguns.",
     "w": "Mnemônico PATI: Presunção de legitimidade, Autoexecutoriedade, Tipicidade e Imperatividade. Uma certidão, por exemplo, não impõe obrigação (sem imperatividade).",
     "s": "Aula 04",
     "chave": "e9e57c1a"
@@ -547,16 +547,18 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"São fundamentos da República a soberania, a cidadania, a dignidade da pessoa humana, os valores sociais do trabalho e da livre iniciativa e o pluralismo partidário.\" Certo?",
-    "a": "Errado. O quinto fundamento é o pluralismo político (art. 1º, V).",
+    "q": "Item de prova: \"São fundamentos da República a soberania, a cidadania, a dignidade da pessoa humana, os valores sociais do trabalho e da livre iniciativa e o pluralismo político.\" Certo?",
+    "a": "Certo. São os cinco do art. 1º.",
     "w": "Macete SO-CI-DI-VA-PLU. Pluralismo político é mais amplo que partidos: abrange a diversidade de ideias, crenças e organizações. A banca troca \"político\" por \"partidário\" ou põe na lista um objetivo (art. 3º) ou um princípio internacional (art. 4º).",
-    "s": "CF, art. 1º"
+    "s": "CF, art. 1º",
+    "chave": "7890e103"
    },
    {
-    "q": "Item de prova: \"Promover a dignidade da pessoa humana é objetivo fundamental da República.\" Certo?",
-    "a": "Errado. Dignidade é fundamento (art. 1º, III). Os objetivos (art. 3º) começam com verbo: construir, garantir, erradicar a pobreza e reduzir as desigualdades, promover o bem de todos.",
+    "q": "Item de prova: \"Reduzir as desigualdades sociais e regionais é objetivo fundamental da República; a dignidade da pessoa humana é fundamento.\" Certo?",
+    "a": "Certo. Objetivos estão no art. 3º e começam com verbo; fundamentos estão no art. 1º.",
     "w": "Fundamento é a base em que o Estado já se apoia; objetivo é meta a cumprir, por isso vem com verbo. Repare também: erradica-se a pobreza e a marginalização, mas reduzem-se as desigualdades. Prevalência dos direitos humanos é princípio das relações internacionais (art. 4º).",
-    "s": "CF, arts. 1º, 3º e 4º"
+    "s": "CF, arts. 1º, 3º e 4º",
+    "chave": "41a81bc4"
    },
    {
     "q": "Com mandado judicial de busca, a PM pode entrar numa casa às 22h, sem consentimento do morador?",
@@ -583,16 +585,26 @@
     "s": "CF, art. 5º, LXI e LXII"
    },
    {
-    "q": "O secretário de segurança pode suspender as atividades de uma associação suspeita de fins ilícitos?",
-    "a": "Não. Suspender exige decisão judicial; dissolver compulsoriamente exige decisão judicial com trânsito em julgado (art. 5º, XIX).",
-    "w": "Nenhuma autoridade administrativa suspende ou dissolve associação. A diferença está no grau: suspensão basta decisão judicial; dissolução pede trânsito em julgado. A banca inverte as exigências. Criar associação independe de autorização, e a de caráter paramilitar é vedada.",
-    "s": "CF, art. 5º, XVII a XIX"
+    "q": "Uma associação é suspeita de ter fins ilícitos. Quem pode suspender as atividades dela?",
+    "a": "O juiz, por decisão judicial, sem esperar o trânsito em julgado (art. 5º, XIX).",
+    "w": "Nenhuma autoridade administrativa suspende ou dissolve associação: as duas medidas exigem juiz. A diferença está no grau: para suspender, basta a decisão judicial; só a dissolução compulsória pede trânsito em julgado. A banca inverte essas exigências.",
+    "s": "CF, art. 5º, XVII a XIX",
+    "chave": "7972f52e",
+    "opcoes": [
+     "O secretário de segurança pública, por ato fundamentado.",
+     "O delegado que preside a investigação, comunicando ao juiz em 24 horas.",
+     "O Ministério Público, por recomendação à associação.",
+     "O juiz, por decisão que ainda admite recurso.",
+     "O juiz, mas só por decisão com trânsito em julgado."
+    ],
+    "correta": 3
    },
    {
-    "q": "Item de prova: \"Às polícias militares cabem a polícia ostensiva, a preservação da ordem pública e a apuração das infrações penais militares.\" Certo?",
-    "a": "Errado pela letra da CF: à PM cabem a polícia ostensiva e a preservação da ordem pública (art. 144, §5º).",
-    "w": "A apuração de infrações penais (exceto as militares) é da polícia civil (§4º); a PM não aparece como polícia judiciária no art. 144. Forças auxiliares e reserva do Exército são só PM e CBM, subordinados ao Governador junto com a polícia civil e as polícias penais.",
-    "s": "CF, art. 144, §§4º a 6º"
+    "q": "Certo ou errado? Pelo art. 144 da CF, cabe às polícias civis apurar as infrações penais, inclusive as militares.",
+    "a": "Errado. A CF exclui as militares: à polícia civil cabe apurar as infrações penais, exceto as militares, ressalvada a competência da União (art. 144, § 4º).",
+    "w": "O crime militar é apurado pela própria autoridade militar, por meio do IPM; quem diz isso é o CPPM (arts. 7º e 8º), não o art. 144. À PM, o art. 144, § 5º, atribui a polícia ostensiva e a preservação da ordem pública. A banca apaga o “exceto as militares”.",
+    "s": "CF, art. 144, §§4º a 6º",
+    "chave": "68707150"
    }
   ]
  },
@@ -623,10 +635,11 @@
     "s": "Lei 13.060/2014, art. 2º"
    },
    {
-    "q": "Item de prova: \"Os órgãos de segurança pública devem priorizar os instrumentos de menor potencial ofensivo em qualquer circunstância.\" Certo?",
-    "a": "Errado. A prioridade vale desde que o uso não coloque em risco a integridade física ou psíquica dos policiais (Lei 13.060, art. 2º).",
+    "q": "Item de prova: \"A prioridade dos instrumentos de menor potencial ofensivo cede quando o uso deles puser em risco a integridade física ou psíquica do policial.\" Certo?",
+    "a": "Certo. É a ressalva do art. 2º da Lei 13.060.",
     "w": "A lei protege o próprio policial: se o instrumento menos lesivo o expõe a risco, a prioridade cede. Os princípios da lei são legalidade, necessidade, razoabilidade e proporcionalidade (3 incisos, 4 princípios).",
-    "s": "Lei 13.060/2014, art. 2º"
+    "s": "Lei 13.060/2014, art. 2º",
+    "chave": "aabb1d74"
    },
    {
     "q": "Item de prova: \"Instrumentos de menor potencial ofensivo são os projetados para conter pessoas sem probabilidade de causar morte ou lesão permanente.\" Certo?",
@@ -641,10 +654,11 @@
     "s": "Decreto 12.341/2024, arts. 1º e 2º"
    },
    {
-    "q": "Item de prova: \"A capacitação sobre uso da força deve ser bienal e realizada fora do horário de serviço.\" Certo?",
-    "a": "Errado. É obrigatória, anual e feita no horário de serviço (Decreto 12.341, art. 4º, I e II).",
+    "q": "Item de prova: \"A capacitação sobre uso da força é obrigatória, anual e realizada no horário de serviço.\" Certo?",
+    "a": "Certo (Decreto 12.341, art. 4º, I e II).",
     "w": "O Estado treina o profissional todo ano e no tempo do serviço. Trocas comuns da banca: \"bienal\", \"facultativa\", \"fora do expediente\".",
-    "s": "Decreto 12.341/2024, art. 4º"
+    "s": "Decreto 12.341/2024, art. 4º",
+    "chave": "a47d1558"
    },
    {
     "q": "Quantos instrumentos de menor potencial ofensivo cada profissional de segurança em serviço deve receber?",
@@ -675,10 +689,11 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Os depoimentos colhidos no IPM são efetivamente instrutórios da ação penal e não precisam ser repetidos em juízo.\" Certo?",
-    "a": "Errado. Só os exames, perícias e avaliações feitos regularmente por peritos idôneos são efetivamente instrutórios (CPPM, art. 9º, p.ú.).",
+    "q": "Item de prova: \"As perícias feitas regularmente no IPM, por peritos idôneos, são efetivamente instrutórias da ação penal.\" Certo?",
+    "a": "Certo. É a exceção do art. 9º, p.ú., do CPPM: vale para exames, perícias e avaliações, não para depoimentos.",
     "w": "O IPM é instrução provisória: a testemunha ouvida nele, em regra, é ouvida de novo no processo. A exceção são as provas técnicas, difíceis de refazer. A banca estende a exceção a todos os atos do inquérito.",
-    "s": "Aula 02"
+    "s": "Aula 02",
+    "chave": "e2c4c760"
    },
    {
     "q": "O encarregado conclui no relatório que o fato não é crime. A autoridade militar pode mandar arquivar o IPM?",
@@ -687,10 +702,11 @@
     "s": "Aula 02"
    },
    {
-    "q": "Item de prova: \"Com indiciado preso, o IPM deve terminar em 20 dias contados da instauração, prorrogáveis por mais 20.\" Certo?",
-    "a": "Errado. Com preso, são 20 dias contados da execução da prisão, sem prorrogação. A prorrogação de 20 dias é só para o prazo de 40 dias do indiciado solto (CPPM, art. 20).",
+    "q": "Item de prova: \"Com indiciado preso, o prazo do IPM é de 20 dias, contados da execução da prisão, sem prorrogação.\" Certo?",
+    "a": "Certo. A prorrogação de 20 dias só existe para o prazo de 40 dias do indiciado solto (CPPM, art. 20).",
     "w": "Preso: conta da prisão. Solto: conta da instauração, 40 dias, e a autoridade militar superior pode prorrogar por mais 20 se faltar perícia ou diligência indispensável. A banca troca o marco inicial ou estende a prorrogação ao preso.",
-    "s": "Aula 02"
+    "s": "Aula 02",
+    "chave": "7fbe37b4"
    },
    {
     "q": "Item de prova: \"Independentemente de flagrante, o indiciado pode ficar detido durante o IPM por até 30 dias, prorrogáveis por mais 30 pelo juiz.\" Certo?",
@@ -699,10 +715,11 @@
     "s": "Aula 02"
    },
    {
-    "q": "Item de prova (\"conforme o CPPM\"): \"O encarregado pode manter incomunicável o indiciado legalmente preso por até 30 dias.\" Certo?",
-    "a": "Errado. Pelo CPPM, no máximo três dias (art. 17). E a doutrina entende que a regra não foi recepcionada pela CF.",
+    "q": "Item de prova (\"conforme o CPPM\"): \"O encarregado pode manter incomunicável, por no máximo três dias, o indiciado legalmente preso.\" Certo?",
+    "a": "Certo pela letra do CPPM (art. 17). Atenção: a doutrina entende que a regra não foi recepcionada pela CF.",
     "w": "Se a questão pede \"conforme o CPPM\", responda pela letra: 3 dias. Se pergunta sobre a Constituição, a incomunicabilidade do preso é vedada até no estado de defesa (CF, art. 136, §3º, IV).",
-    "s": "Aula 02"
+    "s": "Aula 02",
+    "chave": "c4a16a87"
    },
    {
     "q": "O encarregado, um capitão, encontra indícios contra um major. O que ele deve fazer?",
@@ -739,10 +756,11 @@
   ],
   "c": [
    {
-    "q": "Item de prova: \"Havendo requisição do Comando Militar nos crimes dos arts. 136 a 141 do CPM, o MPM fica obrigado a oferecer denúncia.\" Certo ou errado?",
-    "a": "Errado. A requisição é condição para agir, mas não obriga o MPM a denunciar; ele continua titular da ação e avalia prova e indícios.",
+    "q": "Item de prova: \"Nos crimes que dependem de requisição do Comando Militar, o MPM pode deixar de denunciar, mesmo depois de feita a requisição.\" Certo ou errado?",
+    "a": "Certo. A requisição é condição para agir, mas não obriga o MPM, que continua avaliando prova e indícios.",
     "w": "Requisição funciona como a representação no CPP: abre a porta, não empurra o MP por ela. O MP é dominus litis e não pode ser obrigado por outro Poder. A banca escreve \"vincula\" ou \"obriga\".",
-    "s": "Aula 03 (art. 31 do CPPM)"
+    "s": "Aula 03 (art. 31 do CPPM)",
+    "chave": "1d66989c"
    },
    {
     "q": "O promotor recebe o IPM com prova do fato, mas só indícios (não certeza) de quem foi o autor. Ele deve denunciar?",
@@ -763,10 +781,11 @@
     "s": "Aula 03"
    },
    {
-    "q": "Item de prova: \"Sem inquérito policial militar, o MPM não pode oferecer denúncia.\" Certo ou errado?",
-    "a": "Errado. O MPM tem poderes investigativos próprios e pode denunciar sem IPM, se tiver prova do fato e indícios de autoria.",
+    "q": "Item de prova: \"O MPM pode oferecer denúncia sem inquérito policial militar, se já tiver prova do fato e indícios de autoria.\" Certo ou errado?",
+    "a": "Certo. O IPM é dispensável.",
     "w": "O IPM é dispensável: serve para formar a convicção do MP, mas não é a única fonte. O MPM também pode requisitar a instauração de IPM, mas não o instaura ele mesmo. A banca diz que o IPM é \"indispensável\" ou que o MPM \"instaura\" IPM.",
-    "s": "Aula 03 (art. 33 do CPPM)"
+    "s": "Aula 03 (art. 33 do CPPM)",
+    "chave": "67f2fae7"
    },
    {
     "q": "Item de prova: \"Com a Lei 13.491/2017, os crimes da legislação penal comum julgados pela Justiça Militar passaram a seguir a ação privada ou condicionada à representação prevista no CP.\" Certo ou errado?",
@@ -815,10 +834,11 @@
     "s": "Aula 00 (art. 1º do CPP)"
    },
    {
-    "q": "Item de prova: \"Os processos da competência da Justiça Militar seguem o CPP, e o CPPM só se aplica subsidiariamente.\" Certo ou errado?",
-    "a": "Errado. É o contrário: seguem o CPPM, e o CPP só se aplica subsidiariamente (art. 1º, III, do CPP).",
+    "q": "Item de prova: \"Nos processos da competência da Justiça Militar, o CPP comum só se aplica subsidiariamente.\" Certo ou errado?",
+    "a": "Certo. Eles seguem o CPPM (art. 1º, III, do CPP).",
     "w": "O art. 1º do CPP lista ressalvas: tratados, jurisdição política (crimes de responsabilidade), Justiça Militar e duas hipóteses superadas (tribunal especial e Lei de Imprensa, derrubada na ADPF 130). Ritos especiais, como o da Lei de Drogas, também vêm primeiro. A banca inverte quem é principal e quem é subsidiário.",
-    "s": "Aula 00 (art. 1º do CPP)"
+    "s": "Aula 00 (art. 1º do CPP)",
+    "chave": "0d47ab59"
    },
    {
     "q": "O CPP impede o juiz cujo cônjuge atuou no processo, mas não fala de companheiro. Estender a regra ao companheiro é interpretação extensiva ou analogia?",
@@ -876,10 +896,11 @@
     "e": 1
    },
    {
-    "q": "Item: \"O cavalo de troia se replica automaticamente, infectando outros arquivos do sistema.\" Certo ou errado?",
-    "a": "Errado. O trojan se disfarça de programa útil e só age quando o usuário o executa; não se replica.",
+    "q": "Item: \"O cavalo de troia se disfarça de programa útil e, diferentemente do vírus e do worm, não se replica.\" Certo ou errado?",
+    "a": "Certo. O trojan só age quando o usuário o executa.",
     "w": "Quem se replica é o vírus (dentro de arquivos) e o worm (pela rede). O trojan engana pela aparência e pode trazer outros malwares (downloader, dropper, backdoor). Há bancas que o chamam de tipo de vírus; a correção mais recente diz que é malware que pode conter ou não um vírus.",
-    "s": "Aula 03"
+    "s": "Aula 03",
+    "chave": "35df97af"
    },
    {
     "q": "Item: \"Rootkit é o conjunto de técnicas usado para obter acesso privilegiado a um computador.\" Certo ou errado?",
@@ -943,10 +964,11 @@
     "s": "Aula 01"
    },
    {
-    "q": "Item: \"Em razão do sigilo do inquérito, o advogado do investigado não tem acesso aos autos.\" Certo ou errado?",
-    "a": "Errado. O defensor tem acesso amplo aos elementos de prova já documentados (Súmula Vinculante 14); só ficam de fora as diligências em andamento.",
+    "q": "Item: \"Apesar do sigilo do inquérito, o defensor tem acesso às provas já documentadas, mas não às diligências ainda em andamento.\" Certo ou errado?",
+    "a": "Certo. É o alcance da Súmula Vinculante 14.",
     "w": "O sigilo do IP vale para o público, não para a defesa. O que se protege é a diligência ainda não documentada cuja ciência a frustraria, como a interceptação em curso. A banca nega o acesso por completo ou o estende às diligências em andamento.",
-    "s": "Aula 01, Súmula Vinculante 14"
+    "s": "Aula 01, Súmula Vinculante 14",
+    "chave": "6ab3b309"
    },
    {
     "q": "IP com indiciado preso não terminou no prazo, mesmo depois de uma prorrogação de 15 dias. A prisão deve ser relaxada automaticamente?",
@@ -1205,10 +1227,11 @@
     "s": "Aula 01, questão Instituto Seletiva/CM Angra dos Reis/2025"
    },
    {
-    "q": "Certo ou errado? (q → p) → (p → q) é uma tautologia.",
-    "a": "Errado. É contingência: fica falsa quando p é V e q é F.",
+    "q": "Certo ou errado? (q → p) → (p → q) é uma contingência.",
+    "a": "Certo. Fica falsa quando p é V e q é F, e verdadeira nos outros casos.",
     "w": "Com p V e q F, q → p é V (antecedente F) e p → q é F, então a condicional externa fica V → F = F. Inverter a condicional não gera tautologia. Já (r ∧ s) → (r ↔ s) é tautologia: o \"e\" só é V com r e s V, e aí a bicondicional também é V. A banca põe as duas tabelas lado a lado para você trocar a classificação.",
-    "s": "Aula 01, questão FUNDATEC/Pref. Xangri-lá/2025"
+    "s": "Aula 01, questão FUNDATEC/Pref. Xangri-lá/2025",
+    "chave": "1e913a56"
    },
    {
     "q": "Certo ou errado? \"Aurora tatuou uma estrela ou ela não tatuou uma estrela\" é uma contradição.",
@@ -1245,10 +1268,11 @@
   ],
   "c": [
    {
-    "q": "Certo ou errado? Em \"Os candidatos aprovados na primeira fase do concurso, deverão apresentar os documentos\", a vírgula está correta porque o sujeito é longo.",
-    "a": "Errado. Não se separa o sujeito do seu verbo por vírgula, por maior que o sujeito seja.",
+    "q": "Certo ou errado? A frase \"Os candidatos aprovados na primeira fase do concurso deverão apresentar os documentos\" está bem pontuada sem nenhuma vírgula.",
+    "a": "Certo. Não se separa o sujeito do seu verbo por vírgula, por maior que o sujeito seja.",
     "w": "A vírgula marca função sintática, não pausa para respirar. Na ordem direta (sujeito, verbo, complemento) nenhum desses termos se separa; só um termo intercalado entre eles vem isolado, e sempre por um par de sinais. A banca esconde a vírgula indevida em período longo, entre sujeito e verbo ou entre verbo e complemento oracional (\"Acho, que não podia ser mais claro\" está errado).",
-    "s": "Aula 05"
+    "s": "Aula 05",
+    "chave": "cc1ebb45"
    },
    {
     "q": "Em qual frase a vírgula é obrigatória: \"Hoje(,) eu vou sair\" ou \"Embora fosse impossível(,) ela realizou a façanha\"?",
@@ -1269,10 +1293,11 @@
     "s": "Aula 05, questão MP-CE/2020"
    },
    {
-    "q": "Certo ou errado? Em \"Eu trabalhava, e meu filho gastava o dinheiro\", a vírgula antes do \"e\" é obrigatória.",
-    "a": "Errado. Com sujeitos diferentes, a vírgula antes do \"e\" é facultativa (recomendável).",
+    "q": "Certo ou errado? Em \"Eu trabalhava, e meu filho gastava o dinheiro\", a vírgula antes do \"e\" poderia ser retirada sem erro.",
+    "a": "Certo. Com sujeitos diferentes, ela é facultativa (recomendável).",
     "w": "Antes do \"e\" a vírgula só é obrigatória no polissíndeto (\"reclama, e reclama, e reclama\") e para desfazer ambiguidade (\"Ela comprou o gato, e o cachorro ficou com ciúme\"). Com sujeitos diferentes ou com \"e\" de valor adversativo (\"Chovia muito, e foi nadar\"), é facultativa. Com o mesmo sujeito, é desaconselhável, porque separaria o sujeito do segundo verbo.",
-    "s": "Aula 05"
+    "s": "Aula 05",
+    "chave": "a6da532e"
    },
    {
     "q": "\"Os servidores que fizeram greve levaram falta\" x \"Os servidores, que fizeram greve, levaram falta\". Em qual delas todos os servidores levaram falta?",
@@ -1309,10 +1334,11 @@
   ],
   "c": [
    {
-    "q": "Certo ou errado? “Tenho um primo inteligente e que tem muito dinheiro” respeita o paralelismo sintático.",
-    "a": "Errado. Coordena um adjetivo (“inteligente”) com uma oração adjetiva (“que tem muito dinheiro”). O paralelo seria “inteligente e rico” ou “que é inteligente e que é rico”.",
-    "w": "Os dois termos têm a mesma função (caracterizam “primo”), mas formas diferentes. Paralelismo exige forma igual na coordenação, além de função igual. A frase “soa bem”, e é por isso que a banca a usa: confira a forma de cada item coordenado.",
-    "s": "Aula 04"
+    "q": "Certo ou errado? “Tenho um primo que é inteligente e que tem muito dinheiro” respeita o paralelismo sintático.",
+    "a": "Certo. As duas orações coordenadas são adjetivas e têm a mesma forma.",
+    "w": "Paralelismo exige forma igual na coordenação, além de função igual. Quebraria em “um primo inteligente e que tem muito dinheiro”, que junta adjetivo com oração. Essa versão “soa bem”, e é por isso que a banca a usa.",
+    "s": "Aula 04",
+    "chave": "3f82f303"
    },
    {
     "q": "“Estudo por estar desempregado e porque aspiro a uma vida melhor.” Há paralelismo? Como corrigir?",
@@ -1321,10 +1347,11 @@
     "s": "Aula 04"
    },
    {
-    "q": "Certo ou errado? “João é rude e sem paciência” fere o paralelismo, porque coordena um adjetivo com uma locução adjetiva.",
-    "a": "Errado. Adjetivo e locução adjetiva são estruturas equivalentes e podem ser coordenados; o mesmo vale para advérbio e locução adverbial.",
+    "q": "Certo ou errado? “João é rude e sem paciência” respeita o paralelismo, embora coordene um adjetivo com uma locução adjetiva.",
+    "a": "Certo. Adjetivo e locução adjetiva são estruturas equivalentes; o mesmo vale para advérbio e locução adverbial.",
     "w": "É a exceção que o material destaca: “Anda sempre rapidamente e com pressa” também está correto. Quebra de verdade é palavra com oração, ou oração reduzida com oração desenvolvida. A banca usa a exceção para pegar quem aplica o paralelismo de forma mecânica.",
-    "s": "Aula 04"
+    "s": "Aula 04",
+    "chave": "6ecf8077"
    },
    {
     "q": "“Esse é o contrato que assinei e concordei.” Qual é o problema da frase?",
@@ -1385,10 +1412,11 @@
     "s": "Aula 04, questão IPE PREV/2022"
    },
    {
-    "q": "Certo ou errado? Em “Esta cólica é que é o diabo”, o “que” é conjunção integrante.",
-    "a": "Errado. “É que” é expressão expletiva (de realce): pode ser retirada sem prejuízo (“Esta cólica é o diabo”).",
+    "q": "Certo ou errado? Em “Esta cólica é que é o diabo”, a expressão “é que” pode ser retirada sem prejuízo sintático.",
+    "a": "Certo. É expressão expletiva, só de realce (“Esta cólica é o diabo”).",
     "w": "O teste da partícula expletiva é retirá-la: se a frase continua correta e com o mesmo sentido, o termo só dava ênfase e não tem função sintática. Vale para “Fui eu que te sustentei”, “Quase que caí”, “Naturalmente que disse sim”. A banca apresenta o “que” expletivo como se tivesse função.",
-    "s": "Aula 04, questão Pref. São José do Rio Preto/2021"
+    "s": "Aula 04, questão Pref. São José do Rio Preto/2021",
+    "chave": "1a3c3110"
    },
    {
     "q": "“A confissão é uma prova tão forte que não há necessidade de acrescentar outras.” Que relação o “que” introduz?",
@@ -1403,10 +1431,11 @@
     "s": "Aula 04"
    },
    {
-    "q": "Certo ou errado? Em “Eles se julgam com o direito de impor seu amor” e “como é que se castigam as moças”, o “se” tem a mesma classificação.",
-    "a": "Errado. Em “se julgam”, é reflexivo (julgam a si mesmos). Em “se castigam as moças”, é apassivador (as moças são castigadas).",
+    "q": "Certo ou errado? O “se” é reflexivo em “Eles se julgam com o direito de impor seu amor” e apassivador em “como é que se castigam as moças”.",
+    "a": "Certo. No primeiro, julgam a si mesmos; no segundo, as moças são castigadas.",
     "w": "Reflexivo pede alguém que pratica a ação em si mesmo, e o “se” é objeto direto. Na passiva, um agente de fora pratica a ação e o sujeito a sofre (“Consertam-se relógios”: o relógio não conserta a si mesmo). A banca compara “se” de trechos parecidos do mesmo texto e afirma que são iguais.",
-    "s": "Aula 04, questão STM/2018"
+    "s": "Aula 04, questão STM/2018",
+    "chave": "9b47d2c5"
    },
    {
     "q": "Em “A criança caiu do bote e se afogou”, o “se” é reflexivo, apassivador ou parte integrante do verbo?",
@@ -1443,10 +1472,11 @@
     "s": "Aula 04 (arts. 59 e 62)"
    },
    {
-    "q": "Certo ou errado? A pena de impedimento do CPM é a sanção do crime de deserção.",
-    "a": "Errado. Impedimento é a pena da insubmissão: o condenado fica no recinto da unidade, sem prejuízo da instrução militar (art. 63).",
+    "q": "Certo ou errado? A pena de impedimento do CPM obriga o condenado a permanecer no recinto da unidade, sem prejuízo da instrução militar.",
+    "a": "Certo. É a pena do crime de insubmissão (art. 63).",
     "w": "Insubmisso é o convocado que não se apresenta; a pena o mantém dentro do quartel, aprendendo, com caráter educativo. Deserção é de quem já é militar e se ausenta, e é punida com detenção. A banca troca os dois crimes.",
-    "s": "Aula 04 (art. 63)"
+    "s": "Aula 04 (art. 63)",
+    "chave": "2580d470"
    },
    {
     "q": "Militar condenado a 3 anos de detenção por crime militar. O juiz pode fixar o regime inicial fechado?",
@@ -1531,10 +1561,11 @@
     "s": "Aula 05 (arts. 100 e 101)"
    },
    {
-    "q": "Certo ou errado? A perda dos instrumentos e do produto do crime em favor da Fazenda é pena acessória no CPM.",
-    "a": "Errado. É efeito da condenação (art. 109, II), ressalvado o direito do lesado ou do terceiro de boa-fé; o outro efeito é tornar certa a obrigação de reparar o dano.",
+    "q": "Certo ou errado? No CPM, a perda dos instrumentos e do produto do crime em favor da Fazenda é efeito da condenação, e não pena acessória.",
+    "a": "Certo. Está no art. 109, II, ressalvado o direito do lesado ou do terceiro de boa-fé.",
     "w": "Penas acessórias são as do rol taxativo do art. 98; efeitos da condenação estão à parte, no art. 109. Os instrumentos só se perdem se o fabrico, a alienação, o uso, o porte ou a detenção forem ilícitos. A banca mistura esses efeitos com as acessórias.",
-    "s": "Aula 05 (art. 109)"
+    "s": "Aula 05 (art. 109)",
+    "chave": "de64f75e"
    }
   ]
  },
@@ -1589,10 +1620,11 @@
     "s": "Aula 06 (art. 113)"
    },
    {
-    "q": "Certo ou errado? O exílio local proíbe o condenado de permanecer na localidade do crime por no máximo 6 meses.",
-    "a": "Errado. O exílio local dura pelo menos 1 ano e alcança a localidade, o município ou a comarca do crime (art. 116).",
+    "q": "Certo ou errado? O exílio local do CPM dura pelo menos 1 ano e pode alcançar a localidade, o município ou a comarca do crime.",
+    "a": "Certo. É o que prevê o art. 116.",
     "w": "É medida pessoal não detentiva, como a proibição de frequentar lugares, que também dura pelo menos 1 ano. Parte da doutrina a considera inconstitucional, mas ela continua no texto. A banca troca 'pelo menos' por 'no máximo'.",
-    "s": "Aula 06 (art. 116)"
+    "s": "Aula 06 (art. 116)",
+    "chave": "06d5549c"
    }
   ]
  },
@@ -1611,10 +1643,11 @@
   ],
   "c": [
    {
-    "q": "Certo ou errado? Pela Convenção Interamericana, só há tortura se o sofrimento infligido for agudo.",
-    "a": "Errado. A Interamericana não exige sofrimento agudo; a exigência é da Convenção da ONU (art. 2º do Dec. 98.386/1989).",
+    "q": "Certo ou errado? A Convenção da ONU exige sofrimento agudo para configurar tortura; a Interamericana, não.",
+    "a": "Certo. A Interamericana dispensa a intensidade do sofrimento (art. 2º do Dec. 98.386/1989).",
     "w": "A Interamericana protege mais: dispensa a intensidade, deixa a finalidade aberta ('qualquer outro fim') e alcança até métodos sem dor. Se o item fala em 'agudos', é a ONU; se fala em 'qualquer outro fim' ou 'anular a personalidade', é a Interamericana.",
-    "s": "Dec. 98.386/1989, art. 2º"
+    "s": "Dec. 98.386/1989, art. 2º",
+    "chave": "dce8a383"
    },
    {
     "q": "Agentes aplicam a um preso técnica que anula sua personalidade, sem causar dor física nem angústia. Há tortura pela Convenção Interamericana?",
@@ -1641,10 +1674,11 @@
     "s": "Dec. 98.386/1989, art. 5º"
    },
    {
-    "q": "Certo ou errado? Pela Convenção Interamericana, a investigação de tortura depende de representação da vítima.",
-    "a": "Errado. Havendo denúncia ou razão fundada, as autoridades agem de ofício e imediatamente (art. 8º).",
+    "q": "Certo ou errado? Pela Convenção Interamericana, havendo denúncia ou razão fundada de tortura, as autoridades devem investigar de ofício, sem esperar representação da vítima.",
+    "a": "Certo. A atuação é de ofício e imediata (art. 8º).",
     "w": "A vítima tem direito a exame imparcial do caso e, esgotados os recursos internos, pode ir a instâncias internacionais aceitas pelo Estado. A banca condiciona a investigação a queixa ou representação.",
-    "s": "Dec. 98.386/1989, art. 8º"
+    "s": "Dec. 98.386/1989, art. 8º",
+    "chave": "c4011ba1"
    },
    {
     "q": "Qual órgão acompanha o cumprimento da Convenção Interamericana contra a Tortura?",
@@ -1675,10 +1709,11 @@
   ],
   "c": [
    {
-    "q": "Certo ou errado? O Pacto de San José proíbe a prisão civil por dívida, sem exceção.",
-    "a": "Errado. O Pacto admite a prisão do devedor de alimentos (art. 7º, 7).",
+    "q": "Certo ou errado? O Pacto de San José veda a prisão por dívida, mas admite a do devedor de alimentos.",
+    "a": "Certo. É a única exceção (art. 7º, 7).",
     "w": "Por isso o STF considerou ilícita a prisão do depositário infiel (Súmula Vinculante 25): a CF a previa, mas o Pacto não. A banca diz que o Pacto veda toda prisão civil ou que autoriza a do depositário infiel.",
-    "s": "Aula 04 PP-RN (art. 7º, 7)"
+    "s": "Aula 04 PP-RN (art. 7º, 7)",
+    "chave": "9fcf4d57"
    },
    {
     "q": "Pelo Pacto de San José, a pena de morte pode ser aplicada a quem tinha 17 anos no crime e hoje tem 20?",
@@ -1687,16 +1722,18 @@
     "s": "Aula 04 PP-RN (art. 4º)"
    },
    {
-    "q": "Certo ou errado? O Pacto de San José protege a vida, em geral, desde o nascimento.",
-    "a": "Errado. A proteção é, em geral, desde o momento da concepção (art. 4º, 1).",
+    "q": "Certo ou errado? O Pacto de San José protege a vida, em geral, desde o momento da concepção.",
+    "a": "Certo. É o texto do art. 4º, 1.",
     "w": "O 'em geral' deixa margem para exceções, mas o marco do Pacto é a concepção. A banca troca concepção por nascimento.",
-    "s": "Aula 04 PP-RN (art. 4º, 1)"
+    "s": "Aula 04 PP-RN (art. 4º, 1)",
+    "chave": "b39ebdff"
    },
    {
-    "q": "Certo ou errado? Pelo Pacto, a pessoa detida deve ser informada das razões da detenção e notificada, quando conveniente, da acusação.",
-    "a": "Errado. A notificação da acusação é sem demora, não 'quando conveniente' (art. 7º, 4).",
+    "q": "Certo ou errado? Pelo Pacto de San José, a pessoa detida deve ser informada das razões da detenção e notificada, sem demora, da acusação.",
+    "a": "Certo. É o texto do art. 7º, 4.",
     "w": "As garantias da liberdade pessoal são imediatas: informar as razões, notificar sem demora e levar o preso sem demora a um juiz (art. 7º, 5), base da audiência de custódia. A banca troca 'sem demora' por 'quando conveniente' ou 'no prazo da lei'.",
-    "s": "Aula 04 PP-RN (art. 7º)"
+    "s": "Aula 04 PP-RN (art. 7º)",
+    "chave": "e6e9cbfc"
    },
    {
     "q": "Certo ou errado? Pelo Pacto, as penas restritivas de direitos têm por finalidade essencial a reforma e a readaptação social dos condenados.",
@@ -1711,10 +1748,11 @@
     "s": "Aula 04 PP-RN (art. 12)"
    },
    {
-    "q": "Certo ou errado? A Corte Interamericana tem sete juízes, com mandato de seis anos sem reeleição, podendo haver dois da mesma nacionalidade.",
-    "a": "Errado. São 7 juízes e 6 anos, mas cabe uma reeleição e não pode haver dois juízes da mesma nacionalidade (arts. 52 e 54).",
+    "q": "Certo ou errado? A Corte Interamericana tem sete juízes, com mandato de seis anos e uma só reeleição, e não admite dois da mesma nacionalidade.",
+    "a": "Certo. É o que dizem os arts. 52 e 54 do Pacto.",
     "w": "Compare com a Comissão: 7 membros, 4 anos, uma reeleição. Nos dois órgãos, no máximo um nacional de cada Estado. A banca mistura os mandatos (4 e 6 anos) ou tira a reeleição.",
-    "s": "Aula 04 PP-RN (arts. 52 a 54)"
+    "s": "Aula 04 PP-RN (arts. 52 a 54)",
+    "chave": "5362ec89"
    },
    {
     "q": "O direito à educação está entre os direitos civis do Pacto de San José?",
@@ -1779,10 +1817,11 @@
     "correta": 0
    },
    {
-    "q": "Certo ou errado? Um brasileiro naturalizado não pode ser oficial da Polícia Militar de Pernambuco, porque o oficialato é cargo privativo de brasileiro nato.",
-    "a": "Errado. A lista de cargos privativos de nato é taxativa e fala em oficial das Forças Armadas, não das polícias militares (art. 12, § 3º, VI).",
+    "q": "Certo ou errado? Um brasileiro naturalizado pode ser oficial da Polícia Militar de Pernambuco, embora não possa ser oficial das Forças Armadas.",
+    "a": "Certo. A lista de cargos privativos de nato é taxativa e só alcança o oficial das Forças Armadas (art. 12, § 3º, VI).",
     "w": "Cargos de nato: Presidente e Vice, Presidentes da Câmara e do Senado, Ministro do STF, carreira diplomática, oficial das Forças Armadas e Ministro da Defesa. Deputado, senador, governador e ministro do STJ podem ser naturalizados, e a lei não pode criar outras distinções (art. 12, § 2º).",
-    "s": "Questão autoral · Aula 05 (art. 12, § 3º)"
+    "s": "Questão autoral · Aula 05 (art. 12, § 3º)",
+    "chave": "ed1ecdd1"
    },
    {
     "q": "Um português mora no Brasil com residência permanente, e Portugal garante reciprocidade aos brasileiros. Segundo a CF:",
@@ -1799,10 +1838,11 @@
     "correta": 4
    },
    {
-    "q": "Certo ou errado? Lei que altera o processo eleitoral, publicada em março do ano de uma eleição marcada para outubro, já se aplica a essa eleição, pois entra em vigor na data da publicação.",
-    "a": "Errado. Ela entra em vigor na publicação, mas não se aplica à eleição que ocorra até um ano da data de sua vigência (art. 16).",
+    "q": "Certo ou errado? Lei que altera o processo eleitoral, publicada em março de um ano com eleição em outubro, entra em vigor na publicação, mas não se aplica a essa eleição.",
+    "a": "Certo. A vigência é imediata, mas a lei não se aplica à eleição que ocorra até um ano da data de sua vigência (art. 16).",
     "w": "É o princípio da anterioridade eleitoral: vigência imediata, aplicação adiada, para que as regras não mudem no meio do jogo. A banca troca por 'só entra em vigor um ano depois' ou diz que se aplica à eleição do mesmo ano.",
-    "s": "Questão autoral · Aula 06 (art. 16)"
+    "s": "Questão autoral · Aula 06 (art. 16)",
+    "chave": "61ceccfa"
    },
    {
     "q": "Filho de pai brasileiro nasce na Alemanha e não é registrado no consulado. Aos 25 anos, vem morar no Brasil. Como ele pode ser brasileiro nato?",
@@ -1867,10 +1907,11 @@
     "correta": 3
    },
    {
-    "q": "Certo ou errado? O servidor nomeado por concurso adquire estabilidade automaticamente após três anos de efetivo exercício, mesmo sem passar por avaliação.",
-    "a": "Errado. Além dos três anos de efetivo exercício, a avaliação especial de desempenho por comissão instituída para esse fim é condição obrigatória (art. 41, caput e § 4º).",
+    "q": "Certo ou errado? Mesmo depois de três anos de efetivo exercício, o servidor concursado só adquire estabilidade se passar por avaliação especial de desempenho.",
+    "a": "Certo. A avaliação por comissão instituída para esse fim é condição obrigatória (art. 41, § 4º).",
     "w": "Não confunda as duas avaliações: a especial serve para adquirir a estabilidade; a periódica, na forma de lei complementar, pode levar à perda do cargo do estável (§ 1º, III). A banca fala em estabilidade 'automática' ou troca uma avaliação pela outra.",
-    "s": "Questão autoral · Aula 09 (art. 41)"
+    "s": "Questão autoral · Aula 09 (art. 41)",
+    "chave": "7ed45060"
    },
    {
     "q": "Uma viatura da PM, em perseguição, bate num carro particular estacionado. O dono quer ser indenizado. Assinale a alternativa correta.",
@@ -1921,10 +1962,11 @@
     "s": "Questão autoral · Aula 04 (art. 37 do CPPM)"
    },
    {
-    "q": "Certo ou errado? No CPPM, o parentesco que gera impedimento do juiz e o que gera sua suspeição alcançam, ambos, até o terceiro grau.",
-    "a": "Errado. No impedimento, até o 3º grau (art. 37); na suspeição do juiz, até o 2º grau (art. 38, c e d).",
+    "q": "Certo ou errado? No CPPM, o parentesco impede o juiz até o terceiro grau, mas gera suspeição só até o segundo.",
+    "a": "Certo. Impedimento: art. 37; suspeição do juiz: art. 38, c e d.",
     "w": "Impedimento é vínculo com o processo e vai mais longe (3º grau); suspeição é vínculo com as partes (amizade, inimizade, dívida, conselho) e vai até o 2º grau. Atenção à exceção: na suspeição do membro do MP por demanda, o CPPM fala em até o 3º grau (art. 58, b). A banca iguala os graus.",
-    "s": "Questão autoral · Aula 04 (arts. 37 e 38 do CPPM)"
+    "s": "Questão autoral · Aula 04 (arts. 37 e 38 do CPPM)",
+    "chave": "41d61f90"
    },
    {
     "q": "Ao saber que será citado, o réu vai à Auditoria e xinga o juiz. Depois alega que o juiz se tornou seu inimigo e pede o afastamento dele. Segundo o CPPM:",
@@ -1941,10 +1983,11 @@
     "correta": 1
    },
    {
-    "q": "Certo ou errado? O juiz divorciou-se e não teve filhos com a ex-esposa. Como a afinidade cessa com a dissolução do casamento, ele pode julgar o processo em que o ex-sogro é réu.",
-    "a": "Errado. Mesmo dissolvido o casamento sem descendentes, o juiz não funciona quando a parte for afim em 1º grau na linha reta (sogro, enteado) ou em 2º grau na colateral (cunhado) (art. 40).",
+    "q": "Certo ou errado? O juiz se divorciou sem ter filhos com a ex-esposa. Mesmo assim, não pode atuar no processo em que o ex-sogro é réu.",
+    "a": "Certo. Dissolvido o casamento sem descendentes, o impedimento permanece para o afim em 1º grau na linha reta (sogro, enteado) ou em 2º grau na colateral (cunhado) (art. 40).",
     "w": "A regra geral é que a afinidade cessa com o fim do casamento; se houver descendentes, ela não cessa. Mas, mesmo sem filhos, os afins mais próximos continuam barrando o juiz. A banca para na regra geral e omite a ressalva.",
-    "s": "Questão autoral · Aula 04 (art. 40 do CPPM)"
+    "s": "Questão autoral · Aula 04 (art. 40 do CPPM)",
+    "chave": "104fb277"
    },
    {
     "q": "O pai de um adolescente de 16 anos, vítima de lesão corporal grave praticada por militar, quer atuar no processo penal militar como assistente de acusação. Assinale a alternativa correta.",
@@ -1961,10 +2004,11 @@
     "correta": 4
    },
    {
-    "q": "Certo ou errado? Um sargento de 20 anos, especialista em balística, pode ser nomeado perito no processo penal militar, desde que preste compromisso.",
-    "a": "Errado. Menores de 21 anos não podem ser peritos nem intérpretes (art. 52, d).",
+    "q": "Certo ou errado? Um sargento de 20 anos não pode ser perito no processo penal militar, ainda que seja especialista no assunto.",
+    "a": "Certo. Menores de 21 anos não podem ser peritos nem intérpretes (art. 52, d).",
     "w": "Também não podem ser peritos quem está interditado para função pública, quem depôs no processo ou já opinou sobre o objeto e quem não tem habilitação ou idoneidade. A nomeação é livre pelo juiz, de preferência entre oficiais da ativa, e o compromisso é prestado a cada perícia. A banca troca 21 por 18 anos.",
-    "s": "Questão autoral · Aula 04 (art. 52 do CPPM)"
+    "s": "Questão autoral · Aula 04 (art. 52 do CPPM)",
+    "chave": "de575de5"
    },
    {
     "q": "Um acusado é processado na Justiça Militar só pelo apelido, sem que se saiba o nome verdadeiro, mas sua identidade física é certa. Na execução da pena, descobre-se o nome. Segundo o CPPM:",
@@ -2063,10 +2107,11 @@
     "correta": 3
    },
    {
-    "q": "Certo ou errado? Esgotado o prazo máximo sem que o promotor ofereça a denúncia, o juiz da Justiça Militar designa outro membro do MPM para oferecê-la.",
-    "a": "Errado. O juiz se dirige ao procurador-geral para que o substituto legal ofereça a denúncia; na falta ou impedimento deste, o procurador-geral designa outro (art. 79, § 2º).",
+    "q": "Certo ou errado? Se o promotor não oferece a denúncia no prazo máximo, o juiz da Justiça Militar não pode designar outro: deve se dirigir ao procurador-geral.",
+    "a": "Certo. O substituto legal oferece a denúncia; na falta dele, quem designa outro é o procurador-geral (art. 79, § 2º).",
     "w": "O juiz não escolhe quem acusa, pois isso feriria a independência do MP e o sistema acusatório: ele só provoca a chefia. O promotor omisso fica sujeito a pena disciplinar, sem prejuízo da responsabilidade penal. A banca coloca o juiz designando o promotor ou oferecendo ele mesmo a denúncia.",
-    "s": "Questão autoral · Aula 05 (art. 79, § 2º, do CPPM)"
+    "s": "Questão autoral · Aula 05 (art. 79, § 2º, do CPPM)",
+    "chave": "2fbbc764"
    },
    {
     "q": "Durante o processo, a defesa junta o laudo de exame cadavérico do acusado e pede a extinção da punibilidade pela morte. O juiz pode declará-la com esse documento?",
@@ -2097,10 +2142,11 @@
     "s": "Questão autoral · Aula 06 (art. 102 do CPPM)"
    },
    {
-    "q": "Certo ou errado? O PM que, no mesmo contexto, comete um crime militar e um crime comum será julgado pelos dois na Justiça Militar estadual, por força da conexão.",
-    "a": "Errado. Pela Súmula 90 do STJ, a JME julga o crime militar e a Justiça comum julga o crime comum simultâneo.",
+    "q": "Certo ou errado? O PM que comete, no mesmo contexto, um crime militar e um crime comum responde por cada um numa Justiça diferente.",
+    "a": "Certo. Pela Súmula 90 do STJ, a JME julga o crime militar e a Justiça comum julga o comum simultâneo.",
     "w": "Ser militar não basta para atrair a Justiça Militar: o crime comum continua na Justiça comum, mesmo praticado junto com o militar. O STF já admitiu ações simultâneas na Justiça Federal e na JMU pelos mesmos fatos (caso do acidente aéreo da Gol), cada uma pelo seu crime. A banca usa a conexão para levar tudo ao foro militar.",
-    "s": "Questão autoral · Aula 06 (Súmula 90 do STJ)"
+    "s": "Questão autoral · Aula 06 (Súmula 90 do STJ)",
+    "chave": "353b7a52"
    },
    {
     "q": "Um militar desvia material da unidade, de forma continuada, ao longo de meses, em território de duas circunscrições judiciárias militares. Como se fixa a competência?",
@@ -2117,10 +2163,11 @@
     "s": "Questão autoral · Aula 06 (arts. 94 e 95 do CPPM)"
    },
    {
-    "q": "Certo ou errado? Aeronave militar decola de Recife rumo a Porto Alegre; após um crime a bordo, o comandante pousa em São Paulo. A competência é da Auditoria da circunscrição de Recife, de onde a aeronave partiu.",
-    "a": "Errado. É da Auditoria da circunscrição onde ocorreu o pouso após o crime, São Paulo (art. 90, CPPM).",
+    "q": "Certo ou errado? Aeronave militar decola de Recife rumo a Porto Alegre; após um crime a bordo, o comandante pousa em São Paulo. A competência é da Auditoria da circunscrição de São Paulo.",
+    "a": "Certo. Vale o lugar do pouso após o crime (art. 90, CPPM).",
     "w": "O ponto de partida só seria usado se o pouso ocorresse em lugar remoto ou distante que dificultasse as diligências, hipótese que a doutrina considera em desuso. A regra principal é o pouso depois do crime. A banca troca pouso por partida ou destino.",
-    "s": "Questão autoral · Aula 06 (art. 90 do CPPM)"
+    "s": "Questão autoral · Aula 06 (art. 90 do CPPM)",
+    "chave": "1b1e0b3d"
    },
    {
     "q": "O comandante entende que o processo de um militar deve ser desaforado para garantir a segurança pessoal do acusado. A quem o pedido é dirigido, e o que acontece se for negado?",
@@ -2143,10 +2190,11 @@
     "s": "Questão autoral · Aula 06 (arts. 91 e 92 do CPPM)"
    },
    {
-    "q": "Certo ou errado? Reunidos por conexão os processos de 40 acusados presos, o juiz é obrigado a mantê-los num processo único, porque a conexão impõe a unidade do processo.",
-    "a": "Errado. O juiz pode separar os processos quando for excessivo o número de acusados, para não lhes prolongar a prisão (art. 106, b, CPPM).",
+    "q": "Certo ou errado? Reunidos por conexão os processos de 40 acusados presos, o juiz pode separá-los para não prolongar a prisão.",
+    "a": "Certo. O número excessivo de acusados permite a separação facultativa (art. 106, b, CPPM).",
     "w": "A separação facultativa (art. 106) cabe também por tempo e lugar diferentes ou por outro motivo relevante. A obrigatória (art. 102) só ocorre entre jurisdição militar e comum ou militar e Juízo de Menores. A banca troca “poderá” por “deverá” ou nega a faculdade do juiz.",
-    "s": "Questão autoral · Aula 06 (arts. 102 e 106 do CPPM)"
+    "s": "Questão autoral · Aula 06 (arts. 102 e 106 do CPPM)",
+    "chave": "1280cc69"
    },
    {
     "q": "Uma Auditoria da Justiça Militar da União e uma vara da Justiça Federal se declaram, ao mesmo tempo, competentes para o mesmo fato. Quem decide o conflito?",
@@ -2185,10 +2233,11 @@
     "s": "Questão autoral · Aula 02"
    },
    {
-    "q": "Certo ou errado? “Se o laudo saiu, então o IPM foi concluído” pode ser escrita, sem mudar o sentido lógico, como “O laudo não saiu e o IPM foi concluído”.",
-    "a": "Errado. A forma com conectivo equivalente é “O laudo não saiu OU o IPM foi concluído” (p → q ≡ ~p ∨ q).",
+    "q": "Certo ou errado? “Se o laudo saiu, então o IPM foi concluído” equivale a “O laudo não saiu ou o IPM foi concluído”.",
+    "a": "Certo. p → q ≡ ~p ∨ q.",
     "w": "A condicional só tem duas equivalentes: a contrapositiva (outra condicional) e o “ou” com o primeiro termo negado. Uma conjunção (“e”) nunca é equivalente a uma condicional. A banca mantém a negação certa e troca só o conectivo.",
-    "s": "Questão autoral · Aula 02"
+    "s": "Questão autoral · Aula 02",
+    "chave": "3fab9863"
    },
    {
     "q": "Qual alternativa é logicamente equivalente a “Se a denúncia foi recebida, então o réu foi citado”?",
@@ -2225,10 +2274,11 @@
     "s": "Questão autoral · Aula 02"
    },
    {
-    "q": "Certo ou errado? A negação de “O sargento chegou e o tenente saiu” é “O sargento não chegou e o tenente não saiu”.",
-    "a": "Errado. A negação é “O sargento não chegou OU o tenente não saiu” (~(p ∧ q) ≡ ~p ∨ ~q).",
+    "q": "Certo ou errado? A negação de “O sargento chegou e o tenente saiu” é “O sargento não chegou ou o tenente não saiu”.",
+    "a": "Certo. ~(p ∧ q) ≡ ~p ∨ ~q.",
     "w": "Pela lei de De Morgan, negar o “e” exige negar as duas partes E trocar o conectivo por “ou”. Basta uma das partes ser falsa para a conjunção cair; por isso a negação é um “ou”. A banca nega as duas partes e mantém o “e”.",
-    "s": "Questão autoral · Aula 02"
+    "s": "Questão autoral · Aula 02",
+    "chave": "767cd71a"
    },
    {
     "q": "Sabe-se que não é verdade que “o preso fugiu e o portão estava aberto”. Com base nisso, é correto afirmar:",
@@ -2245,10 +2295,11 @@
     "s": "Questão autoral · Aula 02"
    },
    {
-    "q": "Certo ou errado? A negação de “Se o soldado faltou, então foi punido” é “Se o soldado faltou, então não foi punido”.",
-    "a": "Errado. A negação é “O soldado faltou e não foi punido” (~(p → q) ≡ p ∧ ~q).",
+    "q": "Certo ou errado? A negação de “Se o soldado faltou, então foi punido” é “O soldado faltou e não foi punido”.",
+    "a": "Certo. ~(p → q) ≡ p ∧ ~q.",
     "w": "A condicional só é falsa quando o antecedente é verdadeiro e o consequente falso; a negação descreve exatamente esse caso, com “e”. Negar a condicional nunca resulta em outra condicional. A banca mantém o “se…então” e só nega o segundo termo.",
-    "s": "Questão autoral · Aula 02"
+    "s": "Questão autoral · Aula 02",
+    "chave": "7dc19cd2"
    }
   ]
  }

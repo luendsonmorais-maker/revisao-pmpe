@@ -57,11 +57,11 @@
   {
    "t": "2 - Poderes administrativos",
    "d": "2026-12-05",
-   "q": "Questão da AOCP: \"Da hierarquia decorrem as relações de...\" Que gabarito a banca já deu?",
-   "a": "\"Vinculação e subordinação\" (questão polêmica). Se o enunciado se repetir, marque o gabarito da AOCP.",
+   "q": "Qual é a relação entre um batalhão e o comando-geral da mesma PM? E entre o Estado e uma autarquia dele?",
+   "a": "Batalhão e comando-geral: subordinação, porque há hierarquia. Estado e autarquia: vinculação, só com tutela.",
    "x": "Aula 03, Q17 · AOCP",
    "chave": "632018f4",
-   "w": "Pela doutrina, só a subordinação decorre da hierarquia; vinculação é a relação entre direta e indireta. Se a questão pedir o conceito, use a doutrina; se repetir esse enunciado, siga a banca."
+   "w": "A hierarquia só existe dentro da mesma pessoa jurídica. Entre a Administração direta e a indireta há controle finalístico, sem subordinação. Atenção: numa questão polêmica, a AOCP deu como certo que da hierarquia decorrem “vinculação e subordinação”; se esse enunciado se repetir, siga a banca."
   },
   {
    "t": "2 - Poderes administrativos",
@@ -129,8 +129,8 @@
   {
    "t": "3 - Organização administrativa",
    "d": "2026-12-05",
-   "q": "Item de prova: \"São princípios do DL 200/67: planejamento, coordenação, hierarquia, delegação de competência e controle.\" Certo?",
-   "a": "Errado. Os cinco são planejamento, coordenação, descentralização, delegação de competência e controle.",
+   "q": "Item de prova: \"A descentralização é princípio expresso do DL 200/67; a hierarquia, não.\" Certo?",
+   "a": "Certo. Os cinco são planejamento, coordenação, descentralização, delegação de competência e controle.",
    "x": "Aula 01, Q12 · AOCP",
    "chave": "9b370ae4",
    "w": "Hierarquia não está no art. 6º. Pense na ordem de uma gestão: planejar, coordenar, descentralizar, delegar e controlar. A banca troca descentralização por hierarquia ou eficiência."
@@ -261,9 +261,10 @@
    "t": "4 - Atos administrativos",
    "d": "2026-12-07",
    "x": "Aula 04",
-   "q": "Item: \"No ato discricionário, o mérito administrativo reside na competência e na finalidade, que o Judiciário não pode rever.\" Certo ou errado?",
-   "a": "Errado. O mérito está no MOTIVO e no OBJETO. Competência, finalidade e forma são sempre vinculados.",
-   "w": "Nos cinco elementos (COM-FI-FOR-M-OB), a lei sempre fixa quem pratica, para que fim e de que forma. A liberdade do administrador está em avaliar o motivo e escolher o objeto (conteúdo), e é aí que mora o mérito. A banca troca os elementos do mérito por finalidade ou forma."
+   "q": "Item: \"No ato discricionário, o mérito administrativo reside no motivo e no objeto; a competência e a finalidade são sempre vinculadas.\" Certo ou errado?",
+   "a": "Certo. A forma também é vinculada.",
+   "w": "Nos cinco elementos (COM-FI-FOR-M-OB), a lei sempre fixa quem pratica, para que fim e de que forma. A liberdade do administrador está em avaliar o motivo e escolher o objeto (conteúdo), e é aí que mora o mérito. A banca troca os elementos do mérito por finalidade ou forma.",
+   "chave": "73b672e3"
   },
   {
    "t": "4 - Atos administrativos",
@@ -278,8 +279,8 @@
   {
    "t": "1 - Conceito de internet e intranet",
    "d": "2026-12-05",
-   "q": "Item de prova: \"A internet e a World Wide Web são a mesma coisa.\" Certo?",
-   "a": "Errado. A web é um serviço da internet, baseado em hipertexto.",
+   "q": "Item de prova: \"É possível usar a internet sem usar a World Wide Web.\" Certo?",
+   "a": "Certo. A web é só um dos serviços da internet, baseado em hipertexto.",
    "x": "Aula 00, p. 56",
    "chave": "4e3b88db",
    "w": "Internet é a rede mundial de redes, a infraestrutura. Sobre ela rodam vários serviços: web, e-mail, transferência de arquivos, voz. Usar e-mail sem abrir página nenhuma mostra que internet não é só a web."
@@ -476,8 +477,8 @@
   {
    "t": "2 - Tecnologias da internet, navegadores e nuvem",
    "d": "2026-12-05",
-   "q": "Item de prova: \"Na nuvem não há backup, nem é possível configurar permissões de compartilhamento.\" Certo?",
-   "a": "Errado. Existe backup, e dá para configurar quem acessa cada arquivo.",
+   "q": "Item de prova: \"Na nuvem, é possível fazer backup e definir quem pode acessar cada arquivo.\" Certo?",
+   "a": "Certo. São recursos comuns dos serviços de nuvem.",
    "x": "Aula 13, p. 30",
    "chave": "c44dd6b3",
    "w": "O cuidado ao guardar na nuvem é usar criptografia e os recursos de segurança do serviço. Backup e controle de compartilhamento são recursos comuns."

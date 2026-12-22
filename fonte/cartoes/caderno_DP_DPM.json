@@ -433,10 +433,11 @@
   {
    "t": "5 - Das penas",
    "d": "2026-12-15",
-   "q": "Certo ou errado? Ter cometido o crime em país estrangeiro agrava a pena de qualquer agente de crime militar, seja militar ou civil.",
-   "a": "Errado. As agravantes das letras c (salvo embriaguez preordenada), l, m e o só agravam a pena do militar (art. 70, p.ú.).",
+   "q": "Certo ou errado? Ter cometido o crime em país estrangeiro agrava a pena do militar, mas não a do civil que pratica crime militar.",
+   "a": "Certo. As agravantes das letras c (salvo embriaguez preordenada), l, m e o só valem para o militar (art. 70, p.ú.).",
    "w": "Essas quatro agravantes se ligam ao dever militar: embriaguez, estar de serviço, usar arma ou material de serviço, agir em país estrangeiro. A embriaguez preordenada fica fora da restrição e agrava para qualquer pessoa. A banca troca 'só o militar' por 'qualquer agente'.",
-   "x": "Aula 04, Aplicação da pena, Q4"
+   "x": "Aula 04, Aplicação da pena, Q4",
+   "chave": "41a5a551"
   },
   {
    "t": "5 - Das penas",
@@ -449,10 +450,11 @@
   {
    "t": "5 - Das penas",
    "d": "2026-12-15",
-   "q": "Certo ou errado? Todas as agravantes que só se aplicam ao militar são de natureza subjetiva.",
-   "a": "Errado. A letra m (emprego de arma ou material de serviço) trata do meio de execução: é objetiva (art. 70, II, m).",
-   "w": "Ser restrita ao militar não torna a agravante subjetiva. Subjetiva é a que se liga ao agente (motivo, condição pessoal); objetiva é a que se liga ao fato (meio, modo, lugar). A alternativa tinha a conclusão certa com o 'porque' errado: leia até o fim.",
-   "x": "Aula 04, Aplicação da pena, Q4"
+   "q": "Certo ou errado? A agravante de empregar arma ou material de serviço só se aplica ao militar, mas é de natureza objetiva.",
+   "a": "Certo. Ela trata do meio de execução (art. 70, II, m).",
+   "w": "Ser restrita ao militar não torna a agravante subjetiva. Subjetiva é a que se liga ao agente (motivo, condição pessoal); objetiva é a que se liga ao fato (meio, modo, lugar). A banca junta uma conclusão certa a um “porque” errado: leia até o fim.",
+   "x": "Aula 04, Aplicação da pena, Q4",
+   "chave": "7d52e7be"
   },
   {
    "t": "5 - Das penas",
@@ -481,10 +483,11 @@
   {
    "t": "5 - Das penas",
    "d": "2026-12-15",
-   "q": "Certo ou errado? No CPM, o livramento condicional exige pena privativa de liberdade superior a 2 anos.",
-   "a": "Errado. Basta pena igual ou superior a 2 anos (art. 89).",
+   "q": "Certo ou errado? No CPM, o condenado a exatamente 2 anos de pena privativa de liberdade atende ao requisito de tempo de pena do livramento condicional.",
+   "a": "Certo. Basta pena igual ou superior a 2 anos (art. 89); os demais requisitos também precisam ser cumpridos.",
    "w": "Sursis: pena até 2 anos ('não superior'). Livramento: 2 anos ou mais ('igual ou superior'). A banca troca 'igual ou superior' por 'superior' e deixa de fora a pena de exatamente 2 anos.",
-   "x": "Aula 04, Sursis, Q1"
+   "x": "Aula 04, Sursis, Q1",
+   "chave": "49e3f269"
   },
   {
    "t": "5 - Das penas",
@@ -553,10 +556,11 @@
   {
    "t": "5 - Das penas",
    "d": "2026-12-16",
-   "q": "Certo ou errado? O liberado é condenado por sentença irrecorrível a pena privativa de liberdade por crime cometido durante o livramento. A revogação é facultativa.",
-   "a": "Errado. Nesse caso a revogação é obrigatória (art. 93, I).",
+   "q": "Certo ou errado? O liberado é condenado por sentença irrecorrível a pena privativa de liberdade por crime cometido durante o livramento. A revogação é obrigatória.",
+   "a": "Certo. É o caso do art. 93, I.",
    "w": "Nova condenação irrecorrível a pena privativa de liberdade mostra que o benefício falhou, por isso a revogação é obrigatória. Facultativa fica para o descumprimento de condição. A banca inverte os dois casos.",
-   "x": "Aula 05, Livramento q. 7, CESPE 2015"
+   "x": "Aula 05, Livramento q. 7, CESPE 2015",
+   "chave": "750d96df"
   },
   {
    "t": "5 - Das penas",

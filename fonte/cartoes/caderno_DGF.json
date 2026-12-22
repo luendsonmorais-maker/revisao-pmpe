@@ -11,10 +11,11 @@
   {
    "t": "7 - Pacto de San José da Costa Rica",
    "d": "2026-12-16",
-   "q": "Certo ou errado? Em estado de emergência, o Estado-parte do Pacto de San José não pode suspender a liberdade de expressão nem a proteção da honra.",
-   "a": "Errado. Expressão (art. 13), honra e dignidade (art. 11) e as garantias judiciais em geral (art. 8º) podem ser suspensas (art. 27).",
+   "q": "Certo ou errado? Em estado de emergência, o Estado-parte do Pacto de San José pode suspender a liberdade de expressão, mas não a liberdade de religião.",
+   "a": "Certo. Religião está no núcleo que não se suspende (art. 27); expressão (art. 13), não.",
    "w": "O art. 27 só blinda o núcleo: vida, integridade, proibição da escravidão, legalidade, religião, família, nome, criança, nacionalidade, direitos políticos e as garantias judiciais indispensáveis a eles. Só as garantias 'indispensáveis' ficam protegidas, não o art. 8º inteiro. A banca põe expressão e honra na lista proibida porque parecem importantes demais.",
-   "x": "Aula 04 PP-RN, Q7"
+   "x": "Aula 04 PP-RN, Q7",
+   "chave": "a3dd2d6b"
   },
   {
    "t": "7 - Pacto de San José da Costa Rica",
@@ -35,10 +36,11 @@
   {
    "t": "7 - Pacto de San José da Costa Rica",
    "d": "2026-12-16",
-   "q": "Certo ou errado? O membro da Comissão Interamericana atua como representante do governo que o indicou.",
-   "a": "Errado. Os membros são eleitos a título pessoal pela Assembleia Geral da OEA, a partir de lista proposta pelos governos (art. 36).",
+   "q": "Certo ou errado? O membro da Comissão Interamericana é proposto por um governo, mas não atua como representante dele.",
+   "a": "Certo. É eleito a título pessoal pela Assembleia Geral da OEA (art. 36).",
    "w": "O governo só propõe nomes; eleito, o comissário age com independência, como perito, e não como delegado do país. Por isso a banca erra quando diz 'representante do Estado' ou 'indicado diretamente pelo governo'.",
-   "x": "Aula 04 PP-RN, Q8"
+   "x": "Aula 04 PP-RN, Q8",
+   "chave": "0e3623ed"
   },
   {
    "t": "7 - Pacto de San José da Costa Rica",
@@ -83,9 +85,10 @@
   {
    "t": "12 - Convenção da ONU contra a Tortura",
    "d": "2026-12-16",
-   "q": "Certo ou errado? A lei brasileira de tortura adotou o modelo da Convenção da ONU e tipificou a tortura como crime próprio de agente público.",
-   "a": "Errado. Na Convenção a qualidade especial do agente é essencial (crime próprio, art. 1º, 1), mas a Lei 9.455/1997 fez da tortura crime comum.",
-   "w": "No Brasil qualquer pessoa pode cometer tortura; ser agente público só aumenta a pena. A lei interna pode ir além do tratado, porque a própria Convenção não restringe lei de alcance mais amplo (art. 1º, 2). A Lei 9.455 está fora do edital, mas o contraste aparece em item de certo ou errado."
+   "q": "Certo ou errado? A Convenção da ONU trata a tortura como crime próprio de agente público, mas a lei brasileira a tipificou como crime comum.",
+   "a": "Certo. Compare o art. 1º, 1, da Convenção com a Lei 9.455/1997.",
+   "w": "No Brasil qualquer pessoa pode cometer tortura; ser agente público só aumenta a pena. A lei interna pode ir além do tratado, porque a própria Convenção não restringe lei de alcance mais amplo (art. 1º, 2). A Lei 9.455 está fora do edital, mas o contraste aparece em item de certo ou errado.",
+   "chave": "a5cdb838"
   },
   {
    "t": "12 - Convenção da ONU contra a Tortura",
@@ -106,9 +109,10 @@
   {
    "t": "12 - Convenção da ONU contra a Tortura",
    "d": "2026-12-16",
-   "q": "Certo ou errado? A Convenção da ONU obriga o Estado a incluir a proibição da tortura no treinamento de policiais civis, mas não no de militares e médicos.",
-   "a": "Errado. O treinamento alcança pessoal civil ou militar, médico, funcionários públicos e quem participe de custódia, interrogatório ou tratamento de presos (art. 10, 1).",
-   "w": "A ideia é alcançar todos que lidam com a pessoa privada de liberdade, inclusive o médico, que pode atestar ou esconder lesões. A banca tira militares ou médicos da lista."
+   "q": "Certo ou errado? Pela Convenção da ONU, a proibição da tortura deve constar do treinamento de policiais civis, de militares e também de médicos.",
+   "a": "Certo. Alcança todos os que participem de custódia, interrogatório ou tratamento de presos (art. 10, 1).",
+   "w": "A ideia é alcançar todos que lidam com a pessoa privada de liberdade, inclusive o médico, que pode atestar ou esconder lesões. A banca tira militares ou médicos da lista.",
+   "chave": "7459a9d9"
   },
   {
    "t": "12 - Convenção da ONU contra a Tortura",
@@ -128,10 +132,11 @@
   {
    "t": "12 - Convenção da ONU contra a Tortura",
    "d": "2026-12-16",
-   "q": "Certo ou errado? A Convenção da ONU contra a Tortura obriga os Estados a gravar em áudio e vídeo os interrogatórios.",
-   "a": "Errado. A Convenção não prevê registro audiovisual; manda revisar sistematicamente as regras de interrogatório e custódia (art. 11).",
-   "w": "O item mistura uma boa prática atual com o texto de 1984. Na DPE-AM 2018, a banca apresentou a gravação como dever convencional.",
-   "x": "Aula 02, pág. 31, DPE-AM 2018"
+   "q": "Certo ou errado? A Convenção da ONU contra a Tortura manda revisar sistematicamente as regras de interrogatório, mas não exige gravação em áudio e vídeo.",
+   "a": "Certo. A revisão está no art. 11; o registro audiovisual não está no texto.",
+   "w": "Gravar o interrogatório é uma boa prática atual, mas não consta do texto de 1984. Na DPE-AM 2018, a banca apresentou a gravação como dever convencional.",
+   "x": "Aula 02, pág. 31, DPE-AM 2018",
+   "chave": "4c4f528b"
   },
   {
    "t": "12 - Convenção da ONU contra a Tortura",

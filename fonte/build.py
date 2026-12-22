@@ -22,6 +22,7 @@ Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diári
 - Cartão de erro do caderno: mostre a armadilha em que o aluno caiu e por que a alternativa errada está errada.
 - Uma ideia por cartão. Linha do caderno com várias regras vira vários cartões, com a mesma "t", "d" e "x".
 - Lista só quando a própria prova cobra a lista; mesmo assim, prefira um item "certo ou errado?" com a troca típica.
+- Certo ou errado: perto de metade dos itens tem gabarito "Certo". O item certo também testa a pegadinha (exceção, prazo, competência).
 - Ao reescrever um cartão que já existe, guarde em "chave" a chave antiga (h(q antiga)[:8]) para não perder o progresso.
 - Para questões com cinco alternativas, "opcoes" é uma lista de cinco textos distintos e "correta"
   é o índice inteiro de 0 (A) a 4 (E). Esses campos são opcionais, sempre juntos. Preserve q, a, w e
