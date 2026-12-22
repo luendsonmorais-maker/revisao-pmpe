@@ -323,6 +323,27 @@
     passo(alvo, true);
   }
 
+  // Certo ou errado mostra C/E; múltipla escolha mostra A–E.
+  const ehCE = obj => obj[1].length === 2;
+  const letraOp = (obj, j) => ehCE(obj) ? "CE"[j] : "ABCDE"[j];
+  const nomeOp = (obj, j) => ehCE(obj) ? obj[1][j] : "a letra " + "ABCDE"[j];
+  // Depois de responder: faixa colorida com o resultado e as opções marcadas (certa em verde, a sua errada em laranja).
+  function resultadoOp(obj, esc_) {
+    const ok = esc_ === obj[0], du = esc_ < 0;
+    const cls = du ? "du" : ok ? "ok" : "no";
+    const tit = du ? "Você marcou “Não sei”" : ok ? "Você acertou" : "Você errou";
+    const ic = du ? "?" : ok ? "✓" : "✗";
+    const sub = du ? `Gabarito: ${ehCE(obj) ? obj[1][obj[0]] : "ABCDE"[obj[0]]}`
+      : ok ? `Gabarito: ${ehCE(obj) ? obj[1][obj[0]] : "ABCDE"[obj[0]]}`
+      : `Você marcou ${nomeOp(obj, esc_)} · Gabarito: ${ehCE(obj) ? obj[1][obj[0]] : "ABCDE"[obj[0]]}`;
+    let h = `<div class="veredito ${cls}" role="status"><span class="vi">${ic}</span><div><b>${tit}</b><small>${esc(sub)}</small></div></div>`;
+    h += `<div class="ops-fim">` + obj[1].map((op, j) => {
+      const c = j === obj[0] ? " certa" : j === esc_ ? " sua" : "";
+      const tag = j === obj[0] ? "<i>gabarito</i>" : j === esc_ ? "<i>sua resposta</i>" : "";
+      return `<div class="opcao fixa${c}"><b>${letraOp(obj, j)}</b><span>${esc(op)}</span>${tag}</div>`;
+    }).join("") + `</div>`;
+    return h;
+  }
   const X_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
   function passo(alvo, rolar) {
     const r = runs[alvo]; if (!r) return;
@@ -344,11 +365,11 @@
       h += `<div class="run-tags"><span class="d">${esc(b.discNome)}</span><span class="t">${esc(curto(b.topico))}</span>${marca ? `<span class="mk">${marca}</span>` : ""}</div>`;
       h += `<div class="flash${r.aberto ? "" : " fechado"}" id="cartao-${alvo}"${r.aberto || obj ? "" : ` data-a="ver" role="button" tabindex="0" aria-label="Mostrar resposta"`}><p class="q">${esc(c.q)}</p>`;
       if(!r.aberto&&obj){
-        h+=obj[1].map((op,j)=>`<button class="opcao" data-a="escolha" aria-pressed="false" data-i="${j}"><b>${"ABCDE"[j]}</b>${esc(op)}</button>`).join("");
+        h+=obj[1].map((op,j)=>`<button class="opcao" data-a="escolha" aria-pressed="false" data-i="${j}"><b>${letraOp(obj,j)}</b>${esc(op)}</button>`).join("");
       }else if (!r.aberto) h += `<div class="toque">Pense na resposta e toque para ver</div>`;
       else {
         if(obj && r.escolha!=null){
-          h+=`<div class="cad">${r.escolha===obj[0]?"Você acertou.":r.escolha<0?"Você marcou dúvida.":"Você marcou "+ "ABCDE"[r.escolha]+"."} Gabarito · ${"ABCDE"[obj[0]]} — ${esc(obj[1][obj[0]])}</div>`;
+          h+=resultadoOp(obj,r.escolha);
         }
         h += `<div class="sep"></div><p class="a">${esc(c.a)}</p>${c.w ? `<p class="w"><b>POR QUÊ</b>${esc(c.w)}</p>` : ""}`;
         if (r.nota) h += r.nota;
@@ -417,7 +438,9 @@
     if(clock?.pausa)return;
     if(k==="f"&&clock)return botao($("m-flag"));
     if(k===" "&&e.target.closest?.("button,input"))return;
-    const j="abcde".indexOf(k);
+    // Certo ou errado usa C e E, como na tela (A e B continuam valendo); múltipla escolha usa A a E.
+    const nOps=(modal.open?modal:$(alvo))?.querySelectorAll('[data-a="escolha"],[data-opt]').length;
+    const j=nOps===2&&"ce".includes(k)?"ce".indexOf(k):"abcde".indexOf(k);
     if(modal.open){
       if(!clock)return;
       if(j>=0)return botao(modal.querySelector('[data-opt="'+j+'"]'));
@@ -1639,7 +1662,7 @@
     const tipo=obj?(obj[1].length===2?"Certo ou errado":"Múltipla escolha"):"Recuperação ativa";
     const h=`<div class="tprog"><i style="width:${100*i/p.ids.length}%"></i></div>
       <div class="eyebrow">${esc(y.b.discNome)} · ${tipo}</div><p class="note">${esc(x.nome)}</p><p class="tq">${esc(c.q)}</p>`;
-    const escolha=obj?obj[1].map((s,j)=>`<button class="opcao" aria-pressed="false" data-opt="${j}"><b>${"ABCDE"[j]}</b>${esc(s)}</button>`).join("")+
+    const escolha=obj?obj[1].map((s,j)=>`<button class="opcao" aria-pressed="false" data-opt="${j}"><b>${obj[1].length===2?"CE"[j]:"ABCDE"[j]}</b>${esc(s)}</button>`).join("")+
       '<button id="confirmar" class="vbtn" disabled>Confirmar resposta</button><button class="vlink" id="incerto">Não sei</button><p class="note">Correção das questões no fim do bloco.</p>':
       aberta?`<div class="vpanel">${esc(c.a)}<p class="note">${esc(c.w||"")}</p></div><div class="chips"><button class="chip" data-resp="no">Errei</button><button class="chip" data-resp="du">Dúvida</button><button class="chip" data-resp="ok">Lembrei</button></div>`:
       '<p class="note">Responda antes de conferir. A autoavaliação fica separada das questões.</p><button class="vbtn" id="revelar">Mostrar resposta</button>';
