@@ -23,6 +23,142 @@
    "q": "p: Ana fala inglês; q: Ana fala alemão; r: Ana fala português. Como se simboliza \"É falso que Ana fala alemão ou português, mas que não fala inglês\"?",
    "a": "~((q ∨ r) ∧ ~p). O \"é falso que\" nega a composta inteira, e \"mas\" equivale a \"e\".",
    "w": "\"É falso que\" no início, abrangendo toda a frase, põe o ~ fora do parêntese maior; a armadilha é negar só a primeira parte: ~(q ∨ r) ∧ ~p. \"Mas\" tem valor de conjunção (∧), apesar do sentido de oposição, e \"não fala inglês\" é o ~p que fica dentro da frase negada."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-11",
+   "x": "Aula 01",
+   "q": "Certo ou errado? Ao negar uma tautologia, obtém-se uma contingência.",
+   "a": "Errado. A negação de uma tautologia é uma contradição: a coluna só de V vira só de F.",
+   "w": "A negação apenas inverte o valor de cada linha da tabela (V vira F e F vira V). Se a coluna final era toda V, passa a ser toda F, que é a contradição, a operação sempre falsa. Contingência é a coluna misturada, e ela continua misturada quando negada."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-11",
+   "x": "Aula 01",
+   "q": "Na tabela-verdade de (p ∧ q) → p, a coluna intermediária de p ∧ q tem V e F misturados. Isso basta para dizer que a proposição é uma contingência?",
+   "a": "Não. Classifica-se só pela última coluna; em (p ∧ q) → p ela é toda V, logo é tautologia.",
+   "w": "Tautologia, contradição e contingência são classificações da proposição inteira, ou seja, do conectivo principal, que fica na última coluna. As colunas do meio quase sempre têm V e F misturados e não dizem nada. Aqui, sempre que p ∧ q é V, p também é V, então a condicional nunca cai em V → F."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-11",
+   "x": "Aula 01",
+   "q": "Certo ou errado? “O cabo está de folga ou não está de folga” é uma tautologia, e “O cabo está de folga e não está de folga” é uma contradição.",
+   "a": "Certo. p ∨ ~p é sempre V (tautologia); p ∧ ~p é sempre F (contradição).",
+   "w": "No “ou” basta uma parte verdadeira, e entre p e ~p uma delas sempre é V. No “e” as duas precisam ser V, o que nunca acontece com p e ~p. A banca troca os nomes: chama p ∨ ~p de contradição ou p ∧ ~p de tautologia; associe “ou” a sempre V e “e” a sempre F."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-11",
+   "x": "Aula 01",
+   "q": "Para mostrar que m → (m ∧ p) não é tautologia, basta achar uma valoração que a torne falsa. Qual é ela?",
+   "a": "m = V e p = F: fica V → (V ∧ F) = V → F = F.",
+   "opcoes": [
+    "m = F e p = F",
+    "m = F e p = V",
+    "m = V e p = V",
+    "m = V e p = F",
+    "Nenhuma: m → (m ∧ p) é tautologia"
+   ],
+   "correta": 3,
+   "w": "A condicional só é falsa em V → F, então o antecedente m tem de ser V e o consequente m ∧ p tem de ser F, o que exige p = F. Com m = F a condicional é sempre V (alternativas A e B), e com m = V e p = V o consequente é V (alternativa C). Já m → (m ∨ p) é tautologia, porque com m = V o “ou” já é V: a banca troca o ∨ pelo ∧."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-11",
+   "x": "Aula 01",
+   "q": "Sem parênteses nem vírgulas, como deve ser lida a expressão ~p ∨ q → r?",
+   "a": "((~p) ∨ q) → r: primeiro a negação, depois o “ou” e por último a condicional.",
+   "opcoes": [
+    "~(p ∨ q) → r",
+    "((~p) ∨ q) → r",
+    "~p ∨ (q → r)",
+    "~(p ∨ (q → r))",
+    "(~p) ∨ (q → r), porque se resolve da esquerda para a direita"
+   ],
+   "correta": 1,
+   "w": "A ordem de precedência é: ~, depois ∧ e ∨, depois → e por último ↔; quem é feito primeiro ganha os parênteses. A negação atinge só a letra que vem logo depois dela, por isso ~(p ∨ q) (alternativas A e D) está errada. Resolver da esquerda para a direita ou agrupar q → r primeiro (C e E) ignora que a condicional fica para depois do “ou”."
+  },
+  {
+   "t": "2 - Lógica de argumentação",
+   "d": "2026-12-21",
+   "x": "Aula 02",
+   "q": "Escreva a contrapositiva de “Se o PM está fardado e armado, então está de serviço”.",
+   "a": "“Se o PM não está de serviço, então não está fardado ou não está armado.”",
+   "w": "Na contrapositiva inverte-se a ordem e nega-se tudo: ~q → ~p. Como p é “fardado e armado”, sua negação segue De Morgan: nega as duas partes e o “e” vira “ou”. O erro típico é negar as duas partes e deixar o “e” (“não está fardado e não está armado”), o que diz bem mais do que a original."
+  },
+  {
+   "t": "2 - Lógica de argumentação",
+   "d": "2026-12-21",
+   "x": "Aula 02",
+   "q": "Certo ou errado? A negação de “O réu confessou ou a testemunha mentiu” é “O réu confessou e a testemunha não mentiu”.",
+   "a": "Errado. A negação é “O réu não confessou e a testemunha não mentiu”: as duas partes são negadas.",
+   "w": "Para o “ou” ser falso, as duas partes precisam ser falsas; por isso ~(p ∨ q) ≡ ~p ∧ ~q. O item troca o conectivo certo, mas esquece de negar a primeira parte. A banca gosta de alternativas que acertam só metade da regra: confira a negação de cada parte e a troca do conectivo."
+  },
+  {
+   "t": "2 - Lógica de argumentação",
+   "d": "2026-12-21",
+   "x": "Aula 02",
+   "q": "Qual alternativa é equivalente a “Se o sargento autorizou, então a viatura saiu e o rádio foi ligado”?",
+   "a": "“O sargento não autorizou ou a viatura saiu e o rádio foi ligado.” (p → q ≡ ~p ∨ q)",
+   "opcoes": [
+    "O sargento autorizou e a viatura não saiu ou o rádio não foi ligado.",
+    "Se o sargento não autorizou, então a viatura não saiu e o rádio não foi ligado.",
+    "O sargento não autorizou ou a viatura não saiu ou o rádio não foi ligado.",
+    "Se a viatura saiu e o rádio foi ligado, então o sargento autorizou.",
+    "O sargento não autorizou ou a viatura saiu e o rádio foi ligado."
+   ],
+   "correta": 4,
+   "w": "Na equivalência p → q ≡ ~p ∨ q nega-se só a primeira parte; a segunda é mantida inteira, então o “e” continua “e”. A alternativa A é a negação da condicional, a B só nega sem inverter e a D é a recíproca, nenhuma equivalente. A C nega também a segunda parte, como se fosse aplicar De Morgan onde não cabe."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-22",
+   "x": "Aula 03, lista pág. 54, q. 7",
+   "q": "Sabe-se que é falsa a afirmação “Nenhum soldado do pelotão faltou à instrução”. Então é necessariamente verdadeiro que:",
+   "a": "“Algum soldado do pelotão faltou à instrução.” A negação de “nenhum” é “algum / pelo menos um”.",
+   "opcoes": [
+    "Algum soldado do pelotão faltou à instrução.",
+    "Todos os soldados do pelotão faltaram à instrução.",
+    "Algum soldado do pelotão não faltou à instrução.",
+    "Nenhum soldado do pelotão compareceu à instrução.",
+    "Todo soldado que compareceu à instrução é do pelotão."
+   ],
+   "correta": 0,
+   "w": "Se a frase é falsa, a negação dela é verdadeira. “Nenhum” já carrega o “não” (todo… não), então basta trocá-lo por “algum” e manter o resto. “Todos faltaram” (B) é a contrária, não a negação: basta um soldado ter faltado para derrubar o “nenhum”. A C nega o predicado sem necessidade."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-22",
+   "x": "Aula 03, q. 5",
+   "q": "Certo ou errado? A negação de “Existe policial que conhece o regulamento” é “Todo policial não conhece o regulamento”.",
+   "a": "Certo. “Todo… não” é o mesmo que “nenhum”: “Nenhum policial conhece o regulamento”.",
+   "w": "Para negar “existe / algum”, troca-se pelo universal e nega-se o predicado, o que dá “todo… não”, ou seja, “nenhum”. O item parece errado porque usa “todo”, mas o “não” do predicado faz dele a negação correta. A banca também tenta “Algum policial não conhece o regulamento”, que não nega a original (as duas podem ser verdadeiras juntas)."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-22",
+   "x": "Aula 03, q. 11",
+   "q": "Um colega nega “Todo inquérito do batalhão foi relatado” como “Nenhum inquérito do batalhão foi relatado”. Onde está o erro e qual é a negação correta?",
+   "a": "“Nenhum” é a contrária, não a negação. A negação é “Algum inquérito do batalhão não foi relatado”.",
+   "w": "Para a frase com “todo” ser falsa, basta um inquérito não relatado; não é preciso que nenhum tenha sido. Por isso a negação troca “todo” por “algum” e nega o predicado. Quando a questão pede o que NÃO é negação, a resposta costuma ser justamente a alternativa com “nenhum”: circule o NÃO do comando."
+  },
+  {
+   "t": "1 - Estruturas lógicas",
+   "d": "2026-12-22",
+   "x": "Aula 03, q. 3",
+   "q": "A proposição “Se todos os soldados concluíram o curso, então pelo menos um foi promovido” é verdadeira. Também é correto afirmar:",
+   "a": "“Se nenhum soldado foi promovido, então algum soldado não concluiu o curso.” (contrapositiva)",
+   "opcoes": [
+    "Se nenhum soldado concluiu o curso, então nenhum foi promovido.",
+    "Se todos os soldados foram promovidos, então todos concluíram o curso.",
+    "Se nenhum soldado foi promovido, então algum soldado não concluiu o curso.",
+    "Se nenhum soldado foi promovido, então nenhum soldado concluiu o curso.",
+    "Se algum soldado foi promovido, então todos concluíram o curso."
+   ],
+   "correta": 2,
+   "w": "A contrapositiva inverte e nega as duas partes, e cada negação segue a regra do quantificador: “pelo menos um foi promovido” vira “nenhum foi promovido” e “todos concluíram” vira “algum não concluiu”. A alternativa A só nega sem inverter, B e E são recíprocas, e a D nega “todos” como “nenhum”, que é a contrária."
   }
  ]
 }

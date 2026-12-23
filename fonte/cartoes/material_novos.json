@@ -2302,5 +2302,93 @@
     "chave": "7dc19cd2"
    }
   ]
+ },
+ {
+  "disc": "RL",
+  "t": "1 - Estruturas lógicas",
+  "d": "2026-12-22",
+  "id": 75,
+  "ref": "Aula 03, págs. 3–22 (sentenças abertas, quantificadores, negação de proposições quantificadas, proposições categóricas e diagramas lógicos) e lista de diagramas lógicos, págs. 59–63",
+  "p": [
+   "Sentença aberta (com termo variável) não é proposição; vira proposição quando se dá valor à variável ou quando se usa um quantificador.",
+   "Negar quantificador: troca o quantificador e nega o predicado. Todo → algum… não; algum → nenhum (todo… não); nenhum → algum (sem negar o predicado).",
+   "O resto da frase não muda na negação: “com” não vira “sem”, “noite” não vira “dia”. A negação de “todo” nunca é “nenhum”.",
+   "“Todo A é B” = “Se é A, então é B” = “Se não é B, então não é A”.",
+   "Diagramas: só vale a conclusão que aparece em TODO desenho possível (“tem que ser”); o que só “pode ser” não se conclui."
+  ],
+  "c": [
+   {
+    "q": "“Ele é o comandante do 1º Batalhão.” Essa frase é uma proposição?",
+    "a": "Não. É sentença aberta: “ele” é termo variável, e o valor lógico depende de quem é “ele”.",
+    "w": "Proposição precisa poder ser julgada como V ou F. Com um termo variável (“ele”, “x”), a sentença só vira proposição quando se atribui valor à variável ou quando se usa um quantificador (“todo”, “algum”). Cuidado com o contrário: se a variável some ao simplificar a equação (por exemplo, 3x − 3x + 2 = 0), a sentença é fechada.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? Sabendo que é falsa a frase “À noite, todas as viaturas estão em patrulha”, conclui-se que “De dia, alguma viatura não está em patrulha”.",
+    "a": "Errado. A conclusão correta é “À noite, alguma viatura não está em patrulha”: o “à noite” não muda.",
+    "w": "Negar proposição quantificada é só trocar o quantificador e negar o predicado; o resto da frase fica como está. A banca enfia termos extras (“à noite”, “com óculos”, “quente”) para o candidato trocá-los pelo oposto. “Noite” não vira “dia”, assim como “com” não vira “sem”.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Qual é a negação de “Todo candidato possui CNH ou curso de direção defensiva”?",
+    "a": "“Há candidato que não possui CNH e não possui curso de direção defensiva.”",
+    "opcoes": [
+     "Há candidato que não possui CNH ou não possui curso de direção defensiva.",
+     "Há candidato que não possui CNH e não possui curso de direção defensiva.",
+     "Nenhum candidato possui CNH ou curso de direção defensiva.",
+     "Todo candidato não possui CNH e não possui curso de direção defensiva.",
+     "Há candidato que possui CNH, mas não possui curso de direção defensiva."
+    ],
+    "correta": 1,
+    "w": "São duas regras juntas: “todo” vira “há / algum” e o predicado “possui CNH ou curso” é negado por De Morgan (nega as duas partes e o “ou” vira “e”). A alternativa A troca o quantificador, mas mantém o “ou”; C e D usam quantificador universal, o que nunca nega “todo”; a E nega só uma das partes.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? “Todo oficial é bacharel em Direito” equivale a “Se alguém não é bacharel em Direito, então não é oficial”.",
+    "a": "Certo. “Todo A é B” = “Se é A, então é B”, cuja contrapositiva é “Se não é B, então não é A”.",
+    "w": "A proposição universal afirmativa pode ser reescrita como condicional, e a condicional tem como equivalente a contrapositiva (inverte e nega). A banca costuma oferecer a recíproca (“todo bacharel é oficial”) ou a inversa (“quem não é oficial não é bacharel”), que não são equivalentes, porque pode haver bacharel que não é oficial.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Sabe-se que todo atirador de elite do batalhão é sargento e que nem todo sargento é motorista. É correto concluir que:",
+    "a": "“Algum sargento não é motorista.” “Nem todo B é C” equivale a “algum B não é C”.",
+    "opcoes": [
+     "Nenhum atirador de elite é motorista.",
+     "Algum atirador de elite não é motorista.",
+     "Algum motorista não é sargento.",
+     "Todo atirador de elite é motorista.",
+     "Algum sargento não é motorista."
+    ],
+    "correta": 4,
+    "w": "“Nem todo sargento é motorista” é a negação de “todo sargento é motorista”, ou seja, “algum sargento não é motorista”, que já é a conclusão. Os sargentos que não são motoristas podem estar fora do círculo dos atiradores, então A e B só “podem ser”, e D também; nada se diz de motoristas fora dos sargentos (C). Desenhe um caso em que a alternativa é falsa: se conseguir, ela não é conclusão.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? Alguns policiais do 1º BPM são atletas, e alguns músicos da banda da corporação são atletas. Logo, algum policial do 1º BPM é músico da banda.",
+    "a": "Errado. Os dois grupos podem tocar o conjunto dos atletas em partes diferentes, sem se cruzar.",
+    "w": "Duas proposições com “algum” ligadas a um terceiro conjunto não obrigam os dois primeiros a ter interseção. No diagrama, dá para desenhar os policiais atletas e os músicos atletas em regiões separadas dos atletas. A conclusão só “pode ser” verdadeira; para ser conclusão, tem que ser verdadeira em todo desenho possível.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Todo policial que faz o curso de tiro recebe certificado e ganha pontos na promoção. Com base apenas nisso, é correto afirmar que:",
+    "a": "Pode haver policial que recebeu certificado, mas não ganhou pontos na promoção.",
+    "opcoes": [
+     "Pode haver policial que recebeu certificado, mas não ganhou pontos na promoção.",
+     "Existe policial que fez o curso de tiro e não ganhou pontos na promoção.",
+     "Todo policial que recebe certificado fez o curso de tiro.",
+     "Todo policial que ganha pontos na promoção recebeu certificado.",
+     "Nenhum policial que não fez o curso de tiro ganha pontos na promoção."
+    ],
+    "correta": 0,
+    "w": "A frase coloca quem fez o curso dentro dos dois conjuntos (certificado e pontos), mas não diz nada sobre quem está fora do curso. Assim, é possível alguém com certificado sem pontos, e a alternativa A, que fala em “pode haver”, está certa. A B contradiz a premissa; C, D e E generalizam o que só pode ser, invertendo o “todo”.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Todos os recrutas fazem o TAF. O soldado Lima não é recruta. Dá para concluir que Lima não faz o TAF?",
+    "a": "Não. O argumento é inválido: pode haver quem faz o TAF sem ser recruta.",
+    "w": "“Todos os recrutas fazem o TAF” põe o círculo dos recrutas dentro do círculo de quem faz o TAF, e sobra espaço fora dos recrutas. Lima pode estar nesse espaço. Concluir “não é A, logo não é B” é negar o antecedente, a mesma falha de tirar ~p → ~q de p → q.",
+    "s": "Questão autoral · Aula 03"
+   }
+  ]
  }
 ]
