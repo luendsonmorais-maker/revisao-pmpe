@@ -8,6 +8,8 @@ root = Path(__file__).resolve().parents[1]
 html = (root/'fonte/app.html').read_text(encoding='utf8').replace('__ESTUDO_JS__', (root/'fonte/estudo.js').read_text(encoding='utf8')).replace('__APP_JS__', (root/'fonte/app.js').read_text(encoding='utf8'))
 assert html == (root/'index.html').read_text(encoding='utf8')
 deck = json.loads((root/'data.json').read_text(encoding='utf8'))
+# O relógio do teste é fixo em 18/12: a zeragem de atrasos precisa ser anterior a ele.
+deck['zerado'] = '2026-12-05'
 # Expõe funções apenas na cópia em memória usada pelo teste.
 hooks = 'window.t = {st, B, D, est, vence, lembrei, errei, temas, critico, notaTema, reforcoRegistrar, aliases, focoRender, semearNuvem, runs, temaChave, comecar};'
 html = html.replace('migrar(); prepararBaralho();', hooks + 'migrar(); prepararBaralho();')

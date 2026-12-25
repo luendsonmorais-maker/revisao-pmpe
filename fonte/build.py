@@ -20,7 +20,8 @@ Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diári
 - "w" (por quê): duas ou três frases que fazem entender: a lógica da regra, a diferença para o caso
   parecido e onde a banca troca as palavras. Quem erra o cartão tem de entender o tema sem abrir o PDF.
 - Cartão de erro do caderno: mostre a armadilha em que o aluno caiu e por que a alternativa errada está errada.
-- Uma ideia por cartão. Linha do caderno com várias regras vira vários cartões, com a mesma "t", "d" e "x".
+- Uma ideia por cartão. Quantidade (pedido do usuário em 25/12/2026): no máximo 1 cartão por linha do caderno
+  (se a linha tem várias regras, fique com a mais cobrada ou a que ele errou) e 3 ou 4 por assunto estudado.
 - Lista só quando a própria prova cobra a lista; mesmo assim, prefira um item "certo ou errado?" com a troca típica.
 - Certo ou errado: perto de metade dos itens tem gabarito "Certo". O item certo também testa a pegadinha (exceção, prazo, competência).
 - Ao reescrever um cartão que já existe, guarde em "chave" a chave antiga (h(q antiga)[:8]) para não perder o progresso.
