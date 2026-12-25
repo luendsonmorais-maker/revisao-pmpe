@@ -2390,5 +2390,181 @@
     "s": "Questão autoral · Aula 03"
    }
   ]
+ },
+ {
+  "disc": "DGF",
+  "t": "5 - Estatuto da Criança e do Adolescente",
+  "d": "2026-12-24",
+  "id": 77,
+  "ref": "Aula 03 (ECA: disposições preliminares, liberdade e dignidade, castigo físico, trabalho, prevenção especial, viagem, medidas de proteção, ato infracional e medidas socioeducativas)",
+  "p": [
+   "O ECA pode alcançar quem tem entre 18 e 21 anos na esfera infracional: a maioridade não interrompe a medida socioeducativa (Súmula 605 do STJ); liberação compulsória aos 21.",
+   "Viagem nacional: menor de 16 precisa de pais ou autorização judicial (vale 2 anos), salvo comarca contígua na mesma UF ou mesma região metropolitana, ascendente/colateral até o 3º grau com prova do parentesco, ou adulto autorizado pelos pais. Entre 16 e 18, sem restrição.",
+   "Viagem ao exterior (qualquer idade até 18): dispensa autorização judicial com ambos os pais, ou com um deles e autorização do outro com firma reconhecida. Com estrangeiro residente no exterior, sempre autorização judicial.",
+   "Castigo físico (sofrimento físico ou lesão) e tratamento cruel ou degradante (humilhar, ameaçar gravemente, ridicularizar): medidas do art. 18-B aplicadas pelo Conselho Tutelar.",
+   "Criança que pratica ato infracional recebe só medida de proteção; adolescente, socioeducativa e/ou de proteção. Internação provisória: até 45 dias improrrogáveis."
+  ],
+  "c": [
+   {
+    "q": "Um adolescente começa a cumprir liberdade assistida aos 17 anos e completa 18 no meio da medida. A medida se extingue com a maioridade?",
+    "a": "Não. A maioridade penal não interfere na medida socioeducativa em curso enquanto não atingidos 21 anos (Súmula 605 do STJ).",
+    "w": "O ECA se aplica excepcionalmente a quem tem entre 18 e 21 anos (art. 2º, parágrafo único), e a internação tem liberação compulsória aos 21 (art. 121, §5º). Essa extensão vale na esfera infracional; na esfera civil, o Código Civil de 2002 fixou a maioridade em 18, e o ECA não alcança o maior de 18 nas relações civis.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Sobre viagens dentro do território nacional, assinale a alternativa correta segundo o ECA.",
+    "opcoes": [
+     "Adolescente de 17 anos que viaja sozinho de Recife a Manaus precisa de autorização judicial.",
+     "Criança de 10 anos que viaja para outro estado com a avó, que comprova o parentesco por documento, dispensa autorização judicial.",
+     "Adolescente de 15 anos que viaja sozinho para comarca contígua situada em outro estado, fora de região metropolitana, dispensa autorização judicial.",
+     "Criança de 8 anos que viaja com um vizinho adulto, sem nenhuma autorização dos pais, dispensa autorização judicial.",
+     "A autorização judicial concedida a pedido dos pais vale por um ano."
+    ],
+    "correta": 1,
+    "a": "Criança que viaja com a avó, com o parentesco comprovado por documento, dispensa autorização judicial (art. 83, §1º, b, 1).",
+    "w": "Ascendente ou colateral maior até o 3º grau, com parentesco comprovado, dispensa a autorização. A partir dos 16 não há restrição para viajar no país (A); comarca contígua só dispensa se for na mesma unidade da Federação ou na mesma região metropolitana (C); o adulto que não é parente precisa de autorização expressa dos pais (D); e a autorização judicial vale por dois anos (E).",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? Um adolescente de 17 anos que viaja ao exterior acompanhado só da mãe dispensa autorização judicial se levar autorização expressa do pai, com firma reconhecida.",
+    "a": "Certo. Para o exterior, basta estar com um dos pais e ter autorização do outro com firma reconhecida (art. 84, II).",
+    "w": "As regras de viagem ao exterior valem para qualquer menor de 18; a liberdade dos 16 anos só existe para viagens dentro do país. Dispensa a autorização judicial: ambos os pais, ou um deles com autorização do outro com firma reconhecida. A pegadinha é dizer que aos 17 ele pode ir sozinho, como no território nacional.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? Com autorização expressa de ambos os pais, com firma reconhecida, uma criança nascida no Brasil pode sair do país em companhia de estrangeiro residente no exterior sem autorização judicial.",
+    "a": "Errado. Saída do país com estrangeiro residente ou domiciliado no exterior exige sempre prévia e expressa autorização judicial (art. 85).",
+    "w": "Aqui nem a autorização dos pais basta: o risco de a criança não voltar justifica o controle do juiz. A banca mistura este caso com o do art. 84, em que a autorização de um dos pais com firma reconhecida dispensa o juiz quando o outro acompanha.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Uma agente socioeducativa, para disciplinar um adolescente internado, passa a humilhá-lo e ridicularizá-lo diante dos colegas, sem tocá-lo. Assinale a alternativa correta.",
+    "opcoes": [
+     "A conduta está fora do ECA, porque a proibição de castigo físico e tratamento cruel se dirige apenas aos pais.",
+     "Trata-se de castigo físico, porque houve ação de natureza disciplinar.",
+     "Só há tratamento degradante se a conduta resultar em lesão corporal.",
+     "As medidas previstas no ECA para esse caso só podem ser aplicadas pelo juiz da Infância e da Juventude.",
+     "É tratamento cruel ou degradante, e as medidas do ECA, como advertência e encaminhamento a curso de orientação, são aplicadas pelo Conselho Tutelar."
+    ],
+    "correta": 4,
+    "a": "É tratamento cruel ou degradante, e as medidas do art. 18-B são aplicadas pelo Conselho Tutelar.",
+    "w": "Humilhar, ameaçar gravemente ou ridicularizar é tratamento cruel ou degradante; castigo físico exige uso de força que resulte em sofrimento físico ou lesão (B e C trocam os conceitos). A proibição alcança pais, família ampliada, responsáveis, agentes públicos executores de medidas socioeducativas e qualquer cuidador (A), e quem aplica as medidas é o Conselho Tutelar (D).",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Certo ou errado? Um adolescente de 16 anos pode se hospedar sozinho em hotel, desde que esteja autorizado pelos pais.",
+    "a": "Certo. A hospedagem de criança ou adolescente é proibida, salvo se autorizado ou acompanhado pelos pais ou responsável (art. 82).",
+    "w": "A regra é a proibição; a exceção admite as duas formas: autorização OU acompanhamento. É diferente das casas de jogos, bilhar e sinuca, em que a entrada e a permanência são vedadas mesmo com os pais (art. 80). A banca diz que só o acompanhamento libera a hospedagem.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Um adolescente é apreendido em flagrante por ato infracional análogo ao tráfico de drogas. Assinale a alternativa correta.",
+    "opcoes": [
+     "A internação provisória pode durar até 45 dias, prorrogáveis uma vez por igual período.",
+     "A gravidade do ato análogo ao tráfico, por si só, obriga a internação.",
+     "A apreensão e o local onde ele está recolhido devem ser comunicados de imediato ao juiz e à família ou à pessoa por ele indicada.",
+     "Mesmo com documento civil válido e sem dúvida sobre a identidade, ele será identificado compulsoriamente pela polícia.",
+     "Se ele confessar, o juiz pode dispensar as demais provas e aplicar a medida."
+    ],
+    "correta": 2,
+    "a": "A apreensão e o local de recolhimento são comunicados incontinenti ao juiz e à família ou à pessoa indicada (art. 107).",
+    "w": "Os 45 dias da internação provisória são improrrogáveis (A); o ato análogo ao tráfico não leva, por si só, à internação (Súmula 492 do STJ) (B); o civilmente identificado só é identificado compulsoriamente para confrontação, havendo dúvida fundada (D); e é nula a desistência de outras provas diante da confissão (Súmula 342 do STJ) (E).",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "Uma criança de 10 anos subtrai o celular de um colega na escola. Que tipo de medida o ECA permite aplicar a ela?",
+    "a": "Só medida de proteção, como orientação e acompanhamento ou encaminhamento aos pais; nunca medida socioeducativa (art. 105).",
+    "w": "Criança e adolescente praticam ato infracional (conduta descrita como crime ou contravenção), mas só o adolescente responde com medida socioeducativa. Ao adolescente cabem socioeducativas e também as de proteção, isoladas ou cumuladas. A banca põe \"advertência\" ou \"prestação de serviços\" para a criança: são socioeducativas, logo incabíveis.",
+    "s": "Questão autoral · Aula 03"
+   }
+  ]
+ },
+ {
+  "disc": "DGF",
+  "t": "4 - Convenção sobre os Direitos da Criança",
+  "d": "2026-12-24",
+  "id": 78,
+  "ref": "Decreto 99.710/1990, arts. 1 a 39 (Convenção sobre os Direitos da Criança, leitura organizada)",
+  "p": [
+   "Criança é todo menor de 18 anos, salvo maioridade antecipada pela lei aplicável; a Convenção não usa a categoria \"adolescente\".",
+   "Interesse maior da criança: considerado primordialmente por instituições públicas e privadas, tribunais, administração e legislativo.",
+   "Separação dos pais contra a vontade deles só por decisão das autoridades competentes, sujeita a revisão judicial, no interesse maior da criança.",
+   "Prisão de criança só como último recurso e pelo menor tempo; vedadas pena de morte e prisão perpétua sem possibilidade de livramento.",
+   "Conflitos armados: nada de recrutar menores de 15; entre 15 e 18, prioridade aos de mais idade. A idade mínima para o trabalho fica a cargo de cada Estado."
+  ],
+  "c": [
+   {
+    "q": "Para a Convenção sobre os Direitos da Criança, um jovem de 16 anos é criança?",
+    "a": "Sim. Criança é todo ser humano com menos de 18 anos, salvo se a lei aplicável antecipar a maioridade (art. 1).",
+    "w": "A Convenção não divide criança e adolescente; o ECA divide (criança até 12 anos incompletos). A banca pergunta \"segundo a Convenção\" e oferece o corte de 12 anos do ECA, ou omite a ressalva da maioridade antecipada pela lei nacional.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Certo ou errado? Pela Convenção sobre os Direitos da Criança, a criança nunca pode ser separada dos pais contra a vontade deles.",
+    "a": "Errado. A separação é admitida quando as autoridades competentes a determinam, sujeita a revisão judicial, no interesse maior da criança (art. 9).",
+    "w": "A regra é não separar, mas a exceção existe, por exemplo em maus-tratos ou quando os pais vivem separados e é preciso decidir onde a criança mora. Os requisitos caem juntos: autoridade competente, revisão judicial e interesse maior da criança. A banca troca \"nunca\" ou dispensa a revisão judicial.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Sobre crianças e conflitos armados, a Convenção determina que os Estados Partes:",
+    "opcoes": [
+     "abstenham-se de recrutar menores de 18 anos para suas forças armadas.",
+     "proíbam o recrutamento de pessoas entre 15 e 18 anos apenas em tempo de guerra.",
+     "impeçam a participação direta de menores de 16 anos nas hostilidades, liberando o recrutamento acima dessa idade.",
+     "abstenham-se de recrutar menores de 15 anos e, ao recrutar quem tem entre 15 e 18, deem prioridade aos de mais idade.",
+     "deem prioridade aos mais novos ao recrutar pessoas entre 15 e 18 anos."
+    ],
+    "correta": 3,
+    "a": "Abstenham-se de recrutar menores de 15 anos e, entre 15 e 18, deem prioridade aos de mais idade (art. 38).",
+    "w": "A idade-chave aqui é 15, não 18: menores de 15 não participam diretamente das hostilidades nem são recrutados. Entre 15 e 18 o recrutamento é possível, com prioridade aos mais velhos. As alternativas trocam a idade (18 ou 16) ou invertem a prioridade.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Certo ou errado? A Convenção proíbe, em qualquer hipótese, a prisão perpétua por delitos cometidos por menores de 18 anos.",
+    "a": "Errado. O que ela veda é a pena de morte e a prisão perpétua sem possibilidade de livramento (art. 37, a).",
+    "w": "O detalhe \"sem possibilidade de livramento\" é a pegadinha. Além disso, a prisão de criança é só último recurso e pelo período mais breve, e a criança presa fica separada dos adultos, salvo se isso contrariar seu melhor interesse.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Quanto à educação, a Convenção obriga os Estados Partes a:",
+    "opcoes": [
+     "tornar o ensino superior gratuito e obrigatório para todos.",
+     "tornar o ensino secundário obrigatório e gratuito para todos, sem exceção.",
+     "tornar o ensino primário obrigatório e disponível gratuitamente para todos.",
+     "tornar o ensino superior acessível a todos, independentemente da capacidade.",
+     "tornar o ensino primário facultativo e gratuito, a critério dos pais."
+    ],
+    "correta": 2,
+    "a": "Tornar o ensino primário obrigatório e disponível gratuitamente para todos (art. 28, 1, a).",
+    "w": "Cada nível tem seu verbo: primário obrigatório e gratuito; secundário disponível e acessível, com ensino gratuito e ajuda financeira como medidas possíveis; superior acessível com base na capacidade. A banca troca os adjetivos entre os níveis ou tira o \"com base na capacidade\".",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Certo ou errado? Pela Convenção, o interesse maior da criança deve ser considerado primordialmente nas ações de instituições públicas ou privadas de bem-estar social, tribunais, autoridades administrativas e órgãos legislativos.",
+    "a": "Certo. É o princípio do interesse maior da criança, que alcança todos esses atores (art. 3, 1).",
+    "w": "A palavra-chave é \"primordialmente\" e a lista inclui entes privados e o Legislativo. A banca tenta restringir o princípio ao Poder Público ou ao Judiciário, ou troca \"primordialmente\" por \"exclusivamente\".",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Quanto ao trabalho infantil, a Convenção sobre os Direitos da Criança:",
+    "opcoes": [
+     "fixa em 14 anos a idade mínima para o trabalho, salvo aprendiz.",
+     "fixa em 16 anos a idade mínima para qualquer trabalho.",
+     "proíbe qualquer trabalho a menores de 18 anos.",
+     "admite trabalho perigoso de criança, desde que autorizado pelos pais.",
+     "obriga os Estados a fixar idade ou idades mínimas para admissão em empregos, sem dizer qual."
+    ],
+    "correta": 4,
+    "a": "Obriga os Estados a fixar idade ou idades mínimas para admissão em empregos, sem indicar qual (art. 32, 2, a).",
+    "w": "A Convenção protege contra exploração econômica e trabalho perigoso ou nocivo, mas deixa a idade a cargo de cada Estado. Os 14 anos estão no ECA (art. 60) e os 16, na CF: a banca transporta essas idades para a Convenção. Trabalho perigoso não é admitido nem com autorização dos pais.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Num processo de guarda, o juiz pode decidir onde vai morar uma criança de 9 anos sem lhe dar oportunidade de opinar?",
+    "a": "Não. A criança capaz de formar juízos próprios tem direito de opinar, e deve ter oportunidade de ser ouvida, diretamente ou por representante (art. 12).",
+    "w": "A opinião não vincula o juiz: pesa conforme a idade e a maturidade da criança. A oitiva vale para todo processo judicial ou administrativo que a afete, e pode ser direta ou por representante ou órgão apropriado. A banca diz que a opinião é sempre decisiva ou que só vale a oitiva pessoal.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   }
+  ]
  }
 ]

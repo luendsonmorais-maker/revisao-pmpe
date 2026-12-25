@@ -238,6 +238,86 @@
    "a": "O cidadão pode propor ação popular para anular ato lesivo ao patrimônio público (art. 5º, LXXIII).",
    "w": "O HD serve para conhecer e retificar dados (LXXII). A associação precisa de pelo menos um ano de funcionamento (LXX). O MS é residual: não cabe quando o direito é amparado por HC (locomoção) ou HD (LXIX). Pessoa jurídica não propõe ação popular (Súmula 365).",
    "x": "OD 22 · Aula 03, Q20"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Certo ou errado? Pela letra do ECA, criança é a pessoa até doze anos de idade incompletos, e adolescente, aquela entre doze e dezoito anos de idade.",
+   "a": "Certo. É a redação do art. 2º: o \"incompletos\" aparece só nos 12 anos; para o adolescente a lei diz apenas \"entre doze e dezoito anos\".",
+   "w": "O critério do ECA é só a idade. O quadro do material escreve \"18 incompletos\", mas a letra da lei não usa essa palavra para o adolescente: a banca cobra a literalidade e costuma trocar o \"incompletos\" de lugar ou dizer \"até 12 anos completos\". Aos 12 anos já completos, a pessoa é adolescente.",
+   "x": "Aula 03, Q3"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Um menino que acabou de completar 12 anos pratica ato análogo a furto. Pelo ECA, ele é criança ou adolescente?",
+   "a": "Adolescente. Criança vai só até 12 anos incompletos; completados os 12, já é adolescente (art. 2º).",
+   "w": "O marco é o aniversário de 12 anos: até a véspera, criança; no dia, adolescente. Isso muda a consequência: criança recebe só medida de proteção, adolescente pode receber medida socioeducativa. A banca tenta confundir com o \"até doze anos\" lido como \"até doze anos completos\".",
+   "x": "Aula 03, Q3"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Segundo a literalidade do ECA, é proibido qualquer trabalho a:",
+   "opcoes": [
+    "menores de dezesseis anos, salvo na condição de aprendiz, a partir de quatorze anos.",
+    "menores de dezoito anos, salvo na condição de aprendiz.",
+    "menores de dezesseis anos, sem nenhuma exceção.",
+    "menores de quatorze anos, salvo na condição de aprendiz.",
+    "menores de doze anos, salvo trabalho educativo em entidade sem fins lucrativos."
+   ],
+   "correta": 3,
+   "a": "Menores de quatorze anos, salvo na condição de aprendiz (art. 60 do ECA).",
+   "w": "Se o enunciado diz \"segundo o ECA\", vale o art. 60 (14 anos, salvo aprendiz), mesmo que a CF hoje fale em 16. A alternativa A é a regra da Constituição (art. 7º, XXXIII), não a do ECA; 18 anos é o limite só para trabalho noturno, perigoso ou insalubre; e não existe exceção aos 12 anos.",
+   "x": "Aula 03, Q7 e Q9"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Certo ou errado? Pela Constituição Federal, é proibido qualquer trabalho a menores de dezesseis anos, salvo na condição de aprendiz, a partir de quatorze anos.",
+   "a": "Certo. É a regra da CF (art. 7º, XXXIII); o ECA, na letra do art. 60, fala em menores de 14, salvo aprendiz.",
+   "w": "As duas normas convivem nas questões: a CF (alterada em 1998) subiu a idade para 16, mas o art. 60 do ECA continua escrito com 14. Leia se o enunciado pede \"segundo a CF\" ou \"segundo o ECA\": foi o que derrubou a Q7, cujo gabarito usou a idade da CF.",
+   "x": "Aula 03, Q7 e Q9"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Certo ou errado? O ECA assegura bolsa de aprendizagem ao adolescente até dezoito anos de idade e direitos trabalhistas e previdenciários ao aprendiz maior de dezesseis.",
+   "a": "Errado. Bolsa de aprendizagem: adolescente até 14 anos (art. 64). Direitos trabalhistas e previdenciários: aprendiz maior de 14 (art. 65).",
+   "w": "Os dois artigos giram em torno da mesma idade, 14: até 14, bolsa; acima de 14, direitos trabalhistas e previdenciários. A banca troca o número por 18 ou 16 porque são as idades da CF para trabalho noturno e para trabalho em geral.",
+   "x": "Aula 03, Q8"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Numa UBS, a enfermeira suspeita que uma criança atendida sofre maus-tratos em casa; no mesmo dia, uma gestante diz que quer entregar o filho para adoção. Pelo ECA, cada caso deve ser encaminhado, respectivamente, a:",
+   "opcoes": [
+    "Conselho Tutelar; Justiça da Infância e da Juventude.",
+    "Justiça da Infância e da Juventude; Conselho Tutelar.",
+    "Ministério Público; Conselho Tutelar.",
+    "Delegacia de Polícia; Ministério Público.",
+    "Conselho Tutelar; Conselho Municipal dos Direitos da Criança e do Adolescente."
+   ],
+   "correta": 0,
+   "a": "Conselho Tutelar (maus-tratos) e Justiça da Infância e da Juventude (entrega para adoção) (art. 13, caput e §1º).",
+   "w": "Suspeita ou confirmação de castigo físico, tratamento cruel ou maus-tratos é comunicada obrigatoriamente ao Conselho Tutelar. A entrega do filho para adoção vai à Justiça da Infância e da Juventude, porque adoção depende de decisão judicial. A banca inverte os dois destinos ou põe o MP no lugar de um deles.",
+   "x": "Aula 03, Q14"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "Certo ou errado? A criança com deficiência deve ser atendida, preferencialmente, em serviços de saúde separados dos demais, para receber habilitação e reabilitação específicas.",
+   "a": "Errado. O atendimento é sem discriminação ou segregação, nas necessidades gerais de saúde e nas específicas de habilitação e reabilitação (art. 11, §1º).",
+   "w": "O ECA garante as duas coisas ao mesmo tempo: o atendimento específico (habilitação e reabilitação) e a inclusão, sem segregação. A pegadinha é sugerir que o atendimento especializado justifica separar a criança dos demais.",
+   "x": "Aula 03, Q14"
+  },
+  {
+   "t": "5 - Estatuto da Criança e do Adolescente",
+   "d": "2026-12-24",
+   "q": "O ECA é só uma carta de intenções, que depende da boa vontade do Estado, ou cria direitos que podem ser exigidos?",
+   "a": "Cria direitos exigíveis: é marco legal e regulatório, tem força de lei e institui mecanismos de exigibilidade.",
+   "w": "A diferença é com documentos declaratórios, como a Declaração dos Direitos da Criança de 1959, de cunho programático. O ECA é lei: prevê órgãos, medidas e sanções para fazer valer os direitos. A banca diz que ele é \"apenas programático\" ou \"só marco regulatório\", e o certo é legal E regulatório.",
+   "x": "Aula 03, Q19"
   }
  ]
 }
