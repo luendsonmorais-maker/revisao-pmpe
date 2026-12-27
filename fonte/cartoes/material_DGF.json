@@ -210,10 +210,10 @@
     "e": 1
    },
    {
-    "q": "Item de prova: \"O Comitê da CEDAW é composto por 18 peritos.\" Certo?",
-    "a": "Depende do momento: 18 quando a Convenção entrou em vigor; 23 depois da ratificação pelo 35º Estado (art. 17, 1). Mandato de 4 anos.",
-    "w": "Hoje são 23. A banca usa o 18 como se fosse o número definitivo, ou o mistura com os 18 de outros comitês. Você já errou essa.",
-    "s": "CEDAW, art. 17, 1 (Aula 02, questão 17)",
+    "q": "Certo ou errado? Para a CEDAW, uma norma que restringe direitos com base no sexo pode ser discriminação contra a mulher ainda que não tenha sido criada com esse propósito, se o resultado for prejudicar o exercício de direitos por ela.",
+    "a": "Certo. Discriminação é a distinção, exclusão ou restrição baseada no sexo que tenha por objeto ou resultado prejudicar ou anular direitos da mulher (art. 1).",
+    "w": "O conceito traz \"objeto ou resultado\": basta um dos dois, então a falta de intenção não afasta a discriminação. Ele vale para a mulher independentemente do estado civil e em qualquer campo. A banca troca o \"ou\" por \"e\", limita o conceito à mulher casada ou restringe os campos com \"exclusivamente\".",
+    "s": "Questão autoral · CEDAW, art. 1 (Aula 02)",
     "chave": "d1406ac0",
     "e": 1
    },

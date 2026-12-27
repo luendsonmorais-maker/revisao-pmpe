@@ -2566,5 +2566,61 @@
     "s": "Questão autoral · Decreto 99.710/1990"
    }
   ]
+ },
+ {
+  "disc": "DGF",
+  "t": "4 - Convenção sobre os Direitos da Criança",
+  "d": "2026-12-25",
+  "id": 79,
+  "ref": "Decreto 99.710/1990, arts. 40 a 54 (Convenção sobre os Direitos da Criança, leitura organizada)",
+  "p": [
+   "Criança acusada de crime (art. 40): presunção de inocência, informação sem demora das acusações, assistência jurídica, intérprete gratuito, revisão por órgão superior e vida privada respeitada em todas as fases. Os Estados buscarão fixar idade mínima de responsabilidade penal, e a Convenção não diz qual.",
+   "Norma mais favorável à criança prevalece, venha ela da lei interna ou do direito internacional em vigor no Estado (art. 41).",
+   "Comitê (art. 43): dez especialistas no texto do decreto (hoje funciona com 18), a título pessoal, mandato de 4 anos com reeleição, eleições a cada 2 anos.",
+   "Relatórios (art. 44): o Estado envia o primeiro em 2 anos e os demais a cada 5; o Comitê presta contas à Assembleia Geral a cada 2 anos.",
+   "Regras finais: vigor no 30º dia após o 20º instrumento; reserva só se compatível com o objetivo da Convenção; denúncia vale 1 ano após o recebimento da notificação."
+  ],
+  "c": [
+   {
+    "q": "Uma lei brasileira dá à criança uma proteção maior que a prevista na Convenção sobre os Direitos da Criança. Um advogado sustenta que o tratado, por ser internacional, afasta essa lei. Ele tem razão?",
+    "a": "Não. A Convenção não afeta normas mais convenientes para os direitos da criança, estejam na lei interna ou no direito internacional vigente no Estado (art. 41).",
+    "w": "A Convenção é um piso de proteção, não um teto: entre duas normas, fica a que melhor realiza os direitos da criança. A origem da norma não decide. A banca diz que o tratado sempre prevalece sobre a lei interna, ou que só vale a norma mais favorável se ela for internacional.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Certo ou errado? Pela Convenção sobre os Direitos da Criança, cada Estado Parte apresenta ao Comitê um relatório inicial em dois anos, contados da entrada em vigor da Convenção para ele, e os relatórios seguintes a cada quatro anos.",
+    "a": "Errado. O prazo inicial de dois anos está certo, mas os relatórios seguintes são a cada cinco anos (art. 44, 1).",
+    "w": "São três prazos: o Estado envia o primeiro relatório em 2 anos e os demais a cada 5; já o Comitê presta contas à Assembleia Geral da ONU a cada 2 anos. O \"quatro\" atrai porque é o mandato dos membros do Comitê e o intervalo dos relatórios na CEDAW.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Segundo o texto do Decreto 99.710/1990, o Comitê para os Direitos da Criança é formado por:",
+    "opcoes": [
+     "dez especialistas, que atuam como representantes do governo que os indicou, com mandato de quatro anos.",
+     "dez especialistas, que atuam a título pessoal, com mandato de quatro anos e possibilidade de reeleição.",
+     "dez especialistas, que atuam a título pessoal, com mandato de dois anos e possibilidade de reeleição.",
+     "vinte e três especialistas, que atuam a título pessoal, com mandato de quatro anos, vedada a reeleição.",
+     "dez especialistas, nomeados pelo Secretário-Geral da ONU, com mandato de quatro anos e possibilidade de reeleição."
+    ],
+    "correta": 1,
+    "a": "Dez especialistas, a título pessoal, com mandato de quatro anos e possibilidade de reeleição (art. 43, 2 e 6).",
+    "w": "O membro é eleito pelos Estados Partes, em votação secreta, mas não representa o governo: atua a título pessoal. Dois anos é o intervalo das eleições e o período da mesa, não o mandato. Vinte e três é o número da CEDAW. Hoje o Comitê funciona com 18 membros, mas o texto do decreto diz dez.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   },
+   {
+    "q": "Um adolescente estrangeiro de 15 anos é acusado de roubo e não entende português. Considerando as garantias da Convenção sobre os Direitos da Criança, assinale a alternativa correta.",
+    "opcoes": [
+     "As acusações devem ser informadas somente aos pais ou representantes legais, que decidem se as repassam a ele.",
+     "Ele pode ser obrigado a depor sobre os fatos, desde que esteja acompanhado de defensor.",
+     "Ele tem direito à assistência gratuita de um intérprete se não compreender ou não falar o idioma utilizado.",
+     "O respeito à sua vida privada é garantido na investigação e termina quando começa o processo judicial.",
+     "A decisão que o declarar culpado só pode ser revista por órgão superior se impuser privação de liberdade."
+    ],
+    "correta": 2,
+    "a": "Ele tem direito à assistência gratuita de um intérprete se não compreender ou não falar o idioma utilizado (art. 40, 2, b, VI).",
+    "w": "Sem entender o idioma, não há defesa real; por isso o intérprete é gratuito. As outras alternativas encolhem garantias: a informação das acusações é direta à criança ou, quando for o caso, por meio dos pais; ninguém a obriga a testemunhar ou se declarar culpada; a vida privada é protegida em todas as fases; e a revisão alcança a decisão e qualquer medida imposta.",
+    "s": "Questão autoral · Decreto 99.710/1990"
+   }
+  ]
  }
 ]

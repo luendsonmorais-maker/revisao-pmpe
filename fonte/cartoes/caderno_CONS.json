@@ -111,10 +111,11 @@
   {
    "t": "5 - Controle de constitucionalidade",
    "d": "2026-11-27",
-   "q": "Em que marco surgiram a ADC e a súmula vinculante, respectivamente?",
-   "a": "A ADC, na EC 3/1993; a súmula vinculante (com a repercussão geral), na EC 45/2004.",
-   "w": "A ADC nasceu depois da CF/88 para dar segurança a leis federais muito contestadas nos tribunais. A EC 45/2004 (Reforma do Judiciário) trouxe a súmula vinculante e a repercussão geral. ADO e ADPF já estavam no texto original de 1988; a banca costuma pôr a ADC entre elas.",
-   "x": "Aula 17, P11"
+   "q": "O STF declara inconstitucional uma lei federal em ADI. Meses depois, o Congresso aprova outra lei com o mesmo conteúdo. O Congresso estava impedido de legislar assim, por causa do efeito vinculante?",
+   "a": "Não. O efeito vinculante alcança os demais órgãos do Judiciário e a administração pública, mas não o Legislativo na função de legislar (CF, art. 102, §2º).",
+   "w": "Se o Legislativo ficasse preso à decisão, o direito não poderia evoluir. A lei nova nasce presumida constitucional, e só outra ação a derruba. Já um juiz ou um órgão administrativo que aplique a lei declarada inconstitucional descumpre a decisão, e cabe reclamação ao STF. A banca estende o efeito vinculante a \"todos os Poderes\".",
+   "x": "Aula 17, P11",
+   "chave": "b8933dd0"
   },
   {
    "t": "5 - Controle de constitucionalidade",
