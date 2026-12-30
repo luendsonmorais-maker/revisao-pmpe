@@ -2622,5 +2622,117 @@
     "s": "Questão autoral · Decreto 99.710/1990"
    }
   ]
+ },
+ {
+  "disc": "DP",
+  "t": "2.9 - Ilicitude (junto com 2.10 e 2.11)",
+  "d": "2026-12-29",
+  "id": 80,
+  "ref": "Aula 01, págs. 20 a 25 (ilicitude, excludentes e excesso)",
+  "p": [
+   "Estado de necessidade (art. 24): perigo atual, não provocado por vontade do agente, inevitável de outro modo. O CP adota a teoria unitária: bem salvo de valor igual ou maior exclui a ilicitude; se o sacrificado valia mais, há crime, com pena que pode cair de 1/3 a 2/3.",
+   "Legítima defesa (art. 25): agressão injusta, atual ou iminente, a direito próprio ou alheio, com uso moderado dos meios necessários. Não exige fuga e alcança o agente de segurança que protege vítima mantida refém.",
+   "Ataque de animal gera, em regra, estado de necessidade; se o dono o usa como arma, cabe legítima defesa contra o dono.",
+   "Consentimento do ofendido é causa supralegal: pessoa capaz, bem próprio e disponível, consentimento antes ou durante a conduta.",
+   "Excesso doloso ou culposo é punível em qualquer excludente (art. 23, parágrafo único). Extensivo: a agressão já cessou. Intensivo: o meio é desproporcional."
+  ],
+  "c": [
+   {
+    "q": "Numa abordagem, um suspeito atira contra a guarnição. O policial revida e o mata, usando moderadamente os meios necessários. A excludente é o estrito cumprimento do dever legal ou a legítima defesa?",
+    "a": "Legítima defesa (art. 25). O policial não tem o dever legal de matar; ele repele uma agressão injusta e atual.",
+    "w": "O estrito cumprimento do dever legal cobre o que a lei manda fazer, como usar a força necessária para conter um preso. Matar não é dever imposto por lei: só se justifica para repelir agressão injusta contra si ou contra terceiro. A banca aproveita a farda do agente para sugerir o dever legal.",
+    "s": "Questão autoral · Aula 01"
+   },
+   {
+    "q": "Certo ou errado? Quem sofre agressão injusta e atual pode reagir em legítima defesa, usando moderadamente os meios necessários, ainda que tivesse a possibilidade de fugir do agressor.",
+    "a": "Certo. A lei não exige a fuga na legítima defesa: basta repelir a agressão injusta com moderação e meios necessários (art. 25).",
+    "w": "O direito não precisa ceder diante de quem agride injustamente. No estado de necessidade é diferente: o perigo tem de ser inevitável de outro modo, então, se dava para escapar sem sacrificar o bem alheio, a excludente cai. A banca leva a exigência de um instituto para o outro.",
+    "s": "Questão autoral · Aula 01"
+   },
+   {
+    "q": "Pedro é agredido a socos por José e consegue imobilizá-lo. Com José já dominado e sem oferecer risco, Pedro, por raiva, continua a espancá-lo. José então o empurra para fazer cessar os golpes. Assinale a alternativa correta.",
+    "opcoes": [
+     "Pedro não responde pelos golpes finais, pois a agressão inicial de José torna lícita toda a reação.",
+     "Pedro responde pelo excesso, e José pode invocar legítima defesa contra os golpes dados após a imobilização.",
+     "Pedro responde pelo excesso, mas José não pode invocar legítima defesa, por ter iniciado a briga.",
+     "Pedro só responderia pelos golpes finais se o excesso fosse culposo, pois o excesso doloso integra a defesa.",
+     "Pedro age em estado de necessidade nos golpes finais, pois a agressão inicial lhe criou um perigo."
+    ],
+    "correta": 1,
+    "a": "Pedro responde pelo excesso, e José pode invocar legítima defesa contra os golpes dados após a imobilização (arts. 23, parágrafo único, e 25).",
+    "w": "Dominado José, a agressão acabou, e com ela a legítima defesa de Pedro. O que vem depois é excesso extensivo, uma nova agressão injusta, que o agressor inicial pode repelir: é a legítima defesa sucessiva. Ter começado a briga não tira de José esse direito, e o excesso é punível tanto na forma dolosa quanto na culposa.",
+    "s": "Questão autoral · Aula 01"
+   },
+   {
+    "q": "Diante de perigo atual que não provocou, um homem sacrifica bem alheio de valor maior que o bem próprio que queria salvar, quando era razoável exigir que suportasse a perda. Pelo Código Penal comum:",
+    "opcoes": [
+     "há crime, mas a pena pode ser reduzida de um a dois terços.",
+     "fica excluída a ilicitude, pois basta que o perigo seja atual e não provocado.",
+     "fica excluída a culpabilidade, por estado de necessidade exculpante previsto em lei.",
+     "há crime, mas a pena pode ser reduzida de um sexto a um terço.",
+     "há crime, sem previsão legal de redução da pena."
+    ],
+    "correta": 0,
+    "a": "Há crime, mas a pena pode ser reduzida de um a dois terços (art. 24, § 2º).",
+    "w": "O CP segue a teoria unitária: o estado de necessidade só exclui a ilicitude quando o bem salvo vale o mesmo ou mais que o sacrificado. Fora disso resta a redução de 1/3 a 2/3. O estado de necessidade exculpante é do CPM, que adota a teoria diferenciadora, e a fração de 1/6 a 1/3 é a da participação de menor importância.",
+    "s": "Questão autoral · Aula 01"
+   }
+  ]
+ },
+ {
+  "disc": "DP",
+  "t": "2.12 - Culpabilidade (junto com 2.13 a 2.15)",
+  "d": "2026-12-29",
+  "id": 81,
+  "ref": "Aula 02 (culpabilidade) e Aula 03 (concurso de pessoas)",
+  "p": [
+   "Culpabilidade: imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa. Dolo e culpa ficam no fato típico.",
+   "Inteiramente incapaz: isento de pena, com medida de segurança. Não inteiramente capaz (semi-imputável): condenado, com pena reduzida de 1/3 a 2/3 ou substituída por medida de segurança. Menor de 18 anos: critério só biológico.",
+   "Embriaguez voluntária ou culposa não exclui a imputabilidade; a preordenada agrava. Só isenta a completa por caso fortuito ou força maior; se incompleta, a pena pode cair de 1/3 a 2/3.",
+   "Concurso de pessoas (art. 29): pluralidade de agentes, relevância causal, vínculo subjetivo e mesma infração. Dispensa ajuste prévio: basta aderir à conduta do outro. Sem vínculo, há autoria colateral.",
+   "Participação de menor importância reduz a pena de 1/6 a 1/3. Crime tem reclusão ou detenção; contravenção tem prisão simples ou multa."
+  ],
+  "c": [
+   {
+    "q": "Laudo pericial conclui que o réu, por perturbação da saúde mental, não era inteiramente capaz, ao tempo do furto, de entender o caráter ilícito do fato. Comprovado o crime, o juiz deve considerar que ele:",
+    "opcoes": [
+     "é isento de pena, e a consequência é a absolvição com medida de segurança.",
+     "é isento de pena, pois a perturbação da saúde mental basta para excluir a culpabilidade.",
+     "é culpável, e a pena pode ser reduzida de um a dois terços ou, se necessário tratamento, substituída por medida de segurança.",
+     "é culpável, e a pena reduzida deve ser cumprida junto com a medida de segurança.",
+     "é culpável, e a perturbação só pode ser considerada como atenuante genérica."
+    ],
+    "correta": 2,
+    "a": "É culpável, e a pena pode ser reduzida de um a dois terços ou, se necessário tratamento, substituída por medida de segurança (arts. 26, parágrafo único, e 98).",
+    "w": "Tudo depende da ordem das palavras: \"inteiramente incapaz\" é inimputável e isento de pena; \"não era inteiramente capaz\" ainda tinha alguma capacidade, é semi-imputável e recebe condenação. O critério é biopsicológico, então a perturbação sozinha não isenta. Pena e medida de segurança não se somam: é uma ou outra.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Certo ou errado? José segura à força a mão de Maria e a faz apertar o gatilho contra a vítima. Maria não responde pelo crime porque a coação física irresistível exclui a sua culpabilidade.",
+    "a": "Errado. Maria não responde, mas porque a coação física irresistível exclui a conduta e, com ela, o fato típico.",
+    "w": "Na coação física não há vontade: o corpo de Maria foi usado como objeto, e sem conduta não há fato típico. Na coação moral irresistível, como a ameaça de matar um filho, a pessoa escolhe agir, mas não se podia exigir outra atitude, e aí cai a culpabilidade (art. 22). A banca acerta o resultado e troca o elemento excluído.",
+    "s": "Questão autoral · Aula 02"
+   },
+   {
+    "q": "Uma mulher mata o pai e só depois conta ao namorado, que não sabia de nada. Ele então a leva de carro para outra cidade, para que escape da polícia. Ele é partícipe do homicídio?",
+    "a": "Não. Sem ajuste anterior, a ajuda dada após a consumação não é participação: ele responde por favorecimento pessoal (art. 348).",
+    "w": "Para haver concurso, a colaboração tem de ser anterior ou simultânea ao crime, ou ao menos ter sido combinada antes. Se o namorado tivesse prometido a fuga antes da morte, seria partícipe do homicídio, mesmo dirigindo só depois. O que decide é o momento do ajuste, não o momento da ajuda.",
+    "s": "Questão autoral · Aula 03"
+   },
+   {
+    "q": "João e Lucas combinam um furto numa casa que julgam vazia. João espera no carro. Lucas encontra o morador e o mata para levar os bens, resultado que João não quis, mas que era previsível. Quanto à pena de João:",
+    "opcoes": [
+     "é a do latrocínio, pois todos os concorrentes respondem pelo mesmo crime.",
+     "é a do latrocínio, reduzida de um sexto a um terço.",
+     "é a do furto, sem aumento, pois ele não quis a morte.",
+     "é a do furto, aumentada de um a dois terços.",
+     "é a do furto, aumentada até a metade."
+    ],
+    "correta": 4,
+    "a": "É a do furto, aumentada até a metade, porque o resultado mais grave era previsível (art. 29, § 2º).",
+    "w": "É a cooperação dolosamente distinta, que abranda a teoria monista: quem quis participar de crime menos grave recebe a pena deste. O aumento até a metade só entra se o resultado mais grave era previsível; se não era, fica a pena do furto sem aumento. A redução de 1/6 a 1/3 é da participação de menor importância, outro instituto.",
+    "s": "Questão autoral · Aula 03"
+   }
+  ]
  }
 ]
