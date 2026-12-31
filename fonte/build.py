@@ -31,6 +31,21 @@ Regras para escrever cartões (vale para quem escreve, inclusive a tarefa diári
 O resumo final avisa as respostas longas, para serem divididas.
 A caixa REVISA da planilha é ignorada: todo registro de ESTUDO entra na revisão, mesmo que só
 FINALIZADO esteja marcado. Registro de ESTUDO não pode ir para "cobertos_pelo_caderno".
+
+Plano de uma disciplina por vez (a partir de 04/01/2027, pedido do usuário em 31/12/2026):
+- Ordem: DP, DPP, ADM, CONS, DGF, RL, INFO, PT, DPM, DPPM, EST, LE; revisão geral a partir de 12/02. A ordem, as
+  sessões, o teto de 30 cartões por dia e as cotas ficam em SEQ, TETO e COTA no app.js. Não mude sem pedido dele.
+- O app descobre a disciplina da vez pela tabela registros. Por isso a sincronização com a Supabase (sync_supabase.py)
+  é indispensável todo dia, mesmo sem cartões novos. Se ela falhar, avise que a troca de disciplina não chegou ao app.
+- Nesse plano, as sessões de DP, DPP, ADM, CONS e INFO são de questões e entram na planilha como EXERCÍCIOS.
+  Cada assunto novo registrado assim também ganha bloco de material com 3 ou 4 cartões, como um ESTUDO. Só vai para
+  "cobertos_pelo_caderno" o registro cujo assunto já tem bloco de material no app.
+- Cada sessão tem 2 a 4 assuntos no mesmo dia: um bloco por assunto (linha da planilha), nunca um bloco só para o dia.
+- Materiais fora das pastas de cada disciplina, em "PMPE - OFICIAL": legislação penal especial (item 7 de DP) fica em
+  "PM-PE (Oficial) Legislação Penal Especial". Confira o assunto dentro do PDF, porque os nomes só trazem o número da aula.
+- Assunto sem PDF (Estatística, se a pasta ainda não existir; leis novas; súmulas): use o texto oficial da lei ou a
+  súmula, conferidos na fonte, e indique a fonte em "s". Sem fonte confiável, deixe pendente e avise no resumo.
+- Além de tests/rotina.py e tests/revisao.py, rode tests/plano.py, tests/regras.py e tests/missao.py antes de publicar.
 """
 import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, warnings
 
