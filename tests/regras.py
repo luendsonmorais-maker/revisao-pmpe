@@ -61,33 +61,34 @@ with sync_playwright() as pw:
     # Backup leva a base da recuperação.
     assert pg.evaluate("'DP|2' in t.st.focoBase")
 
-    # ---------- Reta final: tudo aposentado antes de 01/02 ----------
+    # ---------- Reta final: tudo aposentado antes de 12/02 ----------
     pg.evaluate("""() => { const {st, D} = t; st.c = {}; st.dia = null;
       for (const b of D.blocos) for (const c of b.cards) st.c[b.id+'|'+c.k] = {b:b.data, x:9, u:'2027-01-20', ok:3, er:0};
       localStorage.setItem('revisao-pmpe-v2', JSON.stringify(st)); }""")
     total = pg.evaluate("Object.keys(t.st.c).length")
-    abrir('2027-01-31')
+    abrir('2027-02-11')
     venc = "(() => { const r = {}; for (const b of t.D.blocos) for (const c of b.cards) { const v = t.vence(t.est(b, c)); r[v] = (r[v]||0)+1; } return r; })()"
     assert set(pg.evaluate(venc)) == {'9999-12-31'}
-    abrir('2027-02-01')
+    abrir('2027-02-12')
     r = pg.evaluate(venc)
-    assert sum(r.values()) == total and '9999-12-31' not in r, r
-    assert min(r) == '2027-02-01' and max(r) <= '2027-02-18' and max(r.values()) <= 60, r
-    print('por dia:', max(r.values()), 'cartões; dias:', len(r))
+    # Teto de 30 por dia, de 12 a 18/02; o menos urgente fica de fora.
+    fora = r.pop('9999-12-31')
+    assert sum(r.values()) == 210 and fora == total - 210, r
+    assert min(r) == '2027-02-12' and max(r) == '2027-02-18' and max(r.values()) == 30, r
     # Primeiro dia: só assuntos fracos em questões.
-    assert pg.evaluate("""t.D.blocos.every(b => b.cards.every(c => t.vence(t.est(b,c)) !== '2027-02-01' || t.porQuestoes(t.temas()[t.temaChave(b)])))""")
+    assert pg.evaluate("""t.D.blocos.every(b => b.cards.every(c => t.vence(t.est(b,c)) !== '2027-02-12' || t.porQuestoes(t.temas()[t.temaChave(b)])))""")
     # Faz os de hoje; pula dois dias; o restante é repartido de novo e nada feito volta.
     feitos = pg.evaluate("""() => { const f = []; for (const b of t.D.blocos) for (const c of b.cards)
-      if (t.vence(t.est(b,c)) <= '2027-02-01') { t.lembrei(b, c, '2027-02-01'); f.push(b.id+'|'+c.k); }
+      if (t.vence(t.est(b,c)) <= '2027-02-12') { t.lembrei(b, c, '2027-02-12'); f.push(b.id+'|'+c.k); }
       localStorage.setItem('revisao-pmpe-v2', JSON.stringify(t.st)); return f; }""")
-    abrir('2027-02-04')
+    abrir('2027-02-15')
     r2 = pg.evaluate(venc)
-    assert r2['9999-12-31'] == len(feitos), r2
-    assert max(v for k, v in r2.items() if k < '9999') <= 60
+    assert len(feitos) == 30 and r2['9999-12-31'] == total - 120, r2
+    assert max(v for k, v in r2.items() if k < '9999') <= 30
     # Erro na reta final volta no dia seguinte.
-    assert pg.evaluate("""() => { const b = t.D.blocos[0], c = b.cards[0]; t.errei(b, c, '2027-02-04'); return t.vence(t.est(b, c)); }""") == '2027-02-05'
+    assert pg.evaluate("""() => { const b = t.D.blocos[0], c = b.cards[0]; t.errei(b, c, '2027-02-15'); return t.vence(t.est(b, c)); }""") == '2027-02-16'
     abrir('2027-02-19')
-    assert not [k for k in pg.evaluate(venc) if '2027-02-05' < k < '9999']
+    assert not [k for k in pg.evaluate(venc) if '2027-02-16' < k < '9999']
     assert not erros, erros
     nav.close()
     print('OK — Foco por questões, recuperação, prioridade e reta final repartida.')

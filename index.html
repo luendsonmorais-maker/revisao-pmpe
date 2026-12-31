@@ -827,11 +827,11 @@ const Estudo = (() => {
 
 (() => {
   "use strict";
-  const perfil = Object.freeze({id:"pmpe-oficial", chave:"revisao-pmpe", prova:"2027-02-21", reta:"2027-02-01", lote:10});
+  const perfil = Object.freeze({id:"pmpe-oficial", chave:"revisao-pmpe", prova:"2027-02-21", reta:"2027-02-12", lote:10});
   const CHAVE = perfil.chave+"-v2", ANTIGA = perfil.chave+"-v1";
   const LOTE=perfil.lote, PROVA=perfil.prova, RETA=perfil.reta;
   const APOS = "9999-12-31";    // cartão aposentado: só volta por diagnóstico (erro, foco) ou na reta final
-  const RETA_MAX = 60;          // teto diário de cartões que voltam na reta final
+  const RETA_MAX = 30;          // teto diário de cartões que voltam na reta final
   const FOCO_Q = { n: 10, pct: 80 }; // questões novas para sair do foco quando a fraqueza veio das questões
   const FOCO_MAX = 3;           // assuntos em foco ao mesmo tempo
   const MOTIVOS = ["Pede decoreba de artigo ou lei", "Resposta errada", "Pergunta confusa", "Não cai na prova", "Outro problema"];
@@ -1145,6 +1145,7 @@ const Estudo = (() => {
   function restantesHoje() {
     if (!st.dia) return undefined;
     const t = HOJE();
+    if (t >= SEQ_INICIO) return soma(agenda().filas.map(f => f.length));
     return st.dia.ids.filter(id => B[id] && !st.dia.feitos.includes(id)).reduce((s, id) => s + devidos(B[id], t).length, 0); // só a parte "último estudo"
   }
 
@@ -1470,7 +1471,7 @@ const Estudo = (() => {
       h += `<div class="caixa"><div class="eyebrow">Agora a parte que mais conta</div>Resolva de 10 a 20 questões da AOCP sobre ${esc(r.tema.nome)} e leve os erros ao caderno. Os cartões que você errou voltam amanhã.${r.pq ? ` Este assunto sai do foco com ${FOCO_Q.n} questões novas e ${FOCO_Q.pct}% de acerto.` : ""}</div>`;
       return h + `<div class="fim-acoes"><button class="cta" data-a="fcvolta" type="button">Voltar ao foco</button></div></div>`;
     }
-    const amanha = D.blocos.reduce((s, b) => s + devidos(b, mais(t, 1)).length, 0);
+    const am = agenda(mais(t, 1)), amanha = am.dia ? am.dia.total : D.blocos.reduce((s, b) => s + devidos(b, mais(t, 1)).length, 0);
     const volta = r.er + r.du ? (r.er + r.du === 1 ? "O cartão que você errou ou marcou com dúvida volta amanhã." : `Os ${r.er + r.du} cartões que você errou ou marcou com dúvida voltam amanhã.`) : "Nenhum erro nesta sessão.";
     if (r.esp) {
       const resta = fila(t).length, dia = st.dia.esp || 0;
@@ -1494,78 +1495,86 @@ const Estudo = (() => {
   }
 
   // ---------- Edital: quanto de cada matéria já foi visto (Ordem do Dia, Fase 1) ----------
-  // As 55 sessões da Fase 1 em ordem. SIM = simulado; RED = redação.
-  const PLANO = "PT DPM DGF CONS DPPM RED RL DGF DP PT DPM INFO ADM DGF DPPM INFO DPP RL PT DPM DGF CONS DPPM RL RL DGF DP PT DPM INFO ADM DGF DPPM INFO DPP RL PT DPM DGF CONS DPPM RL RL DGF SIM DP PT DPM INFO ADM DGF DPPM INFO DPP RL".split(" ");
-  const PL_INICIO = "2026-11-24", PL_FOLGAS = ["2026-12-25", "2027-01-01"];
-  const MATERIAS = { PT: ["Português", "b1"], RL: ["Raciocínio Lógico", "b1"], INFO: ["Informática", "b1"], CONS: ["Constitucional", "b2"], ADM: ["Administrativo", "b2"], DP: ["Penal", "b2"], DPP: ["Processo Penal", "b2"], DGF: ["Direitos e Garantias", "b3"], DPM: ["Penal Militar", "b3"], DPPM: ["Proc. Penal Militar", "b3"] };
-  function diasEstudo(de, n) { // n dias de estudo a partir de "de" (sem domingos e folgas)
+  // Desde 04/01 o plano é uma disciplina por vez. As 26 sessões do ciclo antigo contam como feitas.
+  const CICLO_FEITO = "PT DPM DGF CONS DPPM RED RL DGF DP PT DPM INFO ADM DGF DPPM INFO DPP RL PT DPM DGF CONS DPPM RL RL DGF".split(" ");
+  const SEQ_INICIO = "2027-01-04";
+  const SEQ = [["DP", 2], ["DPP", 2], ["ADM", 2], ["CONS", 1], ["DGF", 4], ["RL", 4], ["INFO", 4], ["PT", 3], ["DPM", 3], ["DPPM", 3], ["EST", 2], ["LE", 1]];
+  const SEQ_FOLGAS = ["2027-01-01", "2027-01-16", "2027-01-30", "2027-02-06", "2027-02-13"]; // feriado e sábados de simulado
+  const MATERIAS = { PT: ["Português", "b1"], RL: ["Raciocínio Lógico", "b1"], INFO: ["Informática", "b1"], EST: ["Estatística", "b1"], LE: ["Língua Estrangeira", "b1"], CONS: ["Constitucional", "b2"], ADM: ["Administrativo", "b2"], DP: ["Penal", "b2"], DPP: ["Processo Penal", "b2"], DGF: ["Direitos e Garantias", "b3"], DPM: ["Penal Militar", "b3"], DPPM: ["Proc. Penal Militar", "b3"] };
+  function diasEstudo(de, n) { // n dias de estudo a partir de "de" (sem domingos, feriado e simulados)
     const out = []; let d = de;
-    while (out.length < n) { const w = new Date(d + "T12:00:00").getDay(); if (w !== 0 && !PL_FOLGAS.includes(d)) out.push(d); d = mais(d, 1); }
+    while (out.length < n) { const w = new Date(d + "T12:00:00").getDay(); if (w !== 0 && !SEQ_FOLGAS.includes(d)) out.push(d); d = mais(d, 1); }
     return out;
   }
-  const PL_DATAS = diasEstudo(PL_INICIO, PLANO.length);
-  // Descobre quantas sessões da Ordem do Dia já foram feitas a partir dos registros da planilha:
-  // cada estudo ou bateria de questões casa com a próxima sessão daquela matéria (até 4 sessões à frente;
-  // as puladas, a redação e o simulado no meio contam como fechadas). Continuação do mesmo assunto não avança.
-  function sessoesFeitas(regs) {
-    let p = 0, ult = null, ultDia = null;
-    for (const r of regs) {
-      if (p >= PLANO.length) break;
-      if (r.d === ultDia && r.s === ult) continue;
-      if (r.s === ult && PLANO[p] !== r.s) continue;
-      let k = -1;
-      for (let j = p; j < Math.min(PLANO.length, p + 5); j++) if (PLANO[j] === r.s) { k = j; break; }
-      if (k < 0) continue;
-      p = k + 1; ult = r.s; ultDia = r.d;
+  const SEQ_DATAS = (() => { const lista_ = SEQ.flatMap(([c, n]) => Array(n).fill(c)); return diasEstudo(SEQ_INICIO, lista_.length).map((d, i) => [d, lista_[i]]); })();
+  // Em que disciplina o plano está: segue os registros da planilha (um dia de estudo = uma sessão).
+  // Passa para a próxima quando ela aparece na planilha ou quando as sessões previstas acabam; um registro
+  // avulso de outra disciplina não muda a vez, dois dias mudam. Sem registros na nuvem, segue o calendário.
+  function posicao(t) {
+    const idx = c => SEQ.findIndex(x => x[0] === c);
+    const man = plano().flags["@vez"], desde = man ? isoD(new Date(man.em)) : SEQ_INICIO;
+    let p = man ? idx(man.valor) : 0, ult = null, outros = {};
+    if (p < 0) p = 0;
+    if (!st.prog || !st.prog.seq) {
+      if (!man) { const j = SEQ_DATAS.filter(x => x[0] <= t).pop(); p = t > SEQ_DATAS.at(-1)[0] ? SEQ.length : j ? idx(j[1]) : 0; }
+      return { p, n: 0 };
     }
-    return { feitas: p, ate: ultDia };
+    const regs = st.prog.seq.filter(x => x[0] <= t && idx(x[1]) >= 0);
+    for (const [d, c] of regs) {
+      if (d < desde) continue;
+      const j = idx(c);
+      if (j === p) { ult = d; outros = {}; }
+      else if (j === p + 1) { p = j; ult = d; outros = {}; }
+      else if (j > p && (outros[c] = (outros[c] || 0) + 1) >= 2) { p = j; ult = d; outros = {}; }
+    }
+    const n = regs.filter(x => x[1] === SEQ[p][0]).length;
+    if (ult && ult < t && n >= SEQ[p][1]) return { p: p + 1, n: 0 };
+    return { p, n };
   }
   async function progressoNuvem() {
     try {
-      const linhas = await rest(`registros?select=data,categoria,origem_id,disciplinas(sigla)&data=gte.${PL_INICIO}&categoria=neq.revisao&order=data.asc,origem_id.asc&limit=2000`);
-      const regs = (linhas || []).map(l => ({ d: l.data, s: l.disciplinas && l.disciplinas.sigla, o: +l.origem_id || 0 })).filter(r => r.s)
-        .sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.o - b.o);
+      const linhas = await rest(`registros?select=data,origem_id,disciplinas(sigla)&data=gte.${SEQ_INICIO}&categoria=neq.revisao&order=data.asc,origem_id.asc&limit=2000`);
+      const vistos = new Set(), seq = [];
+      for (const l of (linhas || []).slice().sort((a, b) => a.data < b.data ? -1 : a.data > b.data ? 1 : a.origem_id - b.origem_id)) {
+        const sg = l.disciplinas && l.disciplinas.sigla; if (!sg || vistos.has(l.data + sg)) continue;
+        vistos.add(l.data + sg); seq.push([l.data, sg]);
+      }
       // Itens do edital marcados como Finalizado na planilha, por matéria.
       const tops = await rest("topicos?select=concluido,disciplinas(sigla)&limit=2000");
       const itens = {};
       for (const t of tops || []) { const sg = t.disciplinas && t.disciplinas.sigla; if (!sg) continue; const x = itens[sg] || (itens[sg] = { t: 0, f: 0 }); x.t++; if (t.concluido) x.f++; }
-      st.prog = { ...sessoesFeitas(regs), itens, em: new Date().toISOString() }; salvar();
-      if (!Object.keys(runs).length) editalRender();
+      st.prog = { seq, itens, em: new Date().toISOString() }; salvar();
+      if (!Object.keys(runs).length) { editalRender(); if (!modal.open && document.body.dataset.aba === "hoje") painel(); }
     } catch (_) {}
   }
   function editalRender() {
     const el = $("edital"); if (!el) return;
     const t = HOJE();
-    if (!st.prog) {
+    if (!st.prog || !st.prog.seq) {
       el.innerHTML = `<div class="ed-h"><b>Seu edital</b></div><p class="note">Entre na conta (Configurações › Conta e nuvem) para ver quanto de cada matéria você já viu e quando fecha cada uma.</p>`;
       return;
     }
-    const F = st.prog.feitas, ate = st.prog.ate || t;
-    // Ritmo real: sessões por dia de estudo desde o início (entre 0,6 e 2 por dia).
-    const decorridos = Math.max(1, PL_DATAS.filter(d => d <= ate).length + (ate < t ? diasEstudo(mais(ate, 1), 400).filter(d => d < t).length : 0));
-    const ritmo = Math.min(2, Math.max(0.6, F / decorridos));
-    const inicio = st.h[t] || ate === t ? mais(t, 1) : t;
-    const futuro = diasEstudo(inicio, 120);
-    const quando = n => n <= F ? null : futuro[Math.min(futuro.length - 1, Math.floor((n - F - 1) / ritmo))]; // n: posição 1..55
-    const pctTot = Math.round(100 * F / PLANO.length);
-    const fimTudo = quando(PLANO.length), fimPlano = PL_DATAS[PL_DATAS.length - 1];
-    const ganho = fimTudo ? diasEstudo(fimTudo, 200).indexOf(fimPlano) : 0;
-    const linhas = Object.entries(MATERIAS).map(([cod, [nome, bloco]]) => {
-      const pos = PLANO.map((c, i) => c === cod ? i + 1 : 0).filter(Boolean);
-      const vistas = pos.filter(n => n <= F).length, ultima = pos[pos.length - 1];
-      return { cod, nome, bloco, tot: pos.length, vistas, pct: Math.round(100 * vistas / pos.length), fecha: quando(ultima), prox: pos.find(n => n > F) };
-    }).sort((a, b) => (a.fecha || "") < (b.fecha || "") ? -1 : 1);
-    const proxFecha = linhas.find(x => x.fecha);
-    let h = `<div class="ed-h"><b>Seu edital</b><span>${F} de ${PLANO.length} sessões</span></div>`;
-    h += `<div class="ed-tot"><span class="ed-pct">${pctTot}<small>%</small></span><div class="ed-tx"><div class="barra grossa"><i style="width:${pctTot}%"></i></div><span>${fimTudo ? `Edital completo por volta de <b>${sem(fimTudo)} ${br(fimTudo)}</b>${ganho > 0 ? `, ${plural(ganho, "dia de estudo", "dias de estudo")} antes do plano` : ganho < 0 ? "" : ""}` : "<b>Edital completo.</b> Agora é revisão e simulado."}</span></div></div>`;
-    if (proxFecha) h += `<p class="ed-prox">Próxima a fechar: <b>${esc(proxFecha.nome)}</b> em ${sem(proxFecha.fecha)} ${br(proxFecha.fecha)}</p>`;
+    const { p, n } = posicao(t);
+    const inicio = [SEQ_INICIO, st.prog.seq.some(x => x[0] === t) ? mais(t, 1) : t].sort().pop();
+    const futuro = diasEstudo(inicio, 60); let q = 0;
+    const linhas = SEQ.map(([cod, tot], i) => {
+      const antes = CICLO_FEITO.filter(c => c === cod).length, feitas = i < p ? tot : i === p ? Math.min(n, tot) : 0;
+      const falta = tot - feitas; q += falta;
+      return { cod, nome: MATERIAS[cod][0], bloco: MATERIAS[cod][1], tot: antes + tot, vistas: antes + feitas, vez: i === p, fecha: falta ? futuro[q - 1] : i === p ? t : null };
+    });
+    const F = CICLO_FEITO.length + linhas.reduce((s, x) => s + x.vistas, 0) - CICLO_FEITO.filter(c => MATERIAS[c]).length;
+    const total = CICLO_FEITO.length + SEQ_DATAS.length, pctTot = Math.round(100 * F / total);
+    const fimTudo = q ? futuro[q - 1] : null, atual = linhas.find(x => x.vez);
+    let h = `<div class="ed-h"><b>Seu edital</b><span>${F} de ${total} sessões</span></div>`;
+    h += `<div class="ed-tot"><span class="ed-pct">${pctTot}<small>%</small></span><div class="ed-tx"><div class="barra grossa"><i style="width:${pctTot}%"></i></div><span>${fimTudo ? `Edital completo por volta de <b>${sem(fimTudo)} ${br(fimTudo)}</b>${fimTudo > mais(RETA, -1) ? ", depois do início da revisão geral" : ""}` : "<b>Edital completo.</b> Agora é revisão e simulado."}</span></div></div>`;
+    if (atual) h += `<p class="ed-prox">${t < SEQ_INICIO ? `Começa em ${sem(SEQ_INICIO)} ${br(SEQ_INICIO)}` : "Disciplina da vez"}: <b>${esc(atual.nome)}</b>, até ${sem(atual.fecha)} ${br(atual.fecha)}</p>`;
     h += `<ul class="ed-l">`;
     for (const x of linhas) {
       const it = (st.prog.itens || {})[x.cod];
       const seg = Array.from({ length: x.tot }, (_, i) => `<i class="${i < x.vistas ? "on" : ""}"></i>`).join("");
-      h += `<li class="${x.bloco}${x.fecha ? "" : " fechada"}"><div class="ed-n"><b>${esc(x.nome)}</b><span>${x.fecha ? `fecha ${br(x.fecha)}` : "fechada ✓"}</span></div><div class="vida" style="grid-template-columns:repeat(${x.tot},minmax(0,1fr))" role="img" aria-label="${x.vistas} de ${x.tot} sessões">${seg}</div><span class="ed-p">${x.pct}%</span>${it ? `<span class="ed-i">${it.f} de ${it.t} itens do edital finalizados na planilha</span>` : ""}</li>`;
+      h += `<li class="${x.bloco}${x.fecha ? "" : " fechada"}"><div class="ed-n"><b>${esc(x.nome)}</b><span>${x.fecha ? `fecha ${br(x.fecha)}` : "fechada ✓"}</span></div><div class="vida" style="grid-template-columns:repeat(${x.tot},minmax(0,1fr))" role="img" aria-label="${x.vistas} de ${x.tot} sessões">${seg}</div><span class="ed-p">${Math.round(100 * x.vistas / x.tot)}%</span>${it ? `<span class="ed-i">${it.f} de ${it.t} itens do edital finalizados na planilha</span>` : ""}</li>`;
     }
-    h += `</ul><p class="note">Cada bloquinho é uma sessão da Ordem do Dia (três voltas no edital); a linha de baixo conta os itens que você marcou como Finalizado na planilha. As datas seguem o seu ritmo real: ${String(Math.round(ritmo * 100) / 100).replace(".", ",")} sessão por dia de estudo.</p>`;
+    h += `</ul><p class="note">As matérias estão na ordem do plano, uma por vez. Cada bloquinho é uma sessão da Ordem do Dia; a linha de baixo conta os itens que você marcou como Finalizado na planilha. As datas contam uma sessão por dia de estudo, sem domingos e sábados de simulado.</p>`;
     el.innerHTML = h;
   }
 
@@ -2262,6 +2271,59 @@ const Estudo = (() => {
     else if(document.body.dataset.aba==="evolucao")evoluir();
   }
   window.addEventListener("online",()=>sincronizarTempo(true));
+  // Plano de uma disciplina por vez: no máximo TETO cartões por dia, divididos entre a disciplina da vez,
+  // as já fechadas (rodízio, a mais fraca primeiro) e os erros recentes das que ainda não chegaram.
+  // O resto das que não chegaram fica pausado, sem aparecer como atraso. O calendário de cada cartão não muda.
+  const TETO=30, COTA={vez:15,fechadas:10,erros:5}, ERRO_RECENTE=14;
+  function planoDia(t){
+    if(t<SEQ_INICIO)return null;
+    const p=t>=RETA?SEQ.length:posicao(t).p;
+    return {p,vez:SEQ[p]?.[0]||null,fechadas:new Set(SEQ.slice(0,p).map(x=>x[0]))};
+  }
+  function repartir(filas,hist,t,T){
+    const pl=planoDia(t);
+    if(!pl)return null;
+    const grupo=b=>b.disc===pl.vez?"vez":!pl.vez||pl.fechadas.has(b.disc)||b.data>=SEQ_INICIO?"fechadas":"erros";
+    const cota=pl.vez?{...COTA}:{vez:0,fechadas:TETO,erros:0};
+    let feitos=0;
+    for(const [id,i] of Object.entries(hist.vistos)){
+      if(i>3)continue;
+      feitos++;const y=achar(chaveAtual(id));if(y)cota[grupo(y.b)]--;
+    }
+    // Primeiro o que venceu; depois assuntos fracos e manutenção, sem repetir o que foi visto há menos de três dias.
+    const g={vez:[],fechadas:[],erros:[]};
+    filas.forEach((f,i)=>f.forEach((y,o)=>{
+      const vencido=y.v<=t||y.recente, k=grupo(y.b);
+      if(k==="erros"?!y.recente:!vencido&&y.idade<3)return;
+      g[k].push({y,i,o,vencido,r:vencido?[0,2,1,2][i]:3+(i===3?1:0)});
+    }));
+    for(const k in g)g[k].sort((a,b)=>a.r-b.r||(a.vencido?a.o-b.o:b.y.idade-a.y.idade));
+    const notas={};
+    for(const x of Object.values(T)){const n=notaTema(x);if(n!=null)(notas[x.disc]||=[]).push(n);}
+    const media=d=>notas[d]?soma(notas[d])/notas[d].length:100;
+    const por=new Map();
+    for(const z of g.fechadas){const d=z.y.b.disc;por.has(d)?por.get(d).push(z):por.set(d,[z]);}
+    const ds=[...por].sort((a,b)=>media(a[0])-media(b[0])).map(x=>x[1]), roda=[];
+    for(let k=0;ds.some(l=>k<l.length);k++)for(const l of ds)if(l[k])roda.push(l[k]);
+    g.fechadas=roda.filter(z=>z.vencido).concat(roda.filter(z=>!z.vencido));
+    const usar=new Set();let resta=Math.max(0,TETO-feitos);
+    for(const k of ["vez","fechadas","erros"])for(const z of g[k].slice(0,Math.max(0,Math.min(cota[k],resta)))){usar.add(z.y);resta--;}
+    // Vaga que sobrou só recebe cartão vencido.
+    for(const k of ["vez","fechadas"])for(const z of g[k])if(resta>0&&z.vencido&&!usar.has(z.y)){usar.add(z.y);resta--;}
+    const daVez=y=>y.b.disc===pl.vez;
+    // A disciplina da vez vem primeiro em cada etapa.
+    filas.forEach((f,i)=>{const u=f.filter(y=>usar.has(y));filas[i]=u.filter(daVez).concat(u.filter(y=>!daVez(y)));});
+    return {...pl,feitos,total:feitos+usar.size};
+  }
+  function trocarVez(){
+    const atual=posicao(HOJE()).p;
+    abrirJanela("Disciplina da vez",`<p class="note">O app segue os registros da planilha. Troque aqui se a planilha ainda não foi atualizada ou se você mudou a ordem.</p>
+      <div class="vpanel">${SEQ.map(([c],i)=>`<button class="vrow" data-vez="${c}" ${i===atual?'aria-current="true"':""}><span>${esc(MATERIAS[c][0])}<small>${i<atual?"Fechada: entra na manutenção":i===atual?"Da vez":"Ainda não chegou: cartões pausados"}</small></span></button>`).join("")}</div>`);
+    modal.querySelectorAll("[data-vez]").forEach(b=>b.onclick=()=>{
+      plano().flags["@vez"]={valor:b.dataset.vez,em:Date.now()};
+      pendente();salvar();modal.close();lista();sincronizarTempo();
+    });
+  }
   // As filas são exclusivas. O primeiro contato pendente continua em D+1 mesmo após uma falta.
   function agenda(t=HOJE()){
     const duvidas=Estudo.pendencias(sessoes(),chaveAtual);
@@ -2283,14 +2345,16 @@ const Estudo = (() => {
         else if(v<=t)i=1;
         else if(idade>=7&&(e?.ok||s.ok||s.x>=2))i=3;
         else continue;
-        filas[i].push({...y,v,idade,ontem:b.data===ontem,nota:nota??100,prioridade:(incerta?12:0)+(erro&&v<=t?8:0)+(fraco(k)?4:0)+Math.min(3,e?.er||0)});
+        filas[i].push({...y,v,idade,ontem:b.data===ontem,nota:nota??100,recente:(incerta||erro)&&idade<=14,prioridade:(incerta?12:0)+(erro&&v<=t?8:0)+(fraco(k)?4:0)+Math.min(3,e?.er||0)});
       }
     }
     filas[0].sort((a,b)=>b.ontem-a.ontem||a.v.localeCompare(b.v));
     filas[1].sort((a,b)=>a.v.localeCompare(b.v));
     filas[2].sort((a,b)=>b.prioridade-a.prioridade||a.nota-b.nota||b.idade-a.idade);
     filas[3].sort((a,b)=>b.idade-a.idade);
-    return {filas,hist,prox:filas.findIndex(f=>f.length)};
+    const dia=repartir(filas,hist,t,T);
+    const vezIdx=dia?.vez?filas.findIndex(f=>f[0]?.b.disc===dia.vez):-1;
+    return {filas,hist,dia,prox:vezIdx>=0?vezIdx:filas.findIndex(f=>f.length)};
   }
   function iniciarMissao(i){
     const a=agenda();
@@ -2298,7 +2362,9 @@ const Estudo = (() => {
     const fila=a.filas[i];
     if(!fila?.length)return lista();
     const tema=temaChave(fila[0].b);
-    const itens=fila.filter(y=>temaChave(y.b)===tema).slice(0,LOTE);
+    let itens=fila.filter(y=>temaChave(y.b)===tema).slice(0,LOTE);
+    // Com o teto diário sobram poucos cartões por assunto: o lote completa com os seguintes da mesma etapa.
+    if(a.dia)itens=itens.concat(fila.filter(y=>!itens.includes(y)).slice(0,LOTE-itens.length));
     runs["rv-body"]={alvo:"rv-body",modo:"rev",missao:i,itens,k:0,ok:0,er:0,du:0,aberto:false,titulo:modos[i]};
     passo("rv-body",true);
   }
@@ -2413,7 +2479,7 @@ const Estudo = (() => {
       <p class="note">${falhaTempo?"Sincronização de tempo pendente.":!auth?"Tempo salvo neste aparelho. Entre na conta para sincronizar.":Object.values(plano().dias).some(partes=>Object.values(partes).some(p=>p.pendente))?"Tempo salvo no aparelho · envio pendente":"Tempo sincronizado"}</p>`;
   }
   function cabecalhoMissao(ag){
-    const {filas,hist,prox}=ag, atual=filas[prox]?.[0]?.b;
+    const {filas,hist,prox,dia:cotaDia}=ag, atual=filas[prox]?.[0]?.b;
     const dia=HOJE(),base=st.h[dia]||{ok:0,er:0};
     const externas=sessoes(dia).filter(s=>!localDia(dia).sessoes?.includes(s));
     const remotas=Estudo.consolidar(externas);
@@ -2429,7 +2495,7 @@ const Estudo = (() => {
         <span class="op-cards">${feitos} / ${total}</span><span class="op-time">${rel(hist.ms[i])}</span>${ic(f.length?"chevron-right":"check")}</button>`;
     }).join("");
     return `<section class="op-hero"><div class="op-kicker">Missão do dia</div>
-      <h1>${atual?esc(atual.discNome):"Tudo em dia"}</h1>
+      <h1>${atual?esc(atual.discNome):cotaDia?.feitos?"Meta de hoje cumprida":"Tudo em dia"}</h1>
       <p>${atual?esc(curto(atual.topico).split(";")[0])+' <span>· &nbsp;'+modos[prox]+'</span>':"Continue praticando no treino livre."}</p>
       <div class="op-action"><button id="m-start" class="vbtn">${ic("play")}${!atual?"Treino livre":hist.total?"Continuar revisão":"Iniciar revisão"}</button>
       <small>${atual?plural(filas[prox].length,"cartão pendente","cartões pendentes"):""}</small></div>
@@ -2439,6 +2505,7 @@ const Estudo = (() => {
        <div><small>${ic("layers-3")}Cartões respondidos</small><b>${respondidos}</b></div>
        <div><small>${ic("target")}Acertos</small><b>${n?Math.round(100*histDia.ok/n)+"%":"—"}</b> <span>${histDia.ok} de ${n}</span></div>
       </div>
+      ${cotaDia?`<p class="ed-prox" id="vez-dia">${cotaDia.vez?`Disciplina da vez: <b>${esc(MATERIAS[cotaDia.vez][0])}</b>`:"<b>Revisão geral</b>: todas as disciplinas"} · ${cotaDia.feitos} de ${plural(cotaDia.total,"cartão","cartões")} hoje${cotaDia.vez?' <button class="vlink" id="m-vez" style="display:inline-flex;min-height:0;padding:0 6px">Trocar</button>':""}</p>`:""}
       <div class="op-head"><h2>Revisões de hoje</h2><span>Cartões</span><span>Tempo registrado</span></div>
       ${acoes}
       <div class="op-tools"><button id="m-map" class="vlink">${ic("flag")} Priorizar assuntos</button>
@@ -2448,6 +2515,7 @@ const Estudo = (() => {
   function ligarMissao(){
     $("m-start").onclick=()=>agenda().prox<0?aba("treino"):iniciarMissao();
     $("m-map").onclick=mapaDominio;
+    const vez=$("rv-body").querySelector("#m-vez");if(vez)vez.onclick=trocarVez;
     $("m-history").onclick=()=>aba("evolucao");
     const end=$("rv-body").querySelector("#m-end");if(end)end.onclick=encerrar;
     document.querySelectorAll("[data-etapa]").forEach(el=>el.onclick=()=>iniciarMissao(+el.dataset.etapa));

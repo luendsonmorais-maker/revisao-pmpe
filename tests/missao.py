@@ -9,6 +9,8 @@ html = (root/'index.html').read_text(encoding='utf8')
 hook = 'window.m={agenda,st,sessaoAtual,HOJE,tempos,localDia,plano,marcarFraco,iniciarMissao,runs,acao,pausa,tick,temaChave,idCard,est,vence,lembrei,errei,lista};'
 html = html.replace('migrar(); prepararBaralho();', hook+'migrar(); prepararBaralho();')
 deck = json.loads((root/'data.json').read_text(encoding='utf8'))
+# O relógio do teste é fixo em 18/12: a zeragem de atrasos precisa ser anterior a ele.
+deck['zerado']='2026-12-05'
 assert deck['intervalos'][:2]==[1,7]
 def intercept(route):
     path = route.request.url
